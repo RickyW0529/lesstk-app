@@ -7,6 +7,10 @@ const { brand: { domain } } = JSON.parse(read('content/site.json'));
 const guides = JSON.parse(read('content/ssh-guides.json'));
 const tools = ['cron', 'chmod', 'docker', 'sql', 'explain', 'json'];
 const product = '/apps/ai-server/';
+for (const route of ['/', product, '/ssh/', ...guides.map(g=>'/'+g.slug+'/'), ...tools.map(t=>'/tools/'+t+'/')]) {
+  const html = read('public'+route+'index.html');
+  assert.match(html, /data-download="ai-server:store"[\s\S]{1,300}?<small[^>]*>Unavailable on the App Store in mainland China and France\.<\/small>/, route + ' missing storefront notice');
+}
 const sitemap = [...read('public/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 const titles = new Set();
 const pages = new Map();

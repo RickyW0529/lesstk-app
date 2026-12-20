@@ -290,6 +290,12 @@ function renderProductAction(app, detail = false) {
   }
   const target = url === app.appStoreUrl ? ` data-download="${esc(app.slug)}:store" target="_blank" rel="noopener"` : '';
   const primary = `<a class="btn${detail ? ' big' : ''}" href="${esc(url)}"${target}>${esc(label)} <span class="arr">→</span></a>`;
+  if (app.slug === 'ai-server' && app.status === 'released' && !app.appStoreUrlCN) {
+    return `<div class="store-links" style="flex-direction:column;align-items:flex-start;gap:8px">
+        ${primary}
+        <small style="font:14px/1.4 var(--sans);color:var(--ink-2);max-width:34ch">Unavailable on the App Store in mainland China and France.</small>
+      </div>`;
+  }
   if (!app.appStoreUrlCN) return primary;
   return `<div class="store-links">${primary}
         <a class="link" lang="zh-CN" data-download="${esc(app.slug)}:cn" href="${esc(app.appStoreUrlCN)}" target="_blank" rel="noopener" aria-label="中国区下载 ${esc(app.shortName)}">中国区下载 ↗</a>
