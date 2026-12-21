@@ -11,7 +11,7 @@
   "Use a valid cron field and check the range and step.": "Verwenden Sie ein gültiges Cron-Feld und überprüfen Sie den Bereich und den Schritt.",
   "Check the timestamp, format and stream on this line.": "Überprüfen Sie den Zeitstempel, das Format und den Stream in dieser Zeile.",
   "Invalid YAML": "Ungültiger YAML",
-  "Line": "Linie",
+  "Line": "Zeile",
   "Column": "Spalte",
   "Paste a PostgreSQL EXPLAIN (FORMAT JSON) result.": "Fügen Sie ein PostgreSQL EXPLAIN (FORMAT JSON)-Ergebnis ein.",
   "Paste a PostgreSQL statement.": "Fügen Sie eine PostgreSQL-Anweisung ein.",

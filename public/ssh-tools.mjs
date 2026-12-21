@@ -48,11 +48,11 @@ byId('sample').addEventListener('click',()=>{input.value=input.defaultValue;run(
 copy.addEventListener('click',async()=>{
   try {
     await navigator.clipboard.writeText(output.value);
-    notice.textContent='Copied';
+    notice.textContent=t('Copied');
   } catch {
     output.focus();
     output.select();
-    notice.textContent='Copy selection';
+    notice.textContent=t('Copy selection');
   }
 });
 form.addEventListener('submit',e=>{e.preventDefault();run()});
