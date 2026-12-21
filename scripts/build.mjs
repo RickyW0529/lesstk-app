@@ -1,4 +1,5 @@
 import { buildLanguages } from './languages.mjs';
+import { cardCopy, cardPath } from './share-cards.mjs';
 import fs from 'node:fs';
 import { buildResources, structured } from './ssh.mjs';
 import { createHash } from 'node:crypto';
@@ -86,7 +87,7 @@ function renderFooter(site) {
 </footer>`;
 }
 
-function renderLayout({ site, title, description, canonicalPath, currentPath, body, preview, ssh = false, schema = '' }) {
+function renderLayout({ site, title, description, canonicalPath, currentPath, body, ssh = false, schema = '' }) {
   const canonicalUrl = `${site.brand.domain}${canonicalPath}`;
   return `<!doctype html>
 <html lang="en">
@@ -100,10 +101,10 @@ function renderLayout({ site, title, description, canonicalPath, currentPath, bo
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="${esc(canonicalUrl)}">${preview?.type === 'image' ? `
-<meta property="og:image" content="${esc(site.brand.domain + preview.src)}">
-<meta property="og:image:alt" content="${esc(preview.alt)}">
-<meta name="twitter:card" content="summary_large_image">` : ''}
+<meta property="og:url" content="${esc(canonicalUrl)}">${canonicalPath === '/404.html' ? '' : `
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<!-- share-card -->`}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -127,7 +128,7 @@ ${renderFooter(site)}
 `;
 }
 
-function renderIcon(app) {
+export function renderIcon(app) {
   if (app.icon.type === 'image') {
     return `<div class="icon img-icon"><img src="${esc(app.icon.src)}" alt="${esc(app.name)} icon"></div>`;
   }
@@ -586,7 +587,7 @@ ${faqHtml}`;
 
   return renderLayout({
     site,
-    preview: app.preview, ssh,
+    ssh,
     schema: ssh ? structured('SoftwareApplication', {
       name:app.name,alternateName:'AI Server',url:site.brand.domain+'/apps/ai-server/',
       downloadUrl:app.appStoreUrl,operatingSystem:app.platforms.join(', '),
@@ -709,6 +710,35 @@ function build404(site) {
   });
 }
 
+function socialCards(site, apps, resources) {
+  const { brand, social } = site;
+  const handle = new URL(social.find(link => link.id === 'x').href).pathname.slice(1);
+  const products = new Map(apps.map(app => [brand.domain + '/apps/' + app.slug + '/', app]));
+  const ssh = apps.find(app => app.slug === 'ai-server');
+  for (const url of resources) products.set(url, ssh);
+  const versions = new Map();
+  return (url, lang, translate) => {
+    const app = products.get(url);
+    const file = cardPath(lang, app);
+    if (!versions.has(file)) {
+      const bytes = fs.readFileSync(path.join(PUBLIC_DIR, file));
+      versions.set(file, createHash('sha256').update(bytes).digest('hex').slice(0, 12));
+    }
+    const image = esc(brand.domain + file + '?v=' + versions.get(file));
+    const alt = esc(cardCopy(brand, app, translate).alt);
+    return `<meta property="og:site_name" content="${esc(brand.name)}">
+<meta property="og:image" content="${image}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="${alt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@${esc(handle)}">
+<meta name="twitter:image" content="${image}">
+<meta name="twitter:image:alt" content="${alt}">`;
+  };
+}
+
 function writeOut(relPath, content) {
   const outPath = path.join(PUBLIC_DIR, relPath);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
@@ -780,7 +810,7 @@ export function buildSite() {
     `${site.brand.domain}/support/`,
     ...apps.map((a) => `${site.brand.domain}/apps/${a.slug}/`),
   ];
-  urls.push(...buildLanguages(PUBLIC_DIR, site.brand.domain, urls));
+  urls.push(...buildLanguages(PUBLIC_DIR, site.brand.domain, urls, socialCards(site, apps, resources)));
   writeOut(
     'sitemap.xml',
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls

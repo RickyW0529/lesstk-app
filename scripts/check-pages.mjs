@@ -81,9 +81,7 @@ for (const [i, app] of apps.entries()) {
     }
     assert.ok(detail.includes(escape(app.demo.caption)) && detail.includes(escape(app.demo.description)), slug + ' demo text');
   }
-  if (app.preview.type === 'image') {
-    assert.ok(detail.includes('property="og:image" content="' + escape(site.brand.domain + app.preview.src) + '"'), slug + ' share image');
-  }
+  assert.ok(detail.includes('property="og:image" content="' + escape(site.brand.domain) + '/assets/share/en/' + slug + '.jpg?v='), slug + ' share image');
   for (const asset of [app.icon, app.preview]) {
     if (asset.type !== 'image') continue;
     assert.ok(detail.includes('src="' + escape(asset.src) + '"'), slug + ' missing image');

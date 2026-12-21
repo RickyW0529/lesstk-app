@@ -2,6 +2,27 @@
 <html lang="ja" data-locales="en zh-Hans zh-Hant ja ko es fr de">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostgreSQL のロック待機とそのブロッカーを見つける — Lesstk SSH</title>
+<meta name="description" content="pg_stat_activity と pg_blocking_pids を使用して、ブロックされたセッションを特定し、トランザクション経過時間を読み取り、PostgreSQL ロック待機のチェーンを認識します。">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/ja/postgres-lock-wait/">
+<meta property="og:title" content="PostgreSQL のロック待機とそのブロッカーを見つける — Lesstk SSH">
+<meta property="og:description" content="pg_stat_activity と pg_blocking_pids を使用して、ブロックされたセッションを特定し、トランザクション経過時間を読み取り、PostgreSQL ロック待機のチェーンを認識します。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/ja/postgres-lock-wait/">
+<meta name="twitter:title" content="PostgreSQL のロック待機とそのブロッカーを見つける — Lesstk SSH">
+<meta name="twitter:description" content="pg_stat_activity と pg_blocking_pids を使用して、ブロックされたセッションを特定し、トランザクション経過時間を読み取り、PostgreSQL ロック待機のチェーンを認識します。">
+<meta property="og:site_name" content="lesstk">
+<meta property="og:image" content="https://lesstk.app/assets/share/ja/ai-server.jpg?v=18b15bab10e6">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="Lesstk SSH · SSH クライアント &amp; Linux モニタリング">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@xiaolianme">
+<meta name="twitter:image" content="https://lesstk.app/assets/share/ja/ai-server.jpg?v=18b15bab10e6">
+<meta name="twitter:image:alt" content="Lesstk SSH · SSH クライアント &amp; Linux モニタリング">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -79,18 +100,6 @@ function entrySource() {
 <link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/postgres-lock-wait/">
 <link rel="alternate" hreflang="de" href="https://lesstk.app/de/postgres-lock-wait/">
 <link rel="alternate" hreflang="x-default" href="https://lesstk.app/postgres-lock-wait/">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PostgreSQL のロック待機とそのブロッカーを見つける — Lesstk SSH</title>
-<meta name="description" content="pg_stat_activity と pg_blocking_pids を使用して、ブロックされたセッションを特定し、トランザクション経過時間を読み取り、PostgreSQL ロック待機のチェーンを認識します。">
-<meta name="theme-color" content="#F3F0E9">
-<link rel="canonical" href="https://lesstk.app/ja/postgres-lock-wait/">
-<meta property="og:title" content="PostgreSQL のロック待機とそのブロッカーを見つける — Lesstk SSH">
-<meta property="og:description" content="pg_stat_activity と pg_blocking_pids を使用して、ブロックされたセッションを特定し、トランザクション経過時間を読み取り、PostgreSQL ロック待機のチェーンを認識します。">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://lesstk.app/ja/postgres-lock-wait/">
-<meta property="og:image" content="https://lesstk.app/assets/ai-server/skills-mac.png">
-<meta property="og:image:alt" content="Mac 上の AI Server は、アシスタント パネルの横に CPU、メモリ、ディスク、および Docker の読み取り専用スキルを表示します。">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">

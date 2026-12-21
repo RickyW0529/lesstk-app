@@ -31,6 +31,31 @@ npm run check
 npm run dev
 ```
 
+## Link previews
+
+The homepage, support and privacy pages use the lesstk cover. Each app has
+its own cover. SSH guides and tools reuse the Lesstk SSH cover. All eight
+languages use 1200 × 600 JPEGs in `content/assets/share/<locale>/`.
+These are separate from the screenshots displayed on product pages.
+
+When adding an app or changing its icon, name, category, release status or
+translated card copy, regenerate the covers on a Mac with Chrome, system
+CJK fonts and access to Google Fonts. Playwright Core is only needed for
+artwork export. Normal builds and CI use the checked-in images.
+
+```bash
+npm install --no-save --package-lock=false playwright-core
+node scripts/render-cards.mjs               # all languages
+# node scripts/render-cards.mjs en zh-Hans  # selected languages only
+npm run check
+```
+
+Review the artwork at phone width and keep the bottom edge clear of text
+for X's title overlay. Commit both the inputs and rebuilt `public/` files.
+The build versions image URLs by content and checks both Twitter and Open
+Graph tags against the local JPEGs. To preview after deployment, paste the
+page URL into the X composer without publishing.
+
 ## CI/CD Setup (GitHub Actions → Cloudflare Pages)
 
 Configure the following repository secrets in **Settings → Secrets and variables → Actions**:

@@ -11,7 +11,7 @@ function picker(lang) {
   return `<label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="${labels[langs.indexOf(lang)]}">${options}</select></label>`;
 }
 
-export function buildLanguages(root, domain, urls) {
+export function buildLanguages(root, domain, urls, socialCard) {
   const read = file => fs.readFileSync(path.join(root,file),'utf8');
   const src = file => fs.readFileSync(new URL('../src/'+file,import.meta.url),'utf8');
   const script = src('referrer.js') + src('language.js');
@@ -42,10 +42,12 @@ export function buildLanguages(root, domain, urls) {
       const data = keys.length ? '<script id="messages" type="application/json">'+JSON.stringify(messages).replaceAll('<','\\u003c')+'</script>' : '';
       let html = id === 'en' ? original : transform(original, translate)
         .replaceAll('<small lang="en">', '<small lang="'+id+'">')
-        .replaceAll(domain+route,localized)
+        // Only rewrite the exact page URL, never an asset or a longer URL on the same host.
+        .replaceAll(JSON.stringify(domain+route), JSON.stringify(localized))
         .replace(/<a ([^>]*?)href="\/(?!\/|assets\/)/g,(_,attrs)=>`<a ${attrs}href="${base}/`);
-      html = html.replace('<html lang="en">', `<html lang="${id}" data-locales="${langs.join(' ')}">`)
-        .replace('<meta charset="utf-8">',()=>`<meta charset="utf-8">\n<script>${script}</script>\n${alternate}`)
+      html = html.replace('<!-- share-card -->', () => socialCard(url, id, translate))
+        .replace('<html lang="en">', `<html lang="${id}" data-locales="${langs.join(' ')}">`)
+        .replace('<link rel="preconnect"',()=>`<script>${script}</script>\n${alternate}\n<link rel="preconnect"`)
         .replace('<div class="nav-r">','<div class="nav-r">'+picker(id))
         .replace('<div class="foot-links">','<div class="foot-links">'+picker(id))
         .replace('<script src="/app.js">',()=>data+`<script src="/app.js?v=${appVersion}">`);

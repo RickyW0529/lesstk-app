@@ -27,7 +27,7 @@ export function buildResources({site, app, esc, renderLayout, writeOut, renderPr
     const crumbs = `<div class="ssh-crumb mono"><a href="${product}">Lesstk SSH</a><span>/</span>${route==='/ssh/'?'Guides &amp; tools':`<a href="/ssh/">Guides &amp; tools</a><span>/</span>${esc(label)}`}</div>`;
     const html = renderLayout({
       site, currentPath:'/ssh/', canonicalPath:route, title:title+' — Lesstk SSH', description,
-      ssh:true, schema, preview:app.preview,
+      ssh:true, schema,
       body:`<main class="ssh container">${crumbs}${markup}</main>`
     });
     writeOut(route.slice(1)+'index.html', html);

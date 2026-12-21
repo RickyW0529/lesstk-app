@@ -26,7 +26,7 @@ export function transform(html, translate) {
     if (protectedTag || part.startsWith('<!--')) return part;
     if (part.startsWith('<script')) return part.replace(/^(<script type="application\/ld\+json">)(.*)(<\/script>)$/,(_,a,json,b)=>a+JSON.stringify(schema(JSON.parse(json))).replaceAll('<','\\u003c')+b);
     if (!part.startsWith('<')) return text(part);
-    const meta = /^<meta (?:name|property)="(?:og:title|og:description|og:image:alt|description)"/.test(part);
+    const meta = /^<meta (?:name|property)="(?:(?:og|twitter):(?:title|description)|description)"/.test(part);
     return part.replace(/ (alt|aria-label|placeholder|content|title)="([^"]+)"/g,(match,name,s)=>
       (name==='content' && !meta) || s.includes('@') ? match : ' '+name+'="'+text(s)+'"');
   });
