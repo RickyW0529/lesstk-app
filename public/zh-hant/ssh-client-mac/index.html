@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>您需要在 Mac 上使用哪種 SSH 用戶端？ — Lesstk SSH</title>
+<title>你需要在 Mac 上使用哪種 SSH 用戶端？ — Lesstk SSH</title>
 <meta name="description" content="使用終端機進行快速 SSH 會話。對於經常存取的 Linux 主機，可以嘗試 Mac 的 Lesstk SSH 中的分割終端、Docker 日誌和 SFTP。">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/zh-hant/ssh-client-mac/">
@@ -103,10 +103,11 @@ function entrySource() {
 <link rel="alternate" hreflang="x-default" href="https://lesstk.app/ssh-client-mac/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=395902ba0cc1">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"您需要在 Mac 上使用哪種 SSH 用戶端？","description":"使用終端機進行快速 SSH 會話。對於經常存取的 Linux 主機，可以嘗試 Mac 的 Lesstk SSH 中的分割終端、Docker 日誌和 SFTP。","mainEntityOfPage":"https://lesstk.app/zh-hant/ssh-client-mac/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://support.apple.com/guide/terminal/connect-to-servers-trml1018/mac","https://docs.docker.com/reference/cli/docker/container/logs/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"我可以在 iPhone 上使用相同的分離端子嗎？","acceptedAnswer":{"@type":"Answer","text":"互動式分離終端是 Mac 的功能。在 iPhone 和 iPad 上，該應用程式執行單獨的 SSH 命令。對於需要持續鍵盤輸入的命令，請使用 Mac。"}},{"@type":"Question","name":"我需要模型 API 金鑰嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。終端機、檔案傳輸和監控在診斷共享關閉的情況下運作。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"你需要在 Mac 上使用哪種 SSH 用戶端？","description":"使用終端機進行快速 SSH 會話。對於經常存取的 Linux 主機，可以嘗試 Mac 的 Lesstk SSH 中的分割終端、Docker 日誌和 SFTP。","mainEntityOfPage":"https://lesstk.app/zh-hant/ssh-client-mac/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://support.apple.com/guide/terminal/connect-to-servers-trml1018/mac","https://docs.docker.com/reference/cli/docker/container/logs/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"我可以在 iPhone 上使用相同的分離端子嗎？","acceptedAnswer":{"@type":"Answer","text":"互動式分離終端是 Mac 的功能。在 iPhone 和 iPad 上，該應用程式執行單獨的 SSH 命令。對於需要持續鍵盤輸入的命令，請使用 Mac。"}},{"@type":"Question","name":"我需要模型 API 金鑰嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。終端機、檔案傳輸和監控在診斷共享關閉的情況下運作。"}}]}</script>
+
 </head>
 <body>
 
@@ -125,13 +126,13 @@ function entrySource() {
 </nav>
 
 <main class="ssh container"><div class="ssh-crumb mono"><a href="/zh-hant/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/zh-hant/ssh/">指南和工具</a><span>/</span>指南 01</div><article class="ssh-reading">
-      <header class="ssh-title"><h1>您需要在 Mac 上使用哪種 SSH 用戶端？</h1><p>Mac 已有 SSH 用戶端。對於偶爾的 shell，請從終端開始。如果您不斷開啟第二個視窗來檢查同一台 Linux 主機，請嘗試將日誌和 shell 並排放置。</p></header>
+      <header class="ssh-title"><h1>你需要在 Mac 上使用哪種 SSH 用戶端？</h1><p>Mac 已有 SSH 用戶端。對於偶爾的 shell，請從終端開始。如果你不斷開啟第二個視窗來檢查同一台 Linux 主機，請嘗試將日誌和 shell 並排放置。</p></header>
       <div><section><h2>從內建用戶端開始</h2><p>在終端機中，選擇 Shell → 新建遠端連接，然後選擇 SSH。輸入伺服器管理員提供的地址和使用者名稱。首次連線時，將主機指紋與來自管理員或託管控制台的可信任副本進行比較。</p></section><section><h2>讓日誌保持可見</h2><p>在 Mac 上的 Lesstk SSH 中，連接到主機並按⌘3 開啟其終端機。按 ⇧⌘D 分割視圖。對於名為 web 的容器，請在一個窗格中執行它，並讓另一個窗格空閒以執行命令。按 Control-C 停止追蹤日誌。</p><pre tabindex="0"><code>docker logs --tail 30 --follow web</code></pre></section><section><h2>移動檔案而不遺失位置</h2><p>按 ⌘4 開啟所選主機的 SFTP。從 Finder 中拖曳一個文件，檢查目標位置並確認。等待傳輸完成後再切換主機。如果目標名稱已存在，請選擇其他名稱。使用 ⌘3 返回終端。</p></section>
       <div class="ssh-faq"><h3>我可以在 iPhone 上使用相同的分離端子嗎？</h3><p>互動式分離終端是 Mac 的功能。在 iPhone 和 iPad 上，該應用程式執行單獨的 SSH 命令。對於需要持續鍵盤輸入的命令，請使用 Mac。</p><h3>我需要模型 API 金鑰嗎？</h3><p>不會。終端機、檔案傳輸和監控在診斷共享關閉的情況下運作。</p></div></div>
       <aside class="ssh-rail"><h2 class="mono">在瀏覽器中嘗試</h2>
         <a class="ssh-tool-link" href="/zh-hant/tools/chmod/">Linux 權限計算器 ↗</a>
         <h2 class="mono">進一步閱讀</h2><a href="https://support.apple.com/guide/terminal/connect-to-servers-trml1018/mac" rel="noreferrer">Apple · 在終端機 ↗ 連線到伺服器</a><a href="https://docs.docker.com/reference/cli/docker/container/logs/" rel="noreferrer">Docker · 關注容器日誌 ↗</a>
-      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/zh-hant/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Mac、iPhone 和 iPad 上有兩台免費主機。列為 AI Server。</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="zh-Hant">在中國大陸和法國的 App Store 上不可用。</small></div></aside><h2>繼續閱讀</h2><ul class="ssh-index"><li><a href="/zh-hant/docker-logs-mac/"><span class="mono">01</span>從 Mac 讀取遠端 Docker 日誌<span aria-hidden="true">↗</span></a></li><li><a href="/zh-hant/termius-alternative/"><span class="mono">02</span>小型 Linux 設定的 Termius 替代品<span aria-hidden="true">↗</span></a></li></ul></main>
+      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/zh-hant/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Lesstk SSH（App Store 名稱：AI Server）在 Mac、iPhone 和 iPad 上可免費儲存 2 台主機。</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="zh-Hant">在中國大陸和法國的 App Store 上不可用。</small></div></aside><h2>繼續閱讀</h2><ul class="ssh-index"><li><a href="/zh-hant/docker-logs-mac/"><span class="mono">01</span>從 Mac 讀取遠端 Docker 日誌<span aria-hidden="true">↗</span></a></li><li><a href="/zh-hant/termius-alternative/"><span class="mono">02</span>小型 Linux 設定的 Termius 替代品<span aria-hidden="true">↗</span></a></li></ul></main>
 
 <footer>
   <div class="container">

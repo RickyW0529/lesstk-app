@@ -1,0 +1,34 @@
+# lesstk
+
+> lesstk ist ein unabhängiges Studio für native Apps für iPhone, iPad und Mac. Die Apps verarbeiten Daten bevorzugt lokal, enthalten keine Werbung und benötigen kein lesstk-Konto.
+
+## Apps
+
+- [Lesstk SSH (im App Store als AI Server)](https://lesstk.app/de/apps/ai-server/): Im App Store erhältlich · iOS 17+, iPadOS 17+, macOS 14+ · 2 Hosts gratis, Pro im Abo oder als Einmalkauf · Direktes SSH, Diagnosefreigabe standardmäßig aus
+  SSH-Client und Linux-Monitoring · 12 Nur-Lese-Funktionen auf dem Mac. Schreibfreigaben sind an den SHA-256-Hash der Argumente gebunden, gelten einmal und verfallen nach 15 Minuten.
+- [Pick](https://lesstk.app/de/apps/pick/): In Entwicklung · macOS, iPadOS · Kostenloser Test und Einmalkauf geplant · Lokale Fotoverarbeitung
+  Sortieren Sie RAW- und JPEG-Aufnahmen per Tastatur. Die Auswahl wird direkt in der Mediathek der Fotos-App gespeichert. Geplant ist die Vorabdekodierung von 40 RAW-Vorschauen für die Auswahl von 60-Megapixel-Fotos.
+- [Squeeze](https://lesstk.app/de/apps/squeeze/): In Entwicklung · iOS, macOS · Kostenloser Test und Einmalkauf geplant · Lokale HEVC-Kodierung
+  Ziehen Sie ein Video ins Fenster und legen Sie die Zielgröße fest. Der Apple Chip kodiert das Video direkt auf Ihrem Gerät in HEVC.
+- [Paper](https://lesstk.app/de/apps/paper/): In Entwicklung · iOS, iPadOS, macOS · Kostenloser Test und Einmalkauf geplant · Lokale PDF-Verarbeitung und OCR
+  PDFs zusammenführen, Seiten sortieren, unterschreiben, komprimieren, vertrauliche Inhalte dauerhaft schwärzen und Text per OCR erkennen. Alles direkt auf Ihrem Gerät.
+- [Lesstk Mood](https://lesstk.app/de/apps/mood/): Im App Store erhältlich · iOS 17+, iPadOS 17+ · Tagebuch gratis, optionaler Einmalkauf · Lokale Speicherung, iCloud optional
+  Halten Sie Ihre Stimmung im Tagesverlauf fest. Vergleichen Sie Tage mit und ohne ein bestimmtes Schlagwort und überblicken Sie den Monat auf einer Seite.
+- [TidySense](https://lesstk.app/de/apps/tidy-sense/): In Entwicklung · macOS 15+ · Apple silicon · Einmalkauf geplant · Dateianalyse auf dem Mac
+  Prüfen Sie auf dem Mac neue Dateinamen, Zielordner und Duplikate. Dateien werden erst verschoben, wenn Sie den jeweiligen Stapel bestätigen.
+- [Quaver](https://lesstk.app/de/apps/quaver/): Im App Store erhältlich · iOS 17+, iPadOS 17+, macOS 14+, Fernsteuerung mit watchOS 10+ · Basisfunktionen gratis, Pro als Einmalkauf · Offline üben, iCloud optional
+  Üben Sie mit dem Metronom, stimmen Sie Ihr Instrument und sehen Sie, wann Sie zu früh oder zu spät tippen. Quaver funktioniert auf iPhone, iPad und Mac auch offline. Quaver Pro ermöglicht 3 Takte mit Klick und 1 Takt ohne.
+- [What Happens Next?](https://lesstk.app/de/apps/storycards/): Im App Store erhältlich · iOS 17+, iPadOS 17+ · Alle 8 Geschichten zum Einmalkauf · Offline und ohne Konto
+  Ordnen Sie die Bilder, wählen Sie ein Ende und erzählen Sie die Geschichte gemeinsam. 5 Geschichten zum Sortieren und 3 mit je zwei Enden in 8 Sprachen.
+
+## Anleitungen und Werkzeuge
+
+- [SSH-Ratgeber und Tools](https://lesstk.app/de/ssh/)
+  - [Docker-Log-Formatierer](https://lesstk.app/de/tools/docker/)
+  - [Cron-Ausdrücke erklärt](https://lesstk.app/de/tools/cron/)
+  - [Linux-Rechterechner](https://lesstk.app/de/tools/chmod/)
+  - [SQL-Formatierer](https://lesstk.app/de/tools/sql/)
+  - [PostgreSQL-Ausführungspläne visualisieren](https://lesstk.app/de/tools/explain/)
+  - [JSON- und YAML-Formatierer](https://lesstk.app/de/tools/json/)
+- [Datenschutz](https://lesstk.app/de/privacy/)
+- [Support](https://lesstk.app/de/support/)

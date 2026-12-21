@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lesstk SSH (AI Server) for Mac, iPhone and iPad — lesstk</title>
+<title>Lesstk SSH (AI Server): SSH client and Linux monitoring — lesstk</title>
 <meta name="description" content="An SSH client for Mac, iPhone and iPad. Check Linux metrics and Docker logs, split terminals on Mac and save two hosts for free. Listed as AI Server.">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/apps/ai-server/">
@@ -103,10 +103,11 @@ function entrySource() {
 <link rel="alternate" hreflang="x-default" href="https://lesstk.app/apps/ai-server/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=395902ba0cc1">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lesstk SSH","alternateName":"AI Server","url":"https://lesstk.app/apps/ai-server/","downloadUrl":"https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432","operatingSystem":"iOS 17+, iPadOS 17+, macOS 14+","description":"An SSH client for Mac, iPhone and iPad. Check Linux metrics and Docker logs, split terminals on Mac and save two hosts for free. Listed as AI Server.","applicationCategory":"DeveloperApplication"}</script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lesstk.app/#organization","name":"lesstk","url":"https://lesstk.app/","description":"lesstk is an independent studio building native apps for iPhone, iPad and Mac. The apps prioritize on-device processing, with no ads or required lesstk account.","email":"hello@lesstk.app","sameAs":["https://x.com/xiaolianme","https://bsky.app/profile/lesstk.bsky.social"]},{"@type":"SoftwareApplication","@id":"https://lesstk.app/apps/ai-server/#software","name":"Lesstk SSH","alternateName":"AI Server","url":"https://lesstk.app/apps/ai-server/","downloadUrl":"https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432","operatingSystem":["iOS 17+","iPadOS 17+","macOS 14+"],"applicationCategory":"DeveloperApplication","description":"An SSH client for Mac, iPhone and iPad. Check Linux metrics and Docker logs, split terminals on Mac and save two hosts for free. Listed as AI Server.","offers":{"@type":"Offer","url":"https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432","description":"2 hosts free, Pro by subscription or lifetime purchase","price":0,"priceCurrency":"USD"},"publisher":{"@id":"https://lesstk.app/#organization"}}]}</script>
 </head>
 <body>
 
@@ -192,7 +193,7 @@ function entrySource() {
         <div class="meta-row"><span>Pricing</span><b>Save up to 2 servers for free. Pro removes the limit and adds 5 diagnostic skills.</b></div>
         <div class="meta-row"><span>Highlights</span><b>Monthly or yearly subscription · One-time lifetime purchase</b></div>
       </div><div class="info-box">
-        <h3>Privacy &amp; local security</h3>
+        <h2>Privacy &amp; local security</h2>
         <p>Your device connects directly to the SSH host you enter. Each device keeps its own server list, metric snapshots, conversations and reports in a local database. Apple Keychain stores saved passwords, SSH keys, passphrases and model API keys.</p>
         <ul><li>Diagnostic sharing is off by default. If you enable it and use AI, your chosen model endpoint can receive prompts, host details, metrics, command output and excerpts from logs or files.</li><li>The app filters known secrets locally. Other sensitive text may remain. Review what you share and check the provider’s retention policy.</li><li>Testing a model connection contacts the selected endpoint and can send a test prompt. The endpoint receives your API key when authentication requires it.</li><li>Local network access lets the app reach hosts on your network. On Mac, the sandbox also allows read and write access to files you select.</li><li>Apple processes purchases. AI Server includes no advertising or third-party analytics SDKs.</li></ul>
       </div>
@@ -204,11 +205,11 @@ function entrySource() {
       <div class="container">
         <h2>Questions <span class="serif">&amp; support.</span></h2>
         <div class="faq-list">
-          <div class="faq-item"><h4>Why does the App Store say AI Server?</h4><p>Lesstk SSH is the new name for AI Server. The App Store still lists version 1.0 as AI Server. Use the same listing and Apple Account to restore eligible purchases.</p></div>
-          <div class="faq-item"><h4>Do I need an AI API key to check a server?</h4><p>No. Connect over SSH to run commands and check CPU, memory and disk usage. Leave diagnostic sharing off if you only need these tools.</p></div>
-          <div class="faq-item"><h4>Why do I see an old reading?</h4><p>When a server disconnects, the app shows the last saved reading with its collection time. Reconnect and refresh to collect a new one.</p></div>
-          <div class="faq-item"><h4>Can I use an SFTP-only account on iPhone or iPad?</h4><p>The mobile file browser runs commands over SSH. An account restricted to the SFTP subsystem cannot run those commands.</p></div>
-        </div>
+    <div class="faq-item"><h3>Why does the App Store say AI Server?</h3><p>Lesstk SSH is the new name for AI Server. The App Store still lists version 1.0 as AI Server. Use the same listing and Apple Account to restore eligible purchases.</p></div>
+    <div class="faq-item"><h3>Do I need an AI API key to check a server?</h3><p>No. Connect over SSH to run commands and check CPU, memory and disk usage. Leave diagnostic sharing off if you only need these tools.</p></div>
+    <div class="faq-item"><h3>Why do I see an old reading?</h3><p>When a server disconnects, the app shows the last saved reading with its collection time. Reconnect and refresh to collect a new one.</p></div>
+    <div class="faq-item"><h3>Can I use an SFTP-only account on iPhone or iPad?</h3><p>The mobile file browser runs commands over SSH. An account restricted to the SFTP subsystem cannot run those commands.</p></div>
+  </div>
         <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
           <a class="btn" href="mailto:hello@lesstk.app?subject=Lesstk%20SSH%20support">Email support <span class="arr">→</span></a>
           <a class="link" href="/privacy/#ai-server">Privacy policy</a>

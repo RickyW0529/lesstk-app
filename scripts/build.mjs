@@ -2,7 +2,8 @@ import { buildLanguages } from './languages.mjs';
 import { headline, languageTags, pageKey, pathForCard } from './social-copy.mjs';
 import { cardCopy, cardPath } from './share-cards.mjs';
 import fs from 'node:fs';
-import { buildResources, structured } from './ssh.mjs';
+import { seo } from './seo.mjs';
+import { buildResources } from './ssh.mjs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -97,7 +98,7 @@ function renderLayout({ site, title, description, canonicalPath, currentPath, bo
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="theme-color" content="#F3F0E9">
+<meta name="theme-color" content="#F3F0E9">${canonicalPath === '/404.html' ? '\n<meta name="robots" content="noindex">' : ''}
 <link rel="canonical" href="${esc(canonicalUrl)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
@@ -106,10 +107,11 @@ function renderLayout({ site, title, description, canonicalPath, currentPath, bo
 <!-- share-card -->`}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=${STYLE_VERSION}">
 ${ssh ? '<meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">' : ''}
 ${schema}
+<!-- entities -->
 </head>
 <body>
 
@@ -315,7 +317,7 @@ function renderChapter(app, index) {
     <div class="app-id">
       ${renderIcon(app)}
       <div>
-        <h3>${esc(app.name)}</h3>
+        <div class="app-name"><h3>${esc(app.name)}</h3>${app.discovery.storeName ? ` <span class="store-alias">${esc(seo.alias)}</span>` : ''}</div>
         <div class="kind">${esc(app.category)}</div>
       </div>
     </div>
@@ -325,8 +327,8 @@ function renderChapter(app, index) {
       ${app.highlights.map(renderHighlightItem).join('\n      ')}
     </ul>
     <div class="meta mono">
-      <span class="status-pill ${esc(app.status)}">${esc(app.statusLabel)}</span>
-      <span>${esc(app.platforms.join(' · '))}</span>
+      <span class="status-pill ${esc(app.status)}">${esc(app.discovery.storeName ? 'Available on the App Store' : app.statusLabel)}</span>
+      <span class="app-facts"><span>${esc(app.discovery.priceLabel)}</span> · <span>${esc(app.platforms.join(' · '))}</span> · <span>${esc(app.discovery.privacyLabel)}</span></span>
     </div>
     <div class="app-actions">${action ? `
       ${action}` : ''}${app.practiceUrl ? `
@@ -341,10 +343,16 @@ function renderChapter(app, index) {
 </div>`;
 }
 
+function renderFaq(items) {
+  return `<div class="faq-list">
+    ${items.map(({q,a}) => `<div class="faq-item"><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join('\n    ')}
+  </div>`;
+}
+
 function buildHome(site, apps) {
   const featured = apps.find((a) => a.slug === site.brand.featuredSlug) || apps[0];
   const releasedLinks = apps.filter(a => a.status === 'released')
-    .map(a => `<a href="/apps/${esc(a.slug)}/">${a.icon.type === 'image' ? `<img src="${esc(a.icon.src)}" alt="" width="24" height="24">` : ''}${esc(a.shortName)}</a>`)
+    .map(a => `<a href="/apps/${esc(a.slug)}/">${a.icon.type === 'image' ? `<img src="${esc(a.icon.src)}" alt="" width="24" height="24">` : ''}<span>${esc(a.shortName)}${a.discovery.storeName ? ` <span class="store-alias">${esc(seo.alias)}</span>` : ''}</span></a>`)
     .join('\n      ');
   const betaCandidates = apps.filter((a) => a.status !== 'released');
   const betaCheckboxes = betaCandidates
@@ -386,7 +394,7 @@ function buildHome(site, apps) {
 <section id="apps">
   <div class="container">
     <div class="sec-head">
-      <div><span class="idx mono">01 — The kit</span><h2 class="rv">${apps.length} apps. <span class="serif">Each with one job.</span></h2></div>
+      <div><h2 class="idx mono">01 — The kit</h2><div class="section-title rv">${apps.length} apps. <span class="serif">Each with one job.</span></div></div>
       <p class="rv">We’d rather ship focused tools that feel inevitable than one app that does everything badly. Each product has its own spec, pricing clarity, and local-first architecture.</p>
     </div>
 
@@ -398,13 +406,13 @@ function buildHome(site, apps) {
 <section class="night" id="details">
   <div class="container">
     <div class="sec-head">
-      <div><span class="idx mono">${esc(site.craft.eyebrow)}</span><h2 class="rv">${esc(site.craft.heading)} <span class="serif">${esc(site.craft.headingEmphasis)}</span></h2></div>
+      <div><h2 class="idx mono">${esc(site.craft.eyebrow)}</h2><div class="section-title rv">${esc(site.craft.heading)} <span class="serif">${esc(site.craft.headingEmphasis)}</span></div></div>
       <p class="rv">${esc(site.craft.summary)}</p>
     </div>
     <div class="craft">
       ${site.craft.items
         .map(
-          (item) => `<div class="rv"><span class="mono">${esc(item.scope)}</span><h4>${esc(item.title)}</h4><p>${esc(item.body)}</p></div>`
+          (item) => `<div class="rv"><span class="mono">${esc(item.scope)}</span><h3>${esc(item.title)}</h3><p>${esc(item.body)}</p></div>`
         )
         .join('\n      ')}
     </div>
@@ -415,13 +423,13 @@ function buildHome(site, apps) {
 <section id="promise">
   <div class="container">
     <div class="sec-head">
-      <div><span class="idx mono">${esc(site.pricingPhilosophy.eyebrow)}</span><h2 class="rv">${esc(site.pricingPhilosophy.heading)} <span class="serif">${esc(site.pricingPhilosophy.headingEmphasis)}</span></h2></div>
+      <div><h2 class="idx mono">${esc(site.pricingPhilosophy.eyebrow)}</h2><div class="section-title rv">${esc(site.pricingPhilosophy.heading)} <span class="serif">${esc(site.pricingPhilosophy.headingEmphasis)}</span></div></div>
       <p class="rv">${esc(site.pricingPhilosophy.summary)}</p>
     </div>
     <div class="promise">
       ${site.pricingPhilosophy.cards
         .map(
-          (c) => `<div class="pr rv"><div class="big">${esc(c.titleLead)} <em>${esc(c.titleEmphasis)}</em></div><p>${esc(c.body)}</p></div>`
+          (c) => `<div class="pr rv"><h3 class="big">${esc(c.titleLead)} <em>${esc(c.titleEmphasis)}</em></h3><p>${esc(c.body)}</p></div>`
         )
         .join('\n      ')}
     </div>
@@ -429,11 +437,18 @@ function buildHome(site, apps) {
   </div>
 </section>
 
+<section id="faq" class="sub-sec home-faq">
+  <div class="container">
+    <h2>${esc(seo.faqTitle)}</h2>
+    ${renderFaq(seo.faq)}
+  </div>
+</section>
+
 <!-- ================= LETTER ================= -->
 <section id="letter" style="padding-top:0">
   <div class="container">
     <div class="letter rv">
-      <span class="mono">${esc(site.letter.eyebrow)}</span>
+      <h2 class="mono">${esc(site.letter.eyebrow)}</h2>
       ${site.letter.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('\n      ')}
       <div class="sign">
         <div><div class="sig">${esc(site.letter.signature)}</div><small>${esc(site.letter.subline)}</small></div>
@@ -447,8 +462,8 @@ function buildHome(site, apps) {
 <section id="beta" style="padding-top:0">
   <div class="container">
     <div class="beta rv">
-      <span class="idx mono">${esc(site.beta.eyebrow)}</span>
-      <h2>${esc(site.beta.heading)} <span class="serif">${esc(site.beta.headingEmphasis)}</span></h2>
+      <h2 class="idx mono">${esc(site.beta.eyebrow)}</h2>
+      <div class="section-title">${esc(site.beta.heading)} <span class="serif">${esc(site.beta.headingEmphasis)}</span></div>
       <p>${esc(site.beta.summary)}</p>
       <div class="picker" role="group" aria-label="Apps you're interested in">
         ${betaCheckboxes}
@@ -464,8 +479,8 @@ function buildHome(site, apps) {
 
   return renderLayout({
     site,
-    title: `${site.brand.name} — ${site.brand.tagline} ${site.brand.taglineEmphasis}`,
-    description: site.brand.lede,
+    title: seo.title,
+    description: seo.description,
     canonicalPath: '/',
     currentPath: '/',
     body,
@@ -510,7 +525,7 @@ function buildAppPage(site, app) {
   const roadmapHtml = Array.isArray(app.roadmap) && app.roadmap.length
     ? `
       <div class="info-box">
-        <h3>What’s next</h3>
+        <h2>What’s next</h2>
         <p>Planned work — never shipped or marketed as live until verified on real devices.</p>
         <ul>${app.roadmap.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
       </div>`
@@ -520,11 +535,7 @@ function buildAppPage(site, app) {
     ? `<section class="sub-sec" style="border-bottom:0">
       <div class="container">
         <h2>Questions <span class="serif">&amp; support.</span></h2>
-        <div class="faq-list">
-          ${app.support.faq
-            .map((f) => `<div class="faq-item"><h4>${esc(f.q)}</h4><p>${esc(f.a)}</p></div>`)
-            .join('\n          ')}
-        </div>
+        ${renderFaq(app.support.faq)}
         <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
           <a class="btn" href="mailto:${esc(site.brand.email)}?subject=${encodeURIComponent(`${app.name} support`)}">Email support <span class="arr">→</span></a>
           <a class="link" href="/privacy/#${esc(app.slug)}">Privacy policy</a>
@@ -574,7 +585,7 @@ ${capSections}
   <div class="container">
     <div class="info-grid">
       ${demo ? facts : ''}<div class="info-box">
-        <h3>Privacy &amp; local security</h3>
+        <h2>Privacy &amp; local security</h2>
         <p>${esc(app.privacy.summary)}</p>
         <ul>${app.privacy.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
       </div>${roadmapHtml}
@@ -587,12 +598,7 @@ ${faqHtml}`;
   return renderLayout({
     site,
     ssh,
-    schema: ssh ? structured('SoftwareApplication', {
-      name:app.name,alternateName:'AI Server',url:site.brand.domain+'/apps/ai-server/',
-      downloadUrl:app.appStoreUrl,operatingSystem:app.platforms.join(', '),
-      description:app.tagline,applicationCategory:'DeveloperApplication'
-    }) : '',
-    title: `${app.pageTitle || app.name} — ${site.brand.name}`,
+    title: `${app.pageTitle || app.name + ': ' + app.category} — ${site.brand.name}`,
     description: app.tagline,
     canonicalPath: `/apps/${app.slug}/`,
     currentPath: '/#apps',
@@ -613,7 +619,7 @@ function buildPrivacy(site, apps) {
   <div class="container">
     <div class="info-grid">
       <div class="info-box">
-        <h3>Website (${esc(site.brand.domain.replace('https://', ''))})</h3>
+        <h2>Website (${esc(site.brand.domain.replace('https://', ''))})</h2>
         <p>We use Cloudflare Web Analytics and count engaged visits, deeper browsing, App Store clicks and clicks to our social profiles. We group visits by the first referral source or campaign source tag. We never send full referral URLs or raw campaign tags to our event database. To avoid counting a visit twice, we keep the source category, activity times, product and click information in your tab’s session storage. A visit expires after 30 minutes of inactivity. Our event database stores daily totals by source, page or product and destination, without visitor IDs or IP addresses. We use no tracking cookies or advertising trackers. If you join the early access list via email, your address is used solely for TestFlight and launch notifications.</p>
         <ul>
           <li>Hosted on Cloudflare Pages with TLS encryption.</li>
@@ -623,7 +629,7 @@ function buildPrivacy(site, apps) {
       ${apps
         .map(
           (app) => `<div class="info-box" id="${esc(app.slug)}">
-            <h3>${esc(app.name)} <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">${esc(app.statusLabel)}</span></h3>
+            <h2>${esc(app.name)} <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">${esc(app.statusLabel)}</span></h2>
             <p>${esc(app.privacy.summary)}</p>
             <ul>${app.privacy.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
           </div>`
@@ -659,7 +665,7 @@ function buildSupport(site, apps) {
         .map(
           (app) => `<div class="cap-card" id="${esc(app.slug)}">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
-              <h3>${esc(app.name)}</h3>
+              <h2>${esc(app.name)}</h2>
               <span class="status-pill ${esc(app.status)} mono">${esc(app.statusLabel)}</span>
             </div>
             <p style="color:var(--ink-2);font-size:14.5px;line-height:1.55;margin-bottom:16px">${esc(app.tagline)}</p>
@@ -813,7 +819,7 @@ export function buildSite() {
     `${site.brand.domain}/support/`,
     ...apps.map((a) => `${site.brand.domain}/apps/${a.slug}/`),
   ];
-  urls.push(...buildLanguages(PUBLIC_DIR, site.brand.domain, urls, socialCards(site, apps)));
+  urls.push(...buildLanguages(PUBLIC_DIR, site, apps, urls, socialCards(site, apps)));
   writeOut(
     'sitemap.xml',
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls

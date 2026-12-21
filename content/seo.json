@@ -1,0 +1,25 @@
+{
+  "title": "lesstk — Independent native apps for iPhone, iPad and Mac",
+  "description": "lesstk is an independent studio building native iPhone, iPad and Mac apps for SSH, Linux monitoring, PDF editing, video compression and RAW photo culling. Your files are processed locally.",
+  "intro": "lesstk is an independent studio building native apps for iPhone, iPad and Mac. The apps prioritize on-device processing, with no ads or required lesstk account.",
+  "alias": "(App Store name: AI Server)",
+  "faqTitle": "Frequently asked questions",
+  "faq": [
+    {
+      "q": "Do lesstk apps upload my files, photos or server data?",
+      "a": "Pick, Squeeze, Paper and TidySense are designed to process files on your device. Lesstk Mood and Quaver offer optional iCloud sync. Lesstk SSH connects directly to your server. Diagnostic sharing is off by default. If you enable it and use AI, the selected provider may receive host details, metrics, command output and excerpts from logs or files."
+    },
+    {
+      "q": "Which apps are one-time purchases? Do I need a subscription?",
+      "a": "None of the four released apps requires a subscription. Lesstk SSH saves 2 hosts for free. Pro is available monthly, yearly or as a lifetime purchase. Lesstk Mood and Quaver have free features and optional one-time upgrades. Quaver Web Pro is separate. One purchase of What Happens Next? includes all 8 stories. One-time pricing is planned for Pick, Squeeze, Paper and TidySense."
+    },
+    {
+      "q": "Why is Lesstk SSH called AI Server on the App Store?",
+      "a": "Lesstk SSH is the new name for AI Server. Version 1.0 is still listed as AI Server on the App Store. Both names refer to the same app, ID 6841816432."
+    },
+    {
+      "q": "Which Apple devices and OS versions are supported?",
+      "a": "All four released apps support iPhone with iOS 17 or later and iPad with iPadOS 17 or later. Lesstk SSH and Quaver also run on macOS 14 or later. Quaver supports remote control from Apple Watch with watchOS 10 or later. TidySense targets Macs with Apple silicon and macOS 15 or later. Minimum versions for Pick, Squeeze and Paper are not yet confirmed."
+    }
+  ]
+}

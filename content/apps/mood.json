@@ -4,6 +4,11 @@
   "featured": false,
   "name": "Lesstk Mood",
   "shortName": "Mood",
+  "discovery": {
+    "priceLabel": "Free journal, optional lifetime purchase",
+    "privacyLabel": "Stored locally, optional iCloud sync",
+    "applicationCategory": "LifestyleApplication"
+  },
   "category": "Mood journal for iPhone & iPad",
   "tagline": "Record how you feel throughout the day, compare days with and without a tag, and preview a month of entries on one page.",
   "status": "released",

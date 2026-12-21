@@ -3,6 +3,12 @@
   "order": 8,
   "name": "What Happens Next?",
   "shortName": "What Happens Next?",
+  "discovery": {
+    "priceLabel": "One purchase for all 8 stories",
+    "privacyLabel": "Offline, no account required",
+    "applicationCategory": "EducationalApplication",
+    "spec": "5 sequencing stories and 3 stories with two endings each, in 8 languages."
+  },
   "category": "Picture stories for iPhone & iPad",
   "tagline": "Put pictures in order, choose an ending and tell a story together.",
   "status": "released",

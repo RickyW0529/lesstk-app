@@ -4,6 +4,10 @@
   "featured": false,
   "name": "TidySense",
   "shortName": "TidySense",
+  "discovery": {
+    "priceLabel": "One-time purchase planned",
+    "privacyLabel": "Files analyzed on your Mac"
+  },
   "category": "File organizer for Mac",
   "tagline": "Preview new names and folders for your Mac files, check duplicate copies and approve each batch before anything moves.",
   "status": "in_development",

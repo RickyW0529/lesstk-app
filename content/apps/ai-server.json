@@ -4,6 +4,13 @@
   "featured": true,
   "name": "Lesstk SSH",
   "shortName": "Lesstk SSH",
+  "discovery": {
+    "priceLabel": "2 hosts free, Pro by subscription or lifetime purchase",
+    "privacyLabel": "Direct SSH, diagnostic sharing off by default",
+    "applicationCategory": "DeveloperApplication",
+    "storeName": "AI Server",
+    "spec": "The Mac library has 12 read-only skills. Write approvals bind to a SHA-256 digest of the arguments, work once and expire after 15 minutes."
+  },
   "category": "SSH client & Linux monitoring",
   "tagline": "An SSH client for Mac, iPhone and iPad. Check Linux metrics and Docker logs, split terminals on Mac and save two hosts for free. Listed as AI Server.",
   "status": "released",
@@ -121,7 +128,7 @@
       }
     ]
   },
-  "pageTitle": "Lesstk SSH (AI Server) for Mac, iPhone and iPad",
+  "pageTitle": "Lesstk SSH (AI Server): SSH client and Linux monitoring",
   "demo": {
     "src": "/assets/ai-server/demo.mp4",
     "poster": "/assets/ai-server/demo.jpg",

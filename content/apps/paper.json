@@ -4,6 +4,10 @@
   "featured": false,
   "name": "Paper",
   "shortName": "Paper",
+  "discovery": {
+    "priceLabel": "Free trial and one-time purchase planned",
+    "privacyLabel": "Local PDF processing and OCR"
+  },
   "category": "PDF toolkit for iPhone, iPad & Mac",
   "tagline": "Merge, reorder, sign, shrink, redact for real, and OCR PDFs entirely on-device.",
   "status": "concept",

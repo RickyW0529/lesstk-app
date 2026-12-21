@@ -103,8 +103,9 @@ function entrySource() {
 <link rel="alternate" hreflang="x-default" href="https://lesstk.app/privacy/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=395902ba0cc1">
+
 
 
 </head>
@@ -136,7 +137,7 @@ function entrySource() {
   <div class="container">
     <div class="info-grid">
       <div class="info-box">
-        <h3>Site Web (lesstk.app)</h3>
+        <h2>Site Web (lesstk.app)</h2>
         <p>Nous utilisons le Cloudflare Web Analytics et comptons les visites engagées, la navigation plus approfondie, les clics sur l’App Store et les clics vers nos profils sociaux. Nous regroupons les visites par première source de référence ou balise de source de campagne. Nous n&#39;envoyons jamais d&#39;URL de référence complètes ou de balises de campagne brutes à notre base de données d&#39;événements. Pour éviter de compter une visite deux fois, nous conservons la catégorie source, les temps d&#39;activité, les informations sur le produit et les clics dans le stockage de session de votre onglet. Une visite expire après 30 minutes d&#39;inactivité. Notre base de données d&#39;événements stocke les totaux quotidiens par source, page ou produit et destination, sans identifiants de visiteur ni adresses IP. Nous n&#39;utilisons aucun cookie de suivi ni traceur publicitaire. Si vous rejoignez la liste d&#39;accès anticipé par e-mail, votre adresse est utilisée uniquement pour TestFlight et les notifications de lancement.</p>
         <ul>
           <li>Hébergé sur Cloudflare Pages avec cryptage TLS.</li>
@@ -144,42 +145,42 @@ function entrySource() {
         </ul>
       </div>
       <div class="info-box" id="ai-server">
-            <h3>Lesstk SSH <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">Sur l’App Store sous le nom AI Server</span></h3>
+            <h2>Lesstk SSH <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">Sur l’App Store sous le nom AI Server</span></h2>
             <p>Votre appareil se connecte directement à l&#39;hôte SSH que vous entrez. Chaque appareil conserve sa propre liste de serveurs, des instantanés de métriques, des conversations et des rapports dans une base de données locale. Le Apple Keychain stocke les mots de passe enregistrés, les clés SSH, les phrases secrètes et les clés API de modèle.</p>
             <ul><li>Le partage de diagnostic est désactivé par défaut. Si vous l&#39;activez et utilisez l&#39;IA, le point de terminaison du modèle que vous avez choisi peut recevoir des invites, des détails sur l&#39;hôte, des métriques, des résultats de commandes et des extraits de journaux ou de fichiers.</li><li>L&#39;application filtre les secrets connus localement. D&#39;autres textes sensibles peuvent subsister. Vérifiez ce que vous partagez et vérifiez la politique de rétention du fournisseur.</li><li>Le test d&#39;une connexion modèle contacte le point de terminaison sélectionné et peut envoyer une invite de test. Le point de terminaison reçoit votre clé API lorsque l&#39;authentification l&#39;exige.</li><li>L&#39;accès au réseau local permet à l&#39;application d&#39;atteindre les hôtes de votre réseau. Sur le Mac, le bac à sable permet également l&#39;accès en lecture et en écriture aux fichiers que vous sélectionnez.</li><li>Apple traite les achats. AI Server ne comprend aucun SDK de publicité ou d’analyse tiers.</li></ul>
           </div>
       <div class="info-box" id="pick">
-            <h3>Pick <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">En développement</span></h3>
+            <h2>Pick <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">En développement</span></h2>
             <p>Pick lit et met à jour votre photothèque locale sur l&#39;appareil. Aucune photo ou métadonnée ne quitte jamais votre Mac ou iPad.</p>
             <ul><li>Vos photos ne sont ni envoyées dans le cloud ni utilisées pour entraîner des modèles d’IA.</li><li>Aucun compte requis ni analyse d’utilisation.</li></ul>
           </div>
       <div class="info-box" id="squeeze">
-            <h3>Squeeze <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">En développement</span></h3>
+            <h2>Squeeze <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">En développement</span></h2>
             <p>Tout le transcodage vidéo s&#39;exécute localement à l&#39;aide des encodeurs matériels Apple. Vos clips ne quittent jamais votre appareil.</p>
             <ul><li>Aucun fichier n’est envoyé à un serveur.</li><li>Suppression facultative des métadonnées avant l’exportation.</li></ul>
           </div>
       <div class="info-box" id="paper">
-            <h3>Paper <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">En développement</span></h3>
+            <h2>Paper <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">En développement</span></h2>
             <p>Les documents restent sur votre appareil. Les signatures sont stockées dans le Apple Keychain et l&#39;OCR utilise le framework Vision sur l&#39;appareil d&#39;Apple.</p>
             <ul><li>Les PDF ne sont pas traités dans le cloud.</li><li>Zéro télémétrie documentaire.</li></ul>
           </div>
       <div class="info-box" id="mood">
-            <h3>Lesstk Mood <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">Disponible sur l’App Store</span></h3>
+            <h2>Lesstk Mood <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">Disponible sur l’App Store</span></h2>
             <p>Mood enregistre votre journal sur votre appareil par défaut. Il n’envoie pas vos entrées à Lesstk. Vous pouvez verrouiller l&#39;application avec l&#39;authentification de l&#39;appareil et choisir de synchroniser ou non avec le iCloud. Les deux options sont gratuites.</p>
             <ul><li>Si vous activez la synchronisation du iCloud, votre compte Apple peut synchroniser les entrées, les balises, les avis quotidiens et les notes vocales, y compris ceux enregistrés dans les versions antérieures. Redémarrez Mood après avoir activé ou désactivé la synchronisation. Le désactiver laisse les copies existantes dans le iCloud.</li><li>Les notes vocales utilisent le microphone avec votre permission. Les sauvegardes cryptées incluent l&#39;audio. Les exportations CSV et PDF détaillées marquent uniquement les entrées qui ont un enregistrement.</li><li>Les quatre évaluations facultatives pour chaque instant, votre liste de contrôle des médicaments et votre carte de sécurité restent en dehors de la synchronisation iCloud de Mood. Une sauvegarde de journal chiffrée les inclut.</li><li>Avec Lifetime, vous pouvez accorder à Mood un accès en lecture seule au sommeil, aux pas ou à la variabilité de la fréquence cardiaque dans le Apple Health. Mood conserve les lectures importées sur votre appareil et les exclut de ses sauvegardes et de la synchronisation du iCloud. Vous pouvez choisir d’inclure le sommeil de Santé dans un résumé.</li><li>Les exportations CSV et PDF omettent les notes privées par défaut. Prévisualisez le fichier avant de choisir où l’enregistrer ou le partager.</li><li>Apple gère les achats et les restaurations. Mood ne propose aucun SDK de publicité ou d’analyse tiers.</li></ul>
           </div>
       <div class="info-box" id="tidy-sense">
-            <h3>TidySense <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">En développement</span></h3>
+            <h2>TidySense <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">En développement</span></h2>
             <p>TidySense lit les dossiers que vous sélectionnez et analyse les fichiers sur votre Mac. Il ne télécharge pas de documents ou de photos à des fins de dénomination ou de comparaison.</p>
             <ul><li>L&#39;historique local stocke les chemins de fichiers, les identifiants et les détails des opérations. Les signets de dossier aident l&#39;application à retrouver l&#39;accès lorsque vous la rouvrez.</li><li>Les résultats de l&#39;analyse restent en mémoire par défaut. Si vous activez la réutilisation entre les sessions, l&#39;index local peut inclure des chemins, des extraits de texte, des fonctionnalités d&#39;image et des noms suggérés. Vous pouvez l&#39;effacer pour chaque dossier.</li><li>Une fois les ventes ouvertes, Dodo Payments gérera le paiement dans votre navigateur. La page d&#39;activation recevra le nom du produit, la clé de licence et un ID d&#39;installation aléatoire. L&#39;application Mac vérifie localement la licence signée.</li></ul>
           </div>
       <div class="info-box" id="quaver">
-            <h3>Quaver <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">Disponible sur l’App Store</span></h3>
+            <h2>Quaver <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">Disponible sur l’App Store</span></h2>
             <p>L&#39;application Quaver fonctionne hors ligne sans compte Quaver. Il stocke les paramètres et l&#39;historique des pratiques sur votre appareil. Lesstk ne collecte pas les données de votre pratique et ne vous suit pas dans l&#39;application.</p>
             <ul><li>Les exercices d&#39;accordage et d&#39;écoute demandent l&#39;autorisation d&#39;utiliser le microphone. Quaver analyse le son de votre appareil sans enregistrer ni télécharger les enregistrements du microphone. Le métronome fonctionne avec l&#39;accès au microphone désactivé.</li><li>Si vous activez le iCloud, les appareils utilisant le même compte Apple peuvent synchroniser les préréglages, les tableaux d&#39;accords et la progression de l&#39;entraînement sélectionné. Les enregistrements MIDI de piano et les morceaux importés restent sur l&#39;appareil.</li><li>Vous choisissez où enregistrer les fichiers WAV et MIDI exportés. Si vous choisissez un lecteur cloud, son fournisseur gère la synchronisation.</li><li>Apple gère les achats et les restaurations. Quaver vérifie les transactions sur votre appareil. Cette description couvre l&#39;application App Store. La pratique du navigateur est un service distinct.</li></ul>
           </div>
       <div class="info-box" id="storycards">
-            <h3>What Happens Next? <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">Disponible sur l’App Store</span></h3>
+            <h2>What Happens Next? <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">Disponible sur l’App Store</span></h2>
             <p>La progression de l&#39;histoire et les tampons restent sur l&#39;appareil.</p>
             <ul><li>Aucun compte n&#39;est nécessaire.</li><li>L&#39;application n&#39;enregistre pas la voix de votre enfant.</li><li>Les histoires fonctionnent hors ligne, sans publicité.</li></ul>
           </div>

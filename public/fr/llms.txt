@@ -1,0 +1,34 @@
+# lesstk
+
+> lesstk est un studio indépendant d’apps natives pour iPhone, iPad et Mac. Les apps privilégient le traitement local, sans publicité ni compte lesstk obligatoire.
+
+## Apps
+
+- [Lesstk SSH (nom sur l’App Store : AI Server)](https://lesstk.app/fr/apps/ai-server/): Disponible sur l’App Store · iOS 17+, iPadOS 17+, macOS 14+ · 2 hôtes gratuits, Pro par abonnement ou achat unique · SSH direct, partage des diagnostics désactivé par défaut
+  Client SSH et supervision Linux · 12 outils en lecture seule sur Mac. Chaque autorisation d’écriture est liée à l’empreinte SHA-256 des paramètres, valable une fois et pendant 15 minutes.
+- [Pick](https://lesstk.app/fr/apps/pick/): En développement · macOS, iPadOS · Essai gratuit et achat unique prévus · Traitement local des photos
+  Triez vos photos RAW et JPEG au clavier. Votre sélection est enregistrée directement dans la photothèque de Photos. Objectif de conception : prédécoder 40 aperçus RAW pour trier des photos de 60 mégapixels.
+- [Squeeze](https://lesstk.app/fr/apps/squeeze/): En développement · iOS, macOS · Essai gratuit et achat unique prévus · Encodage HEVC local
+  Glissez une vidéo et choisissez la taille du fichier. La puce Apple se charge de l’encodage HEVC sur votre appareil.
+- [Paper](https://lesstk.app/fr/apps/paper/): En développement · iOS, iPadOS, macOS · Essai gratuit et achat unique prévus · PDF et OCR sur l’appareil
+  Fusionnez, réorganisez, signez et compressez vos PDF. Caviardez les données sensibles et reconnaissez le texte par OCR, le tout sur votre appareil.
+- [Lesstk Mood](https://lesstk.app/fr/apps/mood/): Disponible sur l’App Store · iOS 17+, iPadOS 17+ · Journal gratuit, achat à vie en option · Stockage local, iCloud en option
+  Notez votre humeur au fil de la journée, comparez les jours avec ou sans une étiquette et retrouvez le mois sur une seule page.
+- [TidySense](https://lesstk.app/fr/apps/tidy-sense/): En développement · macOS 15+ · Apple silicon · Achat unique prévu · Analyse locale sur Mac
+  Sur Mac, vérifiez les noms et dossiers proposés, repérez les doublons et validez chaque lot avant de déplacer les fichiers.
+- [Quaver](https://lesstk.app/fr/apps/quaver/): Disponible sur l’App Store · iOS 17+, iPadOS 17+, macOS 14+, Télécommande sous watchOS 10+ · Fonctions de base gratuites, Pro en achat unique · Pratique hors ligne, iCloud en option
+  Travaillez au métronome, accordez votre instrument et repérez les frappes en avance ou en retard. Quaver fonctionne hors ligne sur iPhone, iPad et Mac. Quaver Pro permet de travailler 3 mesures avec clic puis 1 en silence.
+- [What Happens Next?](https://lesstk.app/fr/apps/storycards/): Disponible sur l’App Store · iOS 17+, iPadOS 17+ · Un achat pour les 8 histoires · Hors ligne, sans compte
+  Remettez les images dans l’ordre, choisissez une fin et racontez l’histoire ensemble. 5 histoires à remettre dans l’ordre et 3 à deux fins, en 8 langues.
+
+## Guides et outils
+
+- [Guides et outils SSH](https://lesstk.app/fr/ssh/)
+  - [Formatage des journaux Docker](https://lesstk.app/fr/tools/docker/)
+  - [Décodeur d’expressions cron](https://lesstk.app/fr/tools/cron/)
+  - [Calculateur de permissions Linux](https://lesstk.app/fr/tools/chmod/)
+  - [Formatage SQL](https://lesstk.app/fr/tools/sql/)
+  - [Visualisation des plans PostgreSQL](https://lesstk.app/fr/tools/explain/)
+  - [Formatage JSON et YAML](https://lesstk.app/fr/tools/json/)
+- [Confidentialité](https://lesstk.app/fr/privacy/)
+- [Assistance](https://lesstk.app/fr/support/)

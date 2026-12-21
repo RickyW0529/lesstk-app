@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { locales, transform, dynamic } from './messages.mjs';
+import { entityGraph, llmsText } from './seo.mjs';
 
 const langs = Object.keys(locales);
 const labels = ['Language','语言','語言','言語','언어','Idioma','Langue','Sprache'];
@@ -11,7 +12,8 @@ function picker(lang) {
   return `<label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="${labels[langs.indexOf(lang)]}">${options}</select></label>`;
 }
 
-export function buildLanguages(root, domain, urls, socialCard) {
+export function buildLanguages(root, site, apps, urls, socialCard) {
+  const {domain} = site.brand;
   const read = file => fs.readFileSync(path.join(root,file),'utf8');
   const src = file => fs.readFileSync(new URL('../src/'+file,import.meta.url),'utf8');
   const script = src('referrer.js') + src('language.js');
@@ -46,6 +48,7 @@ export function buildLanguages(root, domain, urls, socialCard) {
         .replaceAll(JSON.stringify(domain+route), JSON.stringify(localized))
         .replace(/<a ([^>]*?)href="\/(?!\/|assets\/)/g,(_,attrs)=>`<a ${attrs}href="${base}/`);
       html = html.replace('<!-- share-card -->', () => socialCard(url, id, translate))
+        .replace('<!-- entities -->', () => entityGraph(site, apps, route, base, id, translate))
         .replace('<html lang="en">', `<html lang="${id}" data-locales="${langs.join(' ')}">`)
         .replace('<link rel="preconnect"',()=>`<script>${script}</script>\n${alternate}\n<link rel="preconnect"`)
         .replace('<div class="nav-r">','<div class="nav-r">'+picker(id))
@@ -53,6 +56,12 @@ export function buildLanguages(root, domain, urls, socialCard) {
         .replace('<script src="/app.js">',()=>data+`<script src="/app.js?v=${appVersion}">`);
       const target = path.join(root,base,file);
       fs.mkdirSync(path.dirname(target),{recursive:true});
+      if (route === '/') {
+        if (/^(zh|ja)/.test(id)) {
+          html = html.replace('。 <em>', '。<em>').replaceAll(' <span class="store-alias">', '<span class="store-alias">');
+        }
+        fs.writeFileSync(path.join(root,base,'llms.txt'),llmsText(site, apps, base, translate));
+      }
       fs.writeFileSync(target,html);
       if (base && route !== '/404.html') extra.push(localized);
     }

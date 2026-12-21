@@ -4,6 +4,10 @@
   "featured": false,
   "name": "Squeeze",
   "shortName": "Squeeze",
+  "discovery": {
+    "priceLabel": "Free trial and one-time purchase planned",
+    "privacyLabel": "On-device HEVC encoding"
+  },
   "category": "Video compression for iPhone & Mac",
   "tagline": "Drop a clip, target a file size, and encode with Apple silicon HEVC on-device.",
   "status": "concept",

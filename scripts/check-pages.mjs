@@ -32,7 +32,7 @@ for (const [i, app] of apps.entries()) {
   assert.equal(releasedLinks.includes('href="' + route + '"'), released, slug + ' homepage availability');
   assert.ok(home.includes('id="app-' + slug + '"') && home.includes('href="' + route + '"'), slug + ' missing on home');
   assert.ok(detail.includes('rel="canonical" href="' + url + '"'), slug + ' missing canonical');
-  assert.ok(detail.includes('<title>' + escape(app.pageTitle || app.name) + ' — ' + escape(site.brand.name) + '</title>'), slug + ' missing page title');
+  assert.ok(detail.includes('<title>' + escape(app.pageTitle || app.name + ': ' + app.category) + ' — ' + escape(site.brand.name) + '</title>'), slug + ' missing page title');
   assert.ok(sitemap.includes('<loc>' + url + '</loc>'), slug + ' missing in sitemap');
   assert.equal(catalog[i].url, url);
   assert.equal(catalog[i].status, status);

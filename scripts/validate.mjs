@@ -145,6 +145,12 @@ export function validateAll() {
       assert(isNonEmptyString(app.appStoreUrl) && /^https:\/\/apps\.apple\.com\/(?:[a-z]{2}\/)?app\/(?:[^/?#\s]+\/)?id[0-9]+\/?(?:[?#]\S*)?$/.test(app.appStoreUrl), `${rel}: released app requires a valid https://apps.apple.com/ appStoreUrl`, errors);
     }
 
+    for (const key of ['priceLabel', 'privacyLabel']) {
+      assert(isNonEmptyString(app.discovery?.[key]), `${rel}: discovery.${key} is required`, errors);
+    }
+    if (app.status === 'released') {
+      assert(isNonEmptyString(app.discovery?.applicationCategory), `${rel}: missing Schema.org app category`, errors);
+    }
     assert(app.pricing && isNonEmptyString(app.pricing.model) && isNonEmptyString(app.pricing.summary), `${rel}: pricing.model and pricing.summary are required`, errors);
     assert(Array.isArray(app.pricing?.highlights), `${rel}: pricing.highlights must be an array`, errors);
 

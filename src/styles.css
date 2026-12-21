@@ -65,6 +65,7 @@ nav .container{display:flex;align-items:center;justify-content:space-between;hei
 .word.gone .period{transform:scale(1)}
 .hero h1.tag{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,52px);letter-spacing:-.01em;line-height:1.05;margin-top:clamp(12px,1.6vw,20px)}
 .hero h1.tag em{color:var(--ink-2)}
+html:lang(zh) .hero h1.tag em{display:inline-block}
 .hero p.lede{font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:var(--ink-2);max-width:42ch;margin:20px auto 0}
 .hero-cta{display:flex;gap:24px;align-items:center;justify-content:center;margin-top:34px;flex-wrap:wrap}
 
@@ -145,9 +146,11 @@ nav .container{display:flex;align-items:center;justify-content:space-between;hei
 /* ---------------- section frame ---------------- */
 section{padding:clamp(96px,12vw,176px) 0}
 .sec-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(48px,6vw,88px)}
-.sec-head h2{font-size:clamp(40px,5.2vw,80px);font-weight:700;letter-spacing:-.045em;line-height:1}
-.sec-head h2 .serif{font-style:italic;letter-spacing:-.02em;color:var(--ink-2)}
+.sec-head .section-title{font-size:clamp(40px,5.2vw,80px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.sec-head .section-title .serif{font-style:italic;letter-spacing:-.02em;color:var(--ink-2)}
 .sec-head p{color:var(--ink-2);font-size:18px;line-height:1.55;max-width:42ch;justify-self:end}
+.section-title{overflow-wrap:anywhere;hyphens:auto}
+h2.idx,.letter h2.mono{font-weight:400}
 .idx{color:var(--ink-3);display:block;margin-bottom:22px}
 
 /* ---------------- app chapters ---------------- */
@@ -169,6 +172,9 @@ section{padding:clamp(96px,12vw,176px) 0}
 .icon.paper i{width:28px;height:36px;background:#F3F0E9;border-radius:2px;clip-path:polygon(0 0,68% 0,100% 24%,100% 100%,0 100%);position:relative}
 .icon.paper i::after{content:"";position:absolute;left:6px;right:8px;top:16px;height:2px;background:var(--signal);box-shadow:0 5px 0 #8C867B,0 10px 0 #8C867B}
 .icon.generic{background:linear-gradient(165deg,#2C2A27,#141312);display:grid;place-items:center;color:var(--paper);font-weight:800;font-size:22px;letter-spacing:-.04em}
+.app-id>div:last-child{min-width:0}
+.app-name h3{display:inline-block;max-width:100%}
+.store-alias{display:inline-block;font-size:.9rem;line-height:1.4;font-weight:400;color:var(--ink-2)}
 .app-id h3{font-size:clamp(34px,3.4vw,48px);font-weight:700;letter-spacing:-.04em;line-height:1}
 .app-id .kind{color:var(--ink-2);font-size:15px;margin-top:4px}
 .copy .pitch{font-family:var(--serif);font-size:clamp(28px,2.6vw,38px);line-height:1.12;letter-spacing:-.01em;margin-top:30px;max-width:18ch}
@@ -178,7 +184,9 @@ section{padding:clamp(96px,12vw,176px) 0}
 .details li{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2)}
 .details li b{color:var(--ink);font-weight:600}
 .details .keys{display:flex;gap:4px}
-.meta{display:flex;gap:18px;margin-top:22px;color:var(--ink-3);flex-wrap:wrap;align-items:center}
+.app-facts{line-height:1.6;overflow-wrap:anywhere;color:var(--ink-2);letter-spacing:normal}
+.app-facts,html:lang(zh) :is(.mock-cap,.caption){text-transform:none}
+.meta{display:flex;gap:6px 18px;margin-top:22px;color:var(--ink-3);flex-wrap:wrap;align-items:center}
 .status-pill{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
 .status-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--signal)}
 .status-pill.released::before,.status-pill.in_review::before{background:var(--ok)}
@@ -263,12 +271,12 @@ section{padding:clamp(96px,12vw,176px) 0}
 
 /* ---------------- details (night) ---------------- */
 .night{background:var(--night);color:#ECE8E0}
-.night .sec-head h2 .serif,.night .sec-head p,.night .idx{color:#8C867B}
+.night .sec-head .section-title .serif,.night .sec-head p,.night .idx{color:#8C867B}
 .craft{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:20px;overflow:hidden}
 .craft div{background:var(--night);padding:clamp(28px,3vw,44px);min-height:240px;display:flex;flex-direction:column;transition:background .5s}
 .craft div:hover{background:#171615}
 .craft .mono{color:var(--signal)}
-.craft h4{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-top:auto;padding-top:40px}
+.craft h3{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-top:auto;padding-top:40px}
 .craft p{color:#8C867B;font-size:15px;line-height:1.55;margin-top:10px}
 
 /* ---------------- promise ---------------- */
@@ -291,8 +299,8 @@ section{padding:clamp(96px,12vw,176px) 0}
 
 /* ---------------- beta ---------------- */
 .beta{background:var(--paper-2);border-radius:28px;padding:clamp(48px,7vw,104px) var(--pad);text-align:center;position:relative;overflow:hidden}
-.beta h2{font-size:clamp(40px,5.4vw,84px);font-weight:700;letter-spacing:-.05em;line-height:1}
-.beta h2 .serif{font-style:italic;color:var(--ink-2);letter-spacing:-.02em}
+.beta .section-title{font-size:clamp(40px,5.4vw,84px);font-weight:700;letter-spacing:-.05em;line-height:1}
+.beta .section-title .serif{font-style:italic;color:var(--ink-2);letter-spacing:-.02em}
 .beta p{color:var(--ink-2);font-size:18px;margin-top:18px}
 .form{display:flex;gap:8px;max-width:480px;margin:36px auto 0;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px;box-shadow:0 10px 30px -15px rgba(0,0,0,.2)}
 .form input{flex:1;border:0;background:transparent;padding:0 18px;font-size:16px;outline:none;min-width:0}
@@ -320,11 +328,11 @@ section{padding:clamp(96px,12vw,176px) 0}
 .meta-row span{color:var(--ink-2)}
 .meta-row b{font-weight:600;text-align:right}
 .sub-sec{padding:clamp(56px,7vw,96px) 0;border-bottom:1px solid var(--line)}
-.sub-sec h2{font-size:clamp(30px,3.6vw,50px);font-weight:700;letter-spacing:-.04em;line-height:1.05;margin-bottom:32px}
-.sub-sec h2 .serif{font-style:italic;color:var(--ink-2)}
+.sub-sec>.container>h2{font-size:clamp(30px,3.6vw,50px);font-weight:700;letter-spacing:-.04em;line-height:1.05;margin-bottom:32px}
+.sub-sec>.container>h2 .serif{font-style:italic;color:var(--ink-2)}
 .cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .cap-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
-.cap-card h3{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:16px}
+.cap-card :is(h2,h3){font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:16px}
 .cap-card ul{list-style:none;display:grid;gap:12px;color:var(--ink-2);font-size:14.5px;line-height:1.55}
 .cap-card li{padding-left:16px;position:relative}
 .cap-card li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--signal)}
@@ -332,13 +340,16 @@ section{padding:clamp(96px,12vw,176px) 0}
 .info-grid > :only-child{grid-column:1/-1}
 .info-grid > [id],.chapter[id]{scroll-margin-top:76px}
 .info-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
-.info-box h3{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
+.info-box h2{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
 .info-box p{color:var(--ink-2);font-size:15px;line-height:1.6}
 .info-box ul{list-style:none;margin-top:16px;display:grid;gap:10px;color:var(--ink-2);font-size:14.5px;line-height:1.5}
 .info-box li::before{content:"✓ ";color:var(--signal)}
+.home-faq{padding-top:0;border-bottom:0;scroll-margin-top:80px}
+.home-faq .faq-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:840px){.home-faq .faq-list{grid-template-columns:1fr}}
 .faq-list{display:grid;gap:14px}
 .faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px}
-.faq-item h4{font-size:16px;font-weight:600}
+.faq-item h3{font-size:16px;font-weight:600}
 .faq-item p{color:var(--ink-2);font-size:14.5px;line-height:1.6;margin-top:8px}
 .empty-404{padding:clamp(96px,14vw,180px) 0;text-align:center}
 .empty-404 h1{font-size:clamp(56px,10vw,140px);font-weight:800;letter-spacing:-.06em;line-height:.95}
@@ -420,7 +431,7 @@ footer{padding:80px 0 36px}
 :is(h1,h2,h3,h4,.meta-row,.pr,.details,.mock-cap,.caption,.ssh-index,.btn){overflow-wrap:anywhere;hyphens:auto}
 html:not(:lang(en)) .btn{height:auto;min-height:40px;padding-block:9px;text-align:center;justify-content:center}
 html:not(:lang(en)) .btn.big{min-height:50px}
-html:is(:lang(zh),:lang(ja),:lang(ko)) :is(.hero h1.tag,.pitch,.sub-lede,.letter p,.sec-head h2,.pr .big,.beta h2){line-height:1.36;letter-spacing:normal}
+html:is(:lang(zh),:lang(ja),:lang(ko)) :is(.hero h1.tag,.pitch,.sub-lede,.letter p,.sec-head .section-title,.pr .big,.beta .section-title){line-height:1.36;letter-spacing:normal}
 html:is(:lang(zh),:lang(ja),:lang(ko)) .letter p:first-of-type::first-letter{float:none;font-size:inherit;line-height:inherit;padding:0;color:inherit}
 html:is(:lang(zh),:lang(ja),:lang(ko)) .mono{letter-spacing:.025em}
 @media(max-width:1150px){.nav-r a.l{display:none}}

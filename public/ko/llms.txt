@@ -1,0 +1,34 @@
+# lesstk
+
+> lesstk는 iPhone, iPad, Mac용 네이티브 앱을 개발하는 독립 스튜디오입니다. 기기 내 처리를 우선하며 광고가 없고 lesstk 계정도 필요하지 않습니다.
+
+## 앱
+
+- [Lesstk SSH (App Store 등록 이름: AI Server)](https://lesstk.app/ko/apps/ai-server/): App Store에서 이용 가능 · iOS 17+, iPadOS 17+, macOS 14+ · 호스트 2대 무료, Pro 구독 또는 평생 이용권 · SSH 직접 연결, 기본 진단 공유 꺼짐
+  SSH 클라이언트와 Linux 모니터링 · Mac용 읽기 전용 스킬 12개. 쓰기 승인은 인수의 SHA-256 해시에 연결되며 한 번만 유효하고 15분 후 만료됩니다.
+- [Pick](https://lesstk.app/ko/apps/pick/): 개발 중 · macOS, iPadOS · 무료 체험 후 일회성 구매 예정 · 기기 내 사진 처리
+  키보드로 RAW와 JPEG 사진을 빠르게 선별하세요. 결과는 사진 앱 보관함에 바로 반영됩니다. 6천만 화소 사진 선별을 위해 RAW 미리보기 40장을 미리 디코딩하도록 설계합니다.
+- [Squeeze](https://lesstk.app/ko/apps/squeeze/): 개발 중 · iOS, macOS · 무료 체험 후 일회성 구매 예정 · 기기 내 HEVC 인코딩
+  동영상을 끌어다 놓고 원하는 파일 크기를 지정하세요. Apple Silicon으로 기기에서 바로 HEVC로 인코딩합니다.
+- [Paper](https://lesstk.app/ko/apps/paper/): 개발 중 · iOS, iPadOS, macOS · 무료 체험 후 일회성 구매 예정 · 기기 내 PDF 처리와 OCR
+  PDF 병합, 페이지 순서 변경, 서명, 압축, 민감한 정보 영구 삭제, OCR 문자 인식을 모두 기기에서 처리합니다.
+- [Lesstk Mood](https://lesstk.app/ko/apps/mood/): App Store에서 이용 가능 · iOS 17+, iPadOS 17+ · 일기 무료, 평생 이용권 선택 가능 · 기기 내 저장, iCloud 동기화 선택 가능
+  하루 동안 느낀 감정을 기록하세요. 태그가 있는 날과 없는 날을 비교하고 한 달의 기록을 한눈에 볼 수 있습니다.
+- [TidySense](https://lesstk.app/ko/apps/tidy-sense/): 개발 중 · macOS 15+ · Apple silicon · 일회성 구매 예정 · Mac에서 파일 분석
+  Mac에서 새 파일 이름과 이동할 폴더를 미리 보고 중복 파일을 확인하세요. 각 작업은 승인한 뒤에만 실행됩니다.
+- [Quaver](https://lesstk.app/ko/apps/quaver/): App Store에서 이용 가능 · iOS 17+, iPadOS 17+, macOS 14+, watchOS 10+ 리모컨 · 기본 기능 무료, Pro 일회성 구매 · 오프라인 연습, iCloud 동기화 선택 가능
+  메트로놈으로 연습하고 악기를 조율하세요. 박자보다 빠르거나 늦게 탭한 부분도 확인할 수 있습니다. iPhone, iPad, Mac에서 오프라인으로 사용할 수 있습니다. Quaver Pro에서는 클릭 3마디와 무음 1마디를 반복할 수 있습니다.
+- [What Happens Next?](https://lesstk.app/ko/apps/storycards/): App Store에서 이용 가능 · iOS 17+, iPadOS 17+ · 한 번 구입으로 이야기 8편 이용 · 오프라인 사용, 계정 불필요
+  아이와 함께 그림을 순서대로 놓고 결말을 골라 이야기를 들려주세요. 순서 맞추기 5편, 결말이 두 가지인 이야기 3편, 8개 언어 지원.
+
+## 가이드 및 도구
+
+- [SSH 가이드 및 도구](https://lesstk.app/ko/ssh/)
+  - [Docker 로그 포매터](https://lesstk.app/ko/tools/docker/)
+  - [Cron 표현식 해석기](https://lesstk.app/ko/tools/cron/)
+  - [Linux 권한 계산기](https://lesstk.app/ko/tools/chmod/)
+  - [SQL 포매터](https://lesstk.app/ko/tools/sql/)
+  - [PostgreSQL 실행 계획 시각화](https://lesstk.app/ko/tools/explain/)
+  - [JSON 및 YAML 포매터](https://lesstk.app/ko/tools/json/)
+- [개인정보 보호](https://lesstk.app/ko/privacy/)
+- [지원](https://lesstk.app/ko/support/)

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paper — lesstk</title>
+<title>Paper — 離線 PDF 工具組，支援裝置端 OCR 文字辨識 | lesstk</title>
 <meta name="description" content="在裝置上合併 PDF、調整頁序、簽名、壓縮檔案、永久移除敏感內容，還能用 OCR 辨識文字。">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/zh-hant/apps/paper/">
@@ -22,8 +22,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
 <meta name="twitter:title" content="Paper — 在裝置上簽署、合併 PDF，永久移除敏感文字">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/zh-hant/paper.jpg?v=0999dcc0c79a">
-<meta name="twitter:image:alt" content="Paper · 適用於 iPhone、iPad 和 Mac 的 PDF 工具包 · 開發中">
+<meta name="twitter:image" content="https://lesstk.app/assets/share/zh-hant/paper.jpg?v=378ca439f6b7">
+<meta name="twitter:image:alt" content="Paper · 離線 PDF 工具組，支援裝置端 OCR 文字辨識 · 開發中">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -103,8 +103,9 @@ function entrySource() {
 <link rel="alternate" hreflang="x-default" href="https://lesstk.app/apps/paper/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=395902ba0cc1">
+
 
 
 </head>
@@ -144,11 +145,11 @@ function entrySource() {
         </div>
       </div>
       <div class="meta-card">
-        <div class="meta-row"><span>類別</span><b>適用於 iPhone、iPad 和 Mac 的 PDF 工具包</b></div>
+        <div class="meta-row"><span>類別</span><b>離線 PDF 工具組，支援裝置端 OCR 文字辨識</b></div>
         <div class="meta-row"><span>平台</span><b>iOS, iPadOS, macOS</b></div>
         <div class="meta-row"><span>語言</span><b>英文、簡體中文</b></div>
-        <div class="meta-row"><span>價格</span><b>計劃作為一次性購買並免費試用。</b></div>
-        <div class="meta-row"><span>亮點</span><b>無需訂閱 · 裝置上 OCR · 鑰匙圈簽名</b></div>
+        <div class="meta-row"><span>價格</span><b>預計提供免費試用，試用後可一次買斷。</b></div>
+        <div class="meta-row"><span>亮點</span><b>無需訂閱 · 本機 OCR 文字辨識 · 簽名存入鑰匙圈</b></div>
       </div>
     </div>
 
@@ -193,14 +194,14 @@ function entrySource() {
   <div class="container">
     <div class="info-grid">
       <div class="info-box">
-        <h3>隱私和本地安全</h3>
-        <p>文件保留在您的裝置上。簽名儲存在 Apple Keychain 中，OCR 使用 Apple 的裝置上 Vision 框架。</p>
+        <h2>隱私和本地安全</h2>
+        <p>文件保留在你的裝置上。簽名儲存在 Apple Keychain 中，OCR 使用 Apple 的裝置上 Vision 框架。</p>
         <ul><li>PDF 不會在雲端處理。</li><li>不蒐集文件遙測資料。</li></ul>
       </div>
       <div class="info-box">
-        <h3>接下來是什麼</h3>
+        <h2>接下來是什麼</h2>
         <p>這些功能都是計劃中的。它們只有在真實設備上測試後才會發布。</p>
-        <ul><li>PDFKit + Vision 設備上 OCR 管道</li><li>永久移除敏感文字，簽名由 Apple 鑰匙圈保護</li></ul>
+        <ul><li>使用 PDFKit 和 Vision 在裝置上辨識文字</li><li>永久移除敏感文字，簽名由 Apple 鑰匙圈保護</li></ul>
       </div>
     </div>
   </div>
@@ -210,8 +211,8 @@ function entrySource() {
       <div class="container">
         <h2>常見問題 <span class="serif">與支援</span></h2>
         <div class="faq-list">
-          <div class="faq-item"><h4>隱去敏感文字後，還能復原嗎？</h4><p>匯出的 PDF 中無法復原。依照 Paper 的設計，敏感文字會從檔案中徹底移除，而非僅以黑框遮蓋。</p></div>
-        </div>
+    <div class="faq-item"><h3>隱去敏感文字後，還能復原嗎？</h3><p>匯出的 PDF 中無法復原。依照 Paper 的設計，敏感文字會從檔案中徹底移除，而非僅以黑框遮蓋。</p></div>
+  </div>
         <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
           <a class="btn" href="mailto:hello@lesstk.app?subject=Paper%20support">電子郵件支援 <span class="arr">→</span></a>
           <a class="link" href="/zh-hant/privacy/#paper">隱私權政策</a>

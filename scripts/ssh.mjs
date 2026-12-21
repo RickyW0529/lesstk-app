@@ -14,6 +14,8 @@ const tools = {
   }],null,2)],
   json: ['JSON & YAML formatter', 'Paste one object or array and choose an output format. Comments are dropped. YAML aliases and anchors are unsupported.', 'Format', 'service: api\nports: [3000, 3001]\nhealthy: true']
 };
+export const toolLinks = Object.entries(tools).map(([key,[name]])=>['/tools/'+key+'/',name]);
+
 export function structured(type, fields) {
   const data = JSON.stringify({ '@context':'https://schema.org', '@type':type, ...fields }).replaceAll('<','\\u003c');
   return `<script type="application/ld+json">${data}</script>`;
@@ -35,7 +37,6 @@ export function buildResources({site, app, esc, renderLayout, writeOut, renderPr
   };
   const download = `<aside class="ssh-promo"><img width="54" height="54" src="${esc(app.icon.src)}" alt=""><div><h2><a href="${product}">Lesstk SSH ↗</a></h2><p>Two hosts free on Mac, iPhone and iPad. Listed as AI Server.</p></div>${renderProductAction(app)}</aside>`;
   const list = items => `<ul class="ssh-index">${items.map(([href,title],i)=>`<li><a href="${esc(href)}"><span class="mono">${String(i+1).padStart(2,'0')}</span>${esc(title)}<span aria-hidden="true">↗</span></a></li>`).join('')}</ul>`;
-  const toolLinks = Object.entries(tools).map(([key,[name]])=>['/tools/'+key+'/',name]);
   const guideLinks = guides.map(g=>['/'+g.slug+'/',g.title]);
   const summary = 'Six browser tools and eight practical guides for checking Linux hosts, reading Docker logs and working with SSH on a Mac.';
   page('/ssh/', 'SSH guides and free developer tools', summary, `

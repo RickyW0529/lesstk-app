@@ -1,0 +1,34 @@
+# lesstk
+
+> lesstk 是专注于 iPhone、iPad 和 Mac 原生应用的独立工作室。应用优先在设备本地处理数据，无广告，无需注册 lesstk 账号。
+
+## 应用
+
+- [Lesstk SSH（App Store 名称：AI Server）](https://lesstk.app/zh-hans/apps/ai-server/): 已在 App Store 上架 · iOS 17+, iPadOS 17+, macOS 14+ · 免费保存 2 台主机，Pro 可订阅或买断 · SSH 直连，默认关闭诊断共享
+  SSH 客户端与 Linux 监控 · Mac 技能库包含 12 项只读技能。写入授权绑定参数的 SHA-256 摘要，仅限使用一次，15 分钟后过期。
+- [Pick](https://lesstk.app/zh-hans/apps/pick/): 开发中 · macOS, iPadOS · 计划免费试用后买断 · 照片在本地处理
+  用键盘快速筛选 RAW 和 JPEG 照片，选片结果直接同步到「照片」图库。 设计目标为提前解码 40 张 RAW 预览，支持快速筛选 6000 万像素照片。
+- [Squeeze](https://lesstk.app/zh-hans/apps/squeeze/): 开发中 · iOS, macOS · 计划免费试用后买断 · 本地 HEVC 硬件编码
+  拖入视频，设定目标文件大小，利用 Apple 芯片在设备上完成 HEVC 编码。
+- [Paper](https://lesstk.app/zh-hans/apps/paper/): 开发中 · iOS, iPadOS, macOS · 计划免费试用后买断 · PDF 处理和 OCR 均在本地完成
+  在设备上合并 PDF、调整页序、签名、压缩文件、永久移除敏感内容，还能用 OCR 识别文字。
+- [Lesstk Mood](https://lesstk.app/zh-hans/apps/mood/): 已在 App Store 上架 · iOS 17+, iPadOS 17+ · 免费日记，高级功能可买断 · 本地存储，可选 iCloud 同步
+  随时记下心情，比较有无某个标签时的感受差异，一页回顾整个月。
+- [TidySense](https://lesstk.app/zh-hans/apps/tidy-sense/): 开发中 · macOS 15+ · Apple silicon · 计划买断制 · 在 Mac 本地分析文件
+  在 Mac 上预览文件的新名称和目标文件夹，核对重复文件。每批操作都由你确认后再执行。
+- [Quaver](https://lesstk.app/zh-hans/apps/quaver/): 已在 App Store 上架 · iOS 17+, iPadOS 17+, macOS 14+, watchOS 10+ 遥控 · 基础功能免费，Pro 可买断 · 离线练习，可选 iCloud 同步
+  用节拍器练习，给乐器调音，查看哪些拍子抢了或拖了。Quaver 支持在 iPhone、iPad 和 Mac 上离线使用。 Quaver Pro 间歇练习可设置为有声 3 小节、静音 1 小节。
+- [What Happens Next?](https://lesstk.app/zh-hans/apps/storycards/): 已在 App Store 上架 · iOS 17+, iPadOS 17+ · 一次买断全部 8 个故事 · 离线使用，无需账号
+  和孩子一起给图片排序、选择结局，讲出自己的故事。 5 个排序故事，3 个双结局故事，支持 8 种语言。
+
+## 指南和工具
+
+- [SSH 指南与工具](https://lesstk.app/zh-hans/ssh/)
+  - [Docker 日志格式化工具](https://lesstk.app/zh-hans/tools/docker/)
+  - [Cron 表达式解析器](https://lesstk.app/zh-hans/tools/cron/)
+  - [Linux 权限计算器](https://lesstk.app/zh-hans/tools/chmod/)
+  - [SQL 格式化工具](https://lesstk.app/zh-hans/tools/sql/)
+  - [PostgreSQL 执行计划可视化](https://lesstk.app/zh-hans/tools/explain/)
+  - [JSON 和 YAML 格式化工具](https://lesstk.app/zh-hans/tools/json/)
+- [隐私](https://lesstk.app/zh-hans/privacy/)
+- [支持](https://lesstk.app/zh-hans/support/)

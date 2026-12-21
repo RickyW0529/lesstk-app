@@ -4,6 +4,11 @@
   "featured": false,
   "name": "Pick",
   "shortName": "Pick",
+  "discovery": {
+    "priceLabel": "Free trial and one-time purchase planned",
+    "privacyLabel": "Photos processed locally",
+    "spec": "Design target: pre-decode the next 40 RAW previews for fast culling of 60-megapixel photos."
+  },
   "category": "Photo culling for Mac & iPad",
   "tagline": "Fast keyboard-first RAW & JPEG culling written straight back to your Photos library.",
   "status": "concept",

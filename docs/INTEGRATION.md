@@ -54,6 +54,10 @@ lesstk-app/
   "featured": false,
   "name": "My Tool",
   "shortName": "My Tool",
+  "discovery": {
+    "priceLabel": "Free trial and one-time purchase planned",
+    "privacyLabel": "Files processed locally"
+  },
   "category": "Category for iPhone & Mac",
   "tagline": "One-sentence factual summary shown on support page and meta description.",
   "status": "in_development",
@@ -185,6 +189,8 @@ git diff --cached --stat
 git commit -m "feat(apps): sync Mood with lesstk.app"
 git push
 ```
+
+上架时补全 `discovery.applicationCategory`，同步检查首页 FAQ、商店名称及定价。详见 [SEO 与产品资料](SEO.md)。
 
 ### App Store 地区与语言
 
