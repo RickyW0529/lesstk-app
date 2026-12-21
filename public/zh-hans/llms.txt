@@ -13,6 +13,7 @@
   用键盘快速筛选 RAW 和 JPEG 照片，选片结果直接同步到「照片」图库。 设计目标为提前解码 40 张 RAW 预览，支持快速筛选 6000 万像素照片。
 - [Lesstk 视频压缩](https://lesstk.app/zh-hans/apps/squeeze/): 已在 App Store 上架 · iOS 17+, iPadOS 17+ · 基础功能免费，Pro 可买断 · 本机压缩视频
   设定文件大小上限，对比 5 秒预览，再导出无水印的压缩视频。
+  - App Store · 美国 · 免费下载 · Pro 买断 USD 2.99
 - [Paper](https://lesstk.app/zh-hans/apps/paper/): 开发中 · iOS, iPadOS, macOS · 计划免费试用后买断 · PDF 处理和 OCR 均在本地完成
   在设备上合并 PDF、调整页序、签名、压缩文件、永久移除敏感内容，还能用 OCR 识别文字。
 - [Lesstk Mood](https://lesstk.app/zh-hans/apps/mood/): 已在 App Store 上架 · iOS 17+, iPadOS 17+ · 免费日记，高级功能可买断 · 本地存储，可选 iCloud 同步

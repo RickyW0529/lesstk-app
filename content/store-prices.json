@@ -18,6 +18,24 @@
         "MX": {"currency": "MXN", "download": 0.0, "monthly": 89, "yearly": 599, "lifetime": 1999, "storeSlug": "ai-server-terminal-ssh"}
       }
     },
+    "squeeze": {
+      "id": 6847154504,
+      "regions": {
+        "US": {"currency": "USD", "download": 0.0, "lifetime": 2.99},
+        "HK": {"currency": "HKD", "download": 0.0, "lifetime": 22, "storeSlug": "lesstk-视频压缩"},
+        "TW": {"currency": "TWD", "download": 0.0, "lifetime": 90, "storeSlug": "lesstk-视频压缩"},
+        "SG": {"currency": "SGD", "download": 0.0, "lifetime": 3.98},
+        "JP": {"currency": "JPY", "download": 0.0, "lifetime": 500, "storeSlug": "lesstk-视频压缩"},
+        "KR": {"currency": "KRW", "download": 0.0, "lifetime": 4400, "storeSlug": "lesstk-视频压缩"},
+        "DE": {"currency": "EUR", "download": 0.0, "lifetime": 2.99, "storeSlug": "lesstk-视频压缩"},
+        "FR": {"currency": "EUR", "download": 0.0, "lifetime": 2.99, "storeSlug": "lesstk-视频压缩"},
+        "ES": {"currency": "EUR", "download": 0.0, "lifetime": 2.99, "storeSlug": "lesstk-视频压缩"},
+        "GB": {"currency": "GBP", "download": 0.0, "lifetime": 2.99},
+        "CA": {"currency": "CAD", "download": 0.0, "lifetime": 3.99},
+        "AU": {"currency": "AUD", "download": 0.0, "lifetime": 4.99},
+        "MX": {"currency": "MXN", "download": 0.0, "lifetime": 69, "storeSlug": "lesstk-视频压缩"}
+      }
+    },
     "mood": {
       "id": 6754647237,
       "regions": {

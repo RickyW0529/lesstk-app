@@ -13,6 +13,7 @@ Prices checked Dec 21, 2026. The App Store shows the current price.
   Fast keyboard-first RAW & JPEG culling written straight back to your Photos library. Design target: pre-decode the next 40 RAW previews for fast culling of 60-megapixel photos.
 - [Lesstk Video Compressor](https://lesstk.app/apps/squeeze/): Available on the App Store · iOS 17+, iPadOS 17+ · Free basics, optional one-time Pro purchase · On-device video compression
   Set a file size limit, compare a five-second preview and export a smaller video without a watermark.
+  - App Store · United States · Free download · Pro lifetime USD 2.99
 - [Paper](https://lesstk.app/apps/paper/): In development · iOS, iPadOS, macOS · Free trial and one-time purchase planned · Local PDF processing and OCR
   Merge, reorder, sign, shrink, redact for real, and OCR PDFs entirely on-device.
 - [Lesstk Mood](https://lesstk.app/apps/mood/): Available on the App Store · iOS 17+, iPadOS 17+ · Free journal, optional lifetime purchase · Stored locally, optional iCloud sync

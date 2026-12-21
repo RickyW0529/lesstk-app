@@ -13,6 +13,7 @@ Precios consultados el 21 dic 2026. Consulta el precio actual en el App Store.
   Selecciona fotos RAW y JPEG con el teclado y guarda los resultados directamente en la fototeca de Fotos. Se prevé decodificar con antelación 40 vistas previas RAW para seleccionar fotos de 60 megapíxeles.
 - [Lesstk Video Compressor](https://lesstk.app/es/apps/squeeze/): Disponible en el App Store · iOS 17+, iPadOS 17+ · Funciones básicas gratis, Pro de pago único · Compresión en el dispositivo
   Fija un límite, compara cinco segundos y exporta un vídeo más pequeño sin marca de agua.
+  - App Store · Estados Unidos · Descarga gratuita · Pro de por vida 2,99 USD
 - [Paper](https://lesstk.app/es/apps/paper/): En desarrollo · iOS, iPadOS, macOS · Prueba gratuita y pago único previstos · PDF y OCR en el dispositivo
   Combina, reordena, firma y comprime archivos PDF. Elimina datos confidenciales de forma permanente y reconoce texto con OCR, todo en tu dispositivo.
 - [Lesstk Mood](https://lesstk.app/es/apps/mood/): Disponible en el App Store · iOS 17+, iPadOS 17+ · Diario gratis, pago único opcional · Datos locales, iCloud opcional

@@ -18,7 +18,7 @@ const currencies = {
   DE:'EUR', FR:'EUR', ES:'EUR', GB:'GBP', CA:'CAD', AU:'AUD', MX:'MXN'
 };
 const paidItems = {
-  'ai-server':['monthly','yearly','lifetime'], mood:['lifetime'],
+  'ai-server':['monthly','yearly','lifetime'], squeeze:['lifetime'], mood:['lifetime'],
   quaver:['lifetime','theme'], storycards:['download']
 };
 assert.deepEqual(Object.keys(prices.apps).sort(),Object.keys(paidItems).sort());
@@ -134,6 +134,11 @@ for (const id of languages) {
       assert.equal(offer.priceCurrency,row.currency);
       const money = new Intl.NumberFormat(id,{style:'currency',currency:row.currency,currencyDisplay:'code'});
       for (const key of paidItems[app.slug]) assert.ok(offer.description.includes(money.format(row[key])),detail+region+key);
+      if (app.slug==='squeeze') {
+        const free = dictionary['Free download'] ?? 'Free download';
+        const pro = dictionary['Pro lifetime'] ?? 'Pro lifetime';
+        assert.deepEqual(offer.description.split(' · ').slice(1),[free,pro+' '+money.format(row.lifetime)],detail+region);
+      }
       if (region==='CN') assert.equal(offer.url,app.appStoreUrlCN);
       if (region==='US') {
         assert.equal(offer.url,app.appStoreUrl);
