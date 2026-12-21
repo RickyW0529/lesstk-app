@@ -385,6 +385,9 @@ footer{padding:80px 0 36px}
 .store-links select{max-width:100%;min-height:40px;font:inherit;font-size:14px;color:var(--ink-2);background:transparent;border:0;border-bottom:1px solid var(--line);cursor:pointer}
 .store-links .btn{max-width:100%;white-space:normal;line-height:1.35;text-align:center}
 .store-links small[lang]{order:2;flex-basis:100%}
+.store-price{order:3;flex:1 0 100%;font:14px/1.55 var(--sans);color:var(--ink-2);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.store-price [role] span{display:inline-block;max-width:100%}
+.store-price small{display:block;max-width:none;font-size:12px;margin-top:4px}
 .app-id h3,.sub-title-row h1{overflow-wrap:anywhere}
 .store-links label{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 8px;font-size:14px;color:var(--ink-2);max-width:100%}
 

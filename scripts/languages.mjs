@@ -1,8 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { locales, transform, dynamic } from './messages.mjs';
+import { locales, transform, dynamic, escape } from './messages.mjs';
 import { entityGraph, llmsText } from './seo.mjs';
+import { priceNote, storeOffer } from './prices.mjs';
 
 const langs = Object.keys(locales);
 const labels = ['Language','语言','語言','言語','언어','Idioma','Langue','Sprache'];
@@ -53,6 +54,13 @@ export function buildLanguages(root, site, apps, urls, socialCard) {
       }
       html = html.replace('<!-- share-card -->', () => socialCard(url, id, translate))
         .replace('<!-- entities -->', () => entityGraph(site, apps, route, base, id, translate))
+        .replace(/<!-- store-price:([a-z0-9-]+) -->/g, (_,slug) => {
+          if (route !== '/' && route !== '/apps/'+slug+'/') return '';
+          const offer = storeOffer(apps.find(app=>app.slug===slug), 'US', id, translate);
+          if (!offer) return '';
+          const note = route === '/' ? '' : '<small>'+escape(priceNote(id,translate))+'</small>';
+          return '<span class="store-price"><span role="status">'+escape(offer.description)+'</span>'+note+'</span>';
+        })
         .replace('<html lang="en">', `<html lang="${id}" data-locales="${langs.join(' ')}">`)
         .replace('<link rel="preconnect"',()=>`<script>${script}</script>\n${alternate}\n<link rel="preconnect"`)
         .replace('<div class="nav-r">','<div class="nav-r">'+picker(id))
@@ -64,7 +72,7 @@ export function buildLanguages(root, site, apps, urls, socialCard) {
         if (/^(zh|ja)/.test(id)) {
           html = html.replace('。 <em>', '。<em>').replaceAll(' <span class="store-alias">', '<span class="store-alias">');
         }
-        fs.writeFileSync(path.join(root,base,'llms.txt'),llmsText(site, apps, base, translate));
+        fs.writeFileSync(path.join(root,base,'llms.txt'),llmsText(site, apps, base, id, translate));
       }
       fs.writeFileSync(target,html);
       if (base && route !== '/404.html') extra.push(localized);

@@ -4,16 +4,48 @@
 
 首页标题、描述、工作室简介和 FAQ 的英文原文在 `content/seo.json`，其余语言在 `content/locales/`。FAQ 页面文字和 JSON-LD 共用同一组问答。更新商店名称、平台或付费权益时，同时核对这组文案。已上架应用的链接来自各自的 `appStoreUrl`，语言与商店地区分别选择。
 
+## App Store 价格核对记录
+
+2026 年 12 月 21 日核对官网支持的 14 个商店地区。按地区查询 [Apple Lookup](https://itunes.apple.com/lookup?id=6841816432,6754647237,6752542780,6841764234&country=us) 的商店 ID、上架状态、下载价、币种和详情链接，再逐区查看 App Store 页面列出的内购项目。下表的金额为商店原价，没有按汇率折算。横线代表该地区未上架。
+
+- [Lesstk SSH（AI Server）](https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432) 可免费下载并保存 2 台主机。Pro 提供月付、年付与买断三种选择。
+- [Lesstk Mood](https://apps.apple.com/us/app/lesstk-mood/id6754647237) 可免费下载。Lifetime 为一次性内购。
+- [Quaver](https://apps.apple.com/us/app/quaver-metronome-tuner/id6752542780) 可免费下载。Pro 为一次性内购，另有 7 天免费试用。各地列出的 6 款主题按件计价，同一地区内单价一致。网页版 Pro 单独计费。
+- [What Happens Next?](https://apps.apple.com/us/app/what-happens-next-by-lesstk/id6841764234) 是一次性付费下载，包含 8 个故事，没有额外内购。
+
+| 地区 | 币种 | SSH 月付 | SSH 年付 | SSH 买断 | Mood 买断 | Quaver 买断 | 单款主题 | What Happens Next? |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| US | USD | 3.99 | 29.99 | 89.99 | 3.99 | 3.99 | 1.00 | 0.99 |
+| CN | CNY | — | — | — | — | 28.00 | 8.00 | — |
+| HK | HKD | 32.00 | 228.00 | 688.00 | 32.00 | 32.00 | 8.00 | 8.00 |
+| TW | TWD | 120.00 | 990.00 | 2,990.00 | 120.00 | 120.00 | 30.00 | 30.00 |
+| SG | SGD | 5.98 | 39.98 | 129.98 | 5.98 | 5.98 | 0.98 | 0.98 |
+| JP | JPY | 600 | 5,000 | 15,000 | 600 | 600 | 150 | 150 |
+| KR | KRW | 6,600 | 49,000 | 149,000 | 6,600 | 6,600 | 1,100 | 1,100 |
+| DE | EUR | 3.99 | 34.99 | 99.99 | 3.99 | 3.99 | 1.00 | 0.99 |
+| FR | EUR | — | — | — | 3.99 | 3.99 | 1.00 | 0.99 |
+| ES | EUR | 3.99 | 34.99 | 99.99 | 3.99 | 3.99 | 1.00 | 0.99 |
+| GB | GBP | 3.99 | 29.99 | 89.99 | 3.99 | 3.99 | 1.00 | 0.99 |
+| CA | CAD | 4.99 | 39.99 | 119.99 | 4.99 | 4.99 | 1.00 | 0.99 |
+| AU | AUD | 5.99 | 49.99 | 149.99 | 5.99 | 5.99 | 2.00 | 1.99 |
+| MX | MXN | 89.00 | 599.00 | 1,999.00 | 89.00 | 89.00 | 19.00 | 19.00 |
+
+### 更新价格
+
+1. 通过 [Apple 查询接口](https://itunes.apple.com/lookup?id=6752542780&country=cn) 按 ID 和地区确认下载价、币种与实际商店地址。从对应地区的商品页内购清单核对各项金额。若页面跳转至 Today，不能把它当作商品页。
+2. 更新 `content/store-prices.json` 和上表。`download` 对应下载价格，`monthly`、`yearly`、`lifetime`、`trial`、`theme` 分别记录月付、年付、买断、试用及单款主题。商店路径名称与美区不同时用 `storeSlug`，中国大陆使用清单中的 `appStoreUrlCN`。全量核对后再更新 `checkedAt`。
+3. 页面文字和数字格式随所选语言变化。商店地区决定可用性、币种、金额和下载地址。没有地区信息时标明美区参考价。静态 HTML 与 llms.txt 使用标有地区的美区价格，JSON-LD 为各区分别提供带 eligibleRegion 的 Offer。Offer 的 price 仅描述下载价，内购金额写在 description 里。
+4. 运行 `npm run check`，验证商店 ID、地区覆盖、币种、金额、各语言的报价和下载链接。官网显示核价快照，实际购买以 App Store 为准。
+
 ## TODO 待确认的商业信息
 
 | 产品 | 待确认项目 | 当前处理 |
 | --- | --- | --- |
-| What Happens Next? | TODO 补充美区买断金额、币种，其他地区如需展示则分别核价 | 已确认一次购买包含 8 个故事。Offer 只写购买说明和商店地址，省略金额及币种 |
-| Lesstk SSH、Lesstk Mood、Quaver、Lesstk Video Compressor | TODO 如需列出内购价格，补充 SSH Pro 月付、年付、终身版，Mood Lifetime、视频压缩 Pro 和 Quaver Pro 的分区价格与币种 | 美区基础下载免费。价格 0 仅对应基础下载，付费权益另述。Quaver 网页版单独计费 |
+| Lesstk Video Compressor | TODO 另行核对各地区 Pro 买断价格及币种 | 基础下载免费，支持一次购买升级 |
 | Pick、Paper | TODO 确认各自最低操作系统版本、最终试用条款、买断金额、币种和正式商店链接 | 开发中，保留计划说明，无商店报价 |
 | TidySense | TODO 确认最终售价、授权设备数和正式购买链接 | 资料中的 19 美元、最多两台 Mac 是计划，尚未开放销售 |
 
-商店价格确认后再为付费项目填写 `offers.price` 和 `offers.priceCurrency`，并同步可见文案与测试。页面不发布占位符或猜测的价格。详见 [Google 软件应用标记说明](https://developers.google.com/search/docs/appearance/structured-data/software-app)。
+页面不发布占位符或猜测的价格。详见 [Google 软件应用标记说明](https://developers.google.com/search/docs/appearance/structured-data/software-app)。
 
 ## 发布前验证
 

@@ -277,7 +277,7 @@ function renderProductAction(app, detail = false) {
     ? `<a class="link" lang="zh-CN" data-download="${esc(app.slug)}:cn" href="${esc(app.appStoreUrlCN)}" target="_blank" rel="noopener" aria-label="中国区下载 ${esc(app.shortName)}">中国区下载 ↗</a>`
     : `<small lang="en">${notice}</small>`;
   const regions = app.storeRegions ? ` data-regions="${esc(app.storeRegions.join(' '))}"` : '';
-  return `<div class="store-links"${regions}>${primary}${alternate}</div>`;
+  return `<div class="store-links"${regions}>${primary}${alternate}<!-- store-price:${app.slug} --></div>`;
 }
 
 function renderChapter(app, index) {

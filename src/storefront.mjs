@@ -54,6 +54,20 @@ if (typeof document !== 'undefined') {
     if (regions.includes(saved)) selected = saved;
   } catch {}
   const controls = [];
+  // The statically rendered US quote and the selector share the same regional
+  // offers. No request to Apple or currency conversion runs in the browser.
+  const offers = new Map();
+  if (document.querySelector('.store-price')) {
+    for (const script of document.head.querySelectorAll('script[type="application/ld+json"]')) {
+      let graph;
+      try { graph = JSON.parse(script.textContent)['@graph']; } catch { continue; }
+      for (const item of graph || []) {
+        if (item['@type'] === 'SoftwareApplication' && Array.isArray(item.offers)) {
+          offers.set(item.downloadUrl, item.offers);
+        }
+      }
+    }
+  }
   const references = [...document.querySelectorAll('a[href^="https://apps.apple.com/"]:not([data-download])')];
   for (const box of document.querySelectorAll('[data-regions]')) {
     const main = box.querySelector('[data-download$=":store"]');
@@ -74,10 +88,28 @@ if (typeof document !== 'undefined') {
     label.textContent = caption + ' ';
     label.append(select);
     box.append(label, note);
-    const fallback = box.querySelector('small:not([role])');
+    const fallback = box.querySelector(':scope > small[lang]');
+    const price = box.querySelector('.store-price');
     function render() {
       select.value = selected;
-      const href = destination(original, china?.href, selected, box.dataset.regions.split(' '));
+      const target = destination(original, china?.href, selected, box.dataset.regions.split(' '));
+      const quote = offers.get(original)?.find(item => item.eligibleRegion === (selected || 'US'));
+      const href = target && (quote?.url || target);
+      if (price) {
+        price.hidden = !href || !quote;
+        const output = price.querySelector('[role="status"]');
+        output.replaceChildren();
+        if (!price.hidden) {
+          // The selector already names the region, except for the US fallback.
+          const parts = quote.description.split(' · ').slice(selected ? 1 : 0);
+          for (const part of parts) {
+            const item = document.createElement('span');
+            item.textContent = part;
+            if (output.childElementCount) output.append(' · ');
+            output.append(item);
+          }
+        }
+      }
       if (fallback) fallback.hidden = !!selected;
       if (china) china.hidden = !!selected;
       if (status) {

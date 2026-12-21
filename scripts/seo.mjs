@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { locales, productName } from './messages.mjs';
 import { toolLinks } from './ssh.mjs';
+import { prices, storeOffer, priceNote } from './prices.mjs';
 
 export const seo = JSON.parse(readFileSync(new URL('../content/seo.json', import.meta.url), 'utf8'));
 
@@ -25,15 +26,12 @@ export function entityGraph(site, apps, route, base, lang, translate) {
   for (const app of released) {
     const {applicationCategory, storeName, priceLabel} = app.discovery;
     const path = '/apps/'+app.slug+'/';
-    const offers = {
-      '@type':'Offer', url:app.appStoreUrl, description:translate(priceLabel)
-    };
-    // Only the base download is free. TODO: confirm the US price for
-    // What Happens Next? before adding paid offer amounts (docs/SEO.md).
-    if (app.pricing.model === 'freemium_with_lifetime') {
-      offers.price = 0;
-      offers.priceCurrency = 'USD';
-    }
+    const offers = prices.apps[app.slug]
+      ? app.storeRegions.map(region => storeOffer(app,region,lang,translate))
+      : {
+          '@type':'Offer', url:app.appStoreUrl, description:translate(priceLabel),
+          ...(app.pricing.model === 'freemium_with_lifetime' ? {price:0,priceCurrency:'USD'} : {})
+        };
     graph.push({
       '@type':'SoftwareApplication', '@id':domain+path+'#software',
       name:productName(app, translate), ...(storeName ? {alternateName:storeName} : {}),
@@ -52,10 +50,10 @@ export function entityGraph(site, apps, route, base, lang, translate) {
   return '<script type="application/ld+json">'+data+'</script>';
 }
 
-export function llmsText(site, apps, base, translate) {
+export function llmsText(site, apps, base, lang, translate) {
   const root = site.brand.domain + base;
   const lines = ['# '+site.brand.name, '', '> '+translate(seo.intro), '',
-    '## '+translate('Apps'), ''];
+    '## '+translate('Apps'), '', priceNote(lang, translate), ''];
   for (const app of apps) {
     const {storeName, priceLabel, privacyLabel, spec} = app.discovery;
     const label = productName(app, translate) + (storeName ? translate(seo.alias).replace(/^\(/,' (') : '');
@@ -64,6 +62,8 @@ export function llmsText(site, apps, base, translate) {
       translate(status), platformNames(app,translate).join(', '),
       translate(priceLabel), translate(privacyLabel)
     ].join(' · '), '  '+[translate(storeName ? app.category : app.tagline), spec && translate(spec)].filter(Boolean).join(storeName ? ' · ' : ' '));
+    const offer = storeOffer(app,'US',lang,translate);
+    if (offer) lines.push('  - App Store · '+offer.description);
   }
   lines.push('', '## '+translate('Guides & tools'), '');
   for (const item of site.footerLinks.filter(link=>['/ssh/','/privacy/','/support/'].includes(link.href))) {

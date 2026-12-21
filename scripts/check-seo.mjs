@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { locales } from './messages.mjs';
 import { validateAll } from './validate.mjs';
+import { prices } from './prices.mjs';
 
 const {site, apps} = validateAll();
 const domain = site.brand.domain;
@@ -12,6 +13,31 @@ const urls = new Set([...read('/sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].ma
 const text = s => s.replace(/<[^>]*>/g,'').replaceAll('&#39;',"'").replaceAll('&quot;','"')
   .replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
 const graphs = new Map();
+const currencies = {
+  US:'USD', CN:'CNY', HK:'HKD', TW:'TWD', SG:'SGD', JP:'JPY', KR:'KRW',
+  DE:'EUR', FR:'EUR', ES:'EUR', GB:'GBP', CA:'CAD', AU:'AUD', MX:'MXN'
+};
+const paidItems = {
+  'ai-server':['monthly','yearly','lifetime'], mood:['lifetime'],
+  quaver:['lifetime','theme'], storycards:['download']
+};
+assert.deepEqual(Object.keys(prices.apps).sort(),Object.keys(paidItems).sort());
+assert.equal(new Date(prices.checkedAt).toISOString().slice(0,10),prices.checkedAt);
+for (const [slug,record] of Object.entries(prices.apps)) {
+  const app = released.find(a=>a.slug===slug);
+  assert.ok(app?.appStoreUrl.endsWith('/id'+record.id),slug);
+  assert.deepEqual(Object.keys(record.regions).sort(),[...app.storeRegions].sort(),slug);
+  for (const [code,row] of Object.entries(record.regions)) {
+    const key = slug+' '+code;
+    assert.equal(row.currency,currencies[code],key);
+    if (app.pricing.model==='freemium_with_lifetime') assert.equal(row.download,0,key);
+    if (slug==='quaver') assert.equal(row.trial,0,key);
+    for (const field of paidItems[slug]) {
+      assert.ok(Number.isFinite(row[field]) && row[field]>0,key+' '+field);
+      if (['KRW','JPY'].includes(row.currency)) assert.ok(Number.isInteger(row[field]),key);
+    }
+  }
+}
 let scripts = 0;
 
 function checkPage(path) {
@@ -22,7 +48,7 @@ function checkPage(path) {
   assert.equal(head.match(/rel="canonical"/g)?.length,1,path);
   assert.equal(head.match(/rel="alternate" hreflang=/g)?.length,languages.length+1,path);
   assert.equal(head.includes('content="noindex"'),path.endsWith('/404.html'),path);
-  assert.doesNotMatch(html,/<!-- entities -->|待填|TODO/,path);
+  assert.doesNotMatch(html,/<!-- entities -->|<!-- store-price:|待填|TODO/,path);
   if (path.startsWith('/zh-')) assert.doesNotMatch(html,/您|60\s*兆像素|Quaver 适用于 Mac/i,path);
 
   const levels = [...body.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/g)].map(([,level,label])=>{
@@ -87,11 +113,36 @@ for (const id of languages) {
     assert.equal(item.alternateName,app.discovery.storeName);
     assert.equal(item.publisher['@id'],org['@id']);
     assert.ok(item.applicationCategory && item.description && item.operatingSystem.length===app.platforms.length);
-    assert.equal(item.offers['@type'],'Offer');
-    assert.equal(item.offers.url,app.appStoreUrl);
-    assert.ok(item.offers.description);
-    if (app.pricing.model==='freemium_with_lifetime') assert.equal(item.offers.price,0);
-    else assert.notEqual(item.offers.price,0);
+    const record = prices.apps[app.slug];
+    if (!record) {
+      assert.equal(item.offers['@type'],'Offer');
+      assert.equal(item.offers.url,app.appStoreUrl);
+      assert.ok(item.offers.description);
+      if (app.pricing.model==='freemium_with_lifetime') assert.equal(item.offers.price,0);
+      else assert.notEqual(item.offers.price,0);
+      continue;
+    }
+    assert.deepEqual(item.offers.map(o=>o.eligibleRegion),app.storeRegions,detail);
+    for (const offer of item.offers) {
+      const region = offer.eligibleRegion;
+      const row = record.regions[region];
+      const url = new URL(offer.url);
+      assert.equal(offer['@type'],'Offer');
+      assert.equal(url.origin,'https://apps.apple.com');
+      assert.ok(url.pathname.startsWith('/'+region.toLowerCase()+'/app/') && url.pathname.endsWith('/id'+record.id));
+      assert.equal(offer.price,row.download);
+      assert.equal(offer.priceCurrency,row.currency);
+      const money = new Intl.NumberFormat(id,{style:'currency',currency:row.currency,currencyDisplay:'code'});
+      for (const key of paidItems[app.slug]) assert.ok(offer.description.includes(money.format(row[key])),detail+region+key);
+      if (region==='CN') assert.equal(offer.url,app.appStoreUrlCN);
+      if (region==='US') {
+        assert.equal(offer.url,app.appStoreUrl);
+        for (const page of [html,read(detail+'index.html')]) {
+          assert.ok(page.includes('<span role="status">'+offer.description+'</span>'),detail);
+        }
+        assert.ok(read(path+'llms.txt').includes(offer.description),detail);
+      }
+    }
   }
   const questions = [...html.matchAll(/<div class="faq-item"><h3>(.*?)<\/h3><p>(.*?)<\/p><\/div>/g)];
   assert.equal(questions.length,4,path);

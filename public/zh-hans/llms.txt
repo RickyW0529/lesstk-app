@@ -4,8 +4,11 @@
 
 ## 应用
 
+价格更新于 2026年12月21日，以 App Store 实际显示为准。
+
 - [Lesstk SSH（App Store 名称：AI Server）](https://lesstk.app/zh-hans/apps/ai-server/): 已在 App Store 上架 · iOS 17+, iPadOS 17+, macOS 14+ · 免费保存 2 台主机，Pro 可订阅或买断 · SSH 直连，默认关闭诊断共享
   SSH 客户端与 Linux 监控 · Mac 技能库包含 12 项只读技能。写入授权绑定参数的 SHA-256 摘要，仅限使用一次，15 分钟后过期。
+  - App Store · 美国 · 免费下载 · Pro 月付 USD 3.99 · Pro 年付 USD 29.99 · Pro 买断 USD 89.99
 - [Pick](https://lesstk.app/zh-hans/apps/pick/): 开发中 · macOS, iPadOS · 计划免费试用后买断 · 照片在本地处理
   用键盘快速筛选 RAW 和 JPEG 照片，选片结果直接同步到「照片」图库。 设计目标为提前解码 40 张 RAW 预览，支持快速筛选 6000 万像素照片。
 - [Lesstk 视频压缩](https://lesstk.app/zh-hans/apps/squeeze/): 已在 App Store 上架 · iOS 17+, iPadOS 17+ · 基础功能免费，Pro 可买断 · 本机压缩视频
@@ -14,12 +17,15 @@
   在设备上合并 PDF、调整页序、签名、压缩文件、永久移除敏感内容，还能用 OCR 识别文字。
 - [Lesstk Mood](https://lesstk.app/zh-hans/apps/mood/): 已在 App Store 上架 · iOS 17+, iPadOS 17+ · 免费日记，高级功能可买断 · 本地存储，可选 iCloud 同步
   随时记下心情，比较有无某个标签时的感受差异，一页回顾整个月。
+  - App Store · 美国 · 免费下载 · Lifetime 买断 USD 3.99
 - [TidySense](https://lesstk.app/zh-hans/apps/tidy-sense/): 开发中 · macOS 15+ · Apple silicon · 计划买断制 · 在 Mac 本地分析文件
   在 Mac 上预览文件的新名称和目标文件夹，核对重复文件。每批操作都由你确认后再执行。
 - [Quaver](https://lesstk.app/zh-hans/apps/quaver/): 已在 App Store 上架 · iOS 17+, iPadOS 17+, macOS 14+, watchOS 10+ 遥控 · 基础功能免费，Pro 可买断 · 离线练习，可选 iCloud 同步
   用节拍器练习，给乐器调音，查看哪些拍子抢了或拖了。Quaver 支持在 iPhone、iPad 和 Mac 上离线使用。 Quaver Pro 间歇练习可设置为有声 3 小节、静音 1 小节。
+  - App Store · 美国 · 免费下载 · Pro 买断 USD 3.99 · 免费试用 7 天 · 每款主题 USD 1.00
 - [What Happens Next?](https://lesstk.app/zh-hans/apps/storycards/): 已在 App Store 上架 · iOS 17+, iPadOS 17+ · 一次买断全部 8 个故事 · 离线使用，无需账号
   和孩子一起给图片排序、选择结局，讲出自己的故事。 5 个排序故事，3 个双结局故事，支持 8 种语言。
+  - App Store · 美国 · 一次买断 USD 0.99
 
 ## 指南和工具
 

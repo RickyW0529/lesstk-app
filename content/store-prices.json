@@ -1,0 +1,77 @@
+{
+  "checkedAt": "2026-12-21",
+  "apps": {
+    "ai-server": {
+      "id": 6841816432,
+      "regions": {
+        "US": {"currency": "USD", "download": 0.0, "monthly": 3.99, "yearly": 29.99, "lifetime": 89.99},
+        "HK": {"currency": "HKD", "download": 0.0, "monthly": 32, "yearly": 228, "lifetime": 688, "storeSlug": "ai-server-ssh-終端機與主機監控"},
+        "TW": {"currency": "TWD", "download": 0.0, "monthly": 120, "yearly": 990, "lifetime": 2990, "storeSlug": "ai-server-ssh-終端機與主機監控"},
+        "SG": {"currency": "SGD", "download": 0.0, "monthly": 5.98, "yearly": 39.98, "lifetime": 129.98},
+        "JP": {"currency": "JPY", "download": 0.0, "monthly": 600, "yearly": 5000, "lifetime": 15000, "storeSlug": "ai-server-ssh-とサーバー監視"},
+        "KR": {"currency": "KRW", "download": 0.0, "monthly": 6600, "yearly": 49000, "lifetime": 149000, "storeSlug": "ai-server-ssh-终端与服务器监控"},
+        "DE": {"currency": "EUR", "download": 0.0, "monthly": 3.99, "yearly": 34.99, "lifetime": 99.99, "storeSlug": "ai-server-ssh-终端与服务器监控"},
+        "ES": {"currency": "EUR", "download": 0.0, "monthly": 3.99, "yearly": 34.99, "lifetime": 99.99, "storeSlug": "ai-server-terminal-ssh"},
+        "GB": {"currency": "GBP", "download": 0.0, "monthly": 3.99, "yearly": 29.99, "lifetime": 89.99},
+        "CA": {"currency": "CAD", "download": 0.0, "monthly": 4.99, "yearly": 39.99, "lifetime": 119.99},
+        "AU": {"currency": "AUD", "download": 0.0, "monthly": 5.99, "yearly": 49.99, "lifetime": 149.99},
+        "MX": {"currency": "MXN", "download": 0.0, "monthly": 89, "yearly": 599, "lifetime": 1999, "storeSlug": "ai-server-terminal-ssh"}
+      }
+    },
+    "mood": {
+      "id": 6754647237,
+      "regions": {
+        "US": {"currency": "USD", "download": 0.0, "lifetime": 3.99},
+        "HK": {"currency": "HKD", "download": 0.0, "lifetime": 32, "storeSlug": "lesstk-心境"},
+        "TW": {"currency": "TWD", "download": 0.0, "lifetime": 120, "storeSlug": "lesstk-心境"},
+        "SG": {"currency": "SGD", "download": 0.0, "lifetime": 5.98},
+        "JP": {"currency": "JPY", "download": 0.0, "lifetime": 600, "storeSlug": "lesstk-心境"},
+        "KR": {"currency": "KRW", "download": 0.0, "lifetime": 6600, "storeSlug": "lesstk-心境"},
+        "DE": {"currency": "EUR", "download": 0.0, "lifetime": 3.99, "storeSlug": "lesstk-心境"},
+        "FR": {"currency": "EUR", "download": 0.0, "lifetime": 3.99, "storeSlug": "lesstk-心境"},
+        "ES": {"currency": "EUR", "download": 0.0, "lifetime": 3.99, "storeSlug": "lesstk-心境"},
+        "GB": {"currency": "GBP", "download": 0.0, "lifetime": 3.99},
+        "CA": {"currency": "CAD", "download": 0.0, "lifetime": 4.99},
+        "AU": {"currency": "AUD", "download": 0.0, "lifetime": 5.99},
+        "MX": {"currency": "MXN", "download": 0.0, "lifetime": 89, "storeSlug": "lesstk-心境"}
+      }
+    },
+    "quaver": {
+      "id": 6752542780,
+      "regions": {
+        "US": {"currency": "USD", "download": 0.0, "lifetime": 3.99, "trial": 0, "theme": 1},
+        "CN": {"currency": "CNY", "download": 0.0, "lifetime": 28.0, "trial": 0.0, "theme": 8.0},
+        "HK": {"currency": "HKD", "download": 0.0, "lifetime": 32, "trial": 0, "theme": 8, "storeSlug": "quaver-節拍器與調音器"},
+        "TW": {"currency": "TWD", "download": 0.0, "lifetime": 120, "trial": 0, "theme": 30, "storeSlug": "quaver-節拍器與調音器"},
+        "SG": {"currency": "SGD", "download": 0.0, "lifetime": 5.98, "trial": 0, "theme": 0.98},
+        "JP": {"currency": "JPY", "download": 0.0, "lifetime": 600, "trial": 0, "theme": 150, "storeSlug": "quaver-节拍器与调音器"},
+        "KR": {"currency": "KRW", "download": 0.0, "lifetime": 6600, "trial": 0, "theme": 1100, "storeSlug": "quaver-节拍器与调音器"},
+        "DE": {"currency": "EUR", "download": 0.0, "lifetime": 3.99, "trial": 0, "theme": 1, "storeSlug": "quaver-节拍器与调音器"},
+        "FR": {"currency": "EUR", "download": 0.0, "lifetime": 3.99, "trial": 0, "theme": 1, "storeSlug": "quaver-节拍器与调音器"},
+        "ES": {"currency": "EUR", "download": 0.0, "lifetime": 3.99, "trial": 0, "theme": 1, "storeSlug": "quaver-节拍器与调音器"},
+        "GB": {"currency": "GBP", "download": 0.0, "lifetime": 3.99, "trial": 0, "theme": 1},
+        "CA": {"currency": "CAD", "download": 0.0, "lifetime": 4.99, "trial": 0, "theme": 1},
+        "AU": {"currency": "AUD", "download": 0.0, "lifetime": 5.99, "trial": 0, "theme": 2},
+        "MX": {"currency": "MXN", "download": 0.0, "lifetime": 89, "trial": 0, "theme": 19, "storeSlug": "quaver-节拍器与调音器"}
+      }
+    },
+    "storycards": {
+      "id": 6841764234,
+      "regions": {
+        "US": {"currency": "USD", "download": 0.99},
+        "HK": {"currency": "HKD", "download": 8.0, "storeSlug": "下一張呢-看圖說故事"},
+        "TW": {"currency": "TWD", "download": 30.0, "storeSlug": "下一張呢-看圖說故事"},
+        "SG": {"currency": "SGD", "download": 0.98},
+        "JP": {"currency": "JPY", "download": 150.0, "storeSlug": "つぎはどうなる-絵カードのおはなし"},
+        "KR": {"currency": "KRW", "download": 1100.0, "storeSlug": "그다음엔-뭘까-그림-이야기"},
+        "DE": {"currency": "EUR", "download": 0.99, "storeSlug": "was-passiert-dann"},
+        "FR": {"currency": "EUR", "download": 0.99, "storeSlug": "et-après-histoires-en-images"},
+        "ES": {"currency": "EUR", "download": 0.99, "storeSlug": "qué-pasa-después"},
+        "GB": {"currency": "GBP", "download": 0.99},
+        "CA": {"currency": "CAD", "download": 0.99},
+        "AU": {"currency": "AUD", "download": 1.99},
+        "MX": {"currency": "MXN", "download": 19.0, "storeSlug": "qué-pasa-después"}
+      }
+    }
+  }
+}

@@ -4,8 +4,11 @@
 
 ## アプリ
 
+2026/12/21 確認。最新の価格は App Store でご確認ください。
+
 - [Lesstk SSH（App Store での名称：AI Server）](https://lesstk.app/ja/apps/ai-server/): App Store で配信中 · iOS 17+, iPadOS 17+, macOS 14+ · 2台まで無料、Pro は定額制または買い切り · SSH で直接接続、診断共有は初期設定でオフ
   SSH クライアントと Linux 監視ツール · Mac 版は読み取り専用スキルを12種類搭載。書き込みの承認は引数の SHA-256 ダイジェストにひも付き、1回限りで15分後に失効します。
+  - App Store · アメリカ合衆国 · 無料ダウンロード · Pro 月額 USD 3.99 · Pro 年額 USD 29.99 · Pro 買い切り USD 89.99
 - [Pick](https://lesstk.app/ja/apps/pick/): 開発中 · macOS, iPadOS · 無料体験と買い切りを予定 · 写真は端末内で処理
   キーボードで RAW と JPEG の写真をすばやく選別。結果は「写真」のライブラリに直接反映されます。 設計目標は RAW プレビューを40枚先までデコードし、6000万画素の写真をすばやく選別できることです。
 - [Lesstk Video Compressor](https://lesstk.app/ja/apps/squeeze/): App Store で配信中 · iOS 17+, iPadOS 17+ · 基本無料、Pro は買い切り · 端末上で動画を圧縮
@@ -14,12 +17,15 @@
   PDF の結合、ページの並べ替え、署名、圧縮、墨消し、OCR による文字認識をすべてデバイス上で。
 - [Lesstk Mood](https://lesstk.app/ja/apps/mood/): App Store で配信中 · iOS 17+, iPadOS 17+ · 日記は無料、追加機能は買い切り · 端末に保存、iCloud 同期は任意
   一日の気分をその都度記録。タグの有無で気分を比べたり、1か月の記録を1ページで振り返ったりできます。
+  - App Store · アメリカ合衆国 · 無料ダウンロード · Lifetime 買い切り USD 3.99
 - [TidySense](https://lesstk.app/ja/apps/tidy-sense/): 開発中 · macOS 15+ · Apple silicon · 買い切りを予定 · Mac 上でファイルを解析
   Mac でファイル名や移動先の候補をプレビュー。重複ファイルを確認し、まとめて承認してから移動できます。
 - [Quaver](https://lesstk.app/ja/apps/quaver/): App Store で配信中 · iOS 17+, iPadOS 17+, macOS 14+, watchOS 10+（リモコン） · 基本無料、Pro は買い切り · オフライン練習、iCloud 同期は任意
   メトロノームでの練習や楽器のチューニングに。タップが拍より早いか遅いかも確認できます。iPhone、iPad、Mac でオフラインでも使えます。 Quaver Pro ではクリックあり3小節、無音1小節の練習が可能です。
+  - App Store · アメリカ合衆国 · 無料ダウンロード · Pro 買い切り USD 3.99 · 7 日間無料体験 · テーマ 1 点につき USD 1.00
 - [What Happens Next?](https://lesstk.app/ja/apps/storycards/): App Store で配信中 · iOS 17+, iPadOS 17+ · 全8話を一括購入 · オフライン対応、登録不要
   絵を並べて、結末を選んで、親子で一緒にお話を作りましょう。 絵を並べるお話5本と結末を選べるお話3本。8言語に対応。
+  - App Store · アメリカ合衆国 · 買い切り USD 0.99
 
 ## ガイドとツール
 
