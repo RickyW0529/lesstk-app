@@ -38,13 +38,13 @@ function homepage({line, emphasis}) {
   </main>`;
 }
 
-function product(app, {line, status}) {
+function product(app, {name, line, status}) {
   const [paper, accent] = palette[app.slug] ?? ['#f3f0e9','#ff4a1c'];
   return `<main class="product ${app.slug}" style="--base:${paper};--accent:${accent}">
     <div class="art"><div class="echo"></div><div class="tile">${icon(app)}</div></div>
     <div class="copy">
       <header>${mark}${status ? '<span>' + escape(status) + '</span>' : ''}</header>
-      <h1>${escape(app.name)}</h1>
+      <h1>${escape(name)}</h1>
       <p>${escape(line).replace(/用の?(?=[ァ-ヿ])/g, '$&<wbr>')}</p>
     </div>
   </main>`;

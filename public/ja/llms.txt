@@ -8,8 +8,8 @@
   SSH クライアントと Linux 監視ツール · Mac 版は読み取り専用スキルを12種類搭載。書き込みの承認は引数の SHA-256 ダイジェストにひも付き、1回限りで15分後に失効します。
 - [Pick](https://lesstk.app/ja/apps/pick/): 開発中 · macOS, iPadOS · 無料体験と買い切りを予定 · 写真は端末内で処理
   キーボードで RAW と JPEG の写真をすばやく選別。結果は「写真」のライブラリに直接反映されます。 設計目標は RAW プレビューを40枚先までデコードし、6000万画素の写真をすばやく選別できることです。
-- [Squeeze](https://lesstk.app/ja/apps/squeeze/): 開発中 · iOS, macOS · 無料体験と買い切りを予定 · 端末内で HEVC エンコード
-  動画をドラッグして目標のファイルサイズを指定。Apple シリコンを使い、デバイス上で HEVC にエンコードします。
+- [Lesstk Video Compressor](https://lesstk.app/ja/apps/squeeze/): App Store で配信中 · iOS 17+, iPadOS 17+ · 基本無料、Pro は買い切り · 端末上で動画を圧縮
+  サイズの上限を決め、5秒のプレビューで比較してから、透かしなしで動画を圧縮・書き出し。
 - [Paper](https://lesstk.app/ja/apps/paper/): 開発中 · iOS, iPadOS, macOS · 無料体験と買い切りを予定 · PDF 処理と OCR は端末内で完結
   PDF の結合、ページの並べ替え、署名、圧縮、墨消し、OCR による文字認識をすべてデバイス上で。
 - [Lesstk Mood](https://lesstk.app/ja/apps/mood/): App Store で配信中 · iOS 17+, iPadOS 17+ · 日記は無料、追加機能は買い切り · 端末に保存、iCloud 同期は任意

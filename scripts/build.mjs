@@ -136,7 +136,6 @@ export function renderIcon(app) {
   const v = app.icon.variant;
   if (v === 'shell') return `<div class="icon shell" aria-hidden="true">&gt;<b>_</b></div>`;
   if (v === 'pick') return `<div class="icon pick" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`;
-  if (v === 'squeeze') return `<div class="icon squeeze" aria-hidden="true"><i></i></div>`;
   if (v === 'paper') return `<div class="icon paper" aria-hidden="true"><i></i></div>`;
   const mono = esc((app.shortName || app.name).slice(0, 2));
   return `<div class="icon generic" aria-hidden="true">${mono}</div>`;
@@ -202,31 +201,6 @@ function renderBuiltinPreview(app, inChapter = false) {
         <div class="pick-tb"><span><b>1,284</b> photos · <b>312</b> kept · <b>488</b> rejected</span><span class="seg"><span>All</span><span class="on">Unreviewed</span><span>Kept</span></span></div>
         <div class="grid" id="pickgrid"></div>
         <div class="pick-ft"><span><kbd>P</kbd> Keep</span><span><kbd>X</kbd> Reject</span><span><kbd>Space</kbd> Compare</span><span class="prog">62% reviewed <i></i></span></div>
-      </div>
-    </div>`;
-  }
-  if (v === 'squeeze-iphone') {
-    return `<div class="phone-wrap">
-      <div class="phone">
-        <div class="screen">
-          <div class="island"></div>
-          <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
-          <div class="sq-title">Squeeze</div>
-          <div class="clip"><span class="badge">4K · HDR</span><span class="badge r">2:41</span></div>
-          <div class="fname"><b>IMG_4127.MOV</b><span>4.21 GB</span></div>
-          <div class="segm"><span>Mail</span><span class="on">Messages</span><span>Custom</span></div>
-          <div class="result">
-            <div class="from">4.21 GB</div>
-            <div class="to">380<small>MB</small></div>
-            <div class="note">1080p HEVC · HDR kept · estimate</div>
-          </div>
-          <div class="slider"></div>
-          <div class="sq-btn">Squeeze</div>
-        </div>
-      </div>
-      <div class="sq-side">
-        <div><div class="n">1 tap</div>from the Share sheet in Photos</div>
-        <div><div class="n">0 bytes</div>sent to any server, ever</div>
       </div>
     </div>`;
   }

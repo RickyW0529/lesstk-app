@@ -8,8 +8,8 @@
   SSH 用戶端與 Linux 監控 · Mac 技能庫包含 12 項唯讀技能。寫入授權綁定參數的 SHA-256 摘要，僅限使用一次，15 分鐘後失效。
 - [Pick](https://lesstk.app/zh-hant/apps/pick/): 開發中 · macOS, iPadOS · 預計提供免費試用與買斷 · 照片在裝置上處理
   用鍵盤快速篩選 RAW 和 JPEG 照片，選片結果直接同步到「照片」圖庫。 設計目標為預先解碼 40 張 RAW 預覽，支援快速篩選 6000 萬像素照片。
-- [Squeeze](https://lesstk.app/zh-hant/apps/squeeze/): 開發中 · iOS, macOS · 預計提供免費試用與買斷 · 裝置端 HEVC 硬體編碼
-  拖入影片，設定目標檔案大小，透過 Apple 晶片在裝置上完成 HEVC 編碼。
+- [Lesstk 影片壓縮](https://lesstk.app/zh-hant/apps/squeeze/): 已在 App Store 上架 · iOS 17+, iPadOS 17+ · 基本功能免費，Pro 可買斷 · 在裝置上壓縮影片
+  設定檔案大小上限，比較 5 秒預覽，再匯出無浮水印的精簡影片。
 - [Paper](https://lesstk.app/zh-hant/apps/paper/): 開發中 · iOS, iPadOS, macOS · 預計提供免費試用與買斷 · PDF 處理與 OCR 均在裝置上完成
   在裝置上合併 PDF、調整頁序、簽名、壓縮檔案、永久移除敏感內容，還能用 OCR 辨識文字。
 - [Lesstk Mood](https://lesstk.app/zh-hant/apps/mood/): 已在 App Store 上架 · iOS 17+, iPadOS 17+ · 日記免費，進階功能可買斷 · 本機儲存，可選用 iCloud 同步

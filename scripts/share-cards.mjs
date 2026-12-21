@@ -1,3 +1,4 @@
+import { productName } from './messages.mjs';
 export function cardPath(lang, app) {
   return '/assets/share/' + lang.toLowerCase() + '/' + (app?.slug ?? 'lesstk') + '.jpg';
 }
@@ -11,5 +12,6 @@ export function cardCopy(brand, app, translate) {
   }
   const line = translate(app.category);
   const status = app.status === 'released' ? '' : translate(app.statusLabel);
-  return { line, status, alt: [app.name, line, status].filter(Boolean).join(' · ') };
+  const name = productName(app, translate);
+  return { name, line, status, alt: [name, line, status].filter(Boolean).join(' · ') };
 }

@@ -46,16 +46,31 @@
     },
     {
       "slug": "squeeze",
-      "name": "Squeeze",
-      "category": "Video compression for iPhone & Mac",
-      "status": "concept",
-      "statusLabel": "In development",
+      "name": "Lesstk Video Compressor",
+      "category": "Video compression for iPhone & iPad",
+      "status": "released",
+      "statusLabel": "Available on the App Store",
       "platforms": [
-        "iOS",
-        "macOS"
+        "iOS 17+",
+        "iPadOS 17+"
       ],
       "url": "https://lesstk.app/apps/squeeze/",
-      "appStoreUrl": null
+      "appStoreUrl": "https://apps.apple.com/us/app/lesstk-video-compressor/id6847154504",
+      "storeRegions": [
+        "US",
+        "HK",
+        "TW",
+        "SG",
+        "JP",
+        "KR",
+        "DE",
+        "FR",
+        "ES",
+        "GB",
+        "CA",
+        "AU",
+        "MX"
+      ]
     },
     {
       "slug": "paper",

@@ -53,7 +53,9 @@ for (const id of languages) {
   const chapters = [...html.matchAll(/<h2\b[^>]*>(.*?)<\/h2>/g)].map(m=>text(m[1]));
   assert.deepEqual(chapters.map(s=>s.match(/^0\d/)?.[0]),['01','02','03',undefined,'04','05'],path);
   const names = [...html.matchAll(/<div class="app-name"><h3>(.*?)<\/h3>/g)].map(m=>text(m[1]));
-  assert.deepEqual(names,apps.map(app=>app.name),path);
+  const dictionary = id === 'en' ? {} : JSON.parse(readFileSync('content/locales/'+id+'.json','utf8'));
+  const expectedName = app => dictionary[app.name] ?? app.name;
+  assert.deepEqual(names,apps.map(expectedName),path);
   assert.equal(html.match(/<span class="app-facts"><span>[^<]+<\/span> · <span>[^<]+<\/span> · <span>[^<]+<\/span><\/span>/g)?.length,apps.length,path);
   assert.equal(html.match(/<span class="store-alias">[^<]*AI Server[^<]*<\/span>/g)?.length,2,path);
   if (id === 'zh-Hans') {
@@ -63,7 +65,7 @@ for (const id of languages) {
       assert.ok(text(region).includes('Lesstk SSH（App Store 名称：AI Server）'));
     }
     for (const term of ['6000 万像素','Mac 版 Quaver','alt="iPad 版 Lesstk Mood 界面：对比标记为“锻炼”的 4 天与其他 3 天的每周情绪图表"',
-      '使用底鼓、军鼓和踩镲编排鼓点循环，并配合演奏。','Mac RAW 选片软件','iPhone 与 Mac 视频压缩工具','本地离线 PDF 工具包','SSH 客户端与 Linux 监控']) {
+      '使用底鼓、军鼓和踩镲编排鼓点循环，并配合演奏。','Mac RAW 选片软件','iPhone 与 iPad 视频压缩工具','本地离线 PDF 工具包','SSH 客户端与 Linux 监控']) {
       assert.ok(html.includes(term),term);
     }
   }
@@ -76,7 +78,7 @@ for (const id of languages) {
   assert.equal(org.url,domain+'/');
   assert.equal(org.email,'hello@lesstk.app');
   assert.deepEqual(org.sameAs,site.social.map(item=>item.href));
-  assert.deepEqual(software.map(item=>item.name),released.map(app=>app.name),path);
+  assert.deepEqual(software.map(item=>item.name),released.map(expectedName),path);
   for (const [i,app] of released.entries()) {
     const item = software[i];
     const detail = path+'apps/'+app.slug+'/';

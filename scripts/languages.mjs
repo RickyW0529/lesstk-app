@@ -47,6 +47,10 @@ export function buildLanguages(root, site, apps, urls, socialCard) {
         // Only rewrite the exact page URL, never an asset or a longer URL on the same host.
         .replaceAll(JSON.stringify(domain+route), JSON.stringify(localized))
         .replace(/<a ([^>]*?)href="\/(?!\/|assets\/)/g,(_,attrs)=>`<a ${attrs}href="${base}/`);
+      for (const {preview} of apps) {
+        const src = preview.localizedSrc?.[id];
+        if (src) html = html.replaceAll(`src="${preview.src}"`, `src="${src}"`);
+      }
       html = html.replace('<!-- share-card -->', () => socialCard(url, id, translate))
         .replace('<!-- entities -->', () => entityGraph(site, apps, route, base, id, translate))
         .replace('<html lang="en">', `<html lang="${id}" data-locales="${langs.join(' ')}">`)

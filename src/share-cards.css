@@ -34,6 +34,7 @@ h1 b, header b { color:var(--signal); font-weight:inherit; }
 .ai-server h1 { font-size:110px; }
 .mood h1 { font-size:96px; }
 .tidy-sense h1 { font-size:116px; }
+.squeeze h1 { font-size:80px; line-height:1; text-wrap:balance; }
 .storycards h1 { font-size:82px; line-height:.98; text-wrap:balance; }
 .copy p { font-weight:500; font-size:44px; line-height:1.22; margin-top:24px; text-wrap:balance; color:#4c4942; letter-spacing:-.012em; }
 :is(:lang(ja), :lang(ko)) .copy p { word-break:keep-all; }

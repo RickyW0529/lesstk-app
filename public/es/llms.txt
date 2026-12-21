@@ -8,8 +8,8 @@
   Cliente SSH y monitorización de Linux · 12 funciones de solo lectura en Mac. La autorización de escritura se vincula al hash SHA-256 de los argumentos, es de un solo uso y caduca a los 15 minutos.
 - [Pick](https://lesstk.app/es/apps/pick/): En desarrollo · macOS, iPadOS · Prueba gratuita y pago único previstos · Fotos procesadas en el dispositivo
   Selecciona fotos RAW y JPEG con el teclado y guarda los resultados directamente en la fototeca de Fotos. Se prevé decodificar con antelación 40 vistas previas RAW para seleccionar fotos de 60 megapíxeles.
-- [Squeeze](https://lesstk.app/es/apps/squeeze/): En desarrollo · iOS, macOS · Prueba gratuita y pago único previstos · Codificación HEVC local
-  Arrastra un vídeo y fija el tamaño de archivo que buscas. El chip de Apple lo codifica en HEVC en tu dispositivo.
+- [Lesstk Video Compressor](https://lesstk.app/es/apps/squeeze/): Disponible en el App Store · iOS 17+, iPadOS 17+ · Funciones básicas gratis, Pro de pago único · Compresión en el dispositivo
+  Fija un límite, compara cinco segundos y exporta un vídeo más pequeño sin marca de agua.
 - [Paper](https://lesstk.app/es/apps/paper/): En desarrollo · iOS, iPadOS, macOS · Prueba gratuita y pago único previstos · PDF y OCR en el dispositivo
   Combina, reordena, firma y comprime archivos PDF. Elimina datos confidenciales de forma permanente y reconoce texto con OCR, todo en tu dispositivo.
 - [Lesstk Mood](https://lesstk.app/es/apps/mood/): Disponible en el App Store · iOS 17+, iPadOS 17+ · Diario gratis, pago único opcional · Datos locales, iCloud opcional

@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { locales } from './messages.mjs';
+import { locales, productName } from './messages.mjs';
 import { toolLinks } from './ssh.mjs';
 
 export const seo = JSON.parse(readFileSync(new URL('../content/seo.json', import.meta.url), 'utf8'));
@@ -36,7 +36,7 @@ export function entityGraph(site, apps, route, base, lang, translate) {
     }
     graph.push({
       '@type':'SoftwareApplication', '@id':domain+path+'#software',
-      name:app.name, ...(storeName ? {alternateName:storeName} : {}),
+      name:productName(app, translate), ...(storeName ? {alternateName:storeName} : {}),
       url:domain+base+path, downloadUrl:app.appStoreUrl,
       operatingSystem:platformNames(app,translate), applicationCategory,
       description:translate(app.tagline), offers, publisher:{'@id':studio['@id']}
@@ -58,7 +58,7 @@ export function llmsText(site, apps, base, translate) {
     '## '+translate('Apps'), ''];
   for (const app of apps) {
     const {storeName, priceLabel, privacyLabel, spec} = app.discovery;
-    const label = storeName ? app.name+translate(seo.alias).replace(/^\(/,' (') : app.name;
+    const label = productName(app, translate) + (storeName ? translate(seo.alias).replace(/^\(/,' (') : '');
     const status = storeName ? 'Available on the App Store' : app.statusLabel;
     lines.push('- ['+label+']('+root+'/apps/'+app.slug+'/): '+[
       translate(status), platformNames(app,translate).join(', '),

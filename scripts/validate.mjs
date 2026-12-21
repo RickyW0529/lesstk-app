@@ -16,11 +16,10 @@ const ALLOWED_STATUSES = new Set([
   'concept',
 ]);
 
-const BUILTIN_ICONS = new Set(['shell', 'pick', 'squeeze', 'paper', 'generic']);
+const BUILTIN_ICONS = new Set(['shell', 'pick', 'paper', 'generic']);
 const BUILTIN_PREVIEWS = new Set([
   'ai-server-mac',
   'pick-mac',
-  'squeeze-iphone',
   'paper-mac',
   'generic',
 ]);
@@ -166,6 +165,9 @@ export function validateAll() {
       assert(BUILTIN_PREVIEWS.has(app.preview.variant), `${rel}: unknown builtin preview variant "${app.preview.variant}"`, errors);
     } else if (app.preview?.type === 'image') {
       assert(assetExists(app.preview.src, app.slug), `${rel}: preview image not found under content/assets: ${app.preview.src}`, errors);
+      for (const src of Object.values(app.preview.localizedSrc ?? {})) {
+        assert(assetExists(src, app.slug), `${rel}: missing localized preview image: ${src}`, errors);
+      }
       assert(isNonEmptyString(app.preview.alt), `${rel}: preview.alt is required for image previews`, errors);
     } else if (app.preview?.type !== 'none') {
       errors.push(`${rel}: preview.type must be "builtin", "image", or "none"`);

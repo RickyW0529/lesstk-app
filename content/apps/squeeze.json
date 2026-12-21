@@ -2,68 +2,72 @@
   "slug": "squeeze",
   "order": 3,
   "featured": false,
-  "name": "Squeeze",
-  "shortName": "Squeeze",
+  "name": "Lesstk Video Compressor",
+  "shortName": "Video Compressor",
   "discovery": {
-    "priceLabel": "Free trial and one-time purchase planned",
-    "privacyLabel": "On-device HEVC encoding"
+    "priceLabel": "Free basics, optional one-time Pro purchase",
+    "privacyLabel": "On-device video compression",
+    "applicationCategory": "MultimediaApplication"
   },
-  "category": "Video compression for iPhone & Mac",
-  "tagline": "Drop a clip, target a file size, and encode with Apple silicon HEVC on-device.",
-  "status": "concept",
-  "statusLabel": "In development",
-  "platforms": ["iOS", "macOS"],
+  "category": "Video compression for iPhone & iPad",
+  "tagline": "Set a file size limit, compare a five-second preview and export a smaller video without a watermark.",
+  "status": "released",
+  "statusLabel": "Available on the App Store",
+  "platforms": ["iOS 17+", "iPadOS 17+"],
   "languages": ["English", "简体中文"],
-  "appStoreUrl": "",
+  "storeRegions": ["US", "HK", "TW", "SG", "JP", "KR", "DE", "FR", "ES", "GB", "CA", "AU", "MX"],
+  "appStoreUrl": "https://apps.apple.com/us/app/lesstk-video-compressor/id6847154504",
   "pricing": {
-    "model": "one_time",
-    "summary": "Planned as a one-time purchase with a free trial.",
-    "highlights": ["No subscription", "Share sheet native", "100% on-device"]
+    "model": "freemium_with_lifetime",
+    "summary": "Compress one video at a time for free, without a watermark. A single Pro purchase unlocks batch compression, a shared size limit and saved presets.",
+    "highlights": ["No watermark", "No subscription", "On-device processing"]
   },
   "icon": {
-    "type": "builtin",
-    "variant": "squeeze"
+    "type": "image",
+    "src": "/assets/squeeze/icon.webp"
   },
   "preview": {
-    "type": "builtin",
-    "variant": "squeeze-iphone",
-    "captionLeft": "Design preview · numbers illustrative",
-    "captionRight": "Concept interface"
+    "type": "image",
+    "src": "/assets/squeeze/limit.webp",
+    "localizedSrc": { "zh-Hans": "/assets/squeeze/limit-zh.webp", "zh-Hant": "/assets/squeeze/limit-zh.webp" },
+    "alt": "iPhone export settings showing a 2 MB limit and an estimated output of 1.95 MB for a 6.26 MB video.",
+    "captionLeft": "iPhone",
+    "captionRight": "2 MB limit · 1.95 MB estimated"
   },
-  "pitch": "Pick a size.",
-  "pitchEmphasis": "We’ll handle the codecs.",
-  "summary": "Drop a clip, choose where it needs to fit, done. Hardware HEVC encoding on Apple silicon right from the Photos Share sheet.",
+  "pitch": "25 MB limit?",
+  "pitchEmphasis": "Check the quality first.",
+  "summary": "Pick a video from Photos or Files and set a size limit. Preview the busiest five seconds before compressing the whole clip.",
   "highlights": [
-    { "lead": "Target a size", "tail": ", not a bitrate — “fits in Mail” is a setting" },
-    { "lead": "Hardware HEVC", "tail": "on Apple silicon, directly from the Share sheet" },
-    { "lead": "HDR, location, dates", "tail": "kept — or stripped, your call" },
-    { "lead": "Never uploaded.", "tail": "Your video doesn’t leave the device" }
+    { "lead": "Compare the preview", "tail": "with the original at up to 4× zoom." },
+    { "lead": "Prioritize audio", "tail": "for a performance or sharp text for a screen recording." },
+    { "lead": "Check the final size", "tail": "before saving or sharing a copy." }
   ],
   "sections": [
     {
-      "title": "Built around outcomes",
+      "title": "How to check a clip before export",
       "items": [
-        "Presets for Mail, Messages, and custom byte targets instead of arcane CRF sliders.",
-        "Explicit toggle for preserving or stripping location and camera metadata before sharing."
+        "Choose 10, 25, 50 or 100 MB, or enter a custom limit.",
+        "Drag the divider across a subtitle or a fast-moving scene to see what changes."
       ]
     }
   ],
-  "roadmap": [
-    "iOS Share Extension prototype",
-    "Batch drop window for macOS"
-  ],
+  "roadmap": [],
   "privacy": {
-    "summary": "All video transcoding runs locally using Apple hardware encoders. Your clips never leave your device.",
+    "summary": "Your device compresses the video locally. The app keeps your original intact.",
     "bullets": [
-      "Zero server uploads.",
-      "Optional metadata stripping before export."
+      "No video uploads to lesstk.",
+      "Save the result as a separate file."
     ]
   },
   "support": {
     "faq": [
       {
-        "q": "Does Squeeze upload videos to compress them?",
-        "a": "Never. Everything runs locally on your iPhone, iPad, or Mac using Apple silicon media engines."
+        "q": "Can I compress a video for free?",
+        "a": "Compress one video at a time for free, without a watermark. A single Pro purchase unlocks batch compression, a shared size limit and saved presets."
+      },
+      {
+        "q": "Does the app replace my original?",
+        "a": "Your device compresses the video locally. The app keeps your original intact."
       }
     ]
   }

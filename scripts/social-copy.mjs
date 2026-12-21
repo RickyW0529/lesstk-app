@@ -1,3 +1,4 @@
+import { productName } from './messages.mjs';
 import { readFileSync } from 'node:fs';
 const titles = JSON.parse(readFileSync(new URL('../content/share-titles.json',import.meta.url)));
 export const tools = {
@@ -10,7 +11,7 @@ export const pathForCard = (lang,key,kind) => '/assets/posters/'+lang.toLowerCas
 export function headline(lang,key,translate,app) {
   const lead = tools[key] ? translate(tools[key]) : titles[key]?.[lang];
   if (!lead) throw Error('Missing social title for '+key+' '+lang);
-  const label = app?.name || (['lesstk','privacy','support'].includes(key) ? 'lesstk' : 'Lesstk SSH');
+  const label = app ? productName(app, translate) : (['lesstk','privacy','support'].includes(key) ? 'lesstk' : 'Lesstk SSH');
   const title = app || key==='lesstk' ? label+' — '+lead : lead+' — '+label;
   const status = app && app.status!=='released' ? translate(app.statusLabel) : '';
   return {label,lead,title,status,alt:[title,status].filter(Boolean).join(' · ')};

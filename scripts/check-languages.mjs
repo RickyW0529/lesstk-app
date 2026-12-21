@@ -96,7 +96,11 @@ for(const id of langs.slice(1)) {
   }
   const product = slug => read(base(id)+'/apps/'+slug+'/index.html');
   assert.ok(!product('quaver').includes('watchOS 10+ remote'));
-  assert.ok(!product('squeeze').includes('iOS Share Extension prototype'));
+  const video = product('squeeze');
+  assert.match(video, /href="https:\/\/apps\.apple\.com\/us\/app\/lesstk-video-compressor\/id6847154504"/);
+  const shot = id.startsWith('zh-') ? 'limit-zh.webp' : 'limit.webp';
+  assert.ok(video.includes(`src="/assets/squeeze/${shot}"`));
+  assert.doesNotMatch(video, /Squeeze|squeeze-iphone|iOS Share Extension prototype/);
 }
 
 function visit(languages, saved, current='en', manual) {

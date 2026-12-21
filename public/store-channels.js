@@ -18,8 +18,8 @@ export default new Map([
   [
     "squeeze",
     {
-      "status": "concept",
-      "appStoreUrl": false,
+      "status": "released",
+      "appStoreUrl": true,
       "appStoreUrlCN": false
     }
   ],
