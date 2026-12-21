@@ -1,31 +1,31 @@
 # lesstk
 
-> lesstk est un studio indépendant d’apps natives pour iPhone, iPad et Mac. Les apps privilégient le traitement local, sans publicité ni compte lesstk obligatoire.
+> lesstk est un studio indépendant qui crée des apps natives pour iPhone, iPad et Mac. Vos fichiers sont traités sur votre appareil. Aucune publicité, aucun traçage, aucun compte lesstk requis.
 
 ## Apps
 
 Prix relevés le 21 déc. 2026. Consultez l’App Store pour connaître le tarif en vigueur.
 
 - [Lesstk SSH (nom sur l’App Store : AI Server)](https://lesstk.app/fr/apps/ai-server/): Disponible sur l’App Store · iOS 17+, iPadOS 17+, macOS 14+ · 2 hôtes gratuits, Pro par abonnement ou achat unique · SSH direct, partage des diagnostics désactivé par défaut
-  Client SSH et supervision Linux · 12 outils en lecture seule sur Mac. Chaque autorisation d’écriture est liée à l’empreinte SHA-256 des paramètres, valable une fois et pendant 15 minutes.
+  Client SSH pour la supervision Linux et le diagnostic assisté par IA · 12 outils en lecture seule sur Mac. Chaque autorisation d’écriture est liée à l’empreinte SHA-256 des paramètres, valable une fois et pendant 15 minutes.
   - App Store · États-Unis · Téléchargement gratuit · Pro par mois 3,99 USD · Pro par an 29,99 USD · Pro à vie 89,99 USD
 - [Pick](https://lesstk.app/fr/apps/pick/): En développement · macOS, iPadOS · Essai gratuit et achat unique prévus · Traitement local des photos
-  Triez vos photos RAW et JPEG au clavier. Votre sélection est enregistrée directement dans la photothèque de Photos. Objectif de conception : prédécoder 40 aperçus RAW pour trier des photos de 60 mégapixels.
+  Tri rapide des photos RAW sur Mac et iPad · Objectif de conception : prédécoder 40 aperçus RAW pour trier des photos de 60 mégapixels.
 - [Lesstk Video Compressor](https://lesstk.app/fr/apps/squeeze/): Disponible sur l’App Store · iOS 17+, iPadOS 17+ · Fonctions de base gratuites, Pro en achat unique · Compression sur l’appareil
-  Fixez une taille limite, comparez cinq secondes de vidéo et exportez une copie allégée sans filigrane.
+  Compression vidéo avec limite de taille sur iPhone et iPad · Aperçu de 5 s et export MP4 H.264
   - App Store · États-Unis · Téléchargement gratuit · Pro à vie 2,99 USD
 - [Paper](https://lesstk.app/fr/apps/paper/): En développement · iOS, iPadOS, macOS · Essai gratuit et achat unique prévus · PDF et OCR sur l’appareil
-  Fusionnez, réorganisez, signez et compressez vos PDF. Caviardez les données sensibles et reconnaissez le texte par OCR, le tout sur votre appareil.
+  Caviardage, fusion et signature de PDF hors ligne sur Mac, iPhone et iPad · Caviardage définitif du texte et OCR
 - [Lesstk Mood](https://lesstk.app/fr/apps/mood/): Disponible sur l’App Store · iOS 17+, iPadOS 17+ · Journal gratuit, achat à vie en option · Stockage local, iCloud en option
-  Notez votre humeur au fil de la journée, comparez les jours avec ou sans une étiquette et retrouvez le mois sur une seule page.
+  Journal intime et suivi de l’humeur sur iPhone et iPad · Comparaison de l’humeur par étiquette
   - App Store · États-Unis · Téléchargement gratuit · Accès à vie 3,99 USD
-- [TidySense](https://lesstk.app/fr/apps/tidy-sense/): En développement · macOS 15+ · Apple silicon · Achat unique prévu · Analyse locale sur Mac
-  Sur Mac, vérifiez les noms et dossiers proposés, repérez les doublons et validez chaque lot avant de déplacer les fichiers.
+- [TidySense](https://lesstk.app/fr/apps/tidy-sense/): En développement · macOS 15+ · Apple silicon · Achat unique prévu à 19 $ US pour 2 Mac maximum · Analyse locale sur Mac
+  Renommage de fichiers par lot et classement des factures sur Mac · OCR local, renommage par lot et annulation
 - [Quaver](https://lesstk.app/fr/apps/quaver/): Disponible sur l’App Store · iOS 17+, iPadOS 17+, macOS 14+, Télécommande sous watchOS 10+ · Fonctions de base gratuites, Pro en achat unique · Pratique hors ligne, iCloud en option
-  Travaillez au métronome, accordez votre instrument et repérez les frappes en avance ou en retard. Quaver fonctionne hors ligne sur iPhone, iPad et Mac. Quaver Pro permet de travailler 3 mesures avec clic puis 1 en silence.
+  Métronome et accordeur hors ligne pour iPhone, iPad et Mac · Quaver Pro permet de travailler 3 mesures avec clic puis 1 en silence.
   - App Store · États-Unis · Téléchargement gratuit · Pro à vie 3,99 USD · Essai gratuit de 7 jours · Par thème 1,00 USD
 - [What Happens Next?](https://lesstk.app/fr/apps/storycards/): Disponible sur l’App Store · iOS 17+, iPadOS 17+ · Un achat pour les 8 histoires · Hors ligne, sans compte
-  Remettez les images dans l’ordre, choisissez une fin et racontez l’histoire ensemble. 5 histoires à remettre dans l’ordre et 3 à deux fins, en 8 langues.
+  Histoires illustrées interactives pour enfants sur iPhone et iPad · 5 histoires à remettre dans l’ordre et 3 à deux fins, en 8 langues.
   - App Store · États-Unis · Achat unique 0,99 USD
 
 ## Guides et outils

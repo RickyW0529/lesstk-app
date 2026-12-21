@@ -13,33 +13,45 @@ function platformNames(app, translate) {
 // the translated landing page, while offers link to the verified listing.
 export function entityGraph(site, apps, route, base, lang, translate) {
   const home = route === '/';
-  const released = apps.filter(app => app.status === 'released' &&
-    (home || route === '/apps/' + app.slug + '/'));
-  if (!home && !released.length) return '';
+  const products = apps.filter(app => home || route === '/apps/' + app.slug + '/');
+  if (!products.length) return '';
 
   const {domain, name, email} = site.brand;
   const studio = {
-    '@type':'Organization', '@id':domain+'/#organization', name, url:domain+'/',
+    '@type':'Organization', '@id':domain+'/#organization', name, url:domain+base+'/',
     description:translate(seo.intro), email, sameAs:site.social.map(link=>link.href)
   };
   const graph = [studio];
-  for (const app of released) {
-    const {applicationCategory, storeName, priceLabel} = app.discovery;
+  const items = [];
+  for (const app of products) {
+    const {applicationCategory, storeName, headline, featureLabel, privacyLabel} = app.discovery;
     const path = '/apps/'+app.slug+'/';
-    const offers = prices.apps[app.slug]
-      ? app.storeRegions.map(region => storeOffer(app,region,lang,translate))
-      : {
-          '@type':'Offer', url:app.appStoreUrl, description:translate(priceLabel),
-          ...(app.pricing.model === 'freemium_with_lifetime' ? {price:0,priceCurrency:'USD'} : {})
-        };
-    graph.push({
-      '@type':'SoftwareApplication', '@id':domain+path+'#software',
-      name:productName(app, translate), ...(storeName ? {alternateName:storeName} : {}),
-      url:domain+base+path, downloadUrl:app.appStoreUrl,
+    const id = domain+path+'#software';
+    const url = domain+base+path;
+    const label = productName(app, translate);
+    const alias = storeName || (label!==app.name ? app.name : undefined);
+    const status = storeName ? 'Available on the App Store' : app.statusLabel;
+    const software = {
+      '@type':'SoftwareApplication', '@id':id, name:label, ...(alias ? {alternateName:alias} : {}),
+      url, headline:translate(headline), description:translate(app.summary),
       operatingSystem:platformNames(app,translate), applicationCategory,
-      description:translate(app.tagline), offers, publisher:{'@id':studio['@id']}
-    });
+      featureList:[translate(featureLabel),translate(privacyLabel)],
+      creativeWorkStatus:translate(status), publisher:{'@id':studio['@id']}
+    };
+    // A planned purchase model is not an offer. Only expose published, verified prices.
+    if (app.status==='released') {
+      software.downloadUrl = app.appStoreUrl;
+      if (prices.apps[app.slug]) {
+        software.offers = app.storeRegions.map(region=>storeOffer(app,region,lang,translate));
+      }
+    }
+    graph.push(software);
+    items.push({'@type':'ListItem', position:items.length+1, url, item:{'@id':id}});
   }
+  if (home) graph.push({
+    '@type':'ItemList', '@id':domain+base+'/#apps', name:translate('Apps'),
+    numberOfItems:items.length, itemListElement:items
+  });
   if (home) graph.push({
     '@type':'FAQPage', '@id':domain+base+'/#faq', url:domain+base+'/#faq', inLanguage:lang,
     mainEntity:seo.faq.map(({q,a})=>({
@@ -55,13 +67,13 @@ export function llmsText(site, apps, base, lang, translate) {
   const lines = ['# '+site.brand.name, '', '> '+translate(seo.intro), '',
     '## '+translate('Apps'), '', priceNote(lang, translate), ''];
   for (const app of apps) {
-    const {storeName, priceLabel, privacyLabel, spec} = app.discovery;
+    const {storeName, headline, featureLabel, priceLabel, privacyLabel, spec} = app.discovery;
     const label = productName(app, translate) + (storeName ? translate(seo.alias).replace(/^\(/,' (') : '');
     const status = storeName ? 'Available on the App Store' : app.statusLabel;
     lines.push('- ['+label+']('+root+'/apps/'+app.slug+'/): '+[
       translate(status), platformNames(app,translate).join(', '),
       translate(priceLabel), translate(privacyLabel)
-    ].join(' · '), '  '+[translate(storeName ? app.category : app.tagline), spec && translate(spec)].filter(Boolean).join(storeName ? ' · ' : ' '));
+    ].join(' · '), '  '+translate(headline)+' · '+translate(spec || featureLabel));
     const offer = storeOffer(app,app.storeRegions?.[0],lang,translate);
     if (offer) lines.push('  - App Store · '+offer.description);
   }

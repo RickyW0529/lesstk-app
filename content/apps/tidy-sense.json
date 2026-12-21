@@ -5,7 +5,10 @@
   "name": "TidySense",
   "shortName": "TidySense",
   "discovery": {
-    "priceLabel": "One-time purchase planned",
+    "headline": "Batch file renaming and invoice organization on Mac",
+    "featureLabel": "On-device OCR, batch renaming and undo",
+    "applicationCategory": "UtilitiesApplication",
+    "priceLabel": "Planned one-time price of US$19 for up to 2 Macs",
     "privacyLabel": "Files analyzed on your Mac"
   },
   "category": "File organizer for Mac",
@@ -34,7 +37,7 @@
   },
   "pitch": "Which invoice was scan_0092.pdf?",
   "pitchEmphasis": "See it before you rename it.",
-  "summary": "Drop in a folder and compare each original with its suggested name and destination. Check a receipt against the preview, edit the name and approve just the files you want to move.",
+  "summary": "Drop in your Downloads folder. Check the vendor, date and total on each invoice against the suggested filename and folder. Approve a batch before anything moves, then review or undo changes in local history.",
   "highlights": [
     { "lead": "Open a folder", "tail": "to preview changes on your Mac.", "keys": ["⌘", "O"] },
     { "lead": "Choose which copy to keep", "tail": "when files have identical contents but different names." },

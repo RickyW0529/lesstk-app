@@ -278,6 +278,18 @@ function renderProductAction(app, detail = false) {
   return `<div class="store-links"${regions}>${primary}${alternate}<!-- store-notice:${app.slug} --><!-- store-price:${app.slug} --></div>`;
 }
 
+function appFacts(app) {
+  const {featureLabel, privacyLabel, priceLabel} = app.discovery;
+  const facts = [
+    ['Platforms', app.platforms.join(' · ')],
+    ['Key feature', featureLabel],
+    ['Privacy', privacyLabel],
+    ['Pricing', priceLabel]
+  ];
+  return `<dl class="app-facts">${facts.map(([term, value]) =>
+    `<div><dt>${esc(term)}</dt> <dd>${esc(value)}</dd></div>`).join(' ')}</dl>`;
+}
+
 function renderChapter(app, index) {
   const flipClass = index % 2 === 1 ? ' flip' : '';
   const action = renderProductAction(app);
@@ -288,10 +300,7 @@ function renderChapter(app, index) {
   <div class="copy rv">
     <div class="app-id">
       ${renderIcon(app)}
-      <div>
-        <div class="app-name"><h3>${esc(app.name)}</h3>${app.discovery.storeName ? ` <span class="store-alias">${esc(seo.alias)}</span>` : ''}</div>
-        <div class="kind">${esc(app.category)}</div>
-      </div>
+      <h2 class="app-name"><span class="app-title">${esc(app.name)}</span>${app.discovery.storeName ? ` <span class="store-alias">${esc(seo.alias)}</span>` : ''} <span class="kind">— <span>${esc(app.discovery.headline)}</span></span></h2>
     </div>
     <p class="pitch">${esc(app.pitch)} <em>${esc(app.pitchEmphasis || '')}</em></p>
     <p class="sum">${esc(app.summary)}</p>
@@ -300,7 +309,7 @@ function renderChapter(app, index) {
     </ul>
     <div class="meta mono">
       <span class="status-pill ${esc(app.status)}">${esc(app.discovery.storeName ? 'Available on the App Store' : app.statusLabel)}</span>
-      <span class="app-facts"><span>${esc(app.discovery.priceLabel)}</span> · <span>${esc(app.platforms.join(' · '))}</span> · <span>${esc(app.discovery.privacyLabel)}</span></span>
+      ${appFacts(app)}
     </div>
     <div class="app-actions">${action ? `
       ${action}` : ''}${app.practiceUrl ? `
@@ -341,7 +350,7 @@ function buildHome(site, apps) {
     <div class="word" id="word" aria-hidden="true" title="Click to replay">
       <span>l</span><span>e</span><span>s</span><span>s</span><span class="x sp">&nbsp;</span><span>t</span><span class="x">a</span><span class="x">l</span><span>k</span><span class="period">.</span>
     </div>
-    <h1 class="tag">${esc(site.brand.tagline)} <em>${esc(site.brand.taglineEmphasis)}</em></h1>
+    <h1 class="tag">${esc(site.brand.tagline)} <em>${esc(site.brand.taglineEmphasis)}</em> <span class="scope">${esc(seo.scope)}</span></h1>
     <p class="lede">${esc(site.brand.lede)}</p>
     <div class="hero-cta">
       <a class="btn big" href="/apps/${esc(featured.slug)}/">Explore ${esc(featured.shortName)} <span class="arr">→</span></a>
@@ -367,7 +376,7 @@ function buildHome(site, apps) {
   <div class="container">
     <div class="sec-head">
       <div><h2 class="idx mono">01 — The kit</h2><div class="section-title rv">${apps.length} apps. <span class="serif">Each with one job.</span></div></div>
-      <p class="rv">We’d rather ship focused tools that feel inevitable than one app that does everything badly. Each product has its own spec, pricing clarity, and local-first architecture.</p>
+      <p class="rv">${esc(seo.kit)}</p>
     </div>
 
     ${apps.map((app, i) => renderChapter(app, i)).join('\n\n    ')}

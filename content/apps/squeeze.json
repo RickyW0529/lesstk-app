@@ -5,6 +5,8 @@
   "name": "Lesstk Video Compressor",
   "shortName": "Video Compressor",
   "discovery": {
+    "headline": "Video compression by file size for iPhone and iPad",
+    "featureLabel": "5-second preview and H.264 MP4 export",
     "priceLabel": "Free basics, optional one-time Pro purchase",
     "privacyLabel": "On-device video compression",
     "applicationCategory": "MultimediaApplication"
@@ -36,7 +38,7 @@
   },
   "pitch": "25 MB limit?",
   "pitchEmphasis": "Check the quality first.",
-  "summary": "Pick a video from Photos or Files and set a size limit. Preview the busiest five seconds before compressing the whole clip.",
+  "summary": "Set a file size limit and compare five seconds of the original and compressed video side by side. Export a watermark-free H.264 MP4 on your device, without uploading the video or replacing the original.",
   "highlights": [
     { "lead": "Compare the preview", "tail": "with the original at up to 4× zoom." },
     { "lead": "Prioritize audio", "tail": "for a performance or sharp text for a screen recording." },

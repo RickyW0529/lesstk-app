@@ -75,7 +75,7 @@ export function buildLanguages(root, site, apps, urls, socialCard) {
       fs.mkdirSync(path.dirname(target),{recursive:true});
       if (route === '/') {
         if (/^(zh|ja)/.test(id)) {
-          html = html.replace('。 <em>', '。<em>').replaceAll(' <span class="store-alias">', '<span class="store-alias">');
+          html = html.replace(/([。，]) <em>/, '$1<em>').replaceAll(' <span class="store-alias">', '<span class="store-alias">');
         }
         fs.writeFileSync(path.join(root,base,'llms.txt'),llmsText(site, apps, base, id, translate));
       }

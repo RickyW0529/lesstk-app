@@ -5,6 +5,8 @@
   "name": "Lesstk SSH",
   "shortName": "Lesstk SSH",
   "discovery": {
+    "headline": "SSH client for Linux monitoring and AI-assisted diagnostics",
+    "featureLabel": "SHA-256 argument binding, 15-minute approval",
     "priceLabel": "2 hosts free, Pro by subscription or lifetime purchase",
     "privacyLabel": "Direct SSH, diagnostic sharing off by default",
     "applicationCategory": "DeveloperApplication",
@@ -50,7 +52,7 @@
   },
   "pitch": "One host.",
   "pitchEmphasis": "Two terminals on Mac.",
-  "summary": "Follow a Docker log in one pane and run commands in the other. On iPhone or iPad, check memory, disk space and the last few lines before a restart. Save two hosts for free.",
+  "summary": "Check Linux metrics and Docker logs from your iPhone or iPad. On Mac, run terminals side by side and use 12 read-only diagnostic skills. Each write approval is tied to the SHA-256 digest of the exact arguments, works once and expires after 15 minutes.",
   "highlights": [
     {
       "lead": "Host fingerprints",

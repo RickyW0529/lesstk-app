@@ -1,7 +1,9 @@
 {
-  "title": "lesstk — Independent native apps for iPhone, iPad and Mac",
-  "description": "lesstk is an independent studio building native iPhone, iPad and Mac apps for SSH, Linux monitoring, PDF editing, video compression and RAW photo culling. Your files are processed locally.",
-  "intro": "lesstk is an independent studio building native apps for iPhone, iPad and Mac. The apps prioritize on-device processing, with no ads or required lesstk account.",
+  "title": "lesstk — Independent productivity and privacy apps for iPhone, iPad and Mac",
+  "description": "Explore 8 native apps from lesstk, an independent studio. Cull RAW photos, compress video, redact PDFs offline, rename files in bulk or connect over SSH. No ads or trackers.",
+  "intro": "lesstk is an independent studio making native apps for iPhone, iPad and Mac. Files are processed on your device. The apps have no ads or trackers and require no lesstk account.",
+  "scope": "Independent productivity tools for Apple devices",
+  "kit": "Five apps are on the App Store. Three are in development. Compare features, supported devices and prices below.",
   "alias": "(App Store name: AI Server)",
   "faqTitle": "Frequently asked questions",
   "faq": [

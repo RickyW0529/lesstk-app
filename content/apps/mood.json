@@ -5,6 +5,8 @@
   "name": "Lesstk Mood",
   "shortName": "Mood",
   "discovery": {
+    "headline": "Private mood tracker and journal for iPhone and iPad",
+    "featureLabel": "Mood comparison by tag",
     "priceLabel": "Free journal, optional lifetime purchase",
     "privacyLabel": "Stored locally, optional iCloud sync",
     "applicationCategory": "LifestyleApplication"
@@ -35,7 +37,7 @@
   },
   "pitch": "How was your day?",
   "pitchEmphasis": "Which part?",
-  "summary": "You woke up rested, felt rushed at lunch and unwound on a walk. Keep all three moments. At the end of the week, see how days tagged Exercise compare with the rest.",
+  "summary": "Log a mood with a slider, a few words or a voice note. Compare days tagged Exercise with the rest of the week. Entries stay on your device unless you turn on iCloud sync.",
   "highlights": [
     { "lead": "Record a moment", "tail": "with a slider, a few words or a voice note." },
     { "lead": "Review the day", "tail": "with a separate entry for sleep and reflection." },

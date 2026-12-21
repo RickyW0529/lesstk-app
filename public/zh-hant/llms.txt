@@ -1,31 +1,31 @@
 # lesstk
 
-> lesstk 是專注於 iPhone、iPad 與 Mac 原生 App 的獨立工作室。App 優先在裝置上處理資料，沒有廣告，無需註冊 lesstk 帳號。
+> lesstk 是為 iPhone、iPad 與 Mac 開發原生 App 的獨立工作室。檔案在裝置上處理，無廣告、無追蹤，免註冊 lesstk 帳號。每款 App 都清楚列出計價與購買方式。
 
 ## 應用程式
 
 價格更新於 2026年12月21日，以 App Store 顯示的價格為準。
 
 - [Lesstk SSH（App Store 名稱：AI Server）](https://lesstk.app/zh-hant/apps/ai-server/): 已在 App Store 上架 · iOS 17+, iPadOS 17+, macOS 14+ · 免費儲存 2 台主機，Pro 可訂閱或買斷 · SSH 直連，預設關閉診斷分享
-  SSH 用戶端與 Linux 監控 · Mac 技能庫包含 12 項唯讀技能。寫入授權綁定參數的 SHA-256 摘要，僅限使用一次，15 分鐘後失效。
+  iOS 與 Mac SSH 用戶端、Linux 監控與 AI 輔助診斷 · Mac 技能庫包含 12 項唯讀技能。寫入授權綁定參數的 SHA-256 摘要，僅限使用一次，15 分鐘後失效。
   - App Store · 美國 · 免費下載 · Pro 月繳 USD 3.99 · Pro 年繳 USD 29.99 · Pro 買斷 USD 89.99
 - [Pick](https://lesstk.app/zh-hant/apps/pick/): 開發中 · macOS, iPadOS · 預計提供免費試用與買斷 · 照片在裝置上處理
-  用鍵盤快速篩選 RAW 和 JPEG 照片，選片結果直接同步到「照片」圖庫。 設計目標為預先解碼 40 張 RAW 預覽，支援快速篩選 6000 萬像素照片。
+  Mac 與 iPad 的 RAW 快速選片工具 · 設計目標為預先解碼 40 張 RAW 預覽，支援快速篩選 6000 萬像素照片。
 - [Lesstk 影片壓縮](https://lesstk.app/zh-hant/apps/squeeze/): 已在 App Store 上架 · iOS 17+, iPadOS 17+ · 基本功能免費，Pro 可買斷 · 在裝置上壓縮影片
-  設定檔案大小上限，比較 5 秒預覽，再匯出無浮水印的精簡影片。
+  iPhone 與 iPad 影片壓縮工具，可指定檔案大小 · 5 秒對照預覽，輸出 H.264 MP4
   - App Store · 美國 · 免費下載 · Pro 買斷 USD 2.99
 - [Paper](https://lesstk.app/zh-hant/apps/paper/): 開發中 · iOS, iPadOS, macOS · 預計提供免費試用與買斷 · PDF 處理與 OCR 均在裝置上完成
-  在裝置上合併 PDF、調整頁序、簽名、壓縮檔案、永久移除敏感內容，還能用 OCR 辨識文字。
+  PDF 離線遮蔽、合併與簽署工具，支援 Mac、iPhone 和 iPad · 永久移除敏感文字、OCR 辨識
 - [Lesstk Mood](https://lesstk.app/zh-hant/apps/mood/): 已在 App Store 上架 · iOS 17+, iPadOS 17+ · 日記免費，進階功能可買斷 · 本機儲存，可選用 iCloud 同步
-  隨時記下心情，比較有無某個標籤時的感受差異，一頁回顧整個月。
+  iPhone 與 iPad 私人心情日記與情緒追蹤 · 依標籤比較心情變化
   - App Store · 美國 · 免費下載 · Lifetime 買斷 USD 3.99
-- [TidySense](https://lesstk.app/zh-hant/apps/tidy-sense/): 開發中 · macOS 15+ · Apple silicon · 預計採買斷制 · 在 Mac 本機分析檔案
-  在 Mac 上預覽檔案的新名稱與目標資料夾，檢查重複檔案。每批操作都由你確認後再執行。
+- [TidySense](https://lesstk.app/zh-hant/apps/tidy-sense/): 開發中 · macOS 15+ · Apple silicon · 預計買斷價 19 美元，最多 2 台 Mac · 在 Mac 本機分析檔案
+  Mac 檔案批次重新命名與發票整理工具 · 裝置端 OCR、批次重新命名與還原
 - [Quaver](https://lesstk.app/zh-hant/apps/quaver/): 已在 App Store 上架 · iOS 17+, iPadOS 17+, macOS 14+, watchOS 10+ 遙控 · 基本功能免費，Pro 可買斷 · 離線練習，可選用 iCloud 同步
-  用節拍器練習、為樂器調音，看看哪些拍子搶拍或拖拍。Quaver 支援在 iPhone、iPad 和 Mac 上離線使用。 Quaver Pro 間歇練習可設定為有聲 3 小節、靜音 1 小節。
+  iPhone、iPad 與 Mac 離線節拍器和調音器 · Quaver Pro 間歇練習可設定為有聲 3 小節、靜音 1 小節。
   - App Store · 美國 · 免費下載 · Pro 買斷 USD 3.99 · 免費試用 7 天 · 每款主題 USD 1.00
 - [What Happens Next?](https://lesstk.app/zh-hant/apps/storycards/): 已在 App Store 上架 · iOS 17+, iPadOS 17+ · 一次買斷全部 8 個故事 · 離線使用，無需帳號
-  和孩子一起為圖片排序、選擇結局，說出自己的故事。 5 個排序故事、3 個雙結局故事，支援 8 種語言。
+  iPhone 與 iPad 兒童互動繪本與看圖說故事 App · 5 個排序故事、3 個雙結局故事，支援 8 種語言。
   - App Store · 美國 · 一次買斷 USD 0.99
 
 ## 指南和工具

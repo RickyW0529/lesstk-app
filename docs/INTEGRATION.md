@@ -55,6 +55,9 @@ lesstk-app/
   "name": "My Tool",
   "shortName": "My Tool",
   "discovery": {
+    "headline": "PDF annotation for iPhone and Mac",
+    "featureLabel": "Local PDF annotation",
+    "applicationCategory": "BusinessApplication",
     "priceLabel": "Free trial and one-time purchase planned",
     "privacyLabel": "Files processed locally"
   },
@@ -190,7 +193,7 @@ git commit -m "feat(apps): sync Mood with lesstk.app"
 git push
 ```
 
-上架时补全 `discovery.applicationCategory`，同步检查首页 FAQ、商店名称及定价。详见 [SEO 与产品资料](SEO.md)。
+接入时填写 `discovery` 中的品类标题、核心功能、应用类别、定价方式和隐私说明，并补齐各语言译文。上架时同步检查首页 FAQ、上架数量、商店名称及定价。详见 [SEO 与产品资料](SEO.md)。
 
 ### App Store 地区与语言
 

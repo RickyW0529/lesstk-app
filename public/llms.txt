@@ -1,31 +1,31 @@
 # lesstk
 
-> lesstk is an independent studio building native apps for iPhone, iPad and Mac. The apps prioritize on-device processing, with no ads or required lesstk account.
+> lesstk is an independent studio making native apps for iPhone, iPad and Mac. Files are processed on your device. The apps have no ads or trackers and require no lesstk account.
 
 ## Apps
 
 Prices checked Dec 21, 2026. The App Store shows the current price.
 
 - [Lesstk SSH (App Store name: AI Server)](https://lesstk.app/apps/ai-server/): Available on the App Store · iOS 17+, iPadOS 17+, macOS 14+ · 2 hosts free, Pro by subscription or lifetime purchase · Direct SSH, diagnostic sharing off by default
-  SSH client & Linux monitoring · The Mac library has 12 read-only skills. Write approvals bind to a SHA-256 digest of the arguments, work once and expire after 15 minutes.
+  SSH client for Linux monitoring and AI-assisted diagnostics · The Mac library has 12 read-only skills. Write approvals bind to a SHA-256 digest of the arguments, work once and expire after 15 minutes.
   - App Store · United States · Free download · Pro monthly USD 3.99 · Pro yearly USD 29.99 · Pro lifetime USD 89.99
 - [Pick](https://lesstk.app/apps/pick/): In development · macOS, iPadOS · Free trial and one-time purchase planned · Photos processed locally
-  Fast keyboard-first RAW & JPEG culling written straight back to your Photos library. Design target: pre-decode the next 40 RAW previews for fast culling of 60-megapixel photos.
+  Fast RAW photo culling for Mac and iPad · Design target: pre-decode the next 40 RAW previews for fast culling of 60-megapixel photos.
 - [Lesstk Video Compressor](https://lesstk.app/apps/squeeze/): Available on the App Store · iOS 17+, iPadOS 17+ · Free basics, optional one-time Pro purchase · On-device video compression
-  Set a file size limit, compare a five-second preview and export a smaller video without a watermark.
+  Video compression by file size for iPhone and iPad · 5-second preview and H.264 MP4 export
   - App Store · United States · Free download · Pro lifetime USD 2.99
 - [Paper](https://lesstk.app/apps/paper/): In development · iOS, iPadOS, macOS · Free trial and one-time purchase planned · Local PDF processing and OCR
-  Merge, reorder, sign, shrink, redact for real, and OCR PDFs entirely on-device.
+  Offline PDF redaction, merging and signing on Mac, iPhone and iPad · Permanent text redaction and OCR
 - [Lesstk Mood](https://lesstk.app/apps/mood/): Available on the App Store · iOS 17+, iPadOS 17+ · Free journal, optional lifetime purchase · Stored locally, optional iCloud sync
-  Record how you feel throughout the day, compare days with and without a tag, and preview a month of entries on one page.
+  Private mood tracker and journal for iPhone and iPad · Mood comparison by tag
   - App Store · United States · Free download · Lifetime upgrade USD 3.99
-- [TidySense](https://lesstk.app/apps/tidy-sense/): In development · macOS 15+ · Apple silicon · One-time purchase planned · Files analyzed on your Mac
-  Preview new names and folders for your Mac files, check duplicate copies and approve each batch before anything moves.
+- [TidySense](https://lesstk.app/apps/tidy-sense/): In development · macOS 15+ · Apple silicon · Planned one-time price of US$19 for up to 2 Macs · Files analyzed on your Mac
+  Batch file renaming and invoice organization on Mac · On-device OCR, batch renaming and undo
 - [Quaver](https://lesstk.app/apps/quaver/): Available on the App Store · iOS 17+, iPadOS 17+, macOS 14+, watchOS 10+ remote · Free basics, optional one-time Pro purchase · Offline practice, optional iCloud sync
-  Practice with a metronome, tune an instrument and see which taps came early or late. Quaver works offline on iPhone, iPad and Mac. Gap training in Quaver Pro can play 3 bars with a click followed by 1 silent bar.
+  Offline metronome and tuner for iPhone, iPad and Mac · Gap training in Quaver Pro can play 3 bars with a click followed by 1 silent bar.
   - App Store · United States · Free download · Pro lifetime USD 3.99 · 7-day free trial · Per theme USD 1.00
 - [What Happens Next?](https://lesstk.app/apps/storycards/): Available on the App Store · iOS 17+, iPadOS 17+ · One purchase for all 8 stories · Offline, no account required
-  Put pictures in order, choose an ending and tell a story together. 5 sequencing stories and 3 stories with two endings each, in 8 languages.
+  Interactive picture stories for children on iPhone and iPad · 5 sequencing stories and 3 stories with two endings each, in 8 languages.
   - App Store · United States · One-time purchase USD 0.99
 
 ## Guides & tools

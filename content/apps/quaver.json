@@ -6,6 +6,8 @@
   "pageTitle": "Quaver: Metronome & Tuner for iPhone, iPad and Mac",
   "shortName": "Quaver",
   "discovery": {
+    "headline": "Offline metronome and tuner for iPhone, iPad and Mac",
+    "featureLabel": "Beat timing feedback and silent bars in Pro",
     "priceLabel": "Free basics, optional one-time Pro purchase",
     "privacyLabel": "Offline practice, optional iCloud sync",
     "applicationCategory": "MusicApplication",
@@ -46,7 +48,7 @@
   },
   "pitch": "One silent bar.",
   "pitchEmphasis": "Still in time?",
-  "summary": "Tap along for three bars. With Quaver Pro, the click drops out for the fourth. Keep tapping. When the click comes back, do you land on beat one?",
+  "summary": "Tune with the microphone, then tap along to the metronome to see which beats land early or late. In Quaver Pro, try three bars with the click and one silent bar. Can you land on the first beat when the click returns?",
   "highlights": [
     { "lead": "Set the tempo", "tail": "by tapping a beat or sliding the weight on the pendulum." },
     { "lead": "Check your timing", "tail": "after a rhythm exercise to see which taps were early or late." },

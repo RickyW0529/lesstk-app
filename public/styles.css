@@ -51,6 +51,7 @@ nav .container{display:flex;align-items:center;justify-content:space-between;hei
 /* ---------------- hero ---------------- */
 .hero{padding:clamp(56px,9vw,128px) 0 0;text-align:center}
 .eyebrow{color:var(--ink-2);display:inline-flex;align-items:center;gap:10px}
+.hero .eyebrow{text-transform:none;text-wrap:balance}
 .eyebrow::before,.eyebrow::after{content:"";width:28px;height:1px;background:var(--line)}
 .word{font-weight:800;font-size:clamp(72px,15vw,232px);letter-spacing:-.06em;line-height:1;white-space:nowrap;margin:clamp(20px,3vw,36px) 0 0;cursor:pointer;user-select:none;font-family:"Inter Tight",var(--sans)}
 .word span{display:inline-block;vertical-align:top;line-height:1}
@@ -66,7 +67,9 @@ nav .container{display:flex;align-items:center;justify-content:space-between;hei
 .hero h1.tag{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,52px);letter-spacing:-.01em;line-height:1.05;margin-top:clamp(12px,1.6vw,20px)}
 .hero h1.tag em{color:var(--ink-2)}
 html:lang(zh) .hero h1.tag em{display:inline-block}
-.hero p.lede{font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:var(--ink-2);max-width:42ch;margin:20px auto 0}
+.hero .scope{display:block;font:500 clamp(17px,1.45vw,21px)/1.4 var(--sans);letter-spacing:normal;margin-top:20px;text-wrap:balance}
+.hero p.lede{font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:var(--ink-2);max-width:50ch;margin:8px auto 0;text-wrap:balance}
+html:lang(zh) .hero .lede{word-break:keep-all;overflow-wrap:anywhere}
 .hero-cta{display:flex;gap:24px;align-items:center;justify-content:center;margin-top:34px;flex-wrap:wrap}
 
 .released-links,.released-links a{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
@@ -169,11 +172,10 @@ h2.idx,.letter h2.mono{font-weight:400}
 .icon.paper i{width:28px;height:36px;background:#F3F0E9;border-radius:2px;clip-path:polygon(0 0,68% 0,100% 24%,100% 100%,0 100%);position:relative}
 .icon.paper i::after{content:"";position:absolute;left:6px;right:8px;top:16px;height:2px;background:var(--signal);box-shadow:0 5px 0 #8C867B,0 10px 0 #8C867B}
 .icon.generic{background:linear-gradient(165deg,#2C2A27,#141312);display:grid;place-items:center;color:var(--paper);font-weight:800;font-size:22px;letter-spacing:-.04em}
-.app-id>div:last-child{min-width:0}
-.app-name h3{display:inline-block;max-width:100%}
+.app-id .app-name{min-width:0;font-size:inherit;font-weight:400}
 .store-alias{display:inline-block;font-size:.9rem;line-height:1.4;font-weight:400;color:var(--ink-2)}
-.app-id h3{font-size:clamp(34px,3.4vw,48px);font-weight:700;letter-spacing:-.04em;line-height:1}
-.app-id .kind{color:var(--ink-2);font-size:15px;margin-top:4px}
+.app-title{display:inline-block;max-width:100%;font-size:clamp(34px,3.4vw,48px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.app-id .kind{display:block;line-height:1.45;text-wrap:pretty;color:var(--ink-2);font-size:15px;margin-top:4px}
 .copy .pitch{font-family:var(--serif);font-size:clamp(28px,2.6vw,38px);line-height:1.12;letter-spacing:-.01em;margin-top:30px;max-width:18ch}
 .copy .pitch em{color:var(--ink-2)}
 .copy .sum{color:var(--ink-2);font-size:15.5px;line-height:1.55;margin-top:16px;max-width:46ch}
@@ -181,8 +183,11 @@ h2.idx,.letter h2.mono{font-weight:400}
 .details li{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2)}
 .details li b{color:var(--ink);font-weight:600}
 .details .keys{display:flex;gap:4px}
-.app-facts{line-height:1.6;overflow-wrap:anywhere;color:var(--ink-2);letter-spacing:normal}
-.app-facts,html:lang(zh) :is(.mock-cap,.caption){text-transform:none}
+.app-facts{line-height:1.65;overflow-wrap:anywhere;color:var(--ink-2);letter-spacing:normal}
+.app-facts :is(div,dt,dd){display:inline}
+.app-facts dt{color:var(--ink);font-weight:600;white-space:nowrap}
+.app-facts div+div::before{content:"· ";margin-inline:2px}
+.app-facts,html:lang(zh) :is(.mock-cap,.caption,.status-pill){text-transform:none}
 .meta{display:flex;gap:6px 18px;margin-top:22px;color:var(--ink-3);flex-wrap:wrap;align-items:center}
 .status-pill{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
 .status-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--signal)}
@@ -388,7 +393,7 @@ footer{padding:80px 0 36px}
 .store-price{order:3;flex:1 0 100%;font:14px/1.55 var(--sans);color:var(--ink-2);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .store-price [role] span{display:inline-block;max-width:100%}
 .store-price small{display:block;max-width:none;font-size:12px;margin-top:4px}
-.app-id h3,.sub-title-row h1{overflow-wrap:anywhere}
+.app-title,.sub-title-row h1{overflow-wrap:anywhere}
 .store-links label{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 8px;font-size:14px;color:var(--ink-2);max-width:100%}
 
 /* Language is independent of the selected App Store region. */

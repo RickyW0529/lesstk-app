@@ -3,11 +3,11 @@ import { readFileSync } from 'node:fs';
 import { locales } from './messages.mjs';
 import { validateAll } from './validate.mjs';
 import { themes } from './apple-store.mjs';
+import { seo } from './seo.mjs';
 import { prices } from './prices.mjs';
 
 const {site, apps} = validateAll();
 const domain = site.brand.domain;
-const released = apps.filter(app => app.status === 'released');
 const languages = Object.keys(locales);
 const read = path => readFileSync('public'+path, 'utf8');
 const urls = new Set([...read('/sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]));
@@ -36,7 +36,7 @@ function amounts(slug,row) {
 assert.deepEqual(Object.keys(prices.apps).sort(),Object.keys(paidItems).sort());
 assert.equal(new Date(prices.checkedAt).toISOString().slice(0,10),prices.checkedAt);
 for (const [slug,record] of Object.entries(prices.apps)) {
-  const app = released.find(a=>a.slug===slug);
+  const app = apps.find(a=>a.slug===slug && a.status==='released');
   assert.ok(app?.appStoreUrl.endsWith('/id'+record.id),slug);
   assert.deepEqual(Object.keys(record.regions).sort(),[...app.storeRegions].sort(),slug);
   for (const [code,row] of Object.entries(record.regions)) {
@@ -86,22 +86,28 @@ for (const id of languages) {
   const path = base+'/';
   checkPage(base+'/404.html');
   const html = read(path+'index.html');
-  const chapters = [...html.matchAll(/<h2\b[^>]*>(.*?)<\/h2>/g)].map(m=>text(m[1]));
-  assert.deepEqual(chapters.map(s=>s.match(/^0\d/)?.[0]),['01','02','03',undefined,'04','05'],path);
-  const names = [...html.matchAll(/<div class="app-name"><h3>(.*?)<\/h3>/g)].map(m=>text(m[1]));
   const dictionary = id === 'en' ? {} : JSON.parse(readFileSync('content/locales/'+id+'.json','utf8'));
-  const expectedName = app => dictionary[app.name] ?? app.name;
-  assert.deepEqual(names,apps.map(expectedName),path);
-  assert.equal(html.match(/<span class="app-facts"><span>[^<]+<\/span> · <span>[^<]+<\/span> · <span>[^<]+<\/span><\/span>/g)?.length,apps.length,path);
+  const translate = key => dictionary[key] ?? key;
+  const expectedName = app => translate(app.name);
+  assert.equal(text(html.match(/<title>(.*?)<\/title>/)[1]),translate(seo.title),path);
+  assert.equal(text(html.match(/<meta name="description" content="([^"]+)"/)[1]),translate(seo.description),path);
+  assert.ok(text(html.match(/<h1[^>]*>(.*?)<\/h1>/)[1]).includes(translate(seo.scope)),path);
+  assert.equal(text(html.match(/<p class="lede">(.*?)<\/p>/)[1]),translate(site.brand.lede),path);
+  const chapters = [...html.matchAll(/<h2\b(?! class="app-name")[^>]*>(.*?)<\/h2>/g)].map(m=>text(m[1]));
+  assert.deepEqual(chapters.map(s=>s.match(/^0\d/)?.[0]),['01','02','03',undefined,'04','05'],path);
+  const cards = [...html.matchAll(/<div class="chapter[^"]*" id="app-([^"]+)">([\s\S]*?)<div class="app-actions">/g)];
+  assert.deepEqual(cards.map(m=>m[1]),apps.map(app=>app.slug),path);
+  assert.equal(html.match(/<h2 class="app-name">/g)?.length,apps.length,path);
   assert.equal(html.match(/<span class="store-alias">[^<]*AI Server[^<]*<\/span>/g)?.length,2,path);
   if (id === 'zh-Hans') {
     assert.deepEqual(chapters,['01 — 应用一览','02 — 细节','03 — 购买方式','常见问题','04 — 开发者的话','05 — 抢先体验']);
-    assert.equal(text(html.match(/<h1[^>]*>(.*?)<\/h1>/)[1]),'少说一点。工具做好一点。');
-    for (const region of [html.match(/<header class="hero"[\s\S]*?<\/header>/)[0],html.match(/<div class="app-name">.*?<\/div>/)[0]]) {
+    assert.equal(text(html.match(/<h1[^>]*>(.*?)<\/h1>/)[1]),'少说一点，工具做好一点。 适用于 Apple 生态的独立效率工具集');
+    for (const region of [html.match(/<header class="hero"[\s\S]*?<\/header>/)[0],cards[0][2]]) {
       assert.ok(text(region).includes('Lesstk SSH（App Store 名称：AI Server）'));
     }
     for (const term of ['6000 万像素','Mac 版 Quaver','alt="iPad 版 Lesstk Mood 界面：对比标记为“锻炼”的 4 天与其他 3 天的每周情绪图表"',
-      '使用底鼓、军鼓和踩镲编排鼓点循环，并配合演奏。','Mac RAW 选片软件','iPhone 与 iPad 视频压缩工具','本地离线 PDF 工具包','SSH 客户端与 Linux 监控']) {
+      '使用底鼓、军鼓和踩镲编排鼓点循环，并配合演奏。','Mac RAW 选片软件','iPhone 与 iPad 视频压缩工具','离线 PDF 脱敏','SSH 客户端','Linux 监控',
+      '40 张 RAW','SHA-256','15 分钟','H.264','发票整理','情绪日记','离线节拍器和调音器','儿童互动绘本','美区 App Store 分级 4+']) {
       assert.ok(html.includes(term),term);
     }
   }
@@ -110,28 +116,51 @@ for (const id of languages) {
   const org = graph.find(item=>item['@type']==='Organization');
   const faq = graph.find(item=>item['@type']==='FAQPage');
   const software = graph.filter(item=>item['@type']==='SoftwareApplication');
-  assert.equal(graph.length,released.length+2,path);
-  assert.equal(org.url,domain+'/');
+  const list = graph.find(item=>item['@type']==='ItemList');
+  assert.equal(graph.length,apps.length+3,path);
+  assert.equal(org.url,domain+path);
+  assert.equal(org.description,translate(seo.intro));
   assert.equal(org.email,'hello@lesstk.app');
   assert.deepEqual(org.sameAs,site.social.map(item=>item.href));
-  assert.deepEqual(software.map(item=>item.name),released.map(expectedName),path);
-  for (const [i,app] of released.entries()) {
+  assert.deepEqual(software.map(item=>item.name),apps.map(expectedName),path);
+  assert.equal(list['@id'],domain+path+'#apps');
+  assert.equal(list.numberOfItems,apps.length);
+  assert.equal(list.itemListElement.length,apps.length);
+  for (const [i,app] of apps.entries()) {
     const item = software[i];
+    const card = cards[i][2];
     const detail = path+'apps/'+app.slug+'/';
+    const {storeName, headline, featureLabel, privacyLabel, priceLabel} = app.discovery;
+    assert.equal(item['@id'],domain+'/apps/'+app.slug+'/#software');
+    assert.deepEqual(list.itemListElement[i],{
+      '@type':'ListItem', position:i+1, url:domain+detail, item:{'@id':item['@id']}
+    },detail);
     assert.deepEqual(graphs.get(detail),[org,item],detail);
     assert.equal(item.url,domain+detail);
-    assert.equal(item.alternateName,app.discovery.storeName);
+    assert.equal(item.alternateName,storeName || (item.name!==app.name ? app.name : undefined));
     assert.equal(item.publisher['@id'],org['@id']);
-    assert.ok(item.applicationCategory && item.description && item.operatingSystem.length===app.platforms.length);
-    const record = prices.apps[app.slug];
-    if (!record) {
-      assert.equal(item.offers['@type'],'Offer');
-      assert.equal(item.offers.url,app.appStoreUrl);
-      assert.ok(item.offers.description);
-      if (app.pricing.model==='freemium_with_lifetime') assert.equal(item.offers.price,0);
-      else assert.notEqual(item.offers.price,0);
+    assert.equal(item.applicationCategory,app.discovery.applicationCategory);
+    assert.equal(item.headline,translate(headline));
+    const title = text(card.match(/<h2 class="app-name">(.*?)<\/h2>/)[1]);
+    const alias = storeName ? translate(seo.alias) : '';
+    assert.equal(title.replace(/\s/g,''),(item.name+alias+' — '+item.headline).replace(/\s/g,''),detail);
+    assert.equal(item.description,text(card.match(/<p class="sum">(.*?)<\/p>/)[1]),detail);
+    assert.equal(item.creativeWorkStatus,text(card.match(/<span class="status-pill [^"]+">(.*?)<\/span>/)[1]),detail);
+    const facts = card.match(/<dl class="app-facts">(.*?)<\/dl>/)[1];
+    const rows = [...facts.matchAll(/<dt>(.*?)<\/dt> <dd>(.*?)<\/dd>/g)];
+    assert.deepEqual(rows.map(m=>text(m[1])),['Platforms','Key feature','Privacy','Pricing'].map(translate),detail);
+    assert.deepEqual(item.featureList,[featureLabel,privacyLabel].map(translate),detail);
+    assert.equal(item.operatingSystem.length,app.platforms.length);
+    assert.deepEqual(rows.map(m=>text(m[2])),[item.operatingSystem.join(' · '),...item.featureList,translate(priceLabel)],detail);
+    assert.ok(read(path+'llms.txt').includes(item.headline),detail);
+    if (app.status!=='released') {
+      assert.equal(item.offers,undefined,detail);
+      assert.equal(item.downloadUrl,undefined,detail);
       continue;
     }
+    assert.equal(item.downloadUrl,app.appStoreUrl,detail);
+    const record = prices.apps[app.slug];
+    assert.ok(record,detail);
     assert.deepEqual(item.offers.map(o=>o.eligibleRegion),app.storeRegions,detail);
     for (const offer of item.offers) {
       const region = offer.eligibleRegion;
@@ -182,7 +211,7 @@ for (const id of languages) {
     else assert.ok(urls.has(href),href);
   }
 }
-assert.equal(graphs.size,languages.length*(1+released.length));
+assert.equal(graphs.size,languages.length*(1+apps.length));
 for (const term of ['AI Server','2 hosts free','SHA-256','15 minutes','40 RAW']) assert.ok(read('/llms.txt').includes(term),term);
 // A single wildcard group permits all crawlers, including AI search agents.
 const robots = read('/robots.txt').trim().split(/\r?\n/).filter(Boolean);

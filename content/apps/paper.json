@@ -5,6 +5,9 @@
   "name": "Paper",
   "shortName": "Paper",
   "discovery": {
+    "headline": "Offline PDF redaction, merging and signing on Mac, iPhone and iPad",
+    "featureLabel": "Permanent text redaction and OCR",
+    "applicationCategory": "BusinessApplication",
     "priceLabel": "Free trial and one-time purchase planned",
     "privacyLabel": "Local PDF processing and OCR"
   },
@@ -32,7 +35,7 @@
   },
   "pitch": "The ten things you do with PDFs.",
   "pitchEmphasis": "None of the hundred you don’t.",
-  "summary": "Merge, split, sign, shrink, redact for real, and run OCR on scanned documents — fast, local, and free of subscription traps.",
+  "summary": "Prepare a contract or ID copy on your device. Paper is designed to remove redacted text permanently from the exported PDF, merge or split pages, add signatures and recognize text in scans with OCR.",
   "highlights": [
     { "lead": "Merge & reorder", "tail": "by dragging pages, not files" },
     { "lead": "Redact for real", "tail": "— text is removed, not covered" },

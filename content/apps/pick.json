@@ -5,6 +5,9 @@
   "name": "Pick",
   "shortName": "Pick",
   "discovery": {
+    "headline": "Fast RAW photo culling for Mac and iPad",
+    "featureLabel": "40 RAW previews decoded ahead of time (planned)",
+    "applicationCategory": "MultimediaApplication",
     "priceLabel": "Free trial and one-time purchase planned",
     "privacyLabel": "Photos processed locally",
     "spec": "Design target: pre-decode the next 40 RAW previews for fast culling of 60-megapixel photos."
@@ -33,7 +36,7 @@
   },
   "pitch": "Two thousand frames.",
   "pitchEmphasis": "One coffee.",
-  "summary": "Thousands of shots, one keyboard. Keep, reject, and compare near-duplicates in milliseconds — with RAW previews pre-decoded ahead of your cursor.",
+  "summary": "Sort through thousands of RAW and JPEG photos with the keyboard. Compare similar shots side by side and mark the ones to keep or reject. Pick is designed to pre-decode the next 40 RAW previews as you browse.",
   "highlights": [
     { "lead": "Keep or reject", "tail": "without lifting a finger", "keys": ["P", "X"] },
     { "lead": "Next frame is already there", "tail": "— zero spinners", "keys": ["←", "→"] },

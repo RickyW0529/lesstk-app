@@ -1,31 +1,31 @@
 # lesstk
 
-> lesstk es un estudio independiente de apps nativas para iPhone, iPad y Mac. Priorizamos el procesamiento local, sin anuncios ni cuentas de lesstk obligatorias.
+> lesstk es un estudio independiente que crea apps nativas para iPhone, iPad y Mac. Los archivos se procesan en tu dispositivo. Sin anuncios, rastreadores ni cuenta de lesstk.
 
 ## Apps
 
 Precios consultados el 21 dic 2026. Consulta el precio actual en el App Store.
 
 - [Lesstk SSH (nombre en el App Store: AI Server)](https://lesstk.app/es/apps/ai-server/): Disponible en el App Store · iOS 17+, iPadOS 17+, macOS 14+ · 2 servidores gratis, Pro por suscripción o pago único · SSH directo, envío de diagnósticos desactivado por defecto
-  Cliente SSH y monitorización de Linux · 12 funciones de solo lectura en Mac. La autorización de escritura se vincula al hash SHA-256 de los argumentos, es de un solo uso y caduca a los 15 minutos.
+  Cliente SSH para monitorizar Linux y diagnosticar problemas con IA · 12 funciones de solo lectura en Mac. La autorización de escritura se vincula al hash SHA-256 de los argumentos, es de un solo uso y caduca a los 15 minutos.
   - App Store · Estados Unidos · Descarga gratuita · Pro mensual 3,99 USD · Pro anual 29,99 USD · Pro de por vida 89,99 USD
 - [Pick](https://lesstk.app/es/apps/pick/): En desarrollo · macOS, iPadOS · Prueba gratuita y pago único previstos · Fotos procesadas en el dispositivo
-  Selecciona fotos RAW y JPEG con el teclado y guarda los resultados directamente en la fototeca de Fotos. Se prevé decodificar con antelación 40 vistas previas RAW para seleccionar fotos de 60 megapíxeles.
+  Selección rápida de fotos RAW en Mac y iPad · Se prevé decodificar con antelación 40 vistas previas RAW para seleccionar fotos de 60 megapíxeles.
 - [Lesstk Video Compressor](https://lesstk.app/es/apps/squeeze/): Disponible en el App Store · iOS 17+, iPadOS 17+ · Funciones básicas gratis, Pro de pago único · Compresión en el dispositivo
-  Fija un límite, compara cinco segundos y exporta un vídeo más pequeño sin marca de agua.
+  Compresión de vídeo por tamaño en iPhone y iPad · Vista previa de 5 s y exportación MP4 H.264
   - App Store · Estados Unidos · Descarga gratuita · Pro de por vida 2,99 USD
 - [Paper](https://lesstk.app/es/apps/paper/): En desarrollo · iOS, iPadOS, macOS · Prueba gratuita y pago único previstos · PDF y OCR en el dispositivo
-  Combina, reordena, firma y comprime archivos PDF. Elimina datos confidenciales de forma permanente y reconoce texto con OCR, todo en tu dispositivo.
+  Censura, unión y firma de PDF sin conexión en Mac, iPhone y iPad · Eliminación permanente del texto censurado y OCR
 - [Lesstk Mood](https://lesstk.app/es/apps/mood/): Disponible en el App Store · iOS 17+, iPadOS 17+ · Diario gratis, pago único opcional · Datos locales, iCloud opcional
-  Anota cómo te sientes, compara los días con y sin una etiqueta y repasa todo el mes en una página.
+  Diario privado y seguimiento del estado de ánimo en iPhone y iPad · Comparación del ánimo por etiquetas
   - App Store · Estados Unidos · Descarga gratuita · Acceso de por vida 3,99 USD
-- [TidySense](https://lesstk.app/es/apps/tidy-sense/): En desarrollo · macOS 15+ · Apple silicon · Pago único previsto · Análisis local en el Mac
-  En el Mac, revisa los nombres y las carpetas de destino, comprueba los duplicados y aprueba cada lote antes de mover los archivos.
+- [TidySense](https://lesstk.app/es/apps/tidy-sense/): En desarrollo · macOS 15+ · Apple silicon · Pago único previsto de 19 USD para un máximo de 2 Mac · Análisis local en el Mac
+  Cambio de nombre de archivos por lotes y organización de facturas en Mac · OCR local, cambio de nombre por lotes y opción de deshacer
 - [Quaver](https://lesstk.app/es/apps/quaver/): Disponible en el App Store · iOS 17+, iPadOS 17+, macOS 14+, Control remoto con watchOS 10+ · Funciones básicas gratis, Pro de pago único · Práctica sin conexión, iCloud opcional
-  Practica con el metrónomo, afina tu instrumento y comprueba en qué pulsos te adelantas o te retrasas. Quaver funciona sin conexión en iPhone, iPad y Mac. Quaver Pro permite practicar 3 compases con clic y 1 en silencio.
+  Metrónomo y afinador sin conexión para iPhone, iPad y Mac · Quaver Pro permite practicar 3 compases con clic y 1 en silencio.
   - App Store · Estados Unidos · Descarga gratuita · Pro de por vida 3,99 USD · 7 días de prueba gratis · Por tema 1,00 USD
 - [What Happens Next?](https://lesstk.app/es/apps/storycards/): Disponible en el App Store · iOS 17+, iPadOS 17+ · Un pago por los 8 cuentos · Sin conexión ni cuenta
-  Ordena las imágenes, elige un final y cuenta la historia con tu peque. 5 cuentos para ordenar y 3 con dos finales, en 8 idiomas.
+  Cuentos ilustrados interactivos para niños en iPhone y iPad · 5 cuentos para ordenar y 3 con dos finales, en 8 idiomas.
   - App Store · Estados Unidos · Pago único 0,99 USD
 
 ## Guías y herramientas

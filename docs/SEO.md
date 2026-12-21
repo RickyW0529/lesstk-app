@@ -1,6 +1,8 @@
 # SEO 与产品资料
 
-应用名称、上架状态、平台、商店链接和定价模式取自 `content/apps/*.json`。每款应用的 `discovery.priceLabel` 和 `privacyLabel` 用于首页卡片与各语言的 `llms.txt`。可用 `spec` 补充可核对的技术参数。上架应用还需填写 `applicationCategory`。Lesstk SSH 的 `storeName` 是 AI Server，两者使用同一个软件标识和同一条商店记录。
+应用名称、上架状态、平台、商店链接和定价模式取自 `content/apps/*.json`。首页 H1 包含品牌标语与 `scope`。每款应用的 H2 由产品名、商店别名和 `discovery.headline` 组成。卡片的定义列表展示平台、`featureLabel`、`privacyLabel` 和 `priceLabel`。各语言的 `llms.txt` 优先使用 `spec` 补充细节，未填写时沿用核心功能。每款应用均需填写 `applicationCategory`。Lesstk SSH 的 `storeName` 是 AI Server，两者使用同一个软件标识和同一条商店记录。
+
+首页的 `ItemList` 按卡片顺序引用各个 `SoftwareApplication`。首页和详情页共用应用标识、开发状态、产品简介与隐私说明。开发中的产品不生成下载地址或报价。
 
 首页标题、描述、工作室简介和 FAQ 的英文原文在 `content/seo.json`，其余语言在 `content/locales/`。FAQ 页面文字和 JSON-LD 共用同一组问答。更新商店名称、平台或付费权益时，同时核对这组文案。已上架应用的链接来自各自的 `appStoreUrl`，语言与商店地区分别选择。
 

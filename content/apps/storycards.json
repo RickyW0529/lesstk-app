@@ -4,6 +4,8 @@
   "name": "What Happens Next?",
   "shortName": "What Happens Next?",
   "discovery": {
+    "headline": "Interactive picture stories for children on iPhone and iPad",
+    "featureLabel": "Picture sequencing and branching stories · US App Store rating 4+",
     "priceLabel": "One purchase for all 8 stories",
     "privacyLabel": "Offline, no account required",
     "applicationCategory": "EducationalApplication",
@@ -32,7 +34,7 @@
   },
   "pitch": "A cardboard box.",
   "pitchEmphasis": "A car or a bed for Teddy?",
-  "summary": "Sit down with your child and choose a picture story. Put the scenes in order or pick an ending, then go back to the first picture and let your child tell it their way.",
+  "summary": "Put the pictures in order or choose one of two endings. Then go back to the first picture and let your child tell the story in their own words. All 8 stories work offline, with no ads or in-app purchases.",
   "highlights": [
     {"lead": "Five stories", "tail": "to put in order."},
     {"lead": "Three stories", "tail": "with two possible endings each."},

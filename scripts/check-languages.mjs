@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { locales } from './messages.mjs';
 
 const langs = Object.keys(locales);
+const videoApp = JSON.parse(readFileSync('content/apps/squeeze.json','utf8'));
 const origin = 'https://lesstk.app';
 const base = id => id === 'en' ? '' : '/' + id.toLowerCase();
 const read = file => readFileSync('public' + file, 'utf8');
@@ -97,7 +98,8 @@ for(const id of langs.slice(1)) {
   const product = slug => read(base(id)+'/apps/'+slug+'/index.html');
   assert.ok(!product('quaver').includes('watchOS 10+ remote'));
   const video = product('squeeze');
-  assert.match(video, /href="https:\/\/apps\.apple\.com\/us\/app\/lesstk-video-compressor\/id6847154504"/);
+  assert.ok(videoApp.appStoreUrl.endsWith('/id6847154504'));
+  assert.ok(video.includes('href="'+videoApp.appStoreUrl+'"'));
   const shot = id.startsWith('zh-') ? 'limit-zh.webp' : 'limit.webp';
   assert.ok(video.includes(`src="/assets/squeeze/${shot}"`));
   assert.doesNotMatch(video, /Squeeze|squeeze-iphone|iOS Share Extension prototype/);
