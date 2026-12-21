@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="de" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lesstk — Weniger Worte. Bessere Werkzeuge.</title>
+<meta name="description" content="Einfache, schnelle native Apps. Jede App konzentriert sich auf eine Aufgabe und respektiert Ihre Privatsphäre.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/de/">
+<meta property="og:title" content="lesstk — Weniger Worte. Bessere Werkzeuge.">
+<meta property="og:description" content="Einfache, schnelle native Apps. Jede App konzentriert sich auf eine Aufgabe und respektiert Ihre Privatsphäre.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/de/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+
+
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/de/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Sprache"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de" selected>Deutsch</option></select></label>
+      <a class="l" href="/de/#apps">Apps</a>
+      <a class="l" href="/de/#details">Details</a>
+      <a class="l" href="/de/#promise">Preise</a>
+      <a class="l" href="/de/#letter">Über uns</a>
+      <a class="l" href="/de/support/">Support</a>
+      <a class="btn" href="/de/#beta">Beta testen <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="container">
+    <span class="eyebrow mono">Unabhängige Apps für iPhone, iPad und Mac</span>
+    <div class="word" id="word" aria-hidden="true" title="Klicken Sie zum Wiederholen">
+      <span>l</span><span>e</span><span>s</span><span>s</span><span class="x sp">&nbsp;</span><span>t</span><span class="x">a</span><span class="x">l</span><span>k</span><span class="period">.</span>
+    </div>
+    <h1 class="tag">Weniger Worte. <em>Bessere Werkzeuge.</em></h1>
+    <p class="lede">Einfache, schnelle native Apps. Jede App konzentriert sich auf eine Aufgabe und respektiert Ihre Privatsphäre.</p>
+    <div class="hero-cta">
+      <a class="btn big" href="/de/apps/ai-server/">Lesstk SSH entdecken <span class="arr">→</span></a>
+      <a class="link" href="#apps">Alle 8 Apps ansehen</a>
+    </div>
+    <div class="released-links">
+      <span class="mono">Jetzt verfügbar</span>
+      <a href="/de/apps/ai-server/"><img src="/assets/ai-server/icon.webp" alt="" width="24" height="24">Lesstk SSH</a>
+      <a href="/de/apps/mood/"><img src="/assets/mood/icon.webp" alt="" width="24" height="24">Mood</a>
+      <a href="/de/apps/quaver/"><img src="/assets/quaver/icon.webp" alt="" width="24" height="24">Quaver</a>
+      <a href="/de/apps/storycards/"><img src="/assets/storycards/icon.webp" alt="" width="24" height="24">What Happens Next?</a>
+    </div>
+  </div>
+
+  <div class="stage rv">
+    <div class="shot-frame"><img src="/assets/ai-server/skills-mac.png" alt="AI Server auf Mac zeigt neben dem Assistentenfeld die schreibgeschützten Fähigkeiten für CPU, Speicher, Festplatte und Docker." loading="eager"></div>
+    <div class="caption mono">
+      <span>AI Server für Mac · Skill-Bibliothek · <a href="/de/apps/ai-server/">Details ansehen</a></span>
+      <span>Offline-Vorschau · Beispiel-Host</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= APPS ================= -->
+<section id="apps">
+  <div class="container">
+    <div class="sec-head">
+      <div><span class="idx mono">01 — Unsere Apps</span><h2 class="rv">8 Apps. <span class="serif">Jede mit einer Aufgabe.</span></h2></div>
+      <p class="rv">Jede App löst ein Problem. Sie können die Funktionen, den Preis und die lokale Datenspeicherung überprüfen, bevor Sie es herunterladen.</p>
+    </div>
+
+    <div class="chapter" id="app-ai-server">
+  <div class="copy rv">
+    <div class="app-id">
+      <div class="icon img-icon"><img src="/assets/ai-server/icon.webp" alt="Lesstk SSH-Symbol"></div>
+      <div>
+        <h3>Lesstk SSH</h3>
+        <div class="kind">SSH-Client und Linux-Überwachung</div>
+      </div>
+    </div>
+    <p class="pitch">Ein Server. <em>Zwei Terminals auf dem Mac.</em></p>
+    <p class="sum">Lesen Sie Docker-Protokolle in einem Terminal und führen Sie Befehle in einem anderen aus. Überprüfen Sie bei iPhone und iPad vor einem Neustart den Arbeitsspeicher, den Festplattenspeicher und die Protokolleinträge. Sparen Sie kostenlos zwei Server.</p>
+    <ul class="details">
+      <li><span>Host-Fingerabdrücke werden bei jeder Verbindung überprüft.</span></li>
+      <li><span>Offline-Messwerte zeigen an, wann der Server zuletzt überprüft wurde.</span></li>
+      <li><span>12 schreibgeschützte Fertigkeiten in der Mac-Fertigkeitsbibliothek</span><span class="keys"><kbd>⌘</kbd><kbd>2</kbd></span></li>
+      <li><span>Einweggenehmigungen verfallen nach 15 Minuten.</span></li>
+    </ul>
+    <div class="meta mono">
+      <span class="status-pill released">Im App Store als AI Server erhältlich</span>
+      <span>iOS 17+ · iPadOS 17+ · macOS 14+</span>
+    </div>
+    <div class="app-actions">
+      <div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="de">Nicht verfügbar für den App Store in Festlandchina und Frankreich.</small></div>
+      <a class="link" href="/de/apps/ai-server/">Lesstk SSH entdecken →</a>
+    </div>
+  </div>
+  <div class="rv">
+    <div class="shot-frame"><img src="/assets/ai-server/skills-mac.png" alt="AI Server auf Mac zeigt neben dem Assistentenfeld die schreibgeschützten Fähigkeiten für CPU, Speicher, Festplatte und Docker." loading="lazy"></div>
+    <div class="mock-cap mono">AI Server für Mac · Skill-Bibliothek · Offline-Vorschau · Beispiel-Host</div>
+  </div>
+</div>
+
+    <div class="chapter flip" id="app-pick">
+  <div class="copy rv">
+    <div class="app-id">
+      <div class="icon pick" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div>
+        <h3>Pick</h3>
+        <div class="kind">Fotoauswahl für Mac und iPad</div>
+      </div>
+    </div>
+    <p class="pitch">Zweitausend Fotos. <em>Eine Tasse Kaffee.</em></p>
+    <p class="sum">Verwenden Sie die Tastatur, um ähnliche Fotos zu behalten, abzulehnen und zu vergleichen. Die App bereitet RAW-Vorschauen im Voraus vor.</p>
+    <ul class="details">
+      <li><span>Behalten oder ablehnen, ohne einen Finger zu rühren</span><span class="keys"><kbd>P</kbd><kbd>X</kbd></span></li>
+      <li><span>Das nächste Foto ist schon geladen, ohne Wartezeit</span><span class="keys"><kbd>←</kbd><kbd>→</kbd></span></li>
+      <li><span>Vergleichen Sie Beinahe-Duplikate nebeneinander</span><span class="keys"><kbd>Space</kbd></span></li>
+      <li><span>RAW + JPEG-Paare werden als ein Foto behandelt</span><span class="keys"><kbd>⌘</kbd><kbd>G</kbd></span></li>
+    </ul>
+    <div class="meta mono">
+      <span class="status-pill concept">In Entwicklung</span>
+      <span>macOS · iPadOS</span>
+    </div>
+    <div class="app-actions">
+      <a class="link" href="/de/apps/pick/">Pick entdecken →</a>
+    </div>
+  </div>
+  <div class="rv">
+    <div class="win light">
+      <div class="bar"><div class="lights"><i></i><i></i><i></i></div><div class="t">Island – Okt. 2026</div></div>
+      <div class="pick-ui">
+        <div class="pick-tb"><span><b>1,284</b> Fotos · <b>312</b> gehalten · <b>488</b> abgelehnt</span><span class="seg"><span>Alle</span><span class="on">Nicht rezensiert</span><span>Behalten</span></span></div>
+        <div class="grid" id="pickgrid"></div>
+        <div class="pick-ft"><span><kbd>P</kbd> Behalten</span><span><kbd>X</kbd> Ablehnen</span><span><kbd>Space</kbd> Vergleichen</span><span class="prog">62 % bewertet <i></i></span></div>
+      </div>
+    </div>
+    <div class="mock-cap mono">Designvorschau · Tippen Sie auf Ihrer Tastatur auf P / X. · Konzeptoberfläche</div>
+  </div>
+</div>
+
+    <div class="chapter" id="app-squeeze">
+  <div class="copy rv">
+    <div class="app-id">
+      <div class="icon squeeze" aria-hidden="true"><i></i></div>
+      <div>
+        <h3>Squeeze</h3>
+        <div class="kind">Videokomprimierung für iPhone und Mac</div>
+      </div>
+    </div>
+    <p class="pitch">Wähle die Dateigröße. <em>Wir übernehmen die Kodierung.</em></p>
+    <p class="sum">Wählen Sie ein Video und legen Sie die Zieldateigröße fest. Starten Sie die HEVC-Hardwarekomprimierung über das Freigabemenü in Fotos.</p>
+    <ul class="details">
+      <li><span>Zielen Sie auf eine Größe, nicht auf eine Bitrate – „passt in Mail“ ist eine Einstellung</span></li>
+      <li><span>Hardware HEVC auf Apple-Silizium, direkt aus dem Share-Sheet</span></li>
+      <li><span>HDR, Standort, gespeicherte Daten – oder entfernt, ganz nach Ihren Wünschen</span></li>
+      <li><span>Nie hochgeladen. Ihr Video verlässt das Gerät nicht</span></li>
+    </ul>
+    <div class="meta mono">
+      <span class="status-pill concept">In Entwicklung</span>
+      <span>iOS · macOS</span>
+    </div>
+    <div class="app-actions">
+      <a class="link" href="/de/apps/squeeze/">Squeeze entdecken →</a>
+    </div>
+  </div>
+  <div class="rv">
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="sq-title">Squeeze</div>
+          <div class="clip"><span class="badge">4K · HDR</span><span class="badge r">2:41</span></div>
+          <div class="fname"><b>IMG_4127.MOV</b><span>4.21 GB</span></div>
+          <div class="segm"><span>Post</span><span class="on">Nachrichten</span><span>Benutzerdefiniert</span></div>
+          <div class="result">
+            <div class="from">4.21 GB</div>
+            <div class="to">380<small>MB</small></div>
+            <div class="note">1080p HEVC · HDR beibehalten · Schätzung</div>
+          </div>
+          <div class="slider"></div>
+          <div class="sq-btn">Squeeze</div>
+        </div>
+      </div>
+      <div class="sq-side">
+        <div><div class="n">1 Tipp</div>aus dem Teilen-Blatt in Fotos</div>
+        <div><div class="n">0 Bytes</div>an einen beliebigen Server gesendet werden</div>
+      </div>
+    </div>
+    <div class="mock-cap mono">Designvorschau · Zahlen zur Veranschaulichung · Konzeptoberfläche</div>
+  </div>
+</div>
+
+    <div class="chapter flip" id="app-paper">
+  <div class="copy rv">
+    <div class="app-id">
+      <div class="icon paper" aria-hidden="true"><i></i></div>
+      <div>
+        <h3>Paper</h3>
+        <div class="kind">PDF-Toolkit für iPhone, iPad und Mac</div>
+      </div>
+    </div>
+    <p class="pitch">Zehn PDF-Funktionen für den Alltag. <em>Ohne hundert unnötige Extras.</em></p>
+    <p class="sum">Führen Sie PDF-Dateien zusammen und teilen Sie sie auf, fügen Sie eine Signatur hinzu, reduzieren Sie die Dateigröße und entfernen Sie vertraulichen Text dauerhaft. Erkennen Sie Text auf gescannten Seiten. Die gesamte Verarbeitung läuft auf Ihrem Gerät.</p>
+    <ul class="details">
+      <li><span>Zusammenführen und Neuanordnen durch Ziehen von Seiten, nicht von Dateien</span></li>
+      <li><span>Wirklich redigieren – Text wird entfernt, nicht überdeckt</span></li>
+      <li><span>Einmal unterschreiben, überall wiederverwenden, im Schlüsselbund gespeichert</span></li>
+      <li><span>OCR-gescannte Dokumente vollständig auf dem Gerät</span></li>
+    </ul>
+    <div class="meta mono">
+      <span class="status-pill concept">In Entwicklung</span>
+      <span>iOS · iPadOS · macOS</span>
+    </div>
+    <div class="app-actions">
+      <a class="link" href="/de/apps/paper/">Paper entdecken →</a>
+    </div>
+  </div>
+  <div class="rv">
+    <div class="win light">
+      <div class="bar"><div class="lights"><i></i><i></i><i></i></div><div class="t">Mietvertrag.pdf + 2</div></div>
+      <div class="paper-ui">
+        <div class="tools">
+          <div class="on"><i></i>Zusammenführen</div><div><i></i>Teilen</div><div><i></i>Signieren</div><div><i></i>Schwärzen</div><div><i></i>Komprimieren</div><div><i></i>OCR</div>
+        </div>
+        <div class="pages">
+          <div class="pg"><i></i><i></i><i></i><i></i><i></i><i></i><span>1</span></div>
+          <div class="pg"><i></i><i></i><i></i><i></i><i></i><i></i><span>2</span></div>
+          <div class="pg gap"><span>3</span></div>
+          <div class="pg red"><i></i><i></i><i></i><i></i><i></i><i></i><span>4</span></div>
+          <div class="pg drag"><i></i><i></i><i></i><i></i><i></i><i></i><span>ID-Scan</span></div>
+          <div class="pg"><i></i><i></i><i></i><i></i><i></i><i></i><span>5</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="mock-cap mono">Designvorschau · Konzeptoberfläche</div>
+  </div>
+</div>
+
+    <div class="chapter" id="app-mood">
+  <div class="copy rv">
+    <div class="app-id">
+      <div class="icon img-icon"><img src="/assets/mood/icon.webp" alt="Lesstk Mood-Symbol"></div>
+      <div>
+        <h3>Lesstk Mood</h3>
+        <div class="kind">Stimmungstagebuch für iPhone und iPad</div>
+      </div>
+    </div>
+    <p class="pitch">Wie war dein Tag? <em>Welcher Moment genau?</em></p>
+    <p class="sum">Sie wachten ausgeruht auf, fühlten sich beim Mittagessen gehetzt und entspannten sich bei einem Spaziergang. Behalte alle drei Momente. Sehen Sie sich am Ende der Woche an, wie die Tage mit dem Tag „Übung“ im Vergleich zum Rest abschneiden.</p>
+    <ul class="details">
+      <li><span>Nehmen Sie einen Moment mit einem Schieberegler, ein paar Wörtern oder einer Sprachnotiz auf.</span></li>
+      <li><span>Lassen Sie den Tag mit einem separaten Eintrag für Schlaf und Besinnung Revue passieren.</span></li>
+      <li><span>Vergleichen Sie die Tage, sobald jede Gruppe mindestens drei aufgezeichnete Tage hat.</span></li>
+      <li><span>Sehen Sie sich einen Monat auf einer Seite in der Vorschau an, bevor Sie entscheiden, was Sie teilen möchten.</span></li>
+    </ul>
+    <div class="meta mono">
+      <span class="status-pill released">Im App Store erhältlich</span>
+      <span>iOS 17+ · iPadOS 17+</span>
+    </div>
+    <div class="app-actions">
+      <div class="store-links" data-regions="US HK TW SG JP KR DE FR ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/lesstk-mood/id6754647237" data-download="mood:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="de">Auf dem App Store in Festlandchina nicht verfügbar.</small></div>
+      <a class="link" href="/de/apps/mood/">Mood entdecken →</a>
+    </div>
+  </div>
+  <div class="rv">
+    <div class="shot-frame"><img src="/assets/mood/patterns.jpg" alt="Lesstk Mood auf iPad vergleicht vier Tage mit dem Tag „Training“ mit drei anderen Tagen, oben eine Woche mit Stimmungsdiagrammen." loading="lazy"></div>
+    <div class="mock-cap mono">Lesstk Mood 2.0 für iPad · Wöchentliche Muster · Beispieleinträge</div>
+  </div>
+</div>
+
+    <div class="chapter flip" id="app-tidy-sense">
+  <div class="copy rv">
+    <div class="app-id">
+      <div class="icon img-icon"><img src="/assets/tidy-sense/icon.webp" alt="TidySense-Symbol"></div>
+      <div>
+        <h3>TidySense</h3>
+        <div class="kind">Datei-Organizer für Mac</div>
+      </div>
+    </div>
+    <p class="pitch">Welche Rechnung lautete scan_0092.pdf? <em>Sehen Sie es sich an, bevor Sie es umbenennen.</em></p>
+    <p class="sum">Legen Sie es in einen Ordner und vergleichen Sie jedes Original mit dem vorgeschlagenen Namen und Zielort. Vergleichen Sie eine Quittung mit der Vorschau, bearbeiten Sie den Namen und genehmigen Sie nur die Dateien, die Sie verschieben möchten.</p>
+    <ul class="details">
+      <li><span>Öffnen Sie einen Ordner, um eine Vorschau der Änderungen auf Ihrem Mac anzuzeigen.</span><span class="keys"><kbd>⌘</kbd><kbd>O</kbd></span></li>
+      <li><span>Wählen Sie aus, welche Kopie behalten werden soll, wenn Dateien identischen Inhalt, aber unterschiedliche Namen haben.</span></li>
+      <li><span>Überprüfen Sie die letzten Chargen und sehen Sie, welche Änderungen Sie rückgängig machen können.</span><span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>H</kbd></span></li>
+    </ul>
+    <div class="meta mono">
+      <span class="status-pill in_development">In Entwicklung</span>
+      <span>macOS 15+ · Apple silicon</span>
+    </div>
+    <div class="app-actions">
+      <a class="btn" href="https://tidysense.lesstk.app/">Produktseite <span class="arr">→</span></a>
+      <a class="link" href="/de/apps/tidy-sense/">TidySense entdecken →</a>
+    </div>
+  </div>
+  <div class="rv">
+    <div class="shot-frame"><img src="/assets/tidy-sense/preview.png" alt="TidySense zeigt scan_0092.pdf neben einem vorgeschlagenen Namen mit Rechnungsmonat, Lieferant und Betrag an. Die Originalrechnung ist rechts sichtbar." loading="lazy"></div>
+    <div class="mock-cap mono">TidySense für Mac · Entwicklungs-Build · Demo-Ordner · Vereinfachtes Chinesisch</div>
+  </div>
+</div>
+
+    <div class="chapter" id="app-quaver">
+  <div class="copy rv">
+    <div class="app-id">
+      <div class="icon img-icon"><img src="/assets/quaver/icon.webp" alt="Quaver-Symbol"></div>
+      <div>
+        <h3>Quaver</h3>
+        <div class="kind">Metronom und Stimmgerät für iPhone, iPad und Mac</div>
+      </div>
+    </div>
+    <p class="pitch">Ein Takt Stille. <em>Bleibst du im Takt?</em></p>
+    <p class="sum">Tippen Sie drei Takte lang im Takt mit. Mit Quaver Pro bleibt der vierte Takt stumm. Tippen Sie weiter. Treffen Sie den ersten Schlag, wenn das Metronom wieder einsetzt?</p>
+    <ul class="details">
+      <li><span>Stellen Sie das Tempo ein, indem Sie einen Takt schlagen oder das Gewicht auf dem Pendel verschieben.</span></li>
+      <li><span>Überprüfen Sie Ihr Timing nach einer Rhythmusübung, um zu sehen, welche Klopfbewegungen zu früh oder zu spät erfolgten.</span></li>
+      <li><span>Stimmen Sie eine Saite mit dem Mikrofon oder passen Sie eine Referenznote nach Gehör an.</span></li>
+      <li><span>Erstellen Sie einen Drum-Loop mit Kick, Snare und Hi-Hat und spielen Sie dann Ihren Part darüber.</span></li>
+    </ul>
+    <div class="meta mono">
+      <span class="status-pill released">Im App Store erhältlich</span>
+      <span>iOS 17+ · iPadOS 17+ · macOS 14+ · watchOS 10+ remote</span>
+    </div>
+    <div class="app-actions">
+      <div class="store-links" data-regions="US CN HK TW SG JP KR DE FR ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/quaver-metronome-tuner/id6752542780" data-download="quaver:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><a class="link" lang="zh-CN" data-download="quaver:cn" href="https://apps.apple.com/cn/app/quaver-%E8%8A%82%E6%8B%8D%E5%99%A8%E4%B8%8E%E8%B0%83%E9%9F%B3%E5%99%A8/id6752542780" target="_blank" rel="noopener" aria-label="中国区下载 Quaver">中国区下载 ↗</a></div>
+      <a class="link" href="https://lesstk.com/en">Online üben</a>
+      <a class="link" href="/de/apps/quaver/">Quaver entdecken →</a>
+    </div>
+  </div>
+  <div class="rv">
+    <div class="shot-frame"><img src="/assets/quaver/metronome.jpg" alt="Das Metronom des Quaver auf dem Mac mit auf 112 BPM eingestelltem Regler und Bedienelementen für Akzente und Unterteilungen." loading="lazy"></div>
+    <div class="mock-cap mono">Quaver für Mac · Metronom · 112 BPM</div>
+  </div>
+</div>
+
+    <div class="chapter flip" id="app-storycards">
+  <div class="copy rv">
+    <div class="app-id">
+      <div class="icon img-icon"><img src="/assets/storycards/icon.webp" alt="What Happens Next?-Symbol"></div>
+      <div>
+        <h3>What Happens Next?</h3>
+        <div class="kind">Bildergeschichten für iPhone &amp; iPad</div>
+      </div>
+    </div>
+    <p class="pitch">Ein Karton. <em>Ein Auto oder ein Bett für Teddy?</em></p>
+    <p class="sum">Setzen Sie sich mit Ihrem Kind zusammen und wählen Sie eine Bildergeschichte aus. Ordnen Sie die Szenen oder wählen Sie ein Ende aus, gehen Sie dann zum ersten Bild zurück und lassen Sie Ihr Kind es auf seine Weise erzählen.</p>
+    <ul class="details">
+      <li><span>Fünf Geschichten zum Ordnen.</span></li>
+      <li><span>Drei Geschichten mit jeweils zwei möglichen Enden.</span></li>
+      <li><span>Acht Sprachen mit optionalen gesprochenen Hinweisen.</span></li>
+    </ul>
+    <div class="meta mono">
+      <span class="status-pill released">Im App Store erhältlich</span>
+      <span>iOS 17+ · iPadOS 17+</span>
+    </div>
+    <div class="app-actions">
+      <div class="store-links" data-regions="US HK TW SG JP KR DE FR ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/what-happens-next-by-lesstk/id6841764234" data-download="storycards:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="de">Auf dem App Store in Festlandchina nicht verfügbar.</small></div>
+      <a class="link" href="/de/apps/storycards/">What Happens Next? entdecken →</a>
+    </div>
+  </div>
+  <div class="rv">
+    <div class="shot-frame"><img src="/assets/storycards/shelf.webp" alt="Das illustrierte Story-Regal in What Happens Next? auf iPad." loading="lazy"></div>
+    <div class="mock-cap mono">What Happens Next? auf iPad · Story-Regal</div>
+  </div>
+</div>
+  </div>
+</section>
+
+<!-- ================= DETAILS ================= -->
+<section class="night" id="details">
+  <div class="container">
+    <div class="sec-head">
+      <div><span class="idx mono">02 — Die Details</span><h2 class="rv">Details, nach denen niemand gefragt hat. <span class="serif">Wir haben trotzdem daran gedacht.</span></h2></div>
+      <p class="rv">Kleine Designentscheidungen machen im täglichen Gebrauch einen Unterschied. Hier sind einige Beispiele.</p>
+    </div>
+    <div class="craft">
+      <div class="rv"><span class="mono">Lesstk SSH</span><h4>Freigaben, die an exakte Argumente binden.</h4><p>Schreibaktionen verwenden SHA-256-Parameter-Digests, laufen nach 15 Minuten ab und können nach dem Abbruch nicht wiederholt werden.</p></div>
+      <div class="rv"><span class="mono">Lesstk SSH</span><h4>Die Überwachung funktioniert auch bei ausgeschalteter KI.</h4><p>Schreibgeschützte Hostmetriken, Docker-Container, Systemeinheiten und Überwachungsports kommen direkt von SSH – kein LLM erforderlich.</p></div>
+      <div class="rv"><span class="mono">Pick</span><h4>Die nächsten 40 Frames werden dekodiert, bevor Sie danach fragen.</h4><p>Sie können ohne Wartezeit zum nächsten Foto wechseln, selbst mit einer 60-Megapixel-RAW-Datei.</p></div>
+      <div class="rv"><span class="mono">Squeeze</span><h4>„Fits in Mail“ ist eine echte Kulisse.</h4><p>Sie entscheiden, wohin der Clip gehen soll. Die Bitratenberechnung erfolgt durch die Apple-Silizium-Hardware HEVC.</p></div>
+      <div class="rv"><span class="mono">Paper</span><h4>Entfernen Sie vertraulichen Text dauerhaft aus einem PDF.</h4><p>Der Text wird aus der PDF-Struktur entfernt und nicht unter einem schwarzen Rechteck verborgen.</p></div>
+      <div class="rv"><span class="mono">Jede App</span><h4>Vollständige Tastatur. Echte Menüs. VoiceOver.</h4><p>Native SwiftUI- und AppKit-Konventionen werden respektiert – Verknüpfungen, Menüelemente und keine Anmeldewände.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROMISE ================= -->
+<section id="promise">
+  <div class="container">
+    <div class="sec-head">
+      <div><span class="idx mono">03 — Preise</span><h2 class="rv">Du bezahlst für die Software. <span class="serif">Deine Daten gehören dir.</span></h2></div>
+      <p class="rv">Wir verdienen Geld, wenn Sie eine App kaufen, die Sie nützlich finden. Das ist für uns ein Grund, es weiter zu verbessern.</p>
+    </div>
+    <div class="promise">
+      <div class="pr rv"><div class="big">Faire <em>Preise.</em></div><p>Auf jeder Produktseite wird erläutert, was ein Kauf abdeckt, welche Geräte unterstützt werden und ob es sich bei dem Preis um eine Einmalzahlung handelt.</p></div>
+      <div class="pr rv"><div class="big">Kein <em>Konto.</em></div><p>Kein lesstk-Konto erforderlich. Für App Store-Käufe verwenden Sie Ihr Apple-Konto. Direkte Mac-Editionen verwenden einen Lizenzschlüssel, der per E-Mail zugestellt wird.</p></div>
+      <div class="pr rv"><div class="big">Lokal <em>verarbeitet.</em></div><p>Dateisortierung und Fotovergleiche werden auf Ihrem Gerät ausgeführt. In den Datenschutzhinweisen jeder App wird erläutert, was sie speichert und wann sie eine Verbindung zu einem Dienst herstellt.</p></div>
+    </div>
+    <div class="fine mono rv"><span>Keine Werbung</span><span>Keine Tracker</span><span>App Store-Rückerstattungen über Apple</span><span>Direktkaufbedingungen auf jeder Produktseite</span></div>
+  </div>
+</section>
+
+<!-- ================= LETTER ================= -->
+<section id="letter" style="padding-top:0">
+  <div class="container">
+    <div class="letter rv">
+      <span class="mono">04 — Vom Entwickler</span>
+      <p>Ich wollte einen Server überprüfen oder ein Video komprimieren. Viele Apps forderten mich auf, ein Konto zu erstellen, die Cloud-Synchronisierung einzurichten oder ein Tutorial zu absolvieren, bevor ich überhaupt beginnen konnte.</p>
+      <p>Ich habe lesstk in Swift für die Apple-Geräte erstellt, die ich täglich verwende. Jedes Werkzeug hat einen klaren Zweck und einen fairen Preis.</p>
+      <p>Übe einen schwierigen Rhythmus mit dem Quaver, überprüfe deine Woche mit dem Lesstk Mood oder überprüfe einen Server mit dem Lesstk SSH. Der App Store listet Lesstk SSH als AI Server auf. Melden Sie sich unten an, um neue Apps vor der Veröffentlichung auszuprobieren.</p>
+      <div class="sign">
+        <div><div class="sig">— lesstk</div><small>Unabhängiges Studio · lesstk.app</small></div>
+      </div>
+      <div class="social"><span>Entwicklung verfolgen</span> <a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BETA ================= -->
+<section id="beta" style="padding-top:0">
+  <div class="container">
+    <div class="beta rv">
+      <span class="idx mono">05 – Früher Zugang</span>
+      <h2>Früher ausprobieren. <span class="serif">Mitgestalten.</span></h2>
+      <p>Nehmen Sie an der TestFlight-Beta teil oder lassen Sie sich benachrichtigen, wenn neue Tools auf den Markt kommen. Eine E-Mail pro Start – sonst nichts.</p>
+      <div class="picker" role="group" aria-label="Apps, die Sie interessieren">
+        <label><input type="checkbox" name="app" value="Pick" checked><span>Pick</span></label>
+        <label><input type="checkbox" name="app" value="Squeeze" checked><span>Squeeze</span></label>
+        <label><input type="checkbox" name="app" value="Paper"><span>Paper</span></label>
+        <label><input type="checkbox" name="app" value="TidySense"><span>TidySense</span></label>
+      </div>
+      <form class="form" id="form" data-email="hello@lesstk.app">
+        <input type="email" required placeholder="you@example.com" aria-label="E-Mail" id="email">
+        <button class="btn" type="submit">Zugang anfragen <span class="arr">→</span></button>
+      </form>
+      <div class="small" id="formnote">Wir geben Ihre Adresse niemals weiter. Abmelden jederzeit möglich.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Sprache"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de" selected>Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/de/#apps">Apps</a></li>
+        <li><a href="/de/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/de/ssh/">SSH-Ratgeber und Tools</a></li>
+        <li><a href="/de/privacy/">Datenschutz</a></li>
+        <li><a href="/de/support/">Support</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Entworfen und gebaut auf einem Mac</span></div>
+  </div>
+</footer>
+
+<script id="messages" type="application/json">{"Opening your mail app — thanks for your interest.":"Öffnen Sie Ihre Mail-App – vielen Dank für Ihr Interesse.","Email":"E-Mail","Interested in":"Interessiert an","any":"irgendein"}</script><script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

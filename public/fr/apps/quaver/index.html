@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="fr" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/apps/quaver/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/apps/quaver/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/apps/quaver/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/apps/quaver/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/apps/quaver/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/apps/quaver/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/apps/quaver/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/apps/quaver/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/apps/quaver/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quaver : Métronome et accordeur pour iPhone, iPad et Mac — lesstk</title>
+<meta name="description" content="Entraînez-vous avec un métronome, accordez un instrument et voyez quels coups sont arrivés en avance ou en retard. Quaver fonctionne hors ligne sur iPhone, iPad et Mac.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/fr/apps/quaver/">
+<meta property="og:title" content="Quaver : Métronome et accordeur pour iPhone, iPad et Mac — lesstk">
+<meta property="og:description" content="Entraînez-vous avec un métronome, accordez un instrument et voyez quels coups sont arrivés en avance ou en retard. Quaver fonctionne hors ligne sur iPhone, iPad et Mac.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/fr/apps/quaver/">
+<meta property="og:image" content="https://lesstk.app/assets/quaver/metronome.jpg">
+<meta property="og:image:alt" content="Métronome du Quaver sur Mac avec le cadran réglé sur 112 BPM et des commandes pour les accents et les subdivisions.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+
+
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/fr/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Langue"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr" selected>Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/fr/#apps" aria-current="page">Apps</a>
+      <a class="l" href="/fr/#details">Détails</a>
+      <a class="l" href="/fr/#promise">Tarifs</a>
+      <a class="l" href="/fr/#letter">À propos</a>
+      <a class="l" href="/fr/support/">Assistance</a>
+      <a class="btn" href="/fr/#beta">Essayer la bêta <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero">
+  <div class="container">
+    <div class="breadcrumb mono">
+      <a href="/fr/">lesstk</a><span>/</span><a href="/fr/#apps">Apps</a><span>/</span><span>Quaver</span>
+    </div>
+    <div class="sub-head">
+      <div>
+        <span class="status-pill released mono">Disponible sur l’App Store</span>
+        <div class="sub-title-row">
+          <div class="icon img-icon"><img src="/assets/quaver/icon.webp" alt="Icône Quaver"></div>
+          <h1>Quaver</h1>
+        </div>
+        <p class="sub-lede">Une mesure en silence. Gardez-vous le tempo ?</p>
+        <p class="sub-summary">Marquez le tempo pendant trois mesures. Avec Quaver Pro, le métronome se tait à la quatrième. Continuez à marquer le tempo. Êtes-vous sur le premier temps quand le son revient ?</p>
+        <div class="app-actions" style="margin-top:28px">
+          <div class="store-links" data-regions="US CN HK TW SG JP KR DE FR ES GB CA AU MX"><a class="btn big" href="https://apps.apple.com/us/app/quaver-metronome-tuner/id6752542780" data-download="quaver:store" target="_blank" rel="noopener">Télécharger sur le App Store <span class="arr">→</span></a><a class="link" lang="zh-CN" data-download="quaver:cn" href="https://apps.apple.com/cn/app/quaver-%E8%8A%82%E6%8B%8D%E5%99%A8%E4%B8%8E%E8%B0%83%E9%9F%B3%E5%99%A8/id6752542780" target="_blank" rel="noopener" aria-label="中国区下载 Quaver">中国区下载 ↗</a></div>
+          <a class="link" href="https://lesstk.com/en">Entraînez-vous dans votre navigateur</a>
+          <a class="link" href="https://lesstk.com/en/quaver">Visitez le site Web du Quaver</a>
+          <a class="link" href="/fr/privacy/#quaver">Confidentialité et traitement des données</a>
+        </div>
+      </div>
+      <figure class="app-demo" style="min-width:0">
+        <video controls playsinline preload="none" width="336" style="max-width:100%;height:auto" poster="/assets/quaver/silent-bar.jpg" src="/assets/quaver/silent-bar.mp4" aria-label="Défi de 10 secondes · 120 BPM · Son activé" aria-describedby="demo-description">
+          <a href="/assets/quaver/silent-bar.mp4">Regardez la démo</a>
+        </video>
+        <figcaption>Défi de 10 secondes · 120 BPM · Son activé</figcaption>
+        <span id="demo-description" hidden>Appuyez sur quatre battements par mesure. Le métronome s&#39;arrête après six secondes et reprend après huit secondes. Continuez à taper sur les quatre battements silencieux.</span>
+      </figure>
+    </div>
+
+    <div class="stage" style="margin-top:56px;padding:0">
+      <div class="shot-frame"><img src="/assets/quaver/metronome.jpg" alt="Métronome du Quaver sur Mac avec le cadran réglé sur 112 BPM et des commandes pour les accents et les subdivisions." loading="eager"></div>
+      <div class="caption mono">
+        <span>Quaver pour Mac</span>
+        <span>Métronome · 112 BPM</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sub-sec">
+      <div class="container">
+        <h2>Fonctions <span class="serif">et architecture</span></h2>
+        <div class="cap-grid">
+          <div class="cap-card">
+                <h3>Essayez une mesure silencieuse</h3>
+                <ul><li>Réglez 4/4 à 120 BPM pour correspondre à la vidéo, ou commencez à 80 BPM. Comptez jusqu&#39;à quatre et appuyez une fois sur chaque battement.</li><li>Choisissez le mode Gap dans le métronome Quaver Pro. Réglez trois mesures avec son et une mesure silencieuse.</li><li>Continuez à compter pendant la mesure silencieuse. Si vous jouez le temps fort suivant avant le métronome, vous êtes trop rapide. Si vous y jouez plus tard, vous êtes trop lent.</li></ul>
+              </div>
+          <div class="cap-card">
+                <h3>Écoutez deux rythmes à la fois</h3>
+                <ul><li>Essayez trois contre deux. Écoutez chaque sonnerie séparément, puis jouez les deux et écoutez où se rencontrent leurs premiers battements.</li><li>Incorporez un modèle dans un exercice de tapotement. Passez en revue les rythmes qui vous ont posé problème et réessayez ces mesures à un tempo plus lent.</li></ul>
+              </div>
+          <div class="cap-card">
+                <h3>Pratiquer un passage musical</h3>
+                <ul><li>Accordez votre instrument, puis recherchez un accord sur le manche de la guitare ou sur le clavier du piano. Écoutez comment les notes changent lorsque vous changez d&#39;inversion.</li><li>Répétez quelques mesures à un tempo plus lent en piano. Une fois que vous pouvez jouer le passage confortablement, jouez avec la batterie.</li></ul>
+              </div>
+        </div>
+      </div>
+    </section>
+
+<section class="sub-sec">
+  <div class="container">
+    <div class="info-grid">
+      <div class="meta-card">
+        <div class="meta-row"><span>Catégorie</span><b>Métronome et accordeur pour iPhone, iPad &amp; Mac</b></div>
+        <div class="meta-row"><span>Plateformes</span><b>iOS 17+, iPadOS 17+, macOS 14+, watchOS 10+ remote</b></div>
+        <div class="meta-row"><span>Langues</span><b>English, 简体中文, 繁體中文</b></div>
+        <div class="meta-row"><span>Tarifs</span><b>Métronome gratuit et accordage standard. Un achat de App Store débloque la Quaver Pro à vie sur les iPhone, iPad et Mac. Web Pro est distinct.</b></div>
+        <div class="meta-row"><span>Points forts</span><b>Pratique hors ligne · Aucun compte requis dans l&#39;application · Thèmes optionnels vendus séparément</b></div>
+      </div><div class="info-box">
+        <h3>Confidentialité et sécurité locale</h3>
+        <p>L&#39;application Quaver fonctionne hors ligne sans compte Quaver. Il stocke les paramètres et l&#39;historique des pratiques sur votre appareil. Lesstk ne collecte pas les données de votre pratique et ne vous suit pas dans l&#39;application.</p>
+        <ul><li>Les exercices d&#39;accordage et d&#39;écoute demandent l&#39;autorisation d&#39;utiliser le microphone. Le Quaver analyse le son de votre appareil sans enregistrer ni télécharger les enregistrements du microphone. Le métronome fonctionne avec l&#39;accès au microphone désactivé.</li><li>Si vous activez le iCloud, les appareils utilisant le même compte Apple peuvent synchroniser les préréglages, les tableaux d&#39;accords et la progression de l&#39;entraînement sélectionné. Les enregistrements MIDI de piano et les morceaux importés restent sur l&#39;appareil.</li><li>Vous choisissez où enregistrer les fichiers WAV et MIDI exportés. Si vous choisissez un lecteur cloud, son fournisseur gère la synchronisation.</li><li>Apple gère les achats et les restaurations. Le Quaver vérifie les transactions sur votre appareil. Cette description couvre l&#39;application App Store. La pratique du navigateur est un service distinct.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sub-sec" style="border-bottom:0">
+      <div class="container">
+        <h2>Questions <span class="serif">et assistance</span></h2>
+        <div class="faq-list">
+          <div class="faq-item"><h4>Comment puis-je rendre le clic silencieux pour une barre ?</h4><p>Ouvrez le métronome et choisissez Gap. Réglez trois mesures avec son et une mesure silencieuse. Puis lancez la lecture. La formation Gap nécessite le Quaver Pro. Le métronome standard est gratuit.</p></div>
+          <div class="faq-item"><h4>Comment puis-je trouver le Quaver si le lien de téléchargement ouvre la page d&#39;accueil du App Store ?</h4><p>Sur la page Quaver, choisissez Chine dans le menu région App Store et utilisez le bouton de téléchargement. Vous pouvez également rechercher dans le App Store Quaver : Métronome et accordeur ou Quaver 节拍器与调音器. Les deux listes ont l’ID d’application 6752542780.</p></div>
+          <div class="faq-item"><h4>Puis-je utiliser mon achat App Store dans le navigateur ?</h4><p>Non. L&#39;achat unique d&#39;une App Store couvre la Quaver Pro sur les iPhone, iPad et Mac. Utilisez le même compte Apple et choisissez Restaurer les achats dans Quaver Pro. Web Pro est séparé et partage l&#39;accès avec le mini programme WeChat lorsque vous utilisez le même compte.</p></div>
+          <div class="faq-item"><h4>Où est diffusé le son lorsque j&#39;utilise le Apple Watch ?</h4><p>Votre iPhone couplé joue le clic. Gardez la montre connectée à votre iPhone et utilisez le cadran de la montre pour démarrer ou arrêter la lecture.</p></div>
+          <div class="faq-item"><h4>Puis-je régler sans activer le microphone ?</h4><p>Oui. Jouez une note de référence et faites correspondre la hauteur à l&#39;oreille. Pour voir à quel point une corde est pointue ou plate, autorisez l&#39;accès au microphone pour le Quaver dans les paramètres système.</p></div>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+          <a class="btn" href="mailto:hello@lesstk.app?subject=Quaver%20support">Assistance par e-mail <span class="arr">→</span></a>
+          <a class="link" href="/fr/privacy/#quaver">Politique de confidentialité</a>
+          <a class="link" href="/fr/#apps">Retour à toutes les applications</a>
+        </div>
+      </div>
+    </section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Langue"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr" selected>Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/fr/#apps">Apps</a></li>
+        <li><a href="/fr/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/fr/ssh/">Guides et outils SSH</a></li>
+        <li><a href="/fr/privacy/">Confidentialité</a></li>
+        <li><a href="/fr/support/">Assistance</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Conçu et construit sur un Mac</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

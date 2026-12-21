@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/redis-client-mac/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/redis-client-mac/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/redis-client-mac/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/redis-client-mac/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/redis-client-mac/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/redis-client-mac/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/redis-client-mac/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/redis-client-mac/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/redis-client-mac/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac から Redis クライアントを使用する — Lesstk SSH</title>
+<meta name="description" content="Mac ターミナルまたは SSH ホストで redis-cli を実行します。データベースの内容をダンプせずに、キー数と Redis メモリ数値を読み取ります。">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/ja/redis-client-mac/">
+<meta property="og:title" content="Mac から Redis クライアントを使用する — Lesstk SSH">
+<meta property="og:description" content="Mac ターミナルまたは SSH ホストで redis-cli を実行します。データベースの内容をダンプせずに、キー数と Redis メモリ数値を読み取ります。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/ja/redis-client-mac/">
+<meta property="og:image" content="https://lesstk.app/assets/ai-server/skills-mac.png">
+<meta property="og:image:alt" content="Mac 上の AI Server は、アシスタント パネルの横に CPU、メモリ、ディスク、および Docker の読み取り専用スキルを表示します。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+<meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Mac から Redis クライアントを使用する","description":"Mac ターミナルまたは SSH ホストで redis-cli を実行します。データベースの内容をダンプせずに、キー数と Redis メモリ数値を読み取ります。","mainEntityOfPage":"https://lesstk.app/ja/redis-client-mac/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://redis.io/docs/latest/develop/tools/cli/","https://redis.io/docs/latest/commands/dbsize/","https://redis.io/docs/latest/commands/info/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"INFO memory は私が選択したデータベースのみを説明しますか?","acceptedAnswer":{"@type":"Answer","text":"Redis サーバーのプロセスについて説明します。 DBSIZE は、選択された論理データベース内のキーをカウントします。これら 2 つの数値の変化を相互に追跡する必要はありません。"}},{"@type":"Question","name":"ネイティブ Redis グリッドで値を参照できますか?","acceptedAnswer":{"@type":"Answer","text":"このワークフローでは、インタラクティブな Mac SSH ターミナルおよび redis-cli を使用します。キーの参照と構造化された値の編集が主なタスクである場合は、専用の Redis GUI を選択してください。"}}]}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/ja/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="言語"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja" selected>日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/ja/#apps">アプリ</a>
+      <a class="l" href="/ja/#details">こだわり</a>
+      <a class="l" href="/ja/#promise">料金</a>
+      <a class="l" href="/ja/#letter">私たちについて</a>
+      <a class="l" href="/ja/support/">サポート</a>
+      <a class="btn" href="/ja/apps/ai-server/">Lesstk SSH <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<main class="ssh container"><div class="ssh-crumb mono"><a href="/ja/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/ja/ssh/">ガイドとツール</a><span>/</span>ガイド 08</div><article class="ssh-reading">
+      <header class="ssh-title"><h1>Mac から Redis クライアントを使用する</h1><p>簡単な確認のために、Redis には redis-cli と呼ばれるコマンドライン クライアントが同梱されています。チームがすでにデータベースにアクセスできる Linux ホスト上で実行している場合は、そのホスト上で SSH ターミナルを開き、既存の接続セットアップを使用します。</p></header>
+      <div><section><h2>クライアントがどこで実行されているかを把握する</h2><p>ローカル redis-cli セッションは、Mac のネットワークを使用します。 Lesstk SSH ターミナルのセッションは、Linux ホストのネットワークを使用します。どちらの場合も、チームの承認された接続設定を使用してください。数値を比較する前に、対象のインスタンスとデータベースを確認してください。 Lesstk SSH はリモート シェルを提供し、redis-cli は Redis コマンドを処理します。</p></section><section><h2>選択したデータベース内のキーを数える</h2><p>承認された redis-cli プロンプトで、DBSIZE を実行します。キー名や値を出力せずにカウントを返します。数が予想外に少ない場合は、選択したデータベースとインスタンスを最初に確認する必要があります。シャード展開の場合は、エンドポイントが 1 つのシャードを報告するかデータベース全体を報告するかを確認してください。</p><pre tabindex="0"><code>DBSIZE</code></pre></section><section><h2>2 つのメモリ数値を一緒に読み取る</h2><p>アカウントで許可されている場合は、INFO memory を実行します。 Redis が割り当てるバイト used_memory と、オペレーティング システムがプロセスに対して報告する常駐メモリ used_memory_rss を比較します。スパイク後にギャップが続く場合があります。結論を下す前に、連続した読み取り値とホストのメモリを比較してください。</p><pre tabindex="0"><code>INFO memory</code></pre></section>
+      <div class="ssh-faq"><h3>INFO memory は私が選択したデータベースのみを説明しますか?</h3><p>Redis サーバーのプロセスについて説明します。 DBSIZE は、選択された論理データベース内のキーをカウントします。これら 2 つの数値の変化を相互に追跡する必要はありません。</p><h3>ネイティブ Redis グリッドで値を参照できますか?</h3><p>このワークフローでは、インタラクティブな Mac SSH ターミナルおよび redis-cli を使用します。キーの参照と構造化された値の編集が主なタスクである場合は、専用の Redis GUI を選択してください。</p></div></div>
+      <aside class="ssh-rail"><h2 class="mono">ブラウザで試してください</h2>
+        <a class="ssh-tool-link" href="/ja/tools/json/">JSON・YAML 整形ツール ↗</a>
+        <h2 class="mono">さらに読む</h2><a href="https://redis.io/docs/latest/develop/tools/cli/" rel="noreferrer">Redis · コマンドラインクライアント ↗</a><a href="https://redis.io/docs/latest/commands/dbsize/" rel="noreferrer">Redis・DBSIZE ↗</a><a href="https://redis.io/docs/latest/commands/info/" rel="noreferrer">Redis・INFO memoryフィールド ↗</a>
+      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/ja/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Mac、iPhone、iPad では 2 台のホストが無料。 AI Serverとして記載されています。</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="ja">中国本土とフランスの App Store では利用できません。</small></div></aside><h2>読み続けてください</h2><ul class="ssh-index"><li><a href="/ja/linux-server-monitor/"><span class="mono">01</span>SSH 経由で Linux サーバーを監視する<span aria-hidden="true">↗</span></a></li><li><a href="/ja/postgres-lock-wait/"><span class="mono">02</span>PostgreSQL のロック待機とそのブロッカーを見つける<span aria-hidden="true">↗</span></a></li></ul></main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="言語"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja" selected>日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/ja/#apps">アプリ</a></li>
+        <li><a href="/ja/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/ja/ssh/">SSH ガイドとツール</a></li>
+        <li><a href="/ja/privacy/">プライバシー</a></li>
+        <li><a href="/ja/support/">サポート</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac をベースに設計および構築</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

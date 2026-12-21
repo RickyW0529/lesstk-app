@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/apps/paper/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/apps/paper/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/apps/paper/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/apps/paper/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/apps/paper/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/apps/paper/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/apps/paper/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/apps/paper/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/apps/paper/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper — lesstk</title>
+<meta name="description" content="Fusionnez, réorganisez, signez, réduisez, rédigez pour de vrai et des PDF OCR entièrement sur l&#39;appareil.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/fr/apps/paper/">
+<meta property="og:title" content="Paper — lesstk">
+<meta property="og:description" content="Fusionnez, réorganisez, signez, réduisez, rédigez pour de vrai et des PDF OCR entièrement sur l&#39;appareil.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/fr/apps/paper/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+
+
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/fr/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Langue"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr" selected>Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/fr/#apps" aria-current="page">Apps</a>
+      <a class="l" href="/fr/#details">Détails</a>
+      <a class="l" href="/fr/#promise">Tarifs</a>
+      <a class="l" href="/fr/#letter">À propos</a>
+      <a class="l" href="/fr/support/">Assistance</a>
+      <a class="btn" href="/fr/#beta">Essayer la bêta <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero">
+  <div class="container">
+    <div class="breadcrumb mono">
+      <a href="/fr/">lesstk</a><span>/</span><a href="/fr/#apps">Apps</a><span>/</span><span>Paper</span>
+    </div>
+    <div class="sub-head">
+      <div>
+        <span class="status-pill concept mono">En développement</span>
+        <div class="sub-title-row">
+          <div class="icon paper" aria-hidden="true"><i></i></div>
+          <h1>Paper</h1>
+        </div>
+        <p class="sub-lede">Les dix choses que vous faites avec les PDF. Aucun des cent, vous ne le faites.</p>
+        <p class="sub-summary">Fusionnez et divisez des fichiers PDF, ajoutez une signature, réduisez la taille du fichier et supprimez définitivement le texte sensible. Reconnaître le texte sur les pages numérisées. Tous les traitements s&#39;exécutent sur votre appareil.</p>
+        <div class="app-actions" style="margin-top:28px">
+          <a class="btn big" href="/fr/#beta">Bêta ou alerte de sortie <span class="arr">→</span></a>
+          <a class="link" href="/fr/privacy/#paper">Confidentialité et traitement des données</a>
+        </div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-row"><span>Catégorie</span><b>Boîte à outils PDF pour iPhone, iPad et Mac</b></div>
+        <div class="meta-row"><span>Plateformes</span><b>iOS, iPadOS, macOS</b></div>
+        <div class="meta-row"><span>Langues</span><b>English, 简体中文</b></div>
+        <div class="meta-row"><span>Tarifs</span><b>Prévu comme un achat unique avec un essai gratuit.</b></div>
+        <div class="meta-row"><span>Points forts</span><b>Pas d&#39;abonnement · OCR sur l&#39;appareil · Signatures du trousseau</b></div>
+      </div>
+    </div>
+
+    <div class="stage" style="margin-top:56px;padding:0">
+      <div class="win light">
+      <div class="bar"><div class="lights"><i></i><i></i><i></i></div><div class="t">Contrat de location.pdf + 2</div></div>
+      <div class="paper-ui">
+        <div class="tools">
+          <div class="on"><i></i>Fusionner</div><div><i></i>Scinder</div><div><i></i>Signer</div><div><i></i>Caviarder</div><div><i></i>Compresser</div><div><i></i>OCR</div>
+        </div>
+        <div class="pages">
+          <div class="pg"><i></i><i></i><i></i><i></i><i></i><i></i><span>1</span></div>
+          <div class="pg"><i></i><i></i><i></i><i></i><i></i><i></i><span>2</span></div>
+          <div class="pg gap"><span>3</span></div>
+          <div class="pg red"><i></i><i></i><i></i><i></i><i></i><i></i><span>4</span></div>
+          <div class="pg drag"><i></i><i></i><i></i><i></i><i></i><i></i><span>Analyse d&#39;identité</span></div>
+          <div class="pg"><i></i><i></i><i></i><i></i><i></i><i></i><span>5</span></div>
+        </div>
+      </div>
+    </div>
+      <div class="caption mono">
+        <span>Aperçu de la conception</span>
+        <span>Interface conceptuelle</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sub-sec">
+      <div class="container">
+        <h2>Fonctions <span class="serif">et architecture</span></h2>
+        <div class="cap-grid">
+          <div class="cap-card">
+                <h3>Les essentiels du PDF ciblé</h3>
+                <ul><li>Espace de travail glisser-déposer au niveau de la page pour combiner des contrats, des analyses et des formulaires.</li><li>Rédaction de contenu réel et Vision OCR locale sans télécharger de documents sensibles sur des serveurs tiers.</li></ul>
+              </div>
+        </div>
+      </div>
+    </section>
+
+<section class="sub-sec">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>Confidentialité et sécurité locale</h3>
+        <p>Les documents restent sur votre appareil. Les signatures sont stockées dans le Apple Keychain et l&#39;OCR utilise le framework Vision sur l&#39;appareil d&#39;Apple.</p>
+        <ul><li>Traitement PDF sans cloud.</li><li>Zéro télémétrie documentaire.</li></ul>
+      </div>
+      <div class="info-box">
+        <h3>Quelle est la prochaine étape</h3>
+        <p>Ces fonctionnalités sont prévues. Ils ne seront publiés qu’après avoir été testés sur des appareils réels.</p>
+        <ul><li>Pipeline OCR PDFKit + Vision sur l&#39;appareil</li><li>Véritable coffre-fort de rédaction et de signature soutenu par Apple Keychain</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sub-sec" style="border-bottom:0">
+      <div class="container">
+        <h2>Questions <span class="serif">et assistance</span></h2>
+        <div class="faq-list">
+          <div class="faq-item"><h4>La rédaction est-elle permanente ?</h4><p>Oui — Le Paper est conçu pour supprimer les objets texte expurgés du PDF de sortie plutôt que de simplement dessiner une boîte noire sur le dessus.</p></div>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+          <a class="btn" href="mailto:hello@lesstk.app?subject=Paper%20support">Assistance par e-mail <span class="arr">→</span></a>
+          <a class="link" href="/fr/privacy/#paper">Politique de confidentialité</a>
+          <a class="link" href="/fr/#apps">Retour à toutes les applications</a>
+        </div>
+      </div>
+    </section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Langue"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr" selected>Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/fr/#apps">Apps</a></li>
+        <li><a href="/fr/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/fr/ssh/">Guides et outils SSH</a></li>
+        <li><a href="/fr/privacy/">Confidentialité</a></li>
+        <li><a href="/fr/support/">Assistance</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Conçu et construit sur un Mac</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

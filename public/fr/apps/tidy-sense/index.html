@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fr" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/apps/tidy-sense/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/apps/tidy-sense/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/apps/tidy-sense/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/apps/tidy-sense/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/apps/tidy-sense/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/apps/tidy-sense/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/apps/tidy-sense/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/apps/tidy-sense/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/apps/tidy-sense/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TidySense — lesstk</title>
+<meta name="description" content="Prévisualisez les nouveaux noms et dossiers pour vos fichiers Mac, vérifiez les copies en double et approuvez chaque lot avant que quoi que ce soit ne bouge.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/fr/apps/tidy-sense/">
+<meta property="og:title" content="TidySense — lesstk">
+<meta property="og:description" content="Prévisualisez les nouveaux noms et dossiers pour vos fichiers Mac, vérifiez les copies en double et approuvez chaque lot avant que quoi que ce soit ne bouge.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/fr/apps/tidy-sense/">
+<meta property="og:image" content="https://lesstk.app/assets/tidy-sense/preview.png">
+<meta property="og:image:alt" content="Le TidySense affiche scan_0092.pdf à côté d&#39;un nom proposé avec le mois de la facture, le fournisseur et le montant. La facture originale est visible à droite.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+
+
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/fr/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Langue"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr" selected>Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/fr/#apps" aria-current="page">Apps</a>
+      <a class="l" href="/fr/#details">Détails</a>
+      <a class="l" href="/fr/#promise">Tarifs</a>
+      <a class="l" href="/fr/#letter">À propos</a>
+      <a class="l" href="/fr/support/">Assistance</a>
+      <a class="btn" href="/fr/#beta">Essayer la bêta <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero">
+  <div class="container">
+    <div class="breadcrumb mono">
+      <a href="/fr/">lesstk</a><span>/</span><a href="/fr/#apps">Apps</a><span>/</span><span>TidySense</span>
+    </div>
+    <div class="sub-head">
+      <div>
+        <span class="status-pill in_development mono">En développement</span>
+        <div class="sub-title-row">
+          <div class="icon img-icon"><img src="/assets/tidy-sense/icon.webp" alt="Icône TidySense"></div>
+          <h1>TidySense</h1>
+        </div>
+        <p class="sub-lede">Quelle facture était scan_0092.pdf ? Voyez-le avant de le renommer.</p>
+        <p class="sub-summary">Déposez-le dans un dossier et comparez chaque original avec son nom et sa destination suggérés. Vérifiez un reçu par rapport à l&#39;aperçu, modifiez le nom et approuvez uniquement les fichiers que vous souhaitez déplacer.</p>
+        <div class="app-actions" style="margin-top:28px">
+          <a class="btn big" href="https://tidysense.lesstk.app/">Visitez le site Web du TidySense <span class="arr">→</span></a>
+          <a class="link" href="/fr/privacy/#tidy-sense">Confidentialité et traitement des données</a>
+        </div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-row"><span>Catégorie</span><b>Organisateur de fichiers pour Mac</b></div>
+        <div class="meta-row"><span>Plateformes</span><b>macOS 15+ · Apple silicon</b></div>
+        <div class="meta-row"><span>Langues</span><b>简体中文</b></div>
+        <div class="meta-row"><span>Tarifs</span><b>Prévu à 19 US$ pour un maximum de deux Mac. Les ventes ne sont pas ouvertes.</b></div>
+        <div class="meta-row"><span>Points forts</span><b>Un seul paiement · Conservez la version que vous achetez</b></div>
+      </div>
+    </div>
+
+    <div class="stage" style="margin-top:56px;padding:0">
+      <div class="shot-frame"><img src="/assets/tidy-sense/preview.png" alt="Le TidySense affiche scan_0092.pdf à côté d&#39;un nom proposé avec le mois de la facture, le fournisseur et le montant. La facture originale est visible à droite." loading="eager"></div>
+      <div class="caption mono">
+        <span>TidySense pour Mac · Version de développement</span>
+        <span>Dossier de démonstration · Chinois simplifié</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sub-sec">
+      <div class="container">
+        <h2>Fonctions <span class="serif">et architecture</span></h2>
+        <div class="cap-grid">
+          <div class="cap-card">
+                <h3>Lire l&#39;original</h3>
+                <ul><li>Vérifiez le fournisseur, la date et le total sur une facture numérisée à côté du nom de fichier suggéré.</li><li>Examinez séparément les montants contradictoires et les correspondances incertaines. Vous pouvez laisser ces fichiers hors du lot.</li></ul>
+              </div>
+          <div class="cap-card">
+                <h3>Choisissez ce qui reste</h3>
+                <ul><li>Comparez les chemins de fichiers identiques et sélectionnez une copie à conserver. Des photos similaires apparaissent dans un groupe distinct pour examen visuel.</li><li>Examinez séparément les anciens programmes d’installation et les fichiers volumineux. Les éléments de nettoyage approuvés sont envoyés dans la corbeille du Mac.</li></ul>
+              </div>
+          <div class="cap-card">
+                <h3>Vérifiez le résultat</h3>
+                <ul><li>L&#39;histoire enregistre les emplacements originaux et nouveaux. L&#39;annulation fonctionne sur un lot dans l&#39;ordre inverse.</li><li>Si un fichier a changé ou qu&#39;un autre fichier occupe son ancien emplacement, le TidySense signale le conflit et ignore cet élément.</li></ul>
+              </div>
+        </div>
+      </div>
+    </section>
+
+<section class="sub-sec">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>Confidentialité et sécurité locale</h3>
+        <p>Le TidySense lit les dossiers que vous sélectionnez et analyse les fichiers sur votre Mac. Il ne télécharge pas de documents ou de photos à des fins de dénomination ou de comparaison.</p>
+        <ul><li>L&#39;historique local stocke les chemins de fichiers, les identifiants et les détails des opérations. Les signets de dossier aident l&#39;application à retrouver l&#39;accès lorsque vous la rouvrez.</li><li>Les résultats de l&#39;analyse restent en mémoire par défaut. Si vous activez la réutilisation entre les sessions, l&#39;index local peut inclure des chemins, des extraits de texte, des fonctionnalités d&#39;image et des noms suggérés. Vous pouvez l&#39;effacer pour chaque dossier.</li><li>Une fois les ventes ouvertes, Dodo Payments gérera le paiement dans votre navigateur. La page d&#39;activation recevra le nom du produit, la clé de licence et un ID d&#39;installation aléatoire. L&#39;application Mac vérifie localement la licence signée.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sub-sec" style="border-bottom:0">
+      <div class="container">
+        <h2>Questions <span class="serif">et assistance</span></h2>
+        <div class="faq-list">
+          <div class="faq-item"><h4>Puis-je télécharger le TidySense maintenant ?</h4><p>Le TidySense est en développement. Les téléchargements publics et les ventes ne sont pas ouverts. La version actuelle du Mac possède une interface en chinois simplifié.</p></div>
+          <div class="faq-item"><h4>L’ouverture d’un dossier déplace-t-elle quelque chose ?</h4><p>Non. Vous pouvez inspecter les fichiers originaux, modifier des suggestions et sélectionner des modifications individuelles avant d&#39;approuver un lot.</p></div>
+          <div class="faq-item"><h4>Puis-je annuler un nettoyage ?</h4><p>Conservez les fichiers dans la corbeille jusqu&#39;à ce que vous ayez vérifié les résultats. L&#39;annulation peut nécessiter un accès à nouveau au dossier et ne peut pas récupérer les fichiers disparus. Conservez une sauvegarde séparée.</p></div>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+          <a class="btn" href="mailto:hello@lesstk.app?subject=TidySense%20support">Assistance par e-mail <span class="arr">→</span></a>
+          <a class="link" href="/fr/privacy/#tidy-sense">Politique de confidentialité</a>
+          <a class="link" href="/fr/#apps">Retour à toutes les applications</a>
+        </div>
+      </div>
+    </section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Langue"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr" selected>Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/fr/#apps">Apps</a></li>
+        <li><a href="/fr/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/fr/ssh/">Guides et outils SSH</a></li>
+        <li><a href="/fr/privacy/">Confidentialité</a></li>
+        <li><a href="/fr/support/">Assistance</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Conçu et construit sur un Mac</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

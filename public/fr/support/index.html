@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="fr" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/support/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/support/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/support/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/support/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/support/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/support/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/support/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/support/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/support/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistance — lesstk</title>
+<meta name="description" content="Assistance directe, FAQ et coordonnées pour toutes les applications lesstk iPhone, iPad et Mac.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/fr/support/">
+<meta property="og:title" content="Assistance — lesstk">
+<meta property="og:description" content="Assistance directe, FAQ et coordonnées pour toutes les applications lesstk iPhone, iPad et Mac.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/fr/support/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+
+
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/fr/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Langue"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr" selected>Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/fr/#apps">Apps</a>
+      <a class="l" href="/fr/#details">Détails</a>
+      <a class="l" href="/fr/#promise">Tarifs</a>
+      <a class="l" href="/fr/#letter">À propos</a>
+      <a class="l" href="/fr/support/" aria-current="page">Assistance</a>
+      <a class="btn" href="/fr/#beta">Essayer la bêta <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero">
+  <div class="container">
+    <div class="breadcrumb mono"><a href="/fr/">lesstk</a><span>/</span><span>Assistance</span></div>
+    <h1 style="font-size:clamp(42px,6vw,78px);font-weight:800;letter-spacing:-.05em;line-height:.98">Assistance</h1>
+    <p class="sub-summary">Besoin d&#39;aide avec une application, un achat de restauration ou une version bêta du TestFlight ? Écrivez directement à <a class="link" href="mailto:hello@lesstk.app">hello@lesstk.app</a> - vous contacterez directement le développeur.</p>
+  </div>
+</header>
+
+<section class="sub-sec" style="border-bottom:0">
+  <div class="container">
+    <div class="info-grid">
+      <div class="cap-card" id="ai-server">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+              <h3>Lesstk SSH</h3>
+              <span class="status-pill released mono">Sur l’App Store sous le nom AI Server</span>
+            </div>
+            <p style="color:var(--ink-2);font-size:14.5px;line-height:1.55;margin-bottom:16px">Un client SSH pour Mac, iPhone et iPad. Vérifiez les métriques du Linux et les journaux du Docker, divisez les terminaux sur le Mac et enregistrez deux hôtes gratuitement. Répertorié comme AI Server.</p>
+            <div class="mono" style="color:var(--ink-3);margin-bottom:16px">iOS 17+ · iPadOS 17+ · macOS 14+</div>
+            <ul><li><b>Pourquoi le App Store indique-t-il AI Server ?</b> — Lesstk SSH est le nouveau nom du AI Server. Le App Store répertorie toujours la version 1.0 sous le nom de AI Server. Utilisez la même annonce et le même compte Apple pour restaurer les achats éligibles.</li><li><b>Ai-je besoin d’une clé API AI pour vérifier un serveur ?</b> — Non. Connectez-vous via SSH pour exécuter des commandes et vérifier l&#39;utilisation du processeur, de la mémoire et du disque. Désactivez le partage de diagnostic si vous n’avez besoin que de ces outils.</li><li><b>Pourquoi est-ce que je vois une vieille lecture ?</b> — Lorsqu&#39;un serveur se déconnecte, l&#39;application affiche la dernière lecture enregistrée avec son heure de collecte. Reconnectez-vous et actualisez pour en récupérer un nouveau.</li><li><b>Puis-je utiliser un compte SFTP uniquement sur la iPhone ou la iPad ?</b> — Le navigateur de fichiers mobile exécute des commandes sur le SSH. Un compte limité au sous-système SFTP ne peut pas exécuter ces commandes.</li></ul>
+            <div style="margin-top:20px;display:flex;gap:16px;flex-wrap:wrap">
+              <a class="link" href="/fr/apps/ai-server/">Voir l’app →</a>
+              <a class="link" href="mailto:hello@lesstk.app?subject=Lesstk%20SSH%20support">Contacter Lesstk SSH</a>
+            </div>
+          </div>
+      <div class="cap-card" id="pick">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+              <h3>Pick</h3>
+              <span class="status-pill concept mono">En développement</span>
+            </div>
+            <p style="color:var(--ink-2);font-size:14.5px;line-height:1.55;margin-bottom:16px">Sélection rapide des RAW et JPEG au clavier en premier, écrite directement dans votre bibliothèque de photos.</p>
+            <div class="mono" style="color:var(--ink-3);margin-bottom:16px">macOS · iPadOS</div>
+            <ul><li><b>Quand le Pick entrera-t-il dans le TestFlight ?</b> — Le Pick en est actuellement aux premiers stades de conception et de développement. Laissez votre e-mail dans la section d&#39;accès anticipé de la page d&#39;accueil pour être averti.</li></ul>
+            <div style="margin-top:20px;display:flex;gap:16px;flex-wrap:wrap">
+              <a class="link" href="/fr/apps/pick/">Voir l’app →</a>
+              <a class="link" href="mailto:hello@lesstk.app?subject=Pick%20support">Contacter Pick</a>
+            </div>
+          </div>
+      <div class="cap-card" id="squeeze">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+              <h3>Squeeze</h3>
+              <span class="status-pill concept mono">En développement</span>
+            </div>
+            <p style="color:var(--ink-2);font-size:14.5px;line-height:1.55;margin-bottom:16px">Déposez un clip, ciblez une taille de fichier et encodez avec le silicium Apple HEVC sur l&#39;appareil.</p>
+            <div class="mono" style="color:var(--ink-3);margin-bottom:16px">iOS · macOS</div>
+            <ul><li><b>Le Squeeze télécharge-t-il des vidéos pour les compresser ?</b> — Jamais. Tout s&#39;exécute localement sur votre iPhone, iPad ou Mac à l&#39;aide des moteurs multimédia Apple Silicon.</li></ul>
+            <div style="margin-top:20px;display:flex;gap:16px;flex-wrap:wrap">
+              <a class="link" href="/fr/apps/squeeze/">Voir l’app →</a>
+              <a class="link" href="mailto:hello@lesstk.app?subject=Squeeze%20support">Contacter Squeeze</a>
+            </div>
+          </div>
+      <div class="cap-card" id="paper">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+              <h3>Paper</h3>
+              <span class="status-pill concept mono">En développement</span>
+            </div>
+            <p style="color:var(--ink-2);font-size:14.5px;line-height:1.55;margin-bottom:16px">Fusionnez, réorganisez, signez, réduisez, rédigez pour de vrai et des PDF OCR entièrement sur l&#39;appareil.</p>
+            <div class="mono" style="color:var(--ink-3);margin-bottom:16px">iOS · iPadOS · macOS</div>
+            <ul><li><b>La rédaction est-elle permanente ?</b> — Oui — Le Paper est conçu pour supprimer les objets texte expurgés du PDF de sortie plutôt que de simplement dessiner une boîte noire sur le dessus.</li></ul>
+            <div style="margin-top:20px;display:flex;gap:16px;flex-wrap:wrap">
+              <a class="link" href="/fr/apps/paper/">Voir l’app →</a>
+              <a class="link" href="mailto:hello@lesstk.app?subject=Paper%20support">Contacter Paper</a>
+            </div>
+          </div>
+      <div class="cap-card" id="mood">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+              <h3>Lesstk Mood</h3>
+              <span class="status-pill released mono">Disponible sur l’App Store</span>
+            </div>
+            <p style="color:var(--ink-2);font-size:14.5px;line-height:1.55;margin-bottom:16px">Enregistrez ce que vous ressentez tout au long de la journée, comparez les jours avec et sans balise et prévisualisez un mois d&#39;entrées sur une seule page.</p>
+            <div class="mono" style="color:var(--ink-3);margin-bottom:16px">iOS 17+ · iPadOS 17+</div>
+            <ul><li><b>Pourquoi une balise manque-t-elle dans mes comparaisons ?</b> — Supprimez tous les filtres dans les statistiques. Vous avez besoin d&#39;au moins trois jours enregistrés avec le tag et trois sans celui-ci dans la période sélectionnée. L&#39;humeur montre jusqu&#39;à trois facteurs de la vie avec les plus grandes différences d&#39;humeur moyenne.</li><li><b>Ai-je besoin du Apple Health pour suivre le sommeil ?</b> — Non. Entrez gratuitement vos heures de sommeil dans Bilan quotidien. Si vous connectez le Apple Health à Lifetime, votre saisie manuelle est prioritaire le jour de votre réveil.</li><li><b>Puis-je exporter mes entrées gratuitement ?</b> — Oui. Dans Statistiques, supprimez tous les filtres et appuyez sur le bouton Partager. Choisissez CSV ou PDF et sélectionnez Tout le temps pour inclure les entrées plus anciennes. Le résumé d’une page peut être prévisualisé gratuitement. L&#39;enregistrement ou le partage de ce résumé nécessite une durée de vie.</li><li><b>Comment puis-je déplacer ma carte de sécurité et mon historique de médicaments vers un nouvel appareil ?</b> — Sur votre ancien appareil, choisissez Paramètres → Sauvegarder les données et enregistrez le fichier crypté. Conservez la phrase secrète en lieu sûr. Sur votre nouvel appareil, choisissez Paramètres → Restaurer les données, ouvrez le fichier et saisissez la phrase secrète. Vérifiez les modifications avant de fusionner. Activez la liste de contrôle séparément dans Paramètres.</li><li><b>Où sont passées les vues sur 90 jours et annuelles ?</b> — À partir de la version 2.0, les deux vues de tendances nécessitent une durée de vie. Si vous l&#39;avez déjà acheté, utilisez le même compte Apple et ouvrez Paramètres → Durée de vie Lesstk Mood → Restaurer les achats.</li></ul>
+            <div style="margin-top:20px;display:flex;gap:16px;flex-wrap:wrap">
+              <a class="link" href="/fr/apps/mood/">Voir l’app →</a>
+              <a class="link" href="mailto:hello@lesstk.app?subject=Lesstk%20Mood%20support">Contacter Mood</a>
+            </div>
+          </div>
+      <div class="cap-card" id="tidy-sense">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+              <h3>TidySense</h3>
+              <span class="status-pill in_development mono">En développement</span>
+            </div>
+            <p style="color:var(--ink-2);font-size:14.5px;line-height:1.55;margin-bottom:16px">Prévisualisez les nouveaux noms et dossiers pour vos fichiers Mac, vérifiez les copies en double et approuvez chaque lot avant que quoi que ce soit ne bouge.</p>
+            <div class="mono" style="color:var(--ink-3);margin-bottom:16px">macOS 15+ · Apple silicon</div>
+            <ul><li><b>Puis-je télécharger le TidySense maintenant ?</b> — Le TidySense est en développement. Les téléchargements publics et les ventes ne sont pas ouverts. La version actuelle du Mac possède une interface en chinois simplifié.</li><li><b>L’ouverture d’un dossier déplace-t-elle quelque chose ?</b> — Non. Vous pouvez inspecter les fichiers originaux, modifier des suggestions et sélectionner des modifications individuelles avant d&#39;approuver un lot.</li><li><b>Puis-je annuler un nettoyage ?</b> — Conservez les fichiers dans la corbeille jusqu&#39;à ce que vous ayez vérifié les résultats. L&#39;annulation peut nécessiter un accès à nouveau au dossier et ne peut pas récupérer les fichiers disparus. Conservez une sauvegarde séparée.</li></ul>
+            <div style="margin-top:20px;display:flex;gap:16px;flex-wrap:wrap">
+              <a class="link" href="/fr/apps/tidy-sense/">Voir l’app →</a>
+              <a class="link" href="mailto:hello@lesstk.app?subject=TidySense%20support">Contacter TidySense</a>
+            </div>
+          </div>
+      <div class="cap-card" id="quaver">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+              <h3>Quaver</h3>
+              <span class="status-pill released mono">Disponible sur l’App Store</span>
+            </div>
+            <p style="color:var(--ink-2);font-size:14.5px;line-height:1.55;margin-bottom:16px">Entraînez-vous avec un métronome, accordez un instrument et voyez quels coups sont arrivés en avance ou en retard. Quaver fonctionne hors ligne sur iPhone, iPad et Mac.</p>
+            <div class="mono" style="color:var(--ink-3);margin-bottom:16px">iOS 17+ · iPadOS 17+ · macOS 14+ · watchOS 10+ remote</div>
+            <ul><li><b>Comment puis-je rendre le clic silencieux pour une barre ?</b> — Ouvrez le métronome et choisissez Gap. Réglez trois mesures avec son et une mesure silencieuse. Puis lancez la lecture. La formation Gap nécessite le Quaver Pro. Le métronome standard est gratuit.</li><li><b>Comment puis-je trouver le Quaver si le lien de téléchargement ouvre la page d&#39;accueil du App Store ?</b> — Sur la page Quaver, choisissez Chine dans le menu région App Store et utilisez le bouton de téléchargement. Vous pouvez également rechercher dans le App Store Quaver : Métronome et accordeur ou Quaver 节拍器与调音器. Les deux listes ont l’ID d’application 6752542780.</li><li><b>Puis-je utiliser mon achat App Store dans le navigateur ?</b> — Non. L&#39;achat unique d&#39;une App Store couvre la Quaver Pro sur les iPhone, iPad et Mac. Utilisez le même compte Apple et choisissez Restaurer les achats dans Quaver Pro. Web Pro est séparé et partage l&#39;accès avec le mini programme WeChat lorsque vous utilisez le même compte.</li><li><b>Où est diffusé le son lorsque j&#39;utilise le Apple Watch ?</b> — Votre iPhone couplé joue le clic. Gardez la montre connectée à votre iPhone et utilisez le cadran de la montre pour démarrer ou arrêter la lecture.</li><li><b>Puis-je régler sans activer le microphone ?</b> — Oui. Jouez une note de référence et faites correspondre la hauteur à l&#39;oreille. Pour voir à quel point une corde est pointue ou plate, autorisez l&#39;accès au microphone pour le Quaver dans les paramètres système.</li></ul>
+            <div style="margin-top:20px;display:flex;gap:16px;flex-wrap:wrap">
+              <a class="link" href="/fr/apps/quaver/">Voir l’app →</a>
+              <a class="link" href="mailto:hello@lesstk.app?subject=Quaver%20support">Contacter Quaver</a>
+            </div>
+          </div>
+      <div class="cap-card" id="storycards">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+              <h3>What Happens Next?</h3>
+              <span class="status-pill released mono">Disponible sur l’App Store</span>
+            </div>
+            <p style="color:var(--ink-2);font-size:14.5px;line-height:1.55;margin-bottom:16px">Mettez les images en ordre, choisissez une fin et racontez une histoire ensemble.</p>
+            <div class="mono" style="color:var(--ink-3);margin-bottom:16px">iOS 17+ · iPadOS 17+</div>
+            <ul><li><b>Les frères et sœurs peuvent-ils partager une iPad ?</b> — Choisissez un profil d&#39;animal différent pour chaque enfant. Les trois profils maintiennent les progrès séparés.</li><li><b>Dois-je acheter plus d’histoires ?</b> — Non. Les huit histoires sont incluses.</li></ul>
+            <div style="margin-top:20px;display:flex;gap:16px;flex-wrap:wrap">
+              <a class="link" href="/fr/apps/storycards/">Voir l’app →</a>
+              <a class="link" href="mailto:hello@lesstk.app?subject=What%20Happens%20Next%3F%20support">Contacter What Happens Next?</a>
+            </div>
+          </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Langue"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr" selected>Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/fr/#apps">Apps</a></li>
+        <li><a href="/fr/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/fr/ssh/">Guides et outils SSH</a></li>
+        <li><a href="/fr/privacy/">Confidentialité</a></li>
+        <li><a href="/fr/support/">Assistance</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Conçu et construit sur un Mac</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

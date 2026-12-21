@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/termius-alternative/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/termius-alternative/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/termius-alternative/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/termius-alternative/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/termius-alternative/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/termius-alternative/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/termius-alternative/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/termius-alternative/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/termius-alternative/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eine Termius-Alternative für ein kleines Linux-Setup — Lesstk SSH</title>
+<meta name="description" content="Vergleichen Sie Termius und Lesstk SSH für lokale Hostlisten, Cloud-Synchronisierung, gemeinsamen Zugriff, Mac-Terminals und überprüfen Sie Linux-Metriken von einem iPhone aus.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/de/termius-alternative/">
+<meta property="og:title" content="Eine Termius-Alternative für ein kleines Linux-Setup — Lesstk SSH">
+<meta property="og:description" content="Vergleichen Sie Termius und Lesstk SSH für lokale Hostlisten, Cloud-Synchronisierung, gemeinsamen Zugriff, Mac-Terminals und überprüfen Sie Linux-Metriken von einem iPhone aus.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/de/termius-alternative/">
+<meta property="og:image" content="https://lesstk.app/assets/ai-server/skills-mac.png">
+<meta property="og:image:alt" content="AI Server auf Mac zeigt neben dem Assistentenfeld die schreibgeschützten Fähigkeiten für CPU, Speicher, Festplatte und Docker.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+<meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Eine Termius-Alternative für ein kleines Linux-Setup","description":"Vergleichen Sie Termius und Lesstk SSH für lokale Hostlisten, Cloud-Synchronisierung, gemeinsamen Zugriff, Mac-Terminals und überprüfen Sie Linux-Metriken von einem iPhone aus.","mainEntityOfPage":"https://lesstk.app/de/termius-alternative/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://termius.com/pricing","https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ist für den Basis-SSH ein Abonnement erforderlich?","acceptedAnswer":{"@type":"Answer","text":"Für beide Produkte gibt es kostenlose Optionen. Termius listet SSH im Starter auf. Mit Lesstk SSH können Sie zwei Server kostenlos sparen und bieten einen einmaligen Pro-Kauf sowie Abonnements."}},{"@type":"Question","name":"Kann ich ein Nur-SFTP-Konto auf einem iPad verwenden?","acceptedAnswer":{"@type":"Answer","text":"Der mobile Dateibrowser Lesstk SSH benötigt die Berechtigung zum Ausführen von Remote-Befehlen. Wenn Ihr Konto nur SFTP zulässt, wählen Sie einen iPad-Client mit einem dedizierten SFTP-Subsystem."}}]}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/de/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Sprache"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de" selected>Deutsch</option></select></label>
+      <a class="l" href="/de/#apps">Apps</a>
+      <a class="l" href="/de/#details">Details</a>
+      <a class="l" href="/de/#promise">Preise</a>
+      <a class="l" href="/de/#letter">Über uns</a>
+      <a class="l" href="/de/support/">Support</a>
+      <a class="btn" href="/de/apps/ai-server/">Lesstk SSH <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<main class="ssh container"><div class="ssh-crumb mono"><a href="/de/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/de/ssh/">Anleitungen und Werkzeuge</a><span>/</span>Anleitung 02</div><article class="ssh-reading">
+      <header class="ssh-title"><h1>Eine Termius-Alternative für ein kleines Linux-Setup</h1><p>Die entscheidende Frage ist, wer die Hostliste benötigt. Wenn Sie es mit Teamkollegen teilen, schauen Sie sich Termius Team an. Wenn Sie Ihre eigenen Linux-Maschinen verwalten und hauptsächlich den Speicherplatz oder die Docker-Protokolle überprüfen, probieren Sie Lesstk SSH zunächst mit einem Host aus.</p></header>
+      <div><section><h2>Wenn Termius passt</h2><p>Termius Starter umfasst einen lokalen Tresor, SSH, SFTP und Portweiterleitung. Pro fügt einen persönlichen Cloud-Tresor und eine Gerätesynchronisierung hinzu. Das Team fügt einen gemeinsamen Tresor und Zusammenarbeit hinzu. Wenn das Weiterleiten oder Teilen zu Ihrer täglichen Arbeit gehört, beziehen Sie es vor dem Umzug in Ihren Vergleich mit ein.</p></section><section><h2>Wenn Lesstk SSH passt</h2><p>Jedes Gerät führt seine eigene Hostliste. Sehen Sie sich auf dem iPhone den Zeitpunkt der neuesten Linux-Messwerte an und öffnen Sie ein Containerprotokoll. Teilen Sie auf dem Mac ein interaktives Terminal, übertragen Sie eine Datei über den SFTP oder überprüfen Sie verbundene Hosts über die Menüleiste. Das kostenlose Kontingent umfasst zwei Server.</p></section><section><h2>Testen Sie eine echte Routine</h2><p>Behalten Sie Ihr aktuelles Setup bei. Fügen Sie dem Mac einen bekannten Host hinzu, überprüfen Sie seinen Fingerabdruck und überprüfen Sie eine Halterung, die Sie gut kennen. Fügen Sie dann denselben Host auf Ihrem Telefon hinzu und suchen Sie den letzten Docker-Fehler. Wenn die Wiederholung der Einrichtung auf jedem Gerät ein Problem darstellt, wägen Sie dies gegen die Überwachungsfunktionen ab.</p></section>
+      <div class="ssh-faq"><h3>Ist für den Basis-SSH ein Abonnement erforderlich?</h3><p>Für beide Produkte gibt es kostenlose Optionen. Termius listet SSH im Starter auf. Mit Lesstk SSH können Sie zwei Server kostenlos sparen und bieten einen einmaligen Pro-Kauf sowie Abonnements.</p><h3>Kann ich ein Nur-SFTP-Konto auf einem iPad verwenden?</h3><p>Der mobile Dateibrowser Lesstk SSH benötigt die Berechtigung zum Ausführen von Remote-Befehlen. Wenn Ihr Konto nur SFTP zulässt, wählen Sie einen iPad-Client mit einem dedizierten SFTP-Subsystem.</p></div></div>
+      <aside class="ssh-rail"><h2 class="mono">Versuchen Sie es in Ihrem Browser</h2>
+        <a class="ssh-tool-link" href="/de/tools/docker/">Docker-Log-Formatierer ↗</a>
+        <h2 class="mono">Weiterführende Literatur</h2><a href="https://termius.com/pricing" rel="noreferrer">Termius · Aktueller Tarifvergleich ↗</a><a href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" rel="noreferrer">Apple · AI Server Auflistung und Käufe ↗</a>
+      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/de/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Zwei Hosts kostenlos auf Mac, iPhone und iPad. Gelistet als AI Server.</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="de">Nicht verfügbar für den App Store in Festlandchina und Frankreich.</small></div></aside><h2>Lesen Sie weiter</h2><ul class="ssh-index"><li><a href="/de/ssh-without-subscription/"><span class="mono">01</span>Nutzen Sie SSH ohne Abonnement<span aria-hidden="true">↗</span></a></li><li><a href="/de/ssh-client-mac/"><span class="mono">02</span>Welchen SSH-Client benötigen Sie auf einem Mac?<span aria-hidden="true">↗</span></a></li></ul></main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Sprache"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de" selected>Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/de/#apps">Apps</a></li>
+        <li><a href="/de/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/de/ssh/">SSH-Ratgeber und Tools</a></li>
+        <li><a href="/de/privacy/">Datenschutz</a></li>
+        <li><a href="/de/support/">Support</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Entworfen und gebaut auf einem Mac</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

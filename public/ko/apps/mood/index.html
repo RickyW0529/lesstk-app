@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/apps/mood/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/apps/mood/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/apps/mood/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/apps/mood/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/apps/mood/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/apps/mood/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/apps/mood/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/apps/mood/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/apps/mood/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesstk Mood - lesstk</title>
+<meta name="description" content="하루 종일 기분을 기록하고, 태그가 있는 날과 없는 날을 비교하고, 한 페이지에서 한 달 간의 항목을 미리 볼 수 있습니다.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/ko/apps/mood/">
+<meta property="og:title" content="Lesstk Mood - lesstk">
+<meta property="og:description" content="하루 종일 기분을 기록하고, 태그가 있는 날과 없는 날을 비교하고, 한 페이지에서 한 달 간의 항목을 미리 볼 수 있습니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/ko/apps/mood/">
+<meta property="og:image" content="https://lesstk.app/assets/mood/patterns.jpg">
+<meta property="og:image:alt" content="iPad의 Lesstk Mood는 운동 태그가 지정된 4일을 1주 기분 차트 위의 다른 3일과 비교합니다.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+
+
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/ko/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="언어"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko" selected>한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/ko/#apps" aria-current="page">앱</a>
+      <a class="l" href="/ko/#details">세부 정보</a>
+      <a class="l" href="/ko/#promise">가격</a>
+      <a class="l" href="/ko/#letter">소개</a>
+      <a class="l" href="/ko/support/">지원</a>
+      <a class="btn" href="/ko/#beta">베타 참여 <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero">
+  <div class="container">
+    <div class="breadcrumb mono">
+      <a href="/ko/">lesstk</a><span>/</span><a href="/ko/#apps">앱</a><span>/</span><span>Lesstk Mood</span>
+    </div>
+    <div class="sub-head">
+      <div>
+        <span class="status-pill released mono">App Store에서 이용 가능</span>
+        <div class="sub-title-row">
+          <div class="icon img-icon"><img src="/assets/mood/icon.webp" alt="Lesstk Mood 아이콘"></div>
+          <h1>Lesstk Mood</h1>
+        </div>
+        <p class="sub-lede">오늘 어땠나요? 어느 순간을 말하나요?</p>
+        <p class="sub-summary">당신은 편안하게 일어났고, 점심 시간에 서두르고, 산책하면서 긴장을 풀었습니다. 세 순간을 모두 유지하세요. 주말에 운동 태그가 붙은 날을 나머지 날과 비교해 보세요.</p>
+        <div class="app-actions" style="margin-top:28px">
+          <div class="store-links" data-regions="US HK TW SG JP KR DE FR ES GB CA AU MX"><a class="btn big" href="https://apps.apple.com/us/app/lesstk-mood/id6754647237" data-download="mood:store" target="_blank" rel="noopener">App Store에서 다운로드 <span class="arr">→</span></a><small lang="ko">중국 본토의 App Store에서는 사용할 수 없습니다.</small></div>
+          <a class="link" href="/ko/privacy/#mood">개인정보 보호 및 데이터 처리</a>
+        </div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-row"><span>카테고리</span><b>iPhone 및 iPad용 기분 일지</b></div>
+        <div class="meta-row"><span>플랫폼</span><b>iOS 17+, iPadOS 17+</b></div>
+        <div class="meta-row"><span>언어</span><b>English, 简体中文</b></div>
+        <div class="meta-row"><span>가격</span><b>무료 저널. 일회성 평생 구매(선택 사항).</b></div>
+        <div class="meta-row"><span>하이라이트</span><b>구독 없음 · 가입 없음 · 광고 없음</b></div>
+      </div>
+    </div>
+
+    <div class="stage" style="margin-top:56px;padding:0">
+      <div class="shot-frame"><img src="/assets/mood/patterns.jpg" alt="iPad의 Lesstk Mood는 운동 태그가 지정된 4일을 1주 기분 차트 위의 다른 3일과 비교합니다." loading="eager"></div>
+      <div class="caption mono">
+        <span>iPad용 Lesstk Mood 2.0</span>
+        <span>주간 패턴 · 샘플 항목</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sub-sec">
+      <div class="container">
+        <h2>기능 <span class="serif">및 구조</span></h2>
+        <div class="cap-grid">
+          <div class="cap-card">
+                <h3>한 번에 한 순간</h3>
+                <ul><li>원하는 만큼 항목을 추가하세요. 놓친 순간을 채워줄 날짜와 시간을 설정하세요.</li><li>에너지, 기분 저하, 과민성 및 불안을 별도로 평가하십시오. 빈칸으로 남겨두세요.</li><li>일일 검토에는 수면 시간과 그날 필요한 것이 무엇인지 기록하세요. 약물 체크리스트를 켤 수도 있습니다.</li><li>위젯에서 새 항목이나 안전 카드를 엽니다. 호흡 안내는 앱에서 사용할 수 있습니다.</li></ul>
+              </div>
+          <div class="cap-card">
+                <h3>시간에 따른 패턴</h3>
+                <ul><li>7일 및 30일 추세를 무료로 확인하세요. 항목이 없는 날은 공백으로 유지됩니다.</li><li>태그가 있는 날과 없는 날을 무료로 비교해 보세요. 여러 번 체크인했더라도 하루는 한 번 계산됩니다. 평균은 패턴을 보여주지만 그 원인을 설명할 수는 없습니다.</li><li>Lifetime에는 90일 및 연간 보기, 4개의 일일 차트 및 선택적 Apple Health 비교가 추가됩니다. 항목이 충분하면 수면과 다음날 기분을 비교할 수도 있습니다.</li></ul>
+              </div>
+          <div class="cap-card">
+                <h3>공유할 내용</h3>
+                <ul><li>CSV 또는 상세 PDF를 무료로 내보냅니다. 백업과 복원도 무료입니다.</li><li>한 페이지 요약을 무료로 미리 보세요. 메모와 약품 세부정보는 숨겨진 상태로 시작됩니다. 평생을 사용하면 요약을 저장하거나 공유할 수 있습니다.</li><li>기분(Mood)은 개인적인 성찰을 위한 일기입니다. 상태를 진단하거나 치료를 권장하거나 응급 상황을 모니터링하지 않습니다.</li></ul>
+              </div>
+        </div>
+      </div>
+    </section>
+
+<section class="sub-sec">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>개인 정보 보호 및 로컬 보안</h3>
+        <p>Mood는 기본적으로 일기장을 장치에 저장합니다. 귀하의 항목을 Lesstk로 보내지 않습니다. 기기 인증으로 앱을 잠그고 iCloud와 동기화 여부를 선택할 수 있습니다. 두 옵션 모두 무료입니다.</p>
+        <ul><li>iCloud 동기화를 활성화하면 Apple 계정에서 이전 버전에 저장된 항목을 포함하여 항목, 태그, 일일 리뷰 및 음성 메모를 동기화할 수 있습니다. 동기화를 켜거나 끈 후 Mood를 다시 시작하세요. 이 기능을 끄면 iCloud에 기존 복사본이 남습니다.</li><li>음성 메모는 귀하의 허락 하에 마이크를 사용합니다. 암호화된 백업에는 오디오가 포함됩니다. CSV 및 상세 PDF 내보내기는 녹음이 있는 항목만 표시합니다.</li><li>매 순간에 대한 4가지 선택적 등급, 약물 체크리스트 및 안전 카드는 Mood의 iCloud 동기화에서 제외됩니다. 암호화된 저널 백업에는 이러한 내용이 포함됩니다.</li><li>Lifetime을 사용하면 Apple Health의 수면, 걸음 수 또는 심박수 변화에 대한 읽기 전용 액세스 권한을 Mood에 부여할 수 있습니다. Mood는 가져온 판독값을 장치에 보관하고 백업 및 iCloud 동기화에서 제외합니다. 요약에 건강의 수면을 포함하도록 선택할 수 있습니다.</li><li>CSV 및 PDF 내보내기에서는 기본적으로 개인 메모가 생략됩니다. 파일을 저장하거나 공유할 위치를 선택하기 전에 파일을 미리 보십시오.</li><li>Apple은 구매 및 복원을 처리합니다. Mood에는 광고나 타사 분석 SDK가 없습니다.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sub-sec" style="border-bottom:0">
+      <div class="container">
+        <h2>자주 묻는 질문 <span class="serif">및 지원</span></h2>
+        <div class="faq-list">
+          <div class="faq-item"><h4>내 비교에서 태그가 누락된 이유는 무엇입니까?</h4><p>통계에서 모든 필터를 지웁니다. 선택한 기간 동안 태그가 있는 경우 최소 3일, 태그가 없는 경우 3일이 기록되어야 합니다. 기분은 평균 기분에서 가장 큰 차이를 보이는 최대 3가지 생활 요인을 보여줍니다.</p></div>
+          <div class="faq-item"><h4>수면을 추적하려면 Apple Health가 필요합니까?</h4><p>아니요. 일일 검토에 무료로 수면 시간을 입력하세요. Apple Health를 Lifetime과 연결하면 잠에서 깬 날에 수동 입력이 우선 적용됩니다.</p></div>
+          <div class="faq-item"><h4>내 출품작을 무료로 내보낼 수 있나요?</h4><p>예. 통계에서 모든 필터를 지우고 공유 버튼을 탭하세요. 이전 항목을 포함하려면 CSV 또는 PDF를 선택하고 전체 시간을 선택하세요. 한 페이지 요약은 무료로 미리 볼 수 있습니다. 해당 요약을 저장하거나 공유하려면 평생이 필요합니다.</p></div>
+          <div class="faq-item"><h4>안전 카드와 약물 복용 기록을 새 기기로 어떻게 옮기나요?</h4><p>기존 장치에서 설정 → 데이터 백업을 선택하고 암호화된 파일을 저장하세요. 암호를 안전하게 유지하세요. 새 장치에서 설정 → 데이터 복원을 선택하고 파일을 열고 암호를 입력하십시오. 병합하기 전에 변경 사항을 검토하세요. 설정에서 체크리스트를 별도로 활성화하세요.</p></div>
+          <div class="faq-item"><h4>90일 조회수와 연간 조회수는 어디로 갔나요?</h4><p>버전 2.0부터 두 추세 보기 모두 수명이 필요합니다. 이미 구매하신 경우 동일한 Apple 계정을 사용하여 설정 → Lesstk Mood 평생 → 구매 복원을 엽니다.</p></div>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+          <a class="btn" href="mailto:hello@lesstk.app?subject=Lesstk%20Mood%20support">이메일 지원 <span class="arr">→</span></a>
+          <a class="link" href="/ko/privacy/#mood">개인 정보 보호 정책</a>
+          <a class="link" href="/ko/#apps">모든 앱으로 돌아가기</a>
+        </div>
+      </div>
+    </section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="언어"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko" selected>한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/ko/#apps">앱</a></li>
+        <li><a href="/ko/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/ko/ssh/">SSH 가이드 및 도구</a></li>
+        <li><a href="/ko/privacy/">개인정보 보호</a></li>
+        <li><a href="/ko/support/">지원</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac를 기반으로 설계 및 제작</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

@@ -408,3 +408,30 @@ footer{padding:80px 0 36px}
 .store-links small[lang]{order:2;flex-basis:100%}
 .app-id h3,.sub-title-row h1{overflow-wrap:anywhere}
 .store-links label{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 8px;font-size:14px;color:var(--ink-2);max-width:100%}
+
+/* Language is independent of the selected App Store region. */
+.language{display:inline-flex;position:relative;align-items:center;gap:6px;color:var(--ink-2);font-size:14px}
+.language select{color:inherit;cursor:pointer;border:none;background:transparent;min-height:42px;font:inherit;max-width:8em}
+.language:focus-within,.language:hover{color:var(--ink)}
+.nav-r .language{order:1}
+.nav-r{gap:clamp(12px,1.7vw,24px)}
+.ssh-bar,.breadcrumb{flex-wrap:wrap}
+.chapter>*,.sub-head>*,.cap-grid>*,.info-grid>*,.sec-head>*{min-width:0}
+:is(h1,h2,h3,h4,.meta-row,.pr,.details,.mock-cap,.caption,.ssh-index,.btn){overflow-wrap:anywhere;hyphens:auto}
+html:not(:lang(en)) .btn{height:auto;min-height:40px;padding-block:9px;text-align:center;justify-content:center}
+html:not(:lang(en)) .btn.big{min-height:50px}
+html:is(:lang(zh),:lang(ja),:lang(ko)) :is(.hero h1.tag,.pitch,.sub-lede,.letter p,.sec-head h2,.pr .big,.beta h2){line-height:1.36;letter-spacing:normal}
+html:is(:lang(zh),:lang(ja),:lang(ko)) .letter p:first-of-type::first-letter{float:none;font-size:inherit;line-height:inherit;padding:0;color:inherit}
+html:is(:lang(zh),:lang(ja),:lang(ko)) .mono{letter-spacing:.025em}
+@media(max-width:1150px){.nav-r a.l{display:none}}
+@media(max-width:600px){
+  .nav-r{gap:10px}
+  .nav-r .language{width:34px;justify-content:center}
+  .nav-r .language select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+  .nav-r .language:focus-within{outline:2px solid var(--signal)}
+  .nav-r .btn{padding-inline:12px;font-size:13px;max-width:43vw;line-height:1.15}
+  html:not(:lang(en)) .form{flex-direction:column;border-radius:22px}
+  html:not(:lang(en)) .form input{min-height:42px;width:100%}
+  .meta-row{flex-wrap:wrap;gap:5px}
+  .meta-row b{text-align:start}
+}

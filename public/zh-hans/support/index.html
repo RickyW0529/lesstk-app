@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-Hans" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/support/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/support/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/support/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/support/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/support/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/support/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/support/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/support/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/support/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>支持 — lesstk</title>
+<meta name="description" content="所有 lesstk、iPhone、iPad 和 Mac 应用的直接支持、常见问题解答和联系方式。">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/zh-hans/support/">
+<meta property="og:title" content="支持 — lesstk">
+<meta property="og:description" content="所有 lesstk、iPhone、iPad 和 Mac 应用的直接支持、常见问题解答和联系方式。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/zh-hans/support/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+
+
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/zh-hans/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="语言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans" selected>简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/zh-hans/#apps">应用</a>
+      <a class="l" href="/zh-hans/#details">设计细节</a>
+      <a class="l" href="/zh-hans/#promise">价格</a>
+      <a class="l" href="/zh-hans/#letter">关于</a>
+      <a class="l" href="/zh-hans/support/" aria-current="page">支持</a>
+      <a class="btn" href="/zh-hans/#beta">申请试用 <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero">
+  <div class="container">
+    <div class="breadcrumb mono"><a href="/zh-hans/">lesstk</a><span>/</span><span>支持</span></div>
+    <h1 style="font-size:clamp(42px,6vw,78px);font-weight:800;letter-spacing:-.05em;line-height:.98">支持</h1>
+    <p class="sub-summary">需要应用、购买恢复或 TestFlight 测试版方面的帮助吗？直接写信给 <a class="link" href="mailto:hello@lesstk.app">hello@lesstk.app</a> — 您将直接联系开发商。</p>
+  </div>
+</header>
+
+<section class="sub-sec" style="border-bottom:0">
+  <div class="container">
+    <div class="info-grid">
+      <div class="cap-card" id="ai-server">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+              <h3>Lesstk SSH</h3>
+              <span class="status-pill released mono">已上架，商店名称为 AI Server</span>
+            </div>
+            <p style="color:var(--ink-2);font-size:14.5px;line-height:1.55;margin-bottom:16px">适用于 Mac、iPhone 和 iPad 的 SSH 客户端。检查 Linux 指标和 Docker 日志，在 Mac 上拆分终端并免费节省两台主机。列为 AI Server。</p>
+            <div class="mono" style="color:var(--ink-3);margin-bottom:16px">iOS 17+ · iPadOS 17+ · macOS 14+</div>
+            <ul><li><b>为什么 App Store 说 AI Server？</b> — Lesstk SSH 是 AI Server 的新名称。 App Store 仍将 1.0 版本列为 AI Server。使用相同的列表和 Apple 帐户来恢复符合条件的购买。</li><li><b>我需要 AI API 密钥来检查服务器吗？</b> — 不需要。通过 SSH 连接来运行命令并检查 CPU、内存和磁盘使用情况。如果您只需要这些工具，请关闭诊断共享。</li><li><b>为什么我看到的是旧读物？</b> — 当服务器断开连接时，应用会显示上次保存的读数及其收集时间。重新连接并刷新以收集新的。</li><li><b>我可以在 iPhone 或 iPad 上使用 SFTP 专用帐户吗？</b> — 移动文件浏览器通过 SSH 运行命令。仅限 SFTP 子系统的帐户无法运行这些命令。</li></ul>
+            <div style="margin-top:20px;display:flex;gap:16px;flex-wrap:wrap">
+              <a class="link" href="/zh-hans/apps/ai-server/">查看应用 →</a>
+              <a class="link" href="mailto:hello@lesstk.app?subject=Lesstk%20SSH%20support">咨询 Lesstk SSH</a>
+            </div>
+          </div>
+      <div class="cap-card" id="pick">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+              <h3>Pick</h3>
+              <span class="status-pill concept mono">开发中</span>
+            </div>
+            <p style="color:var(--ink-2);font-size:14.5px;line-height:1.55;margin-bottom:16px">快速键盘优先的 RAW 和 JPEG 剔除直接写回您的照片库。</p>
+            <div class="mono" style="color:var(--ink-3);margin-bottom:16px">macOS · iPadOS</div>
+            <ul><li><b>Pick 什么时候进入 TestFlight？</b> — Pick 目前处于早期设计和开发阶段。在主页的抢先体验部分留下您的电子邮件以获得通知。</li></ul>
+            <div style="margin-top:20px;display:flex;gap:16px;flex-wrap:wrap">
+              <a class="link" href="/zh-hans/apps/pick/">查看应用 →</a>
+              <a class="link" href="mailto:hello@lesstk.app?subject=Pick%20support">咨询 Pick</a>
+            </div>
+          </div>
+      <div class="cap-card" id="squeeze">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+              <h3>Squeeze</h3>
+              <span class="status-pill concept mono">开发中</span>
+            </div>
+            <p style="color:var(--ink-2);font-size:14.5px;line-height:1.55;margin-bottom:16px">放下剪辑，确定文件大小，然后使用设备上的 Apple Silicon HEVC 进行编码。</p>
+            <div class="mono" style="color:var(--ink-3);margin-bottom:16px">iOS · macOS</div>
+            <ul><li><b>Squeeze 是否上传视频进行压缩？</b> — 从来没有。一切都使用 Apple 硅媒体引擎在 iPhone、iPad 或 Mac 上本地运行。</li></ul>
+            <div style="margin-top:20px;display:flex;gap:16px;flex-wrap:wrap">
+              <a class="link" href="/zh-hans/apps/squeeze/">查看应用 →</a>
+              <a class="link" href="mailto:hello@lesstk.app?subject=Squeeze%20support">咨询 Squeeze</a>
+            </div>
+          </div>
+      <div class="cap-card" id="paper">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+              <h3>Paper</h3>
+              <span class="status-pill concept mono">开发中</span>
+            </div>
+            <p style="color:var(--ink-2);font-size:14.5px;line-height:1.55;margin-bottom:16px">完全在设备上合并、重新排序、签名、缩小、真实编辑和 OCR PDF。</p>
+            <div class="mono" style="color:var(--ink-3);margin-bottom:16px">iOS · iPadOS · macOS</div>
+            <ul><li><b>密文修改是永久的吗？</b> — 是的 - Paper 旨在从输出 PDF 中删除经过编辑的文本对象，而不仅仅是在顶部绘制一个黑框。</li></ul>
+            <div style="margin-top:20px;display:flex;gap:16px;flex-wrap:wrap">
+              <a class="link" href="/zh-hans/apps/paper/">查看应用 →</a>
+              <a class="link" href="mailto:hello@lesstk.app?subject=Paper%20support">咨询 Paper</a>
+            </div>
+          </div>
+      <div class="cap-card" id="mood">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+              <h3>Lesstk Mood</h3>
+              <span class="status-pill released mono">已在 App Store 上架</span>
+            </div>
+            <p style="color:var(--ink-2);font-size:14.5px;line-height:1.55;margin-bottom:16px">记录您一整天的感受，比较有标签和没有标签的日子，并在一页上预览一个月的条目。</p>
+            <div class="mono" style="color:var(--ink-3);margin-bottom:16px">iOS 17+ · iPadOS 17+</div>
+            <ul><li><b>为什么我的比较中缺少标签？</b> — 清除统计信息中的所有过滤器。在所选时间段内，您至少需要记录三天带有标签的记录天和三天记录没有标签的天。情绪显示了多达三个生活因素，其中平均情绪差异最大。</li><li><b>我需要 Apple Health 来追踪睡眠吗？</b> — 不需要。在每日回顾中免费输入您的睡眠时间。如果您将 Apple Health 连接至 Lifetime，则您醒来当天的手动输入优先。</li><li><b>我可以免费导出我的参赛作品吗？</b> — 是的。在统计中，清除所有过滤器并点击共享按钮。选择 CSV 或 PDF，然后选择“所有时间”以包含较旧的条目。一页摘要可以免费预览。保存或共享该摘要需要终生。</li><li><b>如何将我的安全卡和用药记录转移到新设备？</b> — 在旧设备上，选择“设置”→“备份数据”并保存加密文件。确保密码安全。在新设备上，选择“设置”→“恢复数据”，打开文件并输入密码。合并前检查更改。在“设置”中单独打开清单。</li><li><b>90 天和每年的观看次数去哪儿了？</b> — 从 2.0 版本开始，两种趋势视图都需要 Lifetime。如果您已经购买了它，请使用相同的 Apple 帐户并打开“设置”→“Lesstk Mood Lifetime”→“恢复购买”。</li></ul>
+            <div style="margin-top:20px;display:flex;gap:16px;flex-wrap:wrap">
+              <a class="link" href="/zh-hans/apps/mood/">查看应用 →</a>
+              <a class="link" href="mailto:hello@lesstk.app?subject=Lesstk%20Mood%20support">咨询 Mood</a>
+            </div>
+          </div>
+      <div class="cap-card" id="tidy-sense">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+              <h3>TidySense</h3>
+              <span class="status-pill in_development mono">开发中</span>
+            </div>
+            <p style="color:var(--ink-2);font-size:14.5px;line-height:1.55;margin-bottom:16px">预览 Mac 文件的新名称和文件夹、检查重复副本并在任何内容移动之前批准每个批次。</p>
+            <div class="mono" style="color:var(--ink-3);margin-bottom:16px">macOS 15+ · Apple silicon</div>
+            <ul><li><b>我现在可以下载 TidySense 吗？</b> — TidySense 正在开发中。公开下载和销售尚未开放。当前的 Mac 版本具有简体中文界面。</li><li><b>打开文件夹会移动任何东西吗？</b> — 不需要。您可以在批准批次之前检查原始文件、编辑建议并选择单独的更改。</li><li><b>我可以撤消清理吗？</b> — 将文件保留在“废纸篓”中，直到检查结果为止。撤消操作可能需要再次访问文件夹，并且无法恢复已消失的文件。保留单独的备份。</li></ul>
+            <div style="margin-top:20px;display:flex;gap:16px;flex-wrap:wrap">
+              <a class="link" href="/zh-hans/apps/tidy-sense/">查看应用 →</a>
+              <a class="link" href="mailto:hello@lesstk.app?subject=TidySense%20support">咨询 TidySense</a>
+            </div>
+          </div>
+      <div class="cap-card" id="quaver">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+              <h3>Quaver</h3>
+              <span class="status-pill released mono">已在 App Store 上架</span>
+            </div>
+            <p style="color:var(--ink-2);font-size:14.5px;line-height:1.55;margin-bottom:16px">用节拍器练习，调音乐器，看看哪些拍子来得早或晚。 Quaver 可在 iPhone、iPad 和 Mac 上离线工作。</p>
+            <div class="mono" style="color:var(--ink-3);margin-bottom:16px">iOS 17+ · iPadOS 17+ · macOS 14+ · watchOS 10+ remote</div>
+            <ul><li><b>如何让一小节的点击声变得安静？</b> — 打开节拍器并选择间隙。设置三小节有声小节和一小节无声小节。然后开始播放。间隙训练需要 Quaver Pro。标准节拍器是免费的。</li><li><b>如果下载链接打开 App Store 主页，如何找到 Quaver？</b> — 在 Quaver 页面上，在 App Store 区域菜单中选择中国并使用下载按钮。您还可以在 App Store 中搜索 Quaver：节拍器和调音器或 Quaver 节拍器与调音器。两个列表的应用 ID 均为 6752542780。</li><li><b>我可以在浏览器中使用我购买的 App Store 吗？</b> — 不需要。一次性购买 App Store 涵盖 iPhone、iPad 和 Mac 上的 Quaver Pro。使用相同的 Apple 帐户并在 Quaver Pro 中选择“恢复购买”。 Web Pro 是独立的，当您使用同一帐户时，它与微信小程序共享访问权限。</li><li><b>我使用 Apple Watch 时声音在哪里播放？</b> — 配对的 iPhone 会发出咔嗒声。保持手表与 iPhone 的连接并使用手表表盘开始或停止播放。</li><li><b>我可以在不启用麦克风的情况下进行调音吗？</b> — 是的。演奏参考音符并根据耳朵匹配音高。要查看琴弦的尖度或平度，请在系统设置中允许 Quaver 访问麦克风。</li></ul>
+            <div style="margin-top:20px;display:flex;gap:16px;flex-wrap:wrap">
+              <a class="link" href="/zh-hans/apps/quaver/">查看应用 →</a>
+              <a class="link" href="mailto:hello@lesstk.app?subject=Quaver%20support">咨询 Quaver</a>
+            </div>
+          </div>
+      <div class="cap-card" id="storycards">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+              <h3>What Happens Next?</h3>
+              <span class="status-pill released mono">已在 App Store 上架</span>
+            </div>
+            <p style="color:var(--ink-2);font-size:14.5px;line-height:1.55;margin-bottom:16px">将图片按顺序排列，选择结局并一起讲述一个故事。</p>
+            <div class="mono" style="color:var(--ink-3);margin-bottom:16px">iOS 17+ · iPadOS 17+</div>
+            <ul><li><b>兄弟姐妹可以共用一台 iPad 吗？</b> — 为每个孩子选择不同的动物简介。三个配置文件将进度分开。</li><li><b>我需要购买更多故事吗？</b> — 不。所有八个故事都包括在内。</li></ul>
+            <div style="margin-top:20px;display:flex;gap:16px;flex-wrap:wrap">
+              <a class="link" href="/zh-hans/apps/storycards/">查看应用 →</a>
+              <a class="link" href="mailto:hello@lesstk.app?subject=What%20Happens%20Next%3F%20support">咨询 What Happens Next?</a>
+            </div>
+          </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="语言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans" selected>简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/zh-hans/#apps">应用</a></li>
+        <li><a href="/zh-hans/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/zh-hans/ssh/">SSH 指南与工具</a></li>
+        <li><a href="/zh-hans/privacy/">隐私</a></li>
+        <li><a href="/zh-hans/support/">支持</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上设计和构建</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

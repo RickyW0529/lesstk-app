@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="zh-Hant" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lesstk — 少說一點。 工具做好一點。</title>
+<meta name="description" content="簡潔、快速的原生 App。每款 App 都專注於一件事，尊重你的隱私。">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/zh-hant/">
+<meta property="og:title" content="lesstk — 少說一點。 工具做好一點。">
+<meta property="og:description" content="簡潔、快速的原生 App。每款 App 都專注於一件事，尊重你的隱私。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/zh-hant/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+
+
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/zh-hant/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/zh-hant/#apps">應用程式</a>
+      <a class="l" href="/zh-hant/#details">設計細節</a>
+      <a class="l" href="/zh-hant/#promise">價格</a>
+      <a class="l" href="/zh-hant/#letter">關於</a>
+      <a class="l" href="/zh-hant/support/">支援</a>
+      <a class="btn" href="/zh-hant/#beta">申請試用 <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="container">
+    <span class="eyebrow mono">適用於 iPhone、iPad 和 Mac 的獨立應用程式</span>
+    <div class="word" id="word" aria-hidden="true" title="點擊重播">
+      <span>l</span><span>e</span><span>s</span><span>s</span><span class="x sp">&nbsp;</span><span>t</span><span class="x">a</span><span class="x">l</span><span>k</span><span class="period">.</span>
+    </div>
+    <h1 class="tag">少說一點。 <em>工具做好一點。</em></h1>
+    <p class="lede">簡潔、快速的原生 App。每款 App 都專注於一件事，尊重你的隱私。</p>
+    <div class="hero-cta">
+      <a class="btn big" href="/zh-hant/apps/ai-server/">認識 Lesstk SSH <span class="arr">→</span></a>
+      <a class="link" href="#apps">查看全部 8 款應用程式</a>
+    </div>
+    <div class="released-links">
+      <span class="mono">已上架</span>
+      <a href="/zh-hant/apps/ai-server/"><img src="/assets/ai-server/icon.webp" alt="" width="24" height="24">Lesstk SSH</a>
+      <a href="/zh-hant/apps/mood/"><img src="/assets/mood/icon.webp" alt="" width="24" height="24">Mood</a>
+      <a href="/zh-hant/apps/quaver/"><img src="/assets/quaver/icon.webp" alt="" width="24" height="24">Quaver</a>
+      <a href="/zh-hant/apps/storycards/"><img src="/assets/storycards/icon.webp" alt="" width="24" height="24">What Happens Next?</a>
+    </div>
+  </div>
+
+  <div class="stage rv">
+    <div class="shot-frame"><img src="/assets/ai-server/skills-mac.png" alt="Mac 上的 AI Server 在助手面板旁顯示了 CPU、記憶體、磁碟和 Docker 的唯讀技能。" loading="eager"></div>
+    <div class="caption mono">
+      <span>AI Server for Mac·技能庫· <a href="/zh-hant/apps/ai-server/">查看詳情</a></span>
+      <span>離線預覽 · 範例主機</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= APPS ================= -->
+<section id="apps">
+  <div class="container">
+    <div class="sec-head">
+      <div><span class="idx mono">01 — 應用程式一覽</span><h2 class="rv">8 款應用程式， <span class="serif">各做一件事。</span></h2></div>
+      <p class="rv">每款 App 解決一個問題。下載前，先看看功能、價格和哪些資料會留在裝置上。</p>
+    </div>
+
+    <div class="chapter" id="app-ai-server">
+  <div class="copy rv">
+    <div class="app-id">
+      <div class="icon img-icon"><img src="/assets/ai-server/icon.webp" alt="Lesstk SSH 圖標"></div>
+      <div>
+        <h3>Lesstk SSH</h3>
+        <div class="kind">SSH 客戶端&amp;Linux 監控</div>
+      </div>
+    </div>
+    <p class="pitch">同一台主機， <em>Mac 上並排開兩個終端機。</em></p>
+    <p class="sum">一個終端機看 Docker 日誌，另一個執行指令。也能在 iPhone 或 iPad 上先查看記憶體、磁碟空間和日誌，再決定是否重新啟動。可免費儲存兩台主機。</p>
+    <ul class="details">
+      <li><span>每次連線時都會檢查主機指紋。</span></li>
+      <li><span>離線讀數顯示上次檢查伺服器的時間。</span></li>
+      <li><span>Mac 技能庫包含 12 項唯讀技能</span><span class="keys"><kbd>⌘</kbd><kbd>2</kbd></span></li>
+      <li><span>單次授權 15 分鐘後失效。</span></li>
+    </ul>
+    <div class="meta mono">
+      <span class="status-pill released">已上架，商店名稱為 AI Server</span>
+      <span>iOS 17+ · iPadOS 17+ · macOS 14+</span>
+    </div>
+    <div class="app-actions">
+      <div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="zh-Hant">在中國大陸和法國的 App Store 上不可用。</small></div>
+      <a class="link" href="/zh-hant/apps/ai-server/">認識 Lesstk SSH →</a>
+    </div>
+  </div>
+  <div class="rv">
+    <div class="shot-frame"><img src="/assets/ai-server/skills-mac.png" alt="Mac 上的 AI Server 在助手面板旁顯示了 CPU、記憶體、磁碟和 Docker 的唯讀技能。" loading="lazy"></div>
+    <div class="mock-cap mono">AI Server for Mac · 技能庫 · 離線預覽 · 範例主機</div>
+  </div>
+</div>
+
+    <div class="chapter flip" id="app-pick">
+  <div class="copy rv">
+    <div class="app-id">
+      <div class="icon pick" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div>
+        <h3>Pick</h3>
+        <div class="kind">適用於 Mac 和 iPad 的選片工具</div>
+      </div>
+    </div>
+    <p class="pitch">兩千張照片。 <em>一杯咖啡的時間。</em></p>
+    <p class="sum">用鍵盤快速篩選、比對相似照片。RAW 預覽會預先載入。</p>
+    <ul class="details">
+      <li><span>一鍵保留或淘汰</span><span class="keys"><kbd>P</kbd><kbd>X</kbd></span></li>
+      <li><span>下一張已載入，無需等待</span><span class="keys"><kbd>←</kbd><kbd>→</kbd></span></li>
+      <li><span>並排比對相似照片</span><span class="keys"><kbd>Space</kbd></span></li>
+      <li><span>配對的 RAW 和 JPEG 視為一張照片</span><span class="keys"><kbd>⌘</kbd><kbd>G</kbd></span></li>
+    </ul>
+    <div class="meta mono">
+      <span class="status-pill concept">開發中</span>
+      <span>macOS · iPadOS</span>
+    </div>
+    <div class="app-actions">
+      <a class="link" href="/zh-hant/apps/pick/">認識 Pick →</a>
+    </div>
+  </div>
+  <div class="rv">
+    <div class="win light">
+      <div class="bar"><div class="lights"><i></i><i></i><i></i></div><div class="t">冰島 — 2026 年 10 月</div></div>
+      <div class="pick-ui">
+        <div class="pick-tb"><span><b>1,284</b> 照片· <b>312</b> 保留· <b>488</b> 已淘汰</span><span class="seg"><span>全部</span><span class="on">待篩選</span><span>保留</span></span></div>
+        <div class="grid" id="pickgrid"></div>
+        <div class="pick-ft"><span><kbd>P</kbd> 保留</span><span><kbd>X</kbd> 淘汰</span><span><kbd>Space</kbd> 比較</span><span class="prog">已篩選 62% <i></i></span></div>
+      </div>
+    </div>
+    <div class="mock-cap mono">設計預覽 · 點選鍵盤上的 P / X · 概念介面</div>
+  </div>
+</div>
+
+    <div class="chapter" id="app-squeeze">
+  <div class="copy rv">
+    <div class="app-id">
+      <div class="icon squeeze" aria-hidden="true"><i></i></div>
+      <div>
+        <h3>Squeeze</h3>
+        <div class="kind">iPhone 和 Mac 的視訊壓縮</div>
+      </div>
+    </div>
+    <p class="pitch">選好檔案大小， <em>編碼交給我們。</em></p>
+    <p class="sum">選取影片，設定目標大小。從「照片」的分享選單就能啟動 HEVC 硬體壓縮。</p>
+    <ul class="details">
+      <li><span>直接設定檔案大小，也可選用「適合郵件」預設值</span></li>
+      <li><span>從分享選單使用 Apple 晶片的 HEVC 硬體編碼器</span></li>
+      <li><span>HDR、位置、日期保留或刪除，您說了算</span></li>
+      <li><span>全程在裝置上處理，影片不會上傳</span></li>
+    </ul>
+    <div class="meta mono">
+      <span class="status-pill concept">開發中</span>
+      <span>iOS · macOS</span>
+    </div>
+    <div class="app-actions">
+      <a class="link" href="/zh-hant/apps/squeeze/">認識 Squeeze →</a>
+    </div>
+  </div>
+  <div class="rv">
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="sq-title">Squeeze</div>
+          <div class="clip"><span class="badge">4K·HDR</span><span class="badge r">2:41</span></div>
+          <div class="fname"><b>IMG_4127.MOV</b><span>4.21 GB</span></div>
+          <div class="segm"><span>郵件</span><span class="on">訊息</span><span>自訂</span></div>
+          <div class="result">
+            <div class="from">4.21 GB</div>
+            <div class="to">380<small>MB</small></div>
+            <div class="note">1080p HEVC · HDR 保留 · 估計</div>
+          </div>
+          <div class="slider"></div>
+          <div class="sq-btn">Squeeze</div>
+        </div>
+      </div>
+      <div class="sq-side">
+        <div><div class="n">點一下</div>從「照片」分享選單啟動</div>
+        <div><div class="n">0 位元組</div>上傳至伺服器</div>
+      </div>
+    </div>
+    <div class="mock-cap mono">設計預覽·數位說明·概念介面</div>
+  </div>
+</div>
+
+    <div class="chapter flip" id="app-paper">
+  <div class="copy rv">
+    <div class="app-id">
+      <div class="icon paper" aria-hidden="true"><i></i></div>
+      <div>
+        <h3>Paper</h3>
+        <div class="kind">適用於 iPhone、iPad 和 Mac 的 PDF 工具包</div>
+      </div>
+    </div>
+    <p class="pitch">處理 PDF 的十個常用功能。 <em>省去上百個用不到的。</em></p>
+    <p class="sum">合併、分割 PDF，加入簽名，壓縮檔案，永久移除敏感文字，還能辨識掃描文件中的文字。所有處理都在裝置上完成。</p>
+    <ul class="details">
+      <li><span>透過拖曳頁面而不是文件來合併和重新排序</span></li>
+      <li><span>永久刪除敏感文字，無法移開遮罩後還原</span></li>
+      <li><span>簽名一次，隨處重複使用，存放在鑰匙圈中</span></li>
+      <li><span>在裝置上用 OCR 辨識掃描文件中的文字</span></li>
+    </ul>
+    <div class="meta mono">
+      <span class="status-pill concept">開發中</span>
+      <span>iOS · iPadOS · macOS</span>
+    </div>
+    <div class="app-actions">
+      <a class="link" href="/zh-hant/apps/paper/">認識 Paper →</a>
+    </div>
+  </div>
+  <div class="rv">
+    <div class="win light">
+      <div class="bar"><div class="lights"><i></i><i></i><i></i></div><div class="t">租賃協議.pdf + 2</div></div>
+      <div class="paper-ui">
+        <div class="tools">
+          <div class="on"><i></i>合併</div><div><i></i>分割</div><div><i></i>簽名</div><div><i></i>隱去敏感資訊</div><div><i></i>壓縮</div><div><i></i>OCR</div>
+        </div>
+        <div class="pages">
+          <div class="pg"><i></i><i></i><i></i><i></i><i></i><i></i><span>1</span></div>
+          <div class="pg"><i></i><i></i><i></i><i></i><i></i><i></i><span>2</span></div>
+          <div class="pg gap"><span>3</span></div>
+          <div class="pg red"><i></i><i></i><i></i><i></i><i></i><i></i><span>4</span></div>
+          <div class="pg drag"><i></i><i></i><i></i><i></i><i></i><i></i><span>身分證掃描</span></div>
+          <div class="pg"><i></i><i></i><i></i><i></i><i></i><i></i><span>5</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="mock-cap mono">設計預覽·概念介面</div>
+  </div>
+</div>
+
+    <div class="chapter" id="app-mood">
+  <div class="copy rv">
+    <div class="app-id">
+      <div class="icon img-icon"><img src="/assets/mood/icon.webp" alt="Lesstk Mood 圖標"></div>
+      <div>
+        <h3>Lesstk Mood</h3>
+        <div class="kind">iPhone 和 iPad 心情日記</div>
+      </div>
+    </div>
+    <p class="pitch">今天過得怎麼樣？ <em>你問的是哪一刻？</em></p>
+    <p class="sum">你醒來時精神煥發，午餐時感到匆忙，然後散步放鬆。保留這三個時刻。在一周結束時，查看標記為“鍛煉”的日子與其他日子的比較。</p>
+    <ul class="details">
+      <li><span>拖曳滑桿、寫幾個字或錄一段語音，記下此刻。</span></li>
+      <li><span>透過單獨的睡眠和反思條目來回顧這一天。</span></li>
+      <li><span>一旦每組至少記錄了三天，就比較天數。</span></li>
+      <li><span>在決定分享內容之前，先在一頁上預覽一個月。</span></li>
+    </ul>
+    <div class="meta mono">
+      <span class="status-pill released">已在 App Store 上架</span>
+      <span>iOS 17+ · iPadOS 17+</span>
+    </div>
+    <div class="app-actions">
+      <div class="store-links" data-regions="US HK TW SG JP KR DE FR ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/lesstk-mood/id6754647237" data-download="mood:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="zh-Hant">在中國大陸的 App Store 上不可用。</small></div>
+      <a class="link" href="/zh-hant/apps/mood/">認識 Mood →</a>
+    </div>
+  </div>
+  <div class="rv">
+    <div class="shot-frame"><img src="/assets/mood/patterns.jpg" alt="Lesstk Mood 和 iPad 將標記為「鍛鍊」的四天與其他三天進行比較，上面是一周的情緒圖表。" loading="lazy"></div>
+    <div class="mock-cap mono">適用於 iPad 的 Lesstk Mood 2.0 · 每週模式 · 範例條目</div>
+  </div>
+</div>
+
+    <div class="chapter flip" id="app-tidy-sense">
+  <div class="copy rv">
+    <div class="app-id">
+      <div class="icon img-icon"><img src="/assets/tidy-sense/icon.webp" alt="TidySense 圖標"></div>
+      <div>
+        <h3>TidySense</h3>
+        <div class="kind">Mac 檔案管理器</div>
+      </div>
+    </div>
+    <p class="pitch">scan_0092.pdf 是哪一張發票？ <em>重命名之前請先查看它。</em></p>
+    <p class="sum">放入一個資料夾並將每個原件與其建議的名稱和目的地進行比較。根據預覽檢查收據，編輯名稱並僅批准您要移動的文件。</p>
+    <ul class="details">
+      <li><span>開啟資料夾以預覽 Mac 上的變更。</span><span class="keys"><kbd>⌘</kbd><kbd>O</kbd></span></li>
+      <li><span>選擇當文件內容相同但名稱不同時要保留哪個副本。</span></li>
+      <li><span>查看最近的批次並查看可以撤銷哪些變更。</span><span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>H</kbd></span></li>
+    </ul>
+    <div class="meta mono">
+      <span class="status-pill in_development">開發中</span>
+      <span>macOS 15+ · Apple silicon</span>
+    </div>
+    <div class="app-actions">
+      <a class="btn" href="https://tidysense.lesstk.app/">產品官網 <span class="arr">→</span></a>
+      <a class="link" href="/zh-hant/apps/tidy-sense/">認識 TidySense →</a>
+    </div>
+  </div>
+  <div class="rv">
+    <div class="shot-frame"><img src="/assets/tidy-sense/preview.png" alt="TidySense 在建議名稱旁顯示 scan_0092.pdf，其中包含發票月份、供應商和金額。原始發票顯示在右側。" loading="lazy"></div>
+    <div class="mock-cap mono">TidySense for Mac · 開發建置 · 示範資料夾 · 簡體中文</div>
+  </div>
+</div>
+
+    <div class="chapter" id="app-quaver">
+  <div class="copy rv">
+    <div class="app-id">
+      <div class="icon img-icon"><img src="/assets/quaver/icon.webp" alt="Quaver 圖標"></div>
+      <div>
+        <h3>Quaver</h3>
+        <div class="kind">適用於 iPhone、iPad 和 Mac 的節拍器和調音器</div>
+      </div>
+    </div>
+    <p class="pitch">靜音一小節。 <em>還能跟上節拍嗎？</em></p>
+    <p class="sum">跟著節拍器敲三個小節。開啟 Quaver Pro，第四小節會靜音。繼續敲，等節拍聲回來時，你能準確落在第一拍上嗎？</p>
+    <ul class="details">
+      <li><span>透過敲擊節拍或滑動鐘擺上的重物來設定節奏。</span></li>
+      <li><span>在節奏練習後檢查你的節奏，看看哪些敲擊早了，哪些敲擊晚了。</span></li>
+      <li><span>用麥克風調整琴弦或透過耳朵搭配參考音符。</span></li>
+      <li><span>用大鼓、小鼓和踩鈸構建鼓循環，然後在其上演奏您的部分。</span></li>
+    </ul>
+    <div class="meta mono">
+      <span class="status-pill released">已在 App Store 上架</span>
+      <span>iOS 17+ · iPadOS 17+ · macOS 14+ · watchOS 10+ remote</span>
+    </div>
+    <div class="app-actions">
+      <div class="store-links" data-regions="US CN HK TW SG JP KR DE FR ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/quaver-metronome-tuner/id6752542780" data-download="quaver:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><a class="link" lang="zh-CN" data-download="quaver:cn" href="https://apps.apple.com/cn/app/quaver-%E8%8A%82%E6%8B%8D%E5%99%A8%E4%B8%8E%E8%B0%83%E9%9F%B3%E5%99%A8/id6752542780" target="_blank" rel="noopener" aria-label="在中國大陸下載 Quaver">中国区下载 ↗</a></div>
+      <a class="link" href="https://lesstk.com/en">線上練習</a>
+      <a class="link" href="/zh-hant/apps/quaver/">認識 Quaver →</a>
+    </div>
+  </div>
+  <div class="rv">
+    <div class="shot-frame"><img src="/assets/quaver/metronome.jpg" alt="Quaver 的節拍器位於 Mac 上，錶盤設定為 112 BPM，並帶有重音和細分控制。" loading="lazy"></div>
+    <div class="mock-cap mono">Quaver 適用於 Mac · 節拍器 · 112 BPM</div>
+  </div>
+</div>
+
+    <div class="chapter flip" id="app-storycards">
+  <div class="copy rv">
+    <div class="app-id">
+      <div class="icon img-icon"><img src="/assets/storycards/icon.webp" alt="What Happens Next?圖標"></div>
+      <div>
+        <h3>What Happens Next?</h3>
+        <div class="kind">iPhone 與 iPad 的圖片故事</div>
+      </div>
+    </div>
+    <p class="pitch">一個紙箱， <em>給小熊做輛車，還是做張床？</em></p>
+    <p class="sum">和你的孩子坐下來，選擇一個圖畫故事。將場景按順序排列或選擇結局，然後返回第一張圖片，讓您的孩子按照自己的方式講述。</p>
+    <ul class="details">
+      <li><span>五個故事，等你把畫面排好順序。</span></li>
+      <li><span>三個故事，每個故事有兩種可能的結局。</span></li>
+      <li><span>支援八種語言，可開啟語音提示。</span></li>
+    </ul>
+    <div class="meta mono">
+      <span class="status-pill released">已在 App Store 上架</span>
+      <span>iOS 17+ · iPadOS 17+</span>
+    </div>
+    <div class="app-actions">
+      <div class="store-links" data-regions="US HK TW SG JP KR DE FR ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/what-happens-next-by-lesstk/id6841764234" data-download="storycards:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="zh-Hant">在中國大陸的 App Store 上不可用。</small></div>
+      <a class="link" href="/zh-hant/apps/storycards/">認識 What Happens Next? →</a>
+    </div>
+  </div>
+  <div class="rv">
+    <div class="shot-frame"><img src="/assets/storycards/shelf.webp" alt="What Happens Next? 和 iPad 中的插圖故事架。" loading="lazy"></div>
+    <div class="mock-cap mono">iPad 版 What Happens Next? · 故事書架</div>
+  </div>
+</div>
+  </div>
+</section>
+
+<!-- ================= DETAILS ================= -->
+<section class="night" id="details">
+  <div class="container">
+    <div class="sec-head">
+      <div><span class="idx mono">02 — 細節</span><h2 class="rv">沒人特別要求的細節， <span class="serif">我們也做了。</span></h2></div>
+      <p class="rv">微小的設計決策會對日常使用產生影響。以下是一些範例。</p>
+    </div>
+    <div class="craft">
+      <div class="rv"><span class="mono">Lesstk SSH</span><h4>授權只對指定參數生效。</h4><p>寫入操作的授權綁定參數的 SHA-256 摘要，15 分鐘後失效，取消後無法重複使用。</p></div>
+      <div class="rv"><span class="mono">Lesstk SSH</span><h4>即使人工智慧關閉，監控也能正常運作。</h4><p>透過 SSH 直接讀取主機指標、Docker 容器、systemd 單元和監聽連接埠，無需大型語言模型。</p></div>
+      <div class="rv"><span class="mono">Pick</span><h4>預先解碼接下來的 40 張照片。</h4><p>即使使用 6000 萬像素的 RAW 文件，您也可以立即轉到下一張照片。</p></div>
+      <div class="rv"><span class="mono">Squeeze</span><h4>可直接選擇「適合郵件」預設值。</h4><p>選好影片用途，Apple 晶片上的 HEVC 硬體編碼器會自動計算位元速率。</p></div>
+      <div class="rv"><span class="mono">Paper</span><h4>從 PDF 永久刪除敏感文字。</h4><p>文字從 PDF 結構中剝離，而不是隱藏在黑色矩形下。</p></div>
+      <div class="rv"><span class="mono">每個應用程式</span><h4>全鍵盤。真正的菜單。旁白。</h4><p>尊重本機 SwiftUI 和 AppKit 約定 - 捷徑、選單項目和零登入牆。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROMISE ================= -->
+<section id="promise">
+  <div class="container">
+    <div class="sec-head">
+      <div><span class="idx mono">03 — 購買方式</span><h2 class="rv">你為軟體付費， <span class="serif">資料留在自己手上。</span></h2></div>
+      <p class="rv">當您購買您認為有用的應用程式時，我們就會賺錢。這給了我們不斷改進它的理由。</p>
+    </div>
+    <div class="promise">
+      <div class="pr rv"><div class="big">價格 <em>透明。</em></div><p>每個產品頁面都會解釋購買的內容、支援哪些設備以及價格是否為一次性付款。</p></div>
+      <div class="pr rv"><div class="big">無須 <em>註冊。</em></div><p>無需 lesstk 帳戶。 App Store 購買使用您的 Apple 帳戶。直接 Mac 版本使用透過電子郵件傳送的授權金鑰。</p></div>
+      <div class="pr rv"><div class="big">本機 <em>處理。</em></div><p>文件排序和照片比較在您的裝置上運行。每個應用程式的隱私說明解釋了它儲存的內容以及它何時連接到服務。</p></div>
+    </div>
+    <div class="fine mono rv"><span>無廣告</span><span>沒有追蹤器</span><span>App Store 透過 Apple 退款</span><span>每個產品網站上的直接購買條款</span></div>
+  </div>
+</section>
+
+<!-- ================= LETTER ================= -->
+<section id="letter" style="padding-top:0">
+  <div class="container">
+    <div class="letter rv">
+      <span class="mono">04 — 開發者的話</span>
+      <p>我想檢查伺服器或壓縮視訊。許多應用程式要求我在開始之前建立帳戶、設定雲端同步或完成教程。</p>
+      <p>我用 Swift 為我每天使用的 Apple 裝置建立了 lesstk。每個工具都有明確的用途和公平的價格。</p>
+      <p>使用 Quaver 練習高難度節奏，使用 Lesstk Mood 回顧一週情況或使用 Lesstk SSH 檢查伺服器。 App Store 將 Lesstk SSH 列為 AI Server。在下面註冊以在發布前試用新應用程式。</p>
+      <div class="sign">
+        <div><div class="sig">— lesstk</div><small>獨立工作室·lesstk.app</small></div>
+      </div>
+      <div class="social"><span>追蹤開發進度</span> <a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BETA ================= -->
+<section id="beta" style="padding-top:0">
+  <div class="container">
+    <div class="beta rv">
+      <span class="idx mono">05 — 搶先體驗</span>
+      <h2>搶先試用。 <span class="serif">一起改進新功能。</span></h2>
+      <p>加入 TestFlight 測試版或在新工具發佈時收到通知。每次發布一封電子郵件——僅此而已。</p>
+      <div class="picker" role="group" aria-label="您感興趣的應用">
+        <label><input type="checkbox" name="app" value="Pick" checked><span>Pick</span></label>
+        <label><input type="checkbox" name="app" value="Squeeze" checked><span>Squeeze</span></label>
+        <label><input type="checkbox" name="app" value="Paper"><span>Paper</span></label>
+        <label><input type="checkbox" name="app" value="TidySense"><span>TidySense</span></label>
+      </div>
+      <form class="form" id="form" data-email="hello@lesstk.app">
+        <input type="email" required placeholder="you@example.com" aria-label="電子郵件" id="email">
+        <button class="btn" type="submit">申請試用 <span class="arr">→</span></button>
+      </form>
+      <div class="small" id="formnote">我們永遠不會分享您的地址。隨時取消訂閱。</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/zh-hant/#apps">應用程式</a></li>
+        <li><a href="/zh-hant/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/zh-hant/ssh/">SSH 指南與工具</a></li>
+        <li><a href="/zh-hant/privacy/">隱私權</a></li>
+        <li><a href="/zh-hant/support/">支援</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上設計和構建</span></div>
+  </div>
+</footer>
+
+<script id="messages" type="application/json">{"Opening your mail app — thanks for your interest.":"打開您的郵件應用程式 - 感謝您的關注。","Email":"電子郵件","Interested in":"有興趣","any":"任何"}</script><script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

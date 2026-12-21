@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/docker-logs-mac/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/docker-logs-mac/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/docker-logs-mac/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/docker-logs-mac/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/docker-logs-mac/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/docker-logs-mac/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/docker-logs-mac/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/docker-logs-mac/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/docker-logs-mac/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lire les journaux Docker distants à partir d&#39;un Mac — Lesstk SSH</title>
+<meta name="description" content="Recherchez les lignes avant le redémarrage d&#39;un conteneur. Utilisez le Docker plutôt que le SSH, limitez la fenêtre horaire, suivez les nouvelles sorties et vérifiez pourquoi un journal peut être vide.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/fr/docker-logs-mac/">
+<meta property="og:title" content="Lire les journaux Docker distants à partir d&#39;un Mac — Lesstk SSH">
+<meta property="og:description" content="Recherchez les lignes avant le redémarrage d&#39;un conteneur. Utilisez le Docker plutôt que le SSH, limitez la fenêtre horaire, suivez les nouvelles sorties et vérifiez pourquoi un journal peut être vide.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/fr/docker-logs-mac/">
+<meta property="og:image" content="https://lesstk.app/assets/ai-server/skills-mac.png">
+<meta property="og:image:alt" content="AI Server sur Mac montrant les compétences en lecture seule pour le processeur, la mémoire, le disque et le Docker à côté du panneau assistant.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+<meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Lire les journaux Docker distants à partir d'un Mac","description":"Recherchez les lignes avant le redémarrage d'un conteneur. Utilisez le Docker plutôt que le SSH, limitez la fenêtre horaire, suivez les nouvelles sorties et vérifiez pourquoi un journal peut être vide.","mainEntityOfPage":"https://lesstk.app/fr/docker-logs-mac/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://docs.docker.com/reference/cli/docker/container/ls/","https://docs.docker.com/reference/cli/docker/container/logs/","https://docs.docker.com/engine/logging/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Pourquoi les journaux Docker sont-ils vides ?","acceptedAnswer":{"@type":"Answer","text":"Vérifiez d’abord l’ID du conteneur et la fenêtre horaire. Certaines applications écrivent dans des fichiers au lieu d'une sortie standard ou d'une erreur standard. Un pilote de journalisation externe avec la double journalisation désactivée peut également laisser le Docker sans copie locale."}},{"@type":"Question","name":"Ai-je besoin de Docker Desktop sur mon Mac ?","acceptedAnswer":{"@type":"Answer","text":"Non. Dans ce flux de travail, la CLI Docker s'exécute sur l'hôte Linux. Votre compte distant a besoin d'une autorisation pour y lire les informations du conteneur."}}]}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/fr/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Langue"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr" selected>Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/fr/#apps">Apps</a>
+      <a class="l" href="/fr/#details">Détails</a>
+      <a class="l" href="/fr/#promise">Tarifs</a>
+      <a class="l" href="/fr/#letter">À propos</a>
+      <a class="l" href="/fr/support/">Assistance</a>
+      <a class="btn" href="/fr/apps/ai-server/">Lesstk SSH <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<main class="ssh container"><div class="ssh-crumb mono"><a href="/fr/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/fr/ssh/">Guides et outils</a><span>/</span>Guide 03</div><article class="ssh-reading">
+      <header class="ssh-title"><h1>Lire les journaux Docker distants à partir d&#39;un Mac</h1><p>Guides et outils</p></header>
+      <div><section><h2>Trouvez le bon conteneur</h2><p>Dans Lesstk SSH sur Mac, sélectionnez l&#39;hôte connecté et appuyez sur ⌘5 pour le Docker ou sur ⌘3 pour le terminal. La commande ci-dessous inclut les conteneurs arrêtés. Vérifiez le nom, le statut et l&#39;identifiant. Un conteneur de remplacement peut réutiliser l&#39;ancien nom.</p><pre tabindex="0"><code>docker ps -a --format &#39;table {{.ID}}\t{{.Names}}\t{{.Status}}&#39;</code></pre></section><section><h2>Lire une fenêtre délimitée</h2><p>Remplacez web par le nom ou l&#39;identifiant que vous venez de vérifier. Cela demande au maximum 100 lignes des 15 dernières minutes. Trouvez le premier signe de démarrage, puis lisez vers le haut. Si vous ne voyez que les messages de démarrage, augmentez le nombre de lignes ou utilisez une fenêtre horaire antérieure.</p><pre tabindex="0"><code>docker logs --since 15m --tail 100 --timestamps web</code></pre></section><section><h2>Regardez la prochaine tentative</h2><p>Utilisez un volet de terminal séparé pour la nouvelle sortie. Une queue de zéro permet d&#39;éviter l&#39;arriéré. Comparez l&#39;heure d&#39;erreur suivante avec la précédente et appuyez sur Contrôle-C lorsque vous avez suffisamment de contexte. Supprimez les détails sensibles avant de partager un extrait.</p><pre tabindex="0"><code>docker logs --follow --tail 0 --timestamps web</code></pre></section>
+      <div class="ssh-faq"><h3>Pourquoi les journaux Docker sont-ils vides ?</h3><p>Vérifiez d’abord l’ID du conteneur et la fenêtre horaire. Certaines applications écrivent dans des fichiers au lieu d&#39;une sortie standard ou d&#39;une erreur standard. Un pilote de journalisation externe avec la double journalisation désactivée peut également laisser le Docker sans copie locale.</p><h3>Ai-je besoin de Docker Desktop sur mon Mac ?</h3><p>Non. Dans ce flux de travail, la CLI Docker s&#39;exécute sur l&#39;hôte Linux. Votre compte distant a besoin d&#39;une autorisation pour y lire les informations du conteneur.</p></div></div>
+      <aside class="ssh-rail"><h2 class="mono">Essayez dans votre navigateur</h2>
+        <a class="ssh-tool-link" href="/fr/tools/docker/">Formatage des journaux Docker ↗</a>
+        <h2 class="mono">Lectures complémentaires</h2><a href="https://docs.docker.com/reference/cli/docker/container/ls/" rel="noreferrer">Docker · Liste des conteneurs ↗</a><a href="https://docs.docker.com/reference/cli/docker/container/logs/" rel="noreferrer">Docker · Options de journal et horodatages ↗</a><a href="https://docs.docker.com/engine/logging/" rel="noreferrer">Docker · Où vont les journaux de conteneurs ↗</a>
+      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/fr/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Deux hôtes gratuits sur Mac, iPhone et iPad. Répertorié comme AI Server.</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="fr">Indisponible sur la App Store en Chine continentale et en France.</small></div></aside><h2>Continuez à lire</h2><ul class="ssh-index"><li><a href="/fr/linux-server-monitor/"><span class="mono">01</span>Surveiller un serveur Linux sur SSH<span aria-hidden="true">↗</span></a></li><li><a href="/fr/postgres-lock-wait/"><span class="mono">02</span>Trouver une attente de verrouillage PostgreSQL et son bloqueur<span aria-hidden="true">↗</span></a></li></ul></main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Langue"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr" selected>Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/fr/#apps">Apps</a></li>
+        <li><a href="/fr/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/fr/ssh/">Guides et outils SSH</a></li>
+        <li><a href="/fr/privacy/">Confidentialité</a></li>
+        <li><a href="/fr/support/">Assistance</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Conçu et construit sur un Mac</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

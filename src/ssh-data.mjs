@@ -25,7 +25,7 @@ const label = value => typeof value === 'string'
 
 // PostgreSQL reports node time and rows as averages per loop. Child time is
 // included in its parent and parallel workers can overlap. Never sum the bars.
-export function explain(input) {
+export function explain(input, t = key => key) {
   const source = checked(input, 'Paste a PostgreSQL EXPLAIN (FORMAT JSON) result.');
   let parsed;
   try {
@@ -57,14 +57,14 @@ export function explain(input) {
     const values = nodes.map(metric).filter(finite);
     const peak = Math.max(0, ...values);
     const headings = [];
-    if (plans.length > 1) headings.push('Plan ' + (i + 1));
-    if (finite(entry['Planning Time'])) headings.push('Planning ' + number(entry['Planning Time']) + ' ms');
-    if (finite(entry['Execution Time'])) headings.push('Execution ' + number(entry['Execution Time']) + ' ms');
+    if (plans.length > 1) headings.push(t('Plan') + ' ' + (i + 1));
+    if (finite(entry['Planning Time'])) headings.push(t('Planning') + ' ' + number(entry['Planning Time']) + ' ms');
+    if (finite(entry['Execution Time'])) headings.push(t('Execution') + ' ' + number(entry['Execution Time']) + ' ms');
     const lines = [];
     if (headings.length) lines.push(headings.join('  ·  '));
     if (values.length) {
-      lines.push(timed ? 'Inclusive time × loops (ms)' : 'Estimated total cost (planner units)');
-      lines.push('Bars scale to the largest node. Parent and child values overlap.', '');
+      lines.push(timed ? t('Inclusive time × loops (ms)') : t('Estimated total cost (planner units)'));
+      lines.push(t('Bars scale to the largest node. Parent and child values overlap.'), '');
     }
     const measures = nodes.map(row => {
       const value = metric(row);
@@ -80,11 +80,11 @@ export function explain(input) {
       if (name) title += ' on ' + name;
       if (label(node['Index Name'])) title += ' using ' + label(node['Index Name']);
       const detail = [];
-      if (finite(node['Plan Rows'])) detail.push('est. rows ' + number(node['Plan Rows']));
-      if (node['Actual Loops'] === 0) detail.push('never executed');
+      if (finite(node['Plan Rows'])) detail.push(t('est. rows') + ' ' + number(node['Plan Rows']));
+      if (node['Actual Loops'] === 0) detail.push(t('never executed'));
       else {
-        if (finite(node['Actual Rows'])) detail.push('rows/loop ' + number(node['Actual Rows']));
-        if (finite(node['Actual Loops'])) detail.push('loops ' + number(node['Actual Loops']));
+        if (finite(node['Actual Rows'])) detail.push(t('rows/loop') + ' ' + number(node['Actual Rows']));
+        if (finite(node['Actual Loops'])) detail.push(t('loops') + ' ' + number(node['Actual Loops']));
       }
       const bar = values.length ? measures[index].padEnd(width) + '  ' : '';
       lines.push(bar + prefix + title + (detail.length ? '  ·  ' + detail.join('  ·  ') : ''));

@@ -43,7 +43,8 @@ export function localizeSites(lang, links) {
 }
 
 if (typeof document !== 'undefined') {
-  const { lang, region } = preferences(navigator.language || 'en');
+  const { region } = preferences(navigator.language || 'en');
+  const lang = document.documentElement.lang;
   localizeSites(lang, document.querySelectorAll('a[href^="https://lesstk.com/"],a[href="https://tidysense.lesstk.app/"]'));
   const [caption, unavailable, download] = copy[lang];
   const names = new Intl.DisplayNames([lang], { type: 'region' });
@@ -81,7 +82,7 @@ if (typeof document !== 'undefined') {
       if (china) china.hidden = !!selected;
       if (status) {
         status.textContent = href ? originalStatus : unavailable;
-        status.lang = href ? 'en' : lang;
+        status.lang = lang;
         status.classList.toggle('released', !!href);
       }
       for (const link of citations) {

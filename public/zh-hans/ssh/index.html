@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-Hans" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/ssh/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/ssh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/ssh/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/ssh/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/ssh/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/ssh/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/ssh/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/ssh/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/ssh/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSH 指南和免费开发者工具 — Lesstk SSH</title>
+<meta name="description" content="六个浏览器工具和八个实用指南，用于检查 Linux 主机、读取 Docker 日志以及在 Mac 上使用 SSH。">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/zh-hans/ssh/">
+<meta property="og:title" content="SSH 指南和免费开发者工具 — Lesstk SSH">
+<meta property="og:description" content="六个浏览器工具和八个实用指南，用于检查 Linux 主机、读取 Docker 日志以及在 Mac 上使用 SSH。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/zh-hans/ssh/">
+<meta property="og:image" content="https://lesstk.app/assets/ai-server/skills-mac.png">
+<meta property="og:image:alt" content="Mac 上的 AI Server 在助手面板旁边显示了 CPU、内存、磁盘和 Docker 的只读技能。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+<meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"SSH 指南和免费开发者工具","description":"六个浏览器工具和八个实用指南，用于检查 Linux 主机、读取 Docker 日志以及在 Mac 上使用 SSH。","url":"https://lesstk.app/zh-hans/ssh/"}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/zh-hans/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="语言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans" selected>简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/zh-hans/#apps">应用</a>
+      <a class="l" href="/zh-hans/#details">设计细节</a>
+      <a class="l" href="/zh-hans/#promise">价格</a>
+      <a class="l" href="/zh-hans/#letter">关于</a>
+      <a class="l" href="/zh-hans/support/">支持</a>
+      <a class="btn" href="/zh-hans/apps/ai-server/">Lesstk SSH <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<main class="ssh container"><div class="ssh-crumb mono"><a href="/zh-hans/apps/ai-server/">Lesstk SSH</a><span>/</span>指南和工具</div>
+    <header class="ssh-title"><h1>查看服务器状态。<br><em>一次解决一个问题。</em></h1>
+    <p>从命令、错误或日志开始。所有六个工具都会处理您在此选项卡中的输入。</p></header>
+    <div class="ssh-pair"><section><h2>浏览器工具 <small>06</small></h2><ul class="ssh-index"><li><a href="/zh-hans/tools/docker/"><span class="mono">01</span>Docker 日志格式化工具<span aria-hidden="true">↗</span></a></li><li><a href="/zh-hans/tools/cron/"><span class="mono">02</span>Cron 表达式解析器<span aria-hidden="true">↗</span></a></li><li><a href="/zh-hans/tools/chmod/"><span class="mono">03</span>Linux 权限计算器<span aria-hidden="true">↗</span></a></li><li><a href="/zh-hans/tools/sql/"><span class="mono">04</span>SQL 格式化工具<span aria-hidden="true">↗</span></a></li><li><a href="/zh-hans/tools/explain/"><span class="mono">05</span>PostgreSQL 执行计划可视化<span aria-hidden="true">↗</span></a></li><li><a href="/zh-hans/tools/json/"><span class="mono">06</span>JSON 和 YAML 格式化工具<span aria-hidden="true">↗</span></a></li></ul></section>
+    <section><h2>实用指南 <small>08</small></h2><ul class="ssh-index"><li><a href="/zh-hans/ssh-client-mac/"><span class="mono">01</span>您需要在 Mac 上使用哪种 SSH 客户端？<span aria-hidden="true">↗</span></a></li><li><a href="/zh-hans/termius-alternative/"><span class="mono">02</span>小型 Linux 设置的 Termius 替代品<span aria-hidden="true">↗</span></a></li><li><a href="/zh-hans/docker-logs-mac/"><span class="mono">03</span>从 Mac 读取远程 Docker 日志<span aria-hidden="true">↗</span></a></li><li><a href="/zh-hans/linux-server-monitor/"><span class="mono">04</span>通过 SSH 监控 Linux 服务器<span aria-hidden="true">↗</span></a></li><li><a href="/zh-hans/postgres-lock-wait/"><span class="mono">05</span>查找 PostgreSQL 锁等待及其阻止程序<span aria-hidden="true">↗</span></a></li><li><a href="/zh-hans/ssh-without-subscription/"><span class="mono">06</span>无需订阅即可使用 SSH<span aria-hidden="true">↗</span></a></li><li><a href="/zh-hans/homelab-monitoring/"><span class="mono">07</span>在 Mac 睡眠时监控家庭实验室<span aria-hidden="true">↗</span></a></li><li><a href="/zh-hans/redis-client-mac/"><span class="mono">08</span>使用 Mac 中的 Redis 客户端<span aria-hidden="true">↗</span></a></li></ul></section></div><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/zh-hans/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Mac、iPhone 和 iPad 上有两台免费主机。列为 AI Server。</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="zh-Hans">在中国大陆和法国的 App Store 上不可用。</small></div></aside></main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="语言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans" selected>简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/zh-hans/#apps">应用</a></li>
+        <li><a href="/zh-hans/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/zh-hans/ssh/">SSH 指南与工具</a></li>
+        <li><a href="/zh-hans/privacy/">隐私</a></li>
+        <li><a href="/zh-hans/support/">支持</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上设计和构建</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

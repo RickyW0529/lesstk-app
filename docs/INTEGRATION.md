@@ -190,3 +190,9 @@ git push
 
 已发布应用可通过 `storeRegions` 指定已核验的商店地区代码。用 Apple Lookup 按产品 ID 和 country 查询，核对开发者、产品名和 trackViewUrl。HTTP 200 也可能是 Today 首页。请勿以应用的界面语言推断上架地区。
 启用地区选择器时，`appStoreUrl` 使用美国区的产品链接。核实国区可用后同时加入 `CN` 和 `appStoreUrlCN`。新增地区需要同步更新 `src/storefront.mjs` 和其余产品的核验结果。地区选择仅保存在当前标签页，国区下载沿用 cn 埋点，其他地区沿用 store。
+
+### 官网多语言
+
+英文使用原路径。简体中文、繁體中文、日语、韩语、西班牙语、法语和德语分别使用 `/zh-hans/`、`/zh-hant/`、`/ja/`、`/ko/`、`/es/`、`/fr/` 和 `/de/`。带语言前缀的链接优先显示对应版本。无前缀页面先读取手动选择，再匹配浏览器语言，最后回退到英文。访问 `/?lang=en` 可选定英文。App Store 地区独立选择。
+
+新增或修改英文内容时，同步更新 `content/locales/*.json` 的对应英文键和译文。数量变化时也要更新首页的应用数量文案。运行 `npm run check` 生成并验证各语言页面。缺少译文会导致构建失败。新加入的运行时文本需在 `scripts/messages.mjs` 和相应页面脚本中接入。提交时一并包含生成的 `public/` 文件。

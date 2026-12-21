@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/ssh-client-mac/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/ssh-client-mac/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/ssh-client-mac/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/ssh-client-mac/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/ssh-client-mac/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/ssh-client-mac/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/ssh-client-mac/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/ssh-client-mac/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/ssh-client-mac/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac에는 어떤 SSH 클라이언트가 필요합니까? — Lesstk SSH</title>
+<meta name="description" content="빠른 SSH 세션을 위해 터미널을 사용하세요. 자주 방문하는 Linux 호스트의 경우 Mac용 분할 터미널, Docker 로그 및 Lesstk SSH의 SFTP를 사용해 보세요.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/ko/ssh-client-mac/">
+<meta property="og:title" content="Mac에는 어떤 SSH 클라이언트가 필요합니까? — Lesstk SSH">
+<meta property="og:description" content="빠른 SSH 세션을 위해 터미널을 사용하세요. 자주 방문하는 Linux 호스트의 경우 Mac용 분할 터미널, Docker 로그 및 Lesstk SSH의 SFTP를 사용해 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/ko/ssh-client-mac/">
+<meta property="og:image" content="https://lesstk.app/assets/ai-server/skills-mac.png">
+<meta property="og:image:alt" content="Mac의 AI Server는 보조 패널 옆에 CPU, 메모리, 디스크 및 Docker에 대한 읽기 전용 기술을 보여줍니다.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+<meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Mac에는 어떤 SSH 클라이언트가 필요합니까?","description":"빠른 SSH 세션을 위해 터미널을 사용하세요. 자주 방문하는 Linux 호스트의 경우 Mac용 분할 터미널, Docker 로그 및 Lesstk SSH의 SFTP를 사용해 보세요.","mainEntityOfPage":"https://lesstk.app/ko/ssh-client-mac/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://support.apple.com/guide/terminal/connect-to-servers-trml1018/mac","https://docs.docker.com/reference/cli/docker/container/logs/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"iPhone에서 동일한 분할 터미널을 사용할 수 있습니까?","acceptedAnswer":{"@type":"Answer","text":"대화형 분할 터미널은 Mac 기능입니다. iPhone 및 iPad에서 앱은 개별 SSH 명령을 실행합니다. 지속적인 키보드 입력이 필요한 명령에는 Mac를 사용하십시오."}},{"@type":"Question","name":"모델 API 키가 필요합니까?","acceptedAnswer":{"@type":"Answer","text":"아니요. 진단 공유가 꺼진 상태에서 터미널, 파일 전송 및 모니터링 작업이 수행됩니다."}}]}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/ko/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="언어"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko" selected>한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/ko/#apps">앱</a>
+      <a class="l" href="/ko/#details">세부 정보</a>
+      <a class="l" href="/ko/#promise">가격</a>
+      <a class="l" href="/ko/#letter">소개</a>
+      <a class="l" href="/ko/support/">지원</a>
+      <a class="btn" href="/ko/apps/ai-server/">Lesstk SSH <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<main class="ssh container"><div class="ssh-crumb mono"><a href="/ko/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/ko/ssh/">가이드 및 도구</a><span>/</span>가이드 01</div><article class="ssh-reading">
+      <header class="ssh-title"><h1>Mac에는 어떤 SSH 클라이언트가 필요합니까?</h1><p>Mac에는 이미 SSH 클라이언트가 있습니다. 가끔 쉘의 경우 터미널로 시작하십시오. 동일한 Linux 호스트를 확인하기 위해 두 번째 창을 계속 열면 로그와 셸을 나란히 놓아보세요.</p></header>
+      <div><section><h2>내장 클라이언트로 시작</h2><p>터미널에서 Shell → New Remote Connection을 선택하고 SSH를 선택합니다. 서버 관리자가 제공한 주소와 사용자 이름을 입력하세요. 처음 연결할 때 호스트 지문을 관리자 또는 호스팅 콘솔의 신뢰할 수 있는 복사본과 비교하십시오.</p></section><section><h2>로그인 보기 유지</h2><p>Mac의 Lesstk SSH에서 호스트에 연결하고 ⌘3을 눌러 터미널을 엽니다. 보기를 분할하려면 ⇧⌘D를 누르세요. web이라는 컨테이너의 경우 한 창에서 이를 실행하고 명령을 위해 다른 창을 비워 둡니다. 로그 팔로우를 중지하려면 Ctrl-C를 누르세요.</p><pre tabindex="0"><code>docker logs --tail 30 --follow web</code></pre></section><section><h2>현재 위치를 잃지 않고 파일 이동</h2><p>⌘4를 눌러 선택한 호스트에 대한 SFTP를 엽니다. Finder에서 파일 하나를 드래그하여 대상을 확인하고 확인하세요. 호스트를 전환하기 전에 전송이 완료될 때까지 기다리십시오. 대상 이름이 이미 존재하는 경우 다른 이름을 선택하십시오. ⌘3을 눌러 터미널로 돌아갑니다.</p></section>
+      <div class="ssh-faq"><h3>iPhone에서 동일한 분할 터미널을 사용할 수 있습니까?</h3><p>대화형 분할 터미널은 Mac 기능입니다. iPhone 및 iPad에서 앱은 개별 SSH 명령을 실행합니다. 지속적인 키보드 입력이 필요한 명령에는 Mac를 사용하십시오.</p><h3>모델 API 키가 필요합니까?</h3><p>아니요. 진단 공유가 꺼진 상태에서 터미널, 파일 전송 및 모니터링 작업이 수행됩니다.</p></div></div>
+      <aside class="ssh-rail"><h2 class="mono">브라우저에서 시도해 보세요</h2>
+        <a class="ssh-tool-link" href="/ko/tools/chmod/">Linux 권한 계산기 ↗</a>
+        <h2 class="mono">추가 읽기</h2><a href="https://support.apple.com/guide/terminal/connect-to-servers-trml1018/mac" rel="noreferrer">Apple · 터미널에서 서버에 연결 ↗</a><a href="https://docs.docker.com/reference/cli/docker/container/logs/" rel="noreferrer">Docker · 컨테이너 로그 따르기 ↗</a>
+      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/ko/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Mac, iPhone 및 iPad에서는 두 개의 호스트가 무료입니다. AI Server로 표시됩니다.</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="ko">중국 본토와 프랑스의 App Store에서는 사용할 수 없습니다.</small></div></aside><h2>계속 읽으세요</h2><ul class="ssh-index"><li><a href="/ko/docker-logs-mac/"><span class="mono">01</span>Mac에서 원격 Docker 로그 읽기<span aria-hidden="true">↗</span></a></li><li><a href="/ko/termius-alternative/"><span class="mono">02</span>소규모 Linux 설정을 위한 Termius 대안<span aria-hidden="true">↗</span></a></li></ul></main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="언어"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko" selected>한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/ko/#apps">앱</a></li>
+        <li><a href="/ko/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/ko/ssh/">SSH 가이드 및 도구</a></li>
+        <li><a href="/ko/privacy/">개인정보 보호</a></li>
+        <li><a href="/ko/support/">지원</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac를 기반으로 설계 및 제작</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

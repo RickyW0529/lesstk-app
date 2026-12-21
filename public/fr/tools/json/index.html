@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/tools/json/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/tools/json/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/tools/json/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/tools/json/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/tools/json/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/tools/json/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/tools/json/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/tools/json/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/tools/json/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formatage JSON et YAML — Lesstk SSH</title>
+<meta name="description" content="Collez un objet ou un tableau et choisissez un format de sortie. Les commentaires sont supprimés. Les alias et les ancres YAML ne sont pas pris en charge.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/fr/tools/json/">
+<meta property="og:title" content="Formatage JSON et YAML — Lesstk SSH">
+<meta property="og:description" content="Collez un objet ou un tableau et choisissez un format de sortie. Les commentaires sont supprimés. Les alias et les ancres YAML ne sont pas pris en charge.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/fr/tools/json/">
+<meta property="og:image" content="https://lesstk.app/assets/ai-server/skills-mac.png">
+<meta property="og:image:alt" content="AI Server sur Mac montrant les compétences en lecture seule pour le processeur, la mémoire, le disque et le Docker à côté du panneau assistant.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+<meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Formatage JSON et YAML","description":"Collez un objet ou un tableau et choisissez un format de sortie. Les commentaires sont supprimés. Les alias et les ancres YAML ne sont pas pris en charge.","url":"https://lesstk.app/fr/tools/json/","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/fr/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Langue"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr" selected>Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/fr/#apps">Apps</a>
+      <a class="l" href="/fr/#details">Détails</a>
+      <a class="l" href="/fr/#promise">Tarifs</a>
+      <a class="l" href="/fr/#letter">À propos</a>
+      <a class="l" href="/fr/support/">Assistance</a>
+      <a class="btn" href="/fr/apps/ai-server/">Lesstk SSH <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<main class="ssh container"><div class="ssh-crumb mono"><a href="/fr/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/fr/ssh/">Guides et outils</a><span>/</span>Outil de navigation</div><header class="ssh-title ssh-compact"><h1>Formatage JSON et YAML</h1><p>Collez un objet ou un tableau et choisissez un format de sortie. Les commentaires sont supprimés. Les alias et les ancres YAML ne sont pas pris en charge.</p></header>
+      <form class="ssh-desk" data-tool="json" autocomplete="off" onsubmit="return false">
+        <div class="ssh-editor">
+          <div class="ssh-bar"><label class="mono" for="input">Entrée</label><button id="sample" type="button">Exemple</button><button id="clear" type="button">Effacer</button></div>
+          <textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="100000">service: api
+ports: [3000, 3001]
+healthy: true</textarea>
+          <div class="ssh-run"><select id="format" aria-label="Format de sortie"><option value="json">JSON</option><option value="yaml">YAML</option></select>
+          <button type="submit" class="btn" id="run" disabled>Formater <span class="arr" aria-hidden="true">→</span></button></div>
+        </div><div class="ssh-result">
+          <div class="ssh-bar"><label class="mono" for="output">Résultat</label><span id="notice" role="status"></span><button id="copy" type="button" disabled>Copier</button></div>
+          <textarea id="output" readonly spellcheck="false" wrap="off"></textarea>
+        </div>
+      </form><noscript>Activez JavaScript pour exécuter l&#39;outil localement.</noscript>
+      <p class="ssh-note">Votre contribution reste dans cet onglet. Utilisez un échantillon expurgé et supprimez les secrets avant de le coller. <a href="/fr/privacy/">Confidentialité du site ↗</a></p>
+      <script type="module" src="/ssh-tools.mjs"></script>
+      <h2>Guides associés</h2><ul class="ssh-index"><li><a href="/fr/redis-client-mac/"><span class="mono">01</span>Utilisez un client Redis depuis votre Mac<span aria-hidden="true">↗</span></a></li></ul><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/fr/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Deux hôtes gratuits sur Mac, iPhone et iPad. Répertorié comme AI Server.</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="fr">Indisponible sur la App Store en Chine continentale et en France.</small></div></aside></main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Langue"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr" selected>Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/fr/#apps">Apps</a></li>
+        <li><a href="/fr/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/fr/ssh/">Guides et outils SSH</a></li>
+        <li><a href="/fr/privacy/">Confidentialité</a></li>
+        <li><a href="/fr/support/">Assistance</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Conçu et construit sur un Mac</span></div>
+  </div>
+</footer>
+
+<script id="messages" type="application/json">{"Ready":"Prêt","Check input":"Vérifier l'entrée","Edited":"Modifié","Copied":"Copié","Copy selection":"Copier la sélection","Opening your mail app — thanks for your interest.":"Ouverture de votre application de messagerie – merci de votre intérêt.","Email":"Courriel","Interested in":"Intéressé par","any":"n'importe quel","Use a valid cron field and check the range and step.":"Utilisez un champ cron valide et vérifiez la plage et l'étape.","Check the timestamp, format and stream on this line.":"Vérifiez l'horodatage, le format et le flux sur cette ligne.","Invalid YAML":"YAML invalide","Line":"Ligne","Column":"Colonne","Paste a PostgreSQL EXPLAIN (FORMAT JSON) result.":"Collez un résultat PostgreSQL EXPLAIN (FORMAT JSON).","Paste a PostgreSQL statement.":"Collez une instruction PostgreSQL.","Next 5 runs in UTC":"5 prochaines exécutions en UTC","Either day field can match. The month still has to match.":"Les champs des deux jours peuvent correspondre. Le mois doit encore correspondre.","Minutes":"Minutes","Hours":"Heures","Days of the month":"Jours du mois","Months":"Mois","Weekdays":"Jours de la semaine","Every day":"Chaque jour","entry":"entrée","entries":"entrées","input order":"ordre de saisie","without stream labels":"sans nom de flux","Owner":"Propriétaire","Group":"Groupe","Other":"Autres","read":"lecture","write":"écriture","execute":"exécution","none":"aucun","Special bits":"Embouts spéciaux","On directories, execute means search or traverse.":"Sur les répertoires, exécuter signifie rechercher ou parcourir.","Plan":"Planifier","Planning":"Planification","Execution":"Exécution","Inclusive time × loops (ms)":"Temps inclus × boucles (ms)","Estimated total cost (planner units)":"Coût total estimé (unités du planificateur)","Bars scale to the largest node. Parent and child values overlap.":"Les barres s'adaptent au plus grand nœud. Les valeurs des parents et des enfants se chevauchent.","est. rows":"est. lignes","never executed":"jamais exécuté","rows/loop":"lignes/boucle","loops":"boucles","Enter a five-field cron expression up to 512 characters long. Use minute, hour, day of month, month and weekday.":"Saisissez une expression cron à cinq champs contenant jusqu'à 512 caractères. Utilisez les minutes, les heures, le jour du mois, le mois et le jour de la semaine.","No matching calendar date. Check the day of month, month and weekday.":"Aucune date de calendrier correspondante. Vérifiez le jour du mois, le mois et le jour de la semaine.","Use octal digits such as 0750, permissions such as rwxr-x--- or a full assignment such as u=rwx,g=rx,o=.":"Utilisez des chiffres octaux tels que 0750, des autorisations telles que rwxr-x--- ou une affectation complète telle que u=rwx,g=rx,o=.","Use s for the owner or group and t for others.":"Utilisez s pour le propriétaire ou le groupe et t pour les autres.","Assign each class once. Use u=, g= and o= or combine classes with identical permissions.":"Attribuez chaque classe une fois. Utilisez u=, g= et o= ou combinez des classes avec des autorisations identiques.","Include all three classes. Use an empty assignment such as o= for no permissions.":"Incluez les trois classes. Utilisez une affectation vide telle que o= pour aucune autorisation.","Paste up to 100,000 characters at a time.":"Collez jusqu'à 100 000 caractères à la fois.","Paste up to 5,000 log entries at a time.":"Collez jusqu'à 5 000 entrées de journal à la fois.","Paste Docker json-file entries or lines from docker logs --timestamps.":"Collez les entrées ou les lignes du fichier json Docker à partir des journaux Docker --timestamps.","Use a sample of at most 100,000 characters.":"Utilisez un échantillon d’au plus 100 000 caractères.","The formatted result is too large. Try a smaller sample.":"Le résultat formaté est trop volumineux. Essayez un échantillon plus petit.","Use JSON output from EXPLAIN (FORMAT JSON), without psql headers or borders.":"Utilisez la sortie JSON de EXPLAIN (FORMAT JSON), sans en-têtes ni bordures psql.","The result contains no plans.":"Le résultat ne contient aucun plan.","Use a plan with up to 500 nodes and 48 levels.":"Utilisez un plan comprenant jusqu'à 500 nœuds et 48 niveaux.","Each plan node needs a PostgreSQL \"Node Type\".":"Chaque nœud du plan nécessite un « type de nœud » PostgreSQL.","Expected a \"Plans\" array of child nodes.":"Attendu un tableau \"Plans\" de nœuds enfants.","Close the block comment with */.":"Fermez le commentaire de bloc avec */.","Close the quoted string or identifier.":"Fermez la chaîne ou l'identifiant cité.","Close the dollar-quoted body with the same tag.":"Fermez le corps cité en dollars avec la même balise.","Use a SQL statement without psql backslash commands.":"Utilisez une instruction SQL sans commandes psql antislash.","COPY data streams are not supported. Paste a standalone query.":"Les flux de données COPY ne sont pas pris en charge. Collez une requête autonome.","Remove the unmatched closing parenthesis.":"Supprimez la parenthèse fermante sans correspondance.","Use SQL with at most 64 nested parentheses.":"Utilisez SQL avec au maximum 64 parenthèses imbriquées.","Close the open parenthesis.":"Fermez la parenthèse ouverte.","Expand YAML anchors and aliases before converting.":"Développez les ancres et les alias du YAML avant la conversion.","Use simple string keys for YAML mappings.":"Utilisez des clés de chaîne simples pour les mappages YAML.","Quote large integers and non-finite numbers so their values stay intact.":"Citez les grands entiers et les nombres non finis afin que leurs valeurs restent intactes.","Line ":"Ligne","Paste one JSON or YAML object or array.":"Collez un objet ou un tableau JSON ou YAML.","This document resolves differently in JSON and YAML. Quote ambiguous values.":"Ce document résout différemment dans JSON et YAML. Citez des valeurs ambiguës.","Choose JSON or YAML.":"Choisissez JSON ou YAML."}</script><script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

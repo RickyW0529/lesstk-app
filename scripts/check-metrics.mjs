@@ -45,7 +45,7 @@ function load(pathname='/', webdriver=false, userAgent=ua, search='', referrer='
   let timer;
   const context = { window, document, URL, URLSearchParams, location:{hostname:'lesstk.app',pathname,search},
     navigator:{webdriver,userAgent}, Date:{now:()=>now}, performance:{now:()=>now},
-    sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
+    sessionStorage:{removeItem:k=>storage.delete(k),getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
     setTimeout(fn,ms){timer={fn,ms}}, clearTimeout(){timer=null},
     innerHeight:800, scrollY:600,
     fetch:async (url,opts)=>{assert.equal(url,'/api/metrics');sent.push(JSON.parse(opts.body))},
@@ -152,3 +152,10 @@ assert.deepEqual(sent,[
   {event:'click',app:'ai-server',channel:'store',source:'bluesky',first:true}
 ]);
 for(const data of sent) assert.equal(await post(data),202);
+
+storage.clear();
+sent.length = 0;
+storage.set('lesstk.arrival',JSON.stringify({source:'x',at:now}));
+load('/zh-hans/apps/quaver/').timer().fn();
+assert.equal(storage.has('lesstk.arrival'),false);
+assert.deepEqual(sent,[{event:'engaged',app:'quaver',channel:'',source:'x',first:false}]);

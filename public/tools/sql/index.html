@@ -1,7 +1,84 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-locales="en zh-Hans zh-Hant ja ko es fr de">
 <head>
 <meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/tools/sql/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/tools/sql/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/tools/sql/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/tools/sql/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/tools/sql/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/tools/sql/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/tools/sql/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/tools/sql/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/tools/sql/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SQL formatter — Lesstk SSH</title>
 <meta name="description" content="Reformat PostgreSQL queries for reading. Only whitespace changes. This tool never executes or validates your query.">
@@ -17,7 +94,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=b4a9710c65d2">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SQL formatter","description":"Reformat PostgreSQL queries for reading. Only whitespace changes. This tool never executes or validates your query.","url":"https://lesstk.app/tools/sql/","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}</script>
 </head>
@@ -26,7 +103,7 @@
 <nav id="nav">
   <div class="container">
     <a class="logo" href="/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
-    <div class="nav-r">
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Language"><option lang="en" value="en" selected>English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
       <a class="l" href="/#apps">Apps</a>
       <a class="l" href="/#details">Details</a>
       <a class="l" href="/#promise">Pricing</a>
@@ -46,7 +123,7 @@
           <button type="submit" class="btn" id="run" disabled>Format SQL <span class="arr" aria-hidden="true">→</span></button></div>
         </div><div class="ssh-result">
           <div class="ssh-bar"><label class="mono" for="output">Result</label><span id="notice" role="status"></span><button id="copy" type="button" disabled>Copy</button></div>
-          <textarea id="output" readonly spellcheck="false" wrap="off" aria-label="Result"></textarea>
+          <textarea id="output" readonly spellcheck="false" wrap="off"></textarea>
         </div>
       </form><noscript>Enable JavaScript to run the tool locally.</noscript>
       <p class="ssh-note">Your input stays in this tab. Use a redacted sample and remove secrets before pasting. <a href="/privacy/">Site privacy ↗</a></p>
@@ -57,7 +134,7 @@
   <div class="container">
     <div class="foot">
       <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
-      <div class="foot-links">
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Language"><option lang="en" value="en" selected>English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
         <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
         <ul>
           <li><a href="/#apps">Apps</a></li>
@@ -73,8 +150,8 @@
   </div>
 </footer>
 
-<script src="/app.js"></script>
-<script type="module" src="/storefront.mjs?v=b07a920cb3f3"></script>
-<script type="module" src="/metrics.js?v=4dde4a7a9746"></script>
+<script id="messages" type="application/json">{"Ready":"Ready","Check input":"Check input","Edited":"Edited","Copied":"Copied","Copy selection":"Copy selection","Opening your mail app — thanks for your interest.":"Opening your mail app — thanks for your interest.","Email":"Email","Interested in":"Interested in","any":"any","Use a valid cron field and check the range and step.":"Use a valid cron field and check the range and step.","Check the timestamp, format and stream on this line.":"Check the timestamp, format and stream on this line.","Invalid YAML":"Invalid YAML","Line":"Line","Column":"Column","Paste a PostgreSQL EXPLAIN (FORMAT JSON) result.":"Paste a PostgreSQL EXPLAIN (FORMAT JSON) result.","Paste a PostgreSQL statement.":"Paste a PostgreSQL statement.","Next 5 runs in UTC":"Next 5 runs in UTC","Either day field can match. The month still has to match.":"Either day field can match. The month still has to match.","Minutes":"Minutes","Hours":"Hours","Days of the month":"Days of the month","Months":"Months","Weekdays":"Weekdays","Every day":"Every day","entry":"entry","entries":"entries","input order":"input order","without stream labels":"without stream labels","Owner":"Owner","Group":"Group","Other":"Other","read":"read","write":"write","execute":"execute","none":"none","Special bits":"Special bits","On directories, execute means search or traverse.":"On directories, execute means search or traverse.","Plan":"Plan","Planning":"Planning","Execution":"Execution","Inclusive time × loops (ms)":"Inclusive time × loops (ms)","Estimated total cost (planner units)":"Estimated total cost (planner units)","Bars scale to the largest node. Parent and child values overlap.":"Bars scale to the largest node. Parent and child values overlap.","est. rows":"est. rows","never executed":"never executed","rows/loop":"rows/loop","loops":"loops","Enter a five-field cron expression up to 512 characters long. Use minute, hour, day of month, month and weekday.":"Enter a five-field cron expression up to 512 characters long. Use minute, hour, day of month, month and weekday.","No matching calendar date. Check the day of month, month and weekday.":"No matching calendar date. Check the day of month, month and weekday.","Use octal digits such as 0750, permissions such as rwxr-x--- or a full assignment such as u=rwx,g=rx,o=.":"Use octal digits such as 0750, permissions such as rwxr-x--- or a full assignment such as u=rwx,g=rx,o=.","Use s for the owner or group and t for others.":"Use s for the owner or group and t for others.","Assign each class once. Use u=, g= and o= or combine classes with identical permissions.":"Assign each class once. Use u=, g= and o= or combine classes with identical permissions.","Include all three classes. Use an empty assignment such as o= for no permissions.":"Include all three classes. Use an empty assignment such as o= for no permissions.","Paste up to 100,000 characters at a time.":"Paste up to 100,000 characters at a time.","Paste up to 5,000 log entries at a time.":"Paste up to 5,000 log entries at a time.","Paste Docker json-file entries or lines from docker logs --timestamps.":"Paste Docker json-file entries or lines from docker logs --timestamps.","Use a sample of at most 100,000 characters.":"Use a sample of at most 100,000 characters.","The formatted result is too large. Try a smaller sample.":"The formatted result is too large. Try a smaller sample.","Use JSON output from EXPLAIN (FORMAT JSON), without psql headers or borders.":"Use JSON output from EXPLAIN (FORMAT JSON), without psql headers or borders.","The result contains no plans.":"The result contains no plans.","Use a plan with up to 500 nodes and 48 levels.":"Use a plan with up to 500 nodes and 48 levels.","Each plan node needs a PostgreSQL \"Node Type\".":"Each plan node needs a PostgreSQL \"Node Type\".","Expected a \"Plans\" array of child nodes.":"Expected a \"Plans\" array of child nodes.","Close the block comment with */.":"Close the block comment with */.","Close the quoted string or identifier.":"Close the quoted string or identifier.","Close the dollar-quoted body with the same tag.":"Close the dollar-quoted body with the same tag.","Use a SQL statement without psql backslash commands.":"Use a SQL statement without psql backslash commands.","COPY data streams are not supported. Paste a standalone query.":"COPY data streams are not supported. Paste a standalone query.","Remove the unmatched closing parenthesis.":"Remove the unmatched closing parenthesis.","Use SQL with at most 64 nested parentheses.":"Use SQL with at most 64 nested parentheses.","Close the open parenthesis.":"Close the open parenthesis.","Expand YAML anchors and aliases before converting.":"Expand YAML anchors and aliases before converting.","Use simple string keys for YAML mappings.":"Use simple string keys for YAML mappings.","Quote large integers and non-finite numbers so their values stay intact.":"Quote large integers and non-finite numbers so their values stay intact.","Line ":"Line ","Paste one JSON or YAML object or array.":"Paste one JSON or YAML object or array.","This document resolves differently in JSON and YAML. Quote ambiguous values.":"This document resolves differently in JSON and YAML. Quote ambiguous values.","Choose JSON or YAML.":"Choose JSON or YAML."}</script><script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
 </body>
 </html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-Hant" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/apps/paper/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/apps/paper/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/apps/paper/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/apps/paper/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/apps/paper/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/apps/paper/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/apps/paper/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/apps/paper/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/apps/paper/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper — lesstk</title>
+<meta name="description" content="完全在裝置上合併、重新排序、簽名、縮小、真實編輯和 OCR PDF。">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/zh-hant/apps/paper/">
+<meta property="og:title" content="Paper — lesstk">
+<meta property="og:description" content="完全在裝置上合併、重新排序、簽名、縮小、真實編輯和 OCR PDF。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/zh-hant/apps/paper/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+
+
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/zh-hant/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/zh-hant/#apps" aria-current="page">應用程式</a>
+      <a class="l" href="/zh-hant/#details">設計細節</a>
+      <a class="l" href="/zh-hant/#promise">價格</a>
+      <a class="l" href="/zh-hant/#letter">關於</a>
+      <a class="l" href="/zh-hant/support/">支援</a>
+      <a class="btn" href="/zh-hant/#beta">申請試用 <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero">
+  <div class="container">
+    <div class="breadcrumb mono">
+      <a href="/zh-hant/">lesstk</a><span>/</span><a href="/zh-hant/#apps">應用程式</a><span>/</span><span>Paper</span>
+    </div>
+    <div class="sub-head">
+      <div>
+        <span class="status-pill concept mono">開發中</span>
+        <div class="sub-title-row">
+          <div class="icon paper" aria-hidden="true"><i></i></div>
+          <h1>Paper</h1>
+        </div>
+        <p class="sub-lede">使用 PDF 進行的十件事。一百個你不知道的都沒有。</p>
+        <p class="sub-summary">合併、分割 PDF，加入簽名，壓縮檔案，永久移除敏感文字，還能辨識掃描文件中的文字。所有處理都在裝置上完成。</p>
+        <div class="app-actions" style="margin-top:28px">
+          <a class="btn big" href="/zh-hant/#beta">申請試用或上架通知 <span class="arr">→</span></a>
+          <a class="link" href="/zh-hant/privacy/#paper">隱私和資料處理</a>
+        </div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-row"><span>類別</span><b>適用於 iPhone、iPad 和 Mac 的 PDF 工具包</b></div>
+        <div class="meta-row"><span>平台</span><b>iOS, iPadOS, macOS</b></div>
+        <div class="meta-row"><span>語言</span><b>English, 简体中文</b></div>
+        <div class="meta-row"><span>價格</span><b>計劃作為一次性購買並免費試用。</b></div>
+        <div class="meta-row"><span>亮點</span><b>無需訂閱 · 裝置上 OCR · 鑰匙圈簽名</b></div>
+      </div>
+    </div>
+
+    <div class="stage" style="margin-top:56px;padding:0">
+      <div class="win light">
+      <div class="bar"><div class="lights"><i></i><i></i><i></i></div><div class="t">租賃協議.pdf + 2</div></div>
+      <div class="paper-ui">
+        <div class="tools">
+          <div class="on"><i></i>合併</div><div><i></i>分割</div><div><i></i>簽名</div><div><i></i>隱去敏感資訊</div><div><i></i>壓縮</div><div><i></i>OCR</div>
+        </div>
+        <div class="pages">
+          <div class="pg"><i></i><i></i><i></i><i></i><i></i><i></i><span>1</span></div>
+          <div class="pg"><i></i><i></i><i></i><i></i><i></i><i></i><span>2</span></div>
+          <div class="pg gap"><span>3</span></div>
+          <div class="pg red"><i></i><i></i><i></i><i></i><i></i><i></i><span>4</span></div>
+          <div class="pg drag"><i></i><i></i><i></i><i></i><i></i><i></i><span>身分證掃描</span></div>
+          <div class="pg"><i></i><i></i><i></i><i></i><i></i><i></i><span>5</span></div>
+        </div>
+      </div>
+    </div>
+      <div class="caption mono">
+        <span>設計預覽</span>
+        <span>概念介面</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sub-sec">
+      <div class="container">
+        <h2>功能 <span class="serif">與架構</span></h2>
+        <div class="cap-grid">
+          <div class="cap-card">
+                <h3>重點關注 PDF 要點</h3>
+                <ul><li>用於組合合約、掃描件和表單的頁面層級拖放工作區。</li><li>真實內容編輯和本地 Vision OCR，無需將敏感文件上傳到第三方伺服器。</li></ul>
+              </div>
+        </div>
+      </div>
+    </section>
+
+<section class="sub-sec">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>隱私和本地安全</h3>
+        <p>文件保留在您的裝置上。簽名儲存在 Apple Keychain 中，OCR 使用 Apple 的裝置上 Vision 框架。</p>
+        <ul><li>零雲 PDF 處理。</li><li>零文檔遙測。</li></ul>
+      </div>
+      <div class="info-box">
+        <h3>接下來是什麼</h3>
+        <p>這些功能都是計劃中的。它們只有在真實設備上測試後才會發布。</p>
+        <ul><li>PDFKit + Vision 設備上 OCR 管道</li><li>由 Apple Keychain 支援的真正密文和簽名庫</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sub-sec" style="border-bottom:0">
+      <div class="container">
+        <h2>常見問題 <span class="serif">與支援</span></h2>
+        <div class="faq-list">
+          <div class="faq-item"><h4>密文修改是永久的嗎？</h4><p>是的 - Paper 旨在從輸出 PDF 中刪除經過編輯的文字對象，而不僅僅是在頂部繪製一個黑框。</p></div>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+          <a class="btn" href="mailto:hello@lesstk.app?subject=Paper%20support">電子郵件支援 <span class="arr">→</span></a>
+          <a class="link" href="/zh-hant/privacy/#paper">隱私權政策</a>
+          <a class="link" href="/zh-hant/#apps">返回所有應用程式</a>
+        </div>
+      </div>
+    </section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/zh-hant/#apps">應用程式</a></li>
+        <li><a href="/zh-hant/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/zh-hant/ssh/">SSH 指南與工具</a></li>
+        <li><a href="/zh-hant/privacy/">隱私權</a></li>
+        <li><a href="/zh-hant/support/">支援</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上設計和構建</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

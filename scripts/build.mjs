@@ -1,3 +1,4 @@
+import { buildLanguages } from './languages.mjs';
 import fs from 'node:fs';
 import { buildResources, structured } from './ssh.mjs';
 import { createHash } from 'node:crypto';
@@ -10,7 +11,7 @@ const SRC_DIR = path.join(ROOT, 'src');
 const ASSETS_DIR = path.join(ROOT, 'content', 'assets');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 
-const metrics = ['traffic.js', 'metrics.js'].map(file => fs.readFileSync(path.join(SRC_DIR, file), 'utf8')).join('\n');
+const metrics = ['traffic.js', 'referrer.js', 'metrics.js'].map(file => fs.readFileSync(path.join(SRC_DIR, file), 'utf8')).join('\n');
 const metricsVersion = createHash('sha256').update(metrics).digest('hex').slice(0, 12);
 const storefront = fs.readFileSync(path.join(SRC_DIR, 'storefront.mjs'));
 const storefrontVersion = createHash('sha256').update(storefront).digest('hex').slice(0, 12);
@@ -779,6 +780,7 @@ export function buildSite() {
     `${site.brand.domain}/support/`,
     ...apps.map((a) => `${site.brand.domain}/apps/${a.slug}/`),
   ];
+  urls.push(...buildLanguages(PUBLIC_DIR, site.brand.domain, urls));
   writeOut(
     'sitemap.xml',
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls

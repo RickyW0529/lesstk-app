@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/tools/chmod/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/tools/chmod/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/tools/chmod/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/tools/chmod/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/tools/chmod/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/tools/chmod/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/tools/chmod/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/tools/chmod/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/tools/chmod/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux 権限計算ツール — Lesstk SSH</title>
+<meta name="description" content="8 進数のアクセス許可、ls -l 出力、または絶対的な u=,g=,o= 式を変換します。 setuid、setgid、スティッキービットが含まれます。">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/ja/tools/chmod/">
+<meta property="og:title" content="Linux 権限計算ツール — Lesstk SSH">
+<meta property="og:description" content="8 進数のアクセス許可、ls -l 出力、または絶対的な u=,g=,o= 式を変換します。 setuid、setgid、スティッキービットが含まれます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/ja/tools/chmod/">
+<meta property="og:image" content="https://lesstk.app/assets/ai-server/skills-mac.png">
+<meta property="og:image:alt" content="Mac 上の AI Server は、アシスタント パネルの横に CPU、メモリ、ディスク、および Docker の読み取り専用スキルを表示します。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+<meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Linux 権限計算ツール","description":"8 進数のアクセス許可、ls -l 出力、または絶対的な u=,g=,o= 式を変換します。 setuid、setgid、スティッキービットが含まれます。","url":"https://lesstk.app/ja/tools/chmod/","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/ja/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="言語"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja" selected>日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/ja/#apps">アプリ</a>
+      <a class="l" href="/ja/#details">こだわり</a>
+      <a class="l" href="/ja/#promise">料金</a>
+      <a class="l" href="/ja/#letter">私たちについて</a>
+      <a class="l" href="/ja/support/">サポート</a>
+      <a class="btn" href="/ja/apps/ai-server/">Lesstk SSH <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<main class="ssh container"><div class="ssh-crumb mono"><a href="/ja/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/ja/ssh/">ガイドとツール</a><span>/</span>ブラウザツール</div><header class="ssh-title ssh-compact"><h1>Linux 権限計算ツール</h1><p>8 進数のアクセス許可、ls -l 出力、または絶対的な u=,g=,o= 式を変換します。 setuid、setgid、スティッキービットが含まれます。</p></header>
+      <form class="ssh-desk" data-tool="chmod" autocomplete="off" onsubmit="return false">
+        <div class="ssh-editor">
+          <div class="ssh-bar"><label class="mono" for="input">入力</label><button id="sample" type="button">例</button><button id="clear" type="button">クリア</button></div>
+          <textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="128">2750</textarea>
+          <div class="ssh-run">
+          <button type="submit" class="btn" id="run" disabled>計算する <span class="arr" aria-hidden="true">→</span></button></div>
+        </div><div class="ssh-result">
+          <div class="ssh-bar"><label class="mono" for="output">結果</label><span id="notice" role="status"></span><button id="copy" type="button" disabled>コピー</button></div>
+          <textarea id="output" readonly spellcheck="false" wrap="off"></textarea>
+        </div>
+      </form><noscript>JavaScript を有効にしてツールをローカルで実行します。</noscript>
+      <p class="ssh-note">入力した内容はこのタブに残ります。編集されたサンプルを使用し、貼り付ける前にシークレットを削除してください。 <a href="/ja/privacy/">サイトのプライバシー ↗</a></p>
+      <script type="module" src="/ssh-tools.mjs"></script>
+      <h2>関連ガイド</h2><ul class="ssh-index"><li><a href="/ja/ssh-client-mac/"><span class="mono">01</span>Mac にはどの SSH クライアントが必要ですか?<span aria-hidden="true">↗</span></a></li><li><a href="/ja/ssh-without-subscription/"><span class="mono">02</span>SSHをサブスクリプションなしで使用する<span aria-hidden="true">↗</span></a></li></ul><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/ja/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Mac、iPhone、iPad では 2 台のホストが無料。 AI Serverとして記載されています。</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="ja">中国本土とフランスの App Store では利用できません。</small></div></aside></main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="言語"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja" selected>日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/ja/#apps">アプリ</a></li>
+        <li><a href="/ja/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/ja/ssh/">SSH ガイドとツール</a></li>
+        <li><a href="/ja/privacy/">プライバシー</a></li>
+        <li><a href="/ja/support/">サポート</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac をベースに設計および構築</span></div>
+  </div>
+</footer>
+
+<script id="messages" type="application/json">{"Ready":"準備完了","Check input":"入力チェック","Edited":"編集済み","Copied":"コピーされました","Copy selection":"選択範囲をコピー","Opening your mail app — thanks for your interest.":"メール アプリを開きます — ご興味をお持ちいただきありがとうございます。","Email":"電子メール","Interested in":"興味がある","any":"どれでも","Use a valid cron field and check the range and step.":"有効な cron フィールドを使用して、範囲とステップを確認してください。","Check the timestamp, format and stream on this line.":"この行のタイムスタンプ、形式、ストリームを確認してください。","Invalid YAML":"無効なYAML","Line":"ライン","Column":"コラム","Paste a PostgreSQL EXPLAIN (FORMAT JSON) result.":"PostgreSQL EXPLAIN (FORMAT JSON) の結果を貼り付けます。","Paste a PostgreSQL statement.":"PostgreSQL ステートメントを貼り付けます。","Next 5 runs in UTC":"次の5回の実行日時（UTC）","Either day field can match. The month still has to match.":"どちらの日付フィールドも一致できます。月はまだ一致する必要があります。","Minutes":"分","Hours":"時","Days of the month":"日（月内）","Months":"月","Weekdays":"曜日","Every day":"毎日","entry":"件","entries":"件","input order":"入力順","without stream labels":"件はストリーム名なし","Owner":"所有者","Group":"グループ","Other":"その他のユーザー","read":"読み取り","write":"書き込み","execute":"実行","none":"なし","Special bits":"特殊ビット","On directories, execute means search or traverse.":"ディレクトリでは、「実行」は検索または走査を意味します。","Plan":"計画","Planning":"企画","Execution":"実行","Inclusive time × loops (ms)":"包含時間 × ループ (ms)","Estimated total cost (planner units)":"推定総コスト (プランナー単位)","Bars scale to the largest node. Parent and child values overlap.":"バーは最大のノードに合わせてスケールされます。親と子の値は重複します。","est. rows":"推定行数","never executed":"決して実行されなかった","rows/loop":"行/ループ","loops":"ループ","Enter a five-field cron expression up to 512 characters long. Use minute, hour, day of month, month and weekday.":"5 フィールドの cron 式を最大 512 文字で入力します。分、時、日、月、曜日を使用します。","No matching calendar date. Check the day of month, month and weekday.":"一致するカレンダー日付がありません。月、月、曜日を確認してください。","Use octal digits such as 0750, permissions such as rwxr-x--- or a full assignment such as u=rwx,g=rx,o=.":"0750 などの 8 進数、rwxr-x--- などの権限、または u=rwx,g=rx,o= などの完全な割り当てを使用します。","Use s for the owner or group and t for others.":"所有者またはグループには s を使用し、その他には t を使用します。","Assign each class once. Use u=, g= and o= or combine classes with identical permissions.":"各クラスを 1 回ずつ割り当てます。 u=、g=、および o= を使用するか、同一の権限を持つクラスを組み合わせます。","Include all three classes. Use an empty assignment such as o= for no permissions.":"3 つのクラスすべてを含めます。権限がない場合は、o= などの空の割り当てを使用します。","Paste up to 100,000 characters at a time.":"一度に最大 100,000 文字を貼り付けます。","Paste up to 5,000 log entries at a time.":"一度に最大 5,000 のログ エントリを貼り付けます。","Paste Docker json-file entries or lines from docker logs --timestamps.":"Docker json ファイルのエントリまたは docker ログ --timestamps の行を貼り付けます。","Use a sample of at most 100,000 characters.":"最大 100,000 文字のサンプルを使用します。","The formatted result is too large. Try a smaller sample.":"フォーマットされた結果が大きすぎます。より小さいサンプルを試してください。","Use JSON output from EXPLAIN (FORMAT JSON), without psql headers or borders.":"psql ヘッダーやボーダーなしで、EXPLAIN (FORMAT JSON) からの JSON 出力を使用します。","The result contains no plans.":"結果には計画が含まれていません。","Use a plan with up to 500 nodes and 48 levels.":"最大 500 ノードおよび 48 レベルのプランを使用します。","Each plan node needs a PostgreSQL \"Node Type\".":"各プラン ノードには、PostgreSQL「ノード タイプ」が必要です。","Expected a \"Plans\" array of child nodes.":"子ノードの「Plans」配列が必要です。","Close the block comment with */.":"ブロックコメントは */ で閉じます。","Close the quoted string or identifier.":"引用符で囲まれた文字列または識別子を閉じます。","Close the dollar-quoted body with the same tag.":"ドルで囲まれた本文を同じタグで閉じます。","Use a SQL statement without psql backslash commands.":"psql バックスラッシュ コマンドを使用せずに SQL ステートメントを使用します。","COPY data streams are not supported. Paste a standalone query.":"COPY データ ストリームはサポートされていません。スタンドアロン クエリを貼り付けます。","Remove the unmatched closing parenthesis.":"一致しない右括弧を削除します。","Use SQL with at most 64 nested parentheses.":"最大 64 個のネストされた括弧を含む SQL を使用します。","Close the open parenthesis.":"開き括弧を閉じます。","Expand YAML anchors and aliases before converting.":"変換する前に、YAML アンカーとエイリアスを展開します。","Use simple string keys for YAML mappings.":"YAML マッピングには単純な文字列キーを使用します。","Quote large integers and non-finite numbers so their values stay intact.":"大きな整数と非有限の数値を引用符で囲んで、値がそのまま残るようにします。","Line ":"ライン","Paste one JSON or YAML object or array.":"1 つの JSON または YAML オブジェクトまたは配列を貼り付けます。","This document resolves differently in JSON and YAML. Quote ambiguous values.":"このドキュメントは、JSON と YAML では解決方法が異なります。あいまいな値を引用します。","Choose JSON or YAML.":"JSONまたはYAMLをお選びください。"}</script><script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

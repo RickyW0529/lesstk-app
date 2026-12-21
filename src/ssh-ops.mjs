@@ -64,7 +64,7 @@ function schedule(mins, hours, days, mos, dows, either) {
   return `${time} UTC · ${when}${period}`
 }
 
-export function cron(input) {
+export function cron(input, t, lang) {
   const words = input.length <= 512 ? input.trim().split(/\s+/) : []
   if (words.length !== 5) throw new Error('Enter a five-field cron expression up to 512 characters long. Use minute, hour, day of month, month and weekday.')
   const mins = field(words[0], 'minute', 0, 59)
@@ -93,6 +93,17 @@ export function cron(input) {
     }
   }
   if (!next.length) throw new Error('No matching calendar date. Check the day of month, month and weekday.')
+  if (t) {
+    const fmt = new Intl.DateTimeFormat(lang,{weekday:'short',timeZone:'UTC'});
+    const weekday = n => fmt.format(Date.UTC(2023,0,1+n));
+    const parts = [t('Minutes')+' '+ranges(mins), t('Hours')+' '+ranges(hours)];
+    if (days.length < 31) parts.push(t('Days of the month')+' '+ranges(days));
+    if (mos.length < 12) parts.push(t('Months')+' '+ranges(mos));
+    if (dows.length < 7) parts.push(t('Weekdays')+' '+ranges(dows, weekday));
+    const rule = either ? '\n'+t('Either day field can match. The month still has to match.') : '';
+    return parts.join(' · ')+' UTC'+rule+'\n\n'+t('Next 5 runs in UTC')+'\n'+next.map(
+      line=>weekday(weekdays.indexOf(line.slice(0,3)))+line.slice(3)).join('\n');
+  }
   const rule = either ? '\nEither day field can match. The month still has to match.' : ''
   return schedule(mins, hours, days, mos, dows, either) + rule + '\n\nNext 5 runs in UTC\n' + next.join('\n')
 }
@@ -133,7 +144,7 @@ function parseMode(text) {
   return bits
 }
 
-export function chmod(input) {
+export function chmod(input, t = key => key) {
   if (input.length > 128) throw new Error(modeError)
   const bits = parseMode(input.trim())
   const special = [], lines = [], assignments = []
@@ -150,11 +161,11 @@ export function chmod(input) {
       triple[2] = enabled & 1 ? flag : flag.toUpperCase()
     }
     symbolic += triple.join('')
-    lines.push(`${roles[i]}  ${triple.join('')}  ${names.join(', ') || 'none'}`)
+    lines.push(`${t(roles[i])}  ${triple.join('')}  ${names.map(t).join(', ') || t('none')}`)
   }
   const octal = bits.toString(8).padStart(3, '0')
-  return [`${octal}  ·  ${symbolic}`, assignments.join(','), '', ...lines, '', 'Special bits  ' + (special.join(', ') || 'none'),
-    'On directories, execute means search or traverse.'].join('\n')
+  return [`${octal}  ·  ${symbolic}`, assignments.join(','), '', ...lines, '', t('Special bits') + '  ' + (special.join(', ') || t('none')),
+    t('On directories, execute means search or traverse.')].join('\n')
 }
 
 // Keep the fractional digits from Docker's RFC3339Nano timestamps, even beyond JS milliseconds.
@@ -167,7 +178,7 @@ function utcStamp(time, line) {
   return new Date(instant).toISOString().slice(0, 19).replace('T', ' ') + (m[5] ?? '')
 }
 
-export function docker(input) {
+export function docker(input, t = key => key) {
   if (input.length > 100000) throw new Error('Paste up to 100,000 characters at a time.')
   const rows = input.trimEnd().split(/\r?\n/)
   if (rows.length > 5000) throw new Error('Paste up to 5,000 log entries at a time.')
@@ -201,8 +212,8 @@ export function docker(input) {
     records.push(`${stamp}  ${stream || '      '}  ${message}`)
   }
   if (!records.length) throw new Error('Paste Docker json-file entries or lines from docker logs --timestamps.')
-  const counts = [`${records.length} ${records.length === 1 ? 'entry' : 'entries'}`, 'UTC', 'input order']
+  const counts = [`${records.length} ${t(records.length === 1 ? 'entry' : 'entries')}`, 'UTC', t('input order')]
   if (out || err) counts.push(`${out} stdout`, `${err} stderr`)
-  if (out + err < records.length) counts.push(`${records.length - out - err} without stream labels`)
+  if (out + err < records.length) counts.push(`${records.length - out - err} ${t('without stream labels')}`)
   return counts.join(' · ') + '\n\n' + records.join('\n')
 }

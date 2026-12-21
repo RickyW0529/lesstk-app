@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/homelab-monitoring/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/homelab-monitoring/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/homelab-monitoring/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/homelab-monitoring/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/homelab-monitoring/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/homelab-monitoring/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/homelab-monitoring/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/homelab-monitoring/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/homelab-monitoring/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supervise un laboratorio doméstico mientras su Mac duerme — Lesstk SSH</title>
+<meta name="description" content="Combine comprobaciones Linux bajo demanda desde una iPhone o Mac con un recopilador independiente para historial y alertas durante la noche. Comience con un trabajo de respaldo.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/es/homelab-monitoring/">
+<meta property="og:title" content="Supervise un laboratorio doméstico mientras su Mac duerme — Lesstk SSH">
+<meta property="og:description" content="Combine comprobaciones Linux bajo demanda desde una iPhone o Mac con un recopilador independiente para historial y alertas durante la noche. Comience con un trabajo de respaldo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/es/homelab-monitoring/">
+<meta property="og:image" content="https://lesstk.app/assets/ai-server/skills-mac.png">
+<meta property="og:image:alt" content="AI Server en Mac que muestra las capacidades de solo lectura para CPU, memoria, disco y Docker al lado del panel asistente.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+<meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Supervise un laboratorio doméstico mientras su Mac duerme","description":"Combine comprobaciones Linux bajo demanda desde una iPhone o Mac con un recopilador independiente para historial y alertas durante la noche. Comience con un trabajo de respaldo.","mainEntityOfPage":"https://lesstk.app/es/homelab-monitoring/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://prometheus.io/docs/guides/node-exporter/","https://prometheus.io/docs/alerting/latest/overview/","https://man7.org/linux/man-pages/man5/crontab.5.html"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Puedo confiar en la barra de menú de la Mac durante la noche?","acceptedAnswer":{"@type":"Answer","text":"El sondeo de la barra de menú cubre los hosts conectados mientras la aplicación se está ejecutando y su Mac está activo. Utilice un colector separado para los espacios cuando su Mac esté inactivo o lejos de la red."}},{"@type":"Question","name":"¿Puedo monitorear un NAS de esta manera?","acceptedAnswer":{"@type":"Answer","text":"Compruebe lo que admite su NAS. Las comprobaciones del SSH necesitan un shell Linux accesible con contadores del sistema legibles e información del sistema de archivos. Para dispositivos con carcasas restringidas, comience con las herramientas de monitoreo del proveedor."}}]}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/es/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Idioma"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es" selected>Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/es/#apps">Apps</a>
+      <a class="l" href="/es/#details">Detalles</a>
+      <a class="l" href="/es/#promise">Precios</a>
+      <a class="l" href="/es/#letter">Acerca de</a>
+      <a class="l" href="/es/support/">Soporte</a>
+      <a class="btn" href="/es/apps/ai-server/">Lesstk SSH <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<main class="ssh container"><div class="ssh-crumb mono"><a href="/es/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/es/ssh/">Guías y herramientas</a><span>/</span>Guía 07</div><article class="ssh-reading">
+      <header class="ssh-title"><h1>Supervise un laboratorio doméstico mientras su Mac duerme</h1><p>Una instantánea de la mañana puede indicarle qué tan lleno está un disco ahora. Para ver si se llenó durante la copia de seguridad de anoche, necesita mediciones de anoche. Dale esos dos trabajos a diferentes herramientas.</p></header>
+      <div><section><h2>Elija una tarea con un resultado verificable</h2><p>Comience con el host que ejecuta su copia de seguridad y el sistema de archivos que la recibe. Tenga en cuenta el horario, la zona horaria del programador y la hora habitual de finalización. Para una programación cron de cinco campos, este ejemplo se ejecuta todos los días a las 02:15 en la zona horaria del programador.</p><pre tabindex="0"><code>15 2 * * *</code></pre></section><section><h2>Mantenga un registro nocturno</h2><p>Para un host Linux, Node Exporter expone el sistema de archivos y otras métricas del sistema. Tenga una instancia de Prometheus que permanezca en línea y recójalos. Compare el espacio libre en el soporte de destino antes, durante y después del trabajo. Para notificaciones, configure reglas de alerta y un receptor de Alertmanager. Mantenga una verificación por separado para saber si la copia de seguridad realmente se realizó correctamente.</p></section><section><h2>Consulta el host desde tu teléfono</h2><p>Cuando se pueda acceder al host, abra Lesstk SSH y actualice las lecturas del disco. Verifique la marca de tiempo con la ventana de respaldo. Si un contenedor ejecutó el trabajo, inspeccione su salida reciente del Docker para ver si aparece un mensaje de finalización. En Mac, habilite las notificaciones de recursos si las desea mientras está conectado.</p></section>
+      <div class="ssh-faq"><h3>¿Puedo confiar en la barra de menú de la Mac durante la noche?</h3><p>El sondeo de la barra de menú cubre los hosts conectados mientras la aplicación se está ejecutando y su Mac está activo. Utilice un colector separado para los espacios cuando su Mac esté inactivo o lejos de la red.</p><h3>¿Puedo monitorear un NAS de esta manera?</h3><p>Compruebe lo que admite su NAS. Las comprobaciones del SSH necesitan un shell Linux accesible con contadores del sistema legibles e información del sistema de archivos. Para dispositivos con carcasas restringidas, comience con las herramientas de monitoreo del proveedor.</p></div></div>
+      <aside class="ssh-rail"><h2 class="mono">Prueba en tu navegador</h2>
+        <a class="ssh-tool-link" href="/es/tools/cron/">Intérprete de expresiones cron ↗</a>
+        <h2 class="mono">Lectura adicional</h2><a href="https://prometheus.io/docs/guides/node-exporter/" rel="noreferrer">Prometheus · Recopilar métricas del host Linux ↗</a><a href="https://prometheus.io/docs/alerting/latest/overview/" rel="noreferrer">Prometeo · Alertas y notificaciones ↗</a><a href="https://man7.org/linux/man-pages/man5/crontab.5.html" rel="noreferrer">Manual de Linux · Campos de programación cron ↗</a>
+      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/es/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Dos hosts gratuitos en Mac, iPhone y iPad. Catalogado como AI Server.</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="es">No disponible en la App Store en China continental y Francia.</small></div></aside><h2>Sigue leyendo</h2><ul class="ssh-index"><li><a href="/es/linux-server-monitor/"><span class="mono">01</span>Monitorear un servidor Linux sobre SSH<span aria-hidden="true">↗</span></a></li><li><a href="/es/ssh-client-mac/"><span class="mono">02</span>¿Qué cliente SSH necesitas en un Mac?<span aria-hidden="true">↗</span></a></li></ul></main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Idioma"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es" selected>Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/es/#apps">Apps</a></li>
+        <li><a href="/es/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/es/ssh/">Guías y herramientas SSH</a></li>
+        <li><a href="/es/privacy/">Privacidad</a></li>
+        <li><a href="/es/support/">Soporte</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Diseñado y construido sobre una Mac</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

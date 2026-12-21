@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-Hant" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/apps/quaver/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/apps/quaver/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/apps/quaver/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/apps/quaver/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/apps/quaver/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/apps/quaver/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/apps/quaver/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/apps/quaver/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/apps/quaver/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quaver：適用於 iPhone、iPad 和 Mac 的節拍器和調音器 — lesstk</title>
+<meta name="description" content="用節拍器練習，調音樂器，看看哪些拍子來得早或晚。 Quaver 可在 iPhone、iPad 和 Mac 上離線工作。">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/zh-hant/apps/quaver/">
+<meta property="og:title" content="Quaver：適用於 iPhone、iPad 和 Mac 的節拍器和調音器 — lesstk">
+<meta property="og:description" content="用節拍器練習，調音樂器，看看哪些拍子來得早或晚。 Quaver 可在 iPhone、iPad 和 Mac 上離線工作。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/zh-hant/apps/quaver/">
+<meta property="og:image" content="https://lesstk.app/assets/quaver/metronome.jpg">
+<meta property="og:image:alt" content="Quaver 的節拍器位於 Mac 上，錶盤設定為 112 BPM，並帶有重音和細分控制。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+
+
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/zh-hant/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/zh-hant/#apps" aria-current="page">應用程式</a>
+      <a class="l" href="/zh-hant/#details">設計細節</a>
+      <a class="l" href="/zh-hant/#promise">價格</a>
+      <a class="l" href="/zh-hant/#letter">關於</a>
+      <a class="l" href="/zh-hant/support/">支援</a>
+      <a class="btn" href="/zh-hant/#beta">申請試用 <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero">
+  <div class="container">
+    <div class="breadcrumb mono">
+      <a href="/zh-hant/">lesstk</a><span>/</span><a href="/zh-hant/#apps">應用程式</a><span>/</span><span>Quaver</span>
+    </div>
+    <div class="sub-head">
+      <div>
+        <span class="status-pill released mono">已在 App Store 上架</span>
+        <div class="sub-title-row">
+          <div class="icon img-icon"><img src="/assets/quaver/icon.webp" alt="Quaver 圖標"></div>
+          <h1>Quaver</h1>
+        </div>
+        <p class="sub-lede">靜音一小節。還能跟上節拍嗎？</p>
+        <p class="sub-summary">跟著節拍器敲三個小節。開啟 Quaver Pro，第四小節會靜音。繼續敲，等節拍聲回來時，你能準確落在第一拍上嗎？</p>
+        <div class="app-actions" style="margin-top:28px">
+          <div class="store-links" data-regions="US CN HK TW SG JP KR DE FR ES GB CA AU MX"><a class="btn big" href="https://apps.apple.com/us/app/quaver-metronome-tuner/id6752542780" data-download="quaver:store" target="_blank" rel="noopener">在 App Store 上下載 <span class="arr">→</span></a><a class="link" lang="zh-CN" data-download="quaver:cn" href="https://apps.apple.com/cn/app/quaver-%E8%8A%82%E6%8B%8D%E5%99%A8%E4%B8%8E%E8%B0%83%E9%9F%B3%E5%99%A8/id6752542780" target="_blank" rel="noopener" aria-label="在中國大陸下載 Quaver">中国区下载 ↗</a></div>
+          <a class="link" href="https://lesstk.com/en">在瀏覽器中練習</a>
+          <a class="link" href="https://lesstk.com/en/quaver">造訪 Quaver 網站</a>
+          <a class="link" href="/zh-hant/privacy/#quaver">隱私和資料處理</a>
+        </div>
+      </div>
+      <figure class="app-demo" style="min-width:0">
+        <video controls playsinline preload="none" width="336" style="max-width:100%;height:auto" poster="/assets/quaver/silent-bar.jpg" src="/assets/quaver/silent-bar.mp4" aria-label="10 秒挑戰 · 120 BPM · 聲音開啟" aria-describedby="demo-description">
+          <a href="/assets/quaver/silent-bar.mp4">觀看示範</a>
+        </video>
+        <figcaption>10 秒挑戰 · 120 BPM · 聲音開啟</figcaption>
+        <span id="demo-description" hidden>每小節敲擊四拍。節拍器在六秒後停止，並在八秒後恢復。繼續敲擊所有四個無聲節拍。</span>
+      </figure>
+    </div>
+
+    <div class="stage" style="margin-top:56px;padding:0">
+      <div class="shot-frame"><img src="/assets/quaver/metronome.jpg" alt="Quaver 的節拍器位於 Mac 上，錶盤設定為 112 BPM，並帶有重音和細分控制。" loading="eager"></div>
+      <div class="caption mono">
+        <span>Quaver 為 Mac</span>
+        <span>節拍器·112 BPM</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sub-sec">
+      <div class="container">
+        <h2>功能 <span class="serif">與架構</span></h2>
+        <div class="cap-grid">
+          <div class="cap-card">
+                <h3>嘗試沉默措施</h3>
+                <ul><li>將 4/4 設定為 120 BPM 以匹配視頻，或從 80 BPM 開始。數到四並在每個節拍上敲擊一次。</li><li>在 Quaver Pro 節拍器中選擇間隙模式。設定三小節有聲小節和一小節無聲小節。</li><li>在默讀期間繼續數數。如果你在節拍器之前演奏下一個強拍，那麼你就太快了。如果你稍後再玩，你就太慢了。</li></ul>
+              </div>
+          <div class="cap-card">
+                <h3>同時聽到兩種節奏</h3>
+                <ul><li>嘗試三對二。單獨聆聽每個鈴聲，然後播放兩個鈴聲並聽聽它們的第一個節拍在哪裡相遇。</li><li>將一種模式融入敲擊練習中。回顧那些帶給你麻煩的節拍，並以較慢的節奏再次嘗試這些小節。</li></ul>
+              </div>
+          <div class="cap-card">
+                <h3>練習一段音樂</h3>
+                <ul><li>為你的樂器調音，然後在吉他指板或鋼琴鍵盤上尋找和弦。聆聽切換轉位時音符如何變化。</li><li>在鋼琴中以較慢的速度重複幾個小節。一旦您可以輕鬆地演奏該樂段，就可以與鼓一起演奏。</li></ul>
+              </div>
+        </div>
+      </div>
+    </section>
+
+<section class="sub-sec">
+  <div class="container">
+    <div class="info-grid">
+      <div class="meta-card">
+        <div class="meta-row"><span>類別</span><b>適用於 iPhone、iPad 和 Mac 的節拍器和調音器</b></div>
+        <div class="meta-row"><span>平台</span><b>iOS 17+, iPadOS 17+, macOS 14+, watchOS 10+ remote</b></div>
+        <div class="meta-row"><span>語言</span><b>English, 简体中文, 繁體中文</b></div>
+        <div class="meta-row"><span>價格</span><b>免費節拍器和標準調音。購買一張 App Store 即可在 iPhone、iPad 和 Mac 上終身解鎖 Quaver Pro。 Web Pro 是獨立的。</b></div>
+        <div class="meta-row"><span>亮點</span><b>離線練習 · 應用程式中不需要帳戶 · 選用主題單獨出售</b></div>
+      </div><div class="info-box">
+        <h3>隱私和本地安全</h3>
+        <p>Quaver 應用程式可以離線工作，無需 Quaver 帳戶。它將設定和練習歷史記錄儲存在您的裝置上。 Lesstk 不會收集您的練習數據或在應用程式中追蹤您。</p>
+        <ul><li>調音器和聽力練習需要使用麥克風的許可。 Quaver 分析設備上的聲音，無需儲存或上傳麥克風錄音。節拍器在麥克風存取關閉的情況下工作。</li><li>如果啟用 iCloud，使用相同 Apple 帳戶的裝置可以同步預設、和弦圖表和選定的練習進度。鋼琴 MIDI 錄音和匯入的片段保留在裝置上。</li><li>您可以選擇儲存匯出的 WAV 和 MIDI 檔案的位置。如果您選擇雲端驅動器，則其提供者會處理同步。</li><li>Apple 負責處理購買和恢復。 Quaver 檢查您裝置上的交易。本說明涵蓋 App Store 應用程式。瀏覽器實踐是一個單獨的服務。</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sub-sec" style="border-bottom:0">
+      <div class="container">
+        <h2>常見問題 <span class="serif">與支援</span></h2>
+        <div class="faq-list">
+          <div class="faq-item"><h4>如何讓一小節的點擊聲變得安靜？</h4><p>打開節拍器並選擇間隙。設定三小節有聲小節和一小節無聲小節。然後開始播放。間隙訓練需要 Quaver Pro。標準節拍器是免費的。</p></div>
+          <div class="faq-item"><h4>如果下載連結開啟 App Store 首頁，如何找到 Quaver？</h4><p>在 Quaver 頁面上，在 App Store 區域選單中選擇中國並使用下載按鈕。您也可以在 App Store 中搜尋 Quaver：節拍器和調音器或 Quaver 節拍器與調音器。兩個清單的應用程式 ID 均為 6752542780。</p></div>
+          <div class="faq-item"><h4>我可以在瀏覽器中使用我購買的 App Store 嗎？</h4><p>不需要。一次性購買 App Store 涵蓋 iPhone、iPad 和 Mac 上的 Quaver Pro。使用相同的 Apple 帳戶並在 Quaver Pro 中選擇「恢復購買」。 Web Pro 是獨立的，當您使用相同帳戶時，它與微信小程式共用存取權限。</p></div>
+          <div class="faq-item"><h4>我使用 Apple Watch 時聲音在哪裡播放？</h4><p>配對的 iPhone 會發出喀喀聲。保持手錶與 iPhone 的連接並使用手錶錶盤開始或停止播放。</p></div>
+          <div class="faq-item"><h4>我可以在不啟用麥克風的情況下進行調音嗎？</h4><p>是的。演奏參考音符並根據耳朵匹配音高。若要查看琴弦的尖度或平度，請在系統設定中允許 Quaver 存取麥克風。</p></div>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+          <a class="btn" href="mailto:hello@lesstk.app?subject=Quaver%20support">電子郵件支援 <span class="arr">→</span></a>
+          <a class="link" href="/zh-hant/privacy/#quaver">隱私權政策</a>
+          <a class="link" href="/zh-hant/#apps">返回所有應用程式</a>
+        </div>
+      </div>
+    </section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/zh-hant/#apps">應用程式</a></li>
+        <li><a href="/zh-hant/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/zh-hant/ssh/">SSH 指南與工具</a></li>
+        <li><a href="/zh-hant/privacy/">隱私權</a></li>
+        <li><a href="/zh-hant/support/">支援</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上設計和構建</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

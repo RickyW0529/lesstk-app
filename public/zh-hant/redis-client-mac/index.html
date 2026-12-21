@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-Hant" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/redis-client-mac/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/redis-client-mac/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/redis-client-mac/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/redis-client-mac/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/redis-client-mac/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/redis-client-mac/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/redis-client-mac/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/redis-client-mac/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/redis-client-mac/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用 Mac 中的 Redis 用戶端 — Lesstk SSH</title>
+<meta name="description" content="在 Mac 終端機或 SSH 主機上執行 redis-cli。讀取按鍵計數和 Redis 記憶體數據，而無需轉儲資料庫內容。">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/zh-hant/redis-client-mac/">
+<meta property="og:title" content="使用 Mac 中的 Redis 用戶端 — Lesstk SSH">
+<meta property="og:description" content="在 Mac 終端機或 SSH 主機上執行 redis-cli。讀取按鍵計數和 Redis 記憶體數據，而無需轉儲資料庫內容。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/zh-hant/redis-client-mac/">
+<meta property="og:image" content="https://lesstk.app/assets/ai-server/skills-mac.png">
+<meta property="og:image:alt" content="Mac 上的 AI Server 在助手面板旁顯示了 CPU、記憶體、磁碟和 Docker 的唯讀技能。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+<meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"使用 Mac 中的 Redis 用戶端","description":"在 Mac 終端機或 SSH 主機上執行 redis-cli。讀取按鍵計數和 Redis 記憶體數據，而無需轉儲資料庫內容。","mainEntityOfPage":"https://lesstk.app/zh-hant/redis-client-mac/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://redis.io/docs/latest/develop/tools/cli/","https://redis.io/docs/latest/commands/dbsize/","https://redis.io/docs/latest/commands/info/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"INFO memory 是否僅描述我選擇的資料庫？","acceptedAnswer":{"@type":"Answer","text":"描述了 Redis 伺服器流程。 DBSIZE 對所選邏輯資料庫中的鍵進行計數。這兩個數字的變化不需要相互追蹤。"}},{"@type":"Question","name":"我可以瀏覽本機 Redis 網格中的數值嗎？","acceptedAnswer":{"@type":"Answer","text":"此工作流程使用互動式 Mac、SSH 終端機和 redis-cli。如果瀏覽鍵和編輯結構化值是您的主要任務，請選擇專用的 Redis GUI。"}}]}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/zh-hant/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/zh-hant/#apps">應用程式</a>
+      <a class="l" href="/zh-hant/#details">設計細節</a>
+      <a class="l" href="/zh-hant/#promise">價格</a>
+      <a class="l" href="/zh-hant/#letter">關於</a>
+      <a class="l" href="/zh-hant/support/">支援</a>
+      <a class="btn" href="/zh-hant/apps/ai-server/">Lesstk SSH <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<main class="ssh container"><div class="ssh-crumb mono"><a href="/zh-hant/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/zh-hant/ssh/">指南和工具</a><span>/</span>指南 08</div><article class="ssh-reading">
+      <header class="ssh-title"><h1>使用 Mac 中的 Redis 用戶端</h1><p>為了快速檢查，Redis 附帶了一個名為 redis-cli 的命令列客戶端。如果您的團隊已在具有資料庫存取權限的 Linux 主機上執行它，請在該主機上開啟 SSH 終端並使用現有的連線設定。</p></header>
+      <div><section><h2>了解客戶端在哪裡運行</h2><p>本機 redis-cli 會話使用 Mac 的網路。 Lesstk SSH 終端機中的會話使用 Linux 主機的網路。無論哪種情況，請使用您團隊批准的連線設定。在比較數字之前驗證預期的實例和資料庫。 Lesstk SSH 提供遠端 shell，redis-cli 處理 Redis 指令。</p></section><section><h2>計算所選資料庫中的鍵數</h2><p>在授權的 redis-cli 提示下，執行 DBSIZE。它返回計數而不列印鍵名稱或值。意外的小計數是先檢查所選資料庫和實例的原因。對於分片部署，請檢查您的端點報告的是一個分片還是整個資料庫。</p><pre tabindex="0"><code>DBSIZE</code></pre></section><section><h2>一起讀取兩個記憶體數字</h2><p>如果您的帳戶允許，請執行 INFO memory。比較 used_memory（Redis 分配的位元組數）和 used_memory_rss（作業系統為進程報告的駐留記憶體）。峰值後缺口可能持續存在。在得出結論之前比較連續讀數和主機記憶體。</p><pre tabindex="0"><code>INFO memory</code></pre></section>
+      <div class="ssh-faq"><h3>INFO memory 是否僅描述我選擇的資料庫？</h3><p>描述了 Redis 伺服器流程。 DBSIZE 對所選邏輯資料庫中的鍵進行計數。這兩個數字的變化不需要相互追蹤。</p><h3>我可以瀏覽本機 Redis 網格中的數值嗎？</h3><p>此工作流程使用互動式 Mac、SSH 終端機和 redis-cli。如果瀏覽鍵和編輯結構化值是您的主要任務，請選擇專用的 Redis GUI。</p></div></div>
+      <aside class="ssh-rail"><h2 class="mono">在瀏覽器中嘗試</h2>
+        <a class="ssh-tool-link" href="/zh-hant/tools/json/">JSON 與 YAML 格式化工具 ↗</a>
+        <h2 class="mono">進一步閱讀</h2><a href="https://redis.io/docs/latest/develop/tools/cli/" rel="noreferrer">Redis · 命令列客戶端 ↗</a><a href="https://redis.io/docs/latest/commands/dbsize/" rel="noreferrer">Redis · DBSIZE ↗</a><a href="https://redis.io/docs/latest/commands/info/" rel="noreferrer">Redis · INFO memory 領域 ↗</a>
+      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/zh-hant/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Mac、iPhone 和 iPad 上有兩台免費主機。列為 AI Server。</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="zh-Hant">在中國大陸和法國的 App Store 上不可用。</small></div></aside><h2>繼續閱讀</h2><ul class="ssh-index"><li><a href="/zh-hant/linux-server-monitor/"><span class="mono">01</span>透過 SSH 監控 Linux 伺服器<span aria-hidden="true">↗</span></a></li><li><a href="/zh-hant/postgres-lock-wait/"><span class="mono">02</span>尋找 PostgreSQL 鎖等待及其阻止程序<span aria-hidden="true">↗</span></a></li></ul></main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/zh-hant/#apps">應用程式</a></li>
+        <li><a href="/zh-hant/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/zh-hant/ssh/">SSH 指南與工具</a></li>
+        <li><a href="/zh-hant/privacy/">隱私權</a></li>
+        <li><a href="/zh-hant/support/">支援</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上設計和構建</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

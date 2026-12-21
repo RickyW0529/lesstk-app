@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-Hant" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/apps/ai-server/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/apps/ai-server/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/apps/ai-server/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/apps/ai-server/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/apps/ai-server/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/apps/ai-server/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/apps/ai-server/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/apps/ai-server/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/apps/ai-server/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesstk SSH (AI Server) 適用於 Mac、iPhone 和 iPad — lesstk</title>
+<meta name="description" content="適用於 Mac、iPhone 和 iPad 的 SSH 用戶端。檢查 Linux 指標和 Docker 日誌，在 Mac 上拆分終端並免費節省兩台主機。列為 AI Server。">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/zh-hant/apps/ai-server/">
+<meta property="og:title" content="Lesstk SSH (AI Server) 適用於 Mac、iPhone 和 iPad — lesstk">
+<meta property="og:description" content="適用於 Mac、iPhone 和 iPad 的 SSH 用戶端。檢查 Linux 指標和 Docker 日誌，在 Mac 上拆分終端並免費節省兩台主機。列為 AI Server。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/zh-hant/apps/ai-server/">
+<meta property="og:image" content="https://lesstk.app/assets/ai-server/skills-mac.png">
+<meta property="og:image:alt" content="Mac 上的 AI Server 在助手面板旁顯示了 CPU、記憶體、磁碟和 Docker 的唯讀技能。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+<meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lesstk SSH","alternateName":"AI Server","url":"https://lesstk.app/zh-hant/apps/ai-server/","downloadUrl":"https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432","operatingSystem":"iOS 17+, iPadOS 17+, macOS 14+","description":"適用於 Mac、iPhone 和 iPad 的 SSH 用戶端。檢查 Linux 指標和 Docker 日誌，在 Mac 上拆分終端並免費節省兩台主機。列為 AI Server。","applicationCategory":"DeveloperApplication"}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/zh-hant/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/zh-hant/#apps" aria-current="page">應用程式</a>
+      <a class="l" href="/zh-hant/#details">設計細節</a>
+      <a class="l" href="/zh-hant/#promise">價格</a>
+      <a class="l" href="/zh-hant/#letter">關於</a>
+      <a class="l" href="/zh-hant/support/">支援</a>
+      <a class="btn" href="/zh-hant/ssh/">指南和工具 <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero">
+  <div class="container">
+    <div class="breadcrumb mono">
+      <a href="/zh-hant/">lesstk</a><span>/</span><a href="/zh-hant/#apps">應用程式</a><span>/</span><span>Lesstk SSH</span>
+    </div>
+    <div class="sub-head">
+      <div>
+        <span class="status-pill released mono">已上架，商店名稱為 AI Server</span>
+        <div class="sub-title-row">
+          <div class="icon img-icon"><img src="/assets/ai-server/icon.webp" alt="Lesstk SSH 圖標"></div>
+          <h1>Lesstk SSH</h1>
+        </div>
+        <p class="sub-lede">同一台主機，Mac 上並排開兩個終端機。</p>
+        <p class="sub-summary">一個終端機看 Docker 日誌，另一個執行指令。也能在 iPhone 或 iPad 上先查看記憶體、磁碟空間和日誌，再決定是否重新啟動。可免費儲存兩台主機。</p>
+        <div class="app-actions" style="margin-top:28px">
+          <div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn big" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">在 App Store 上下載 <span class="arr">→</span></a><small lang="zh-Hant">在中國大陸和法國的 App Store 上不可用。</small></div><a class="link" href="/zh-hant/ssh/">指南和免費工具</a>
+          <a class="link" href="/zh-hant/privacy/#ai-server">隱私和資料處理</a>
+        </div>
+      </div>
+      <figure class="app-demo" style="min-width:0">
+        <video controls playsinline preload="none" width="960" style="max-width:100%;height:auto" poster="/assets/ai-server/demo.jpg" src="/assets/ai-server/demo.mp4" aria-label="Mac 上 13 秒·帶有範例主機的應用程式螢幕截圖" aria-describedby="demo-description">
+          <a href="/assets/ai-server/demo.mp4">觀看示範</a>
+        </video>
+        <figcaption>Mac 上 13 秒·帶有範例主機的應用程式螢幕截圖</figcaption>
+        <span id="demo-description" hidden>Mac 應用程式顯示主機搜尋、只讀技能庫和用於健康檢查的工具。螢幕截圖使用離線範例。</span>
+      </figure>
+    </div>
+
+    <div class="stage" style="margin-top:56px;padding:0">
+      <div class="shot-frame"><img src="/assets/ai-server/skills-mac.png" alt="Mac 上的 AI Server 在助手面板旁顯示了 CPU、記憶體、磁碟和 Docker 的唯讀技能。" loading="eager"></div>
+      <div class="caption mono">
+        <span>AI Server for Mac·技能庫</span>
+        <span>離線預覽 · 範例主機</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sub-sec">
+      <div class="container">
+        <h2>功能 <span class="serif">與架構</span></h2>
+        <div class="cap-grid">
+          <div class="cap-card">
+                <h3>SSH 直連</h3>
+                <ul><li>在 Mac 上並排開啟 SSH 交互終端，或透過 SFTP 傳輸檔案。</li><li>首次使用時驗證主機指紋。如果已儲存的指紋變化，AI Server 會停止連接。</li><li>在 iPhone 和 iPad 上，指令在 SSH 上一次執行一個。遠端檔案操作也需要 SSH 指令存取。</li></ul>
+              </div>
+          <div class="cap-card">
+                <h3>Linux 指標</h3>
+                <ul><li>AI Server 從 /proc 讀取 CPU 和記憶體計數器，並使用 df 檢查每個掛載上的可用空間。</li><li>當主機離線時，最後儲存的快照顯示其收集時間。缺失的讀數保持空白。</li><li>開啟 Docker 視圖以檢查容器狀態並檢查最近的日誌行。</li></ul>
+              </div>
+          <div class="cap-card">
+                <h3>可選的人工智慧診斷</h3>
+                <ul><li>此函式庫包含 12 種唯讀技能，適用於調查高 CPU 使用率、磁碟已滿或重新啟動容器等任務。</li><li>對於需要批准的更改，應用程式會在本機檢查主機、工具和確切參數。每個批准有效一次，15 分鐘後失效。</li></ul>
+              </div>
+        </div>
+      </div>
+    </section>
+
+<section class="sub-sec">
+  <div class="container">
+    <div class="info-grid">
+      <div class="meta-card">
+        <div class="meta-row"><span>類別</span><b>SSH 客戶端&amp;Linux 監控</b></div>
+        <div class="meta-row"><span>平台</span><b>iOS 17+, iPadOS 17+, macOS 14+</b></div>
+        <div class="meta-row"><span>語言</span><b>English, 简体中文, 繁體中文, 日本語, Español</b></div>
+        <div class="meta-row"><span>價格</span><b>免費保存最多 2 個伺服器。 Pro 取消了限制並增加了 5 種診斷技能。</b></div>
+        <div class="meta-row"><span>亮點</span><b>按月或按年訂閱 · 終身購買一次</b></div>
+      </div><div class="info-box">
+        <h3>隱私和本地安全</h3>
+        <p>您的裝置直接連接到您輸入的 SSH 主機。每個設備在本機資料庫中保存自己的伺服器清單、指標快照、對話和報告。 Apple Keychain 儲存保存的密碼、SSH 金鑰、密碼和模型 API 金鑰。</p>
+        <ul><li>診斷共享預設為關閉狀態。如果啟用它並使用 AI，您選擇的模型端點可以接收提示、主機詳細資訊、指標、命令輸出以及日誌或檔案的摘錄。</li><li>該應用程式在本地過濾已知的秘密。其他敏感文字可能會保留。查看您共享的內容並檢查提供者的保留政策。</li><li>測試模型連線會聯絡選定的端點並可以傳送測試提示。當身份驗證需要時，端點會收到您的 API 金鑰。</li><li>本機網路存取可讓應用程式存取網路上的主機。在 Mac 上，沙箱還允許對您選擇的檔案進行讀寫存取。</li><li>Apple 處理購買。 AI Server 不包含廣告或第三方分析 SDK。</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sub-sec" style="border-bottom:0">
+      <div class="container">
+        <h2>常見問題 <span class="serif">與支援</span></h2>
+        <div class="faq-list">
+          <div class="faq-item"><h4>為什麼 App Store 說 AI Server？</h4><p>Lesstk SSH 是 AI Server 的新名稱。 App Store 仍將 1.0 版本列為 AI Server。使用相同的清單和 Apple 帳戶來恢復符合條件的購買。</p></div>
+          <div class="faq-item"><h4>我需要 AI API 金鑰來檢查伺服器嗎？</h4><p>不需要。透過 SSH 連接來運行命令並檢查 CPU、記憶體和磁碟使用情況。如果您只需要這些工具，請關閉診斷共用。</p></div>
+          <div class="faq-item"><h4>為什麼我看到的是舊讀物？</h4><p>當伺服器中斷連線時，應用程式會顯示上次儲存的讀數及其收集時間。重新連接並刷新以收集新的。</p></div>
+          <div class="faq-item"><h4>我可以在 iPhone 或 iPad 上使用 SFTP 專用帳戶嗎？</h4><p>行動文件瀏覽器透過 SSH 運行命令。僅限 SFTP 子系統的帳戶無法執行這些命令。</p></div>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+          <a class="btn" href="mailto:hello@lesstk.app?subject=Lesstk%20SSH%20support">電子郵件支援 <span class="arr">→</span></a>
+          <a class="link" href="/zh-hant/privacy/#ai-server">隱私權政策</a>
+          <a class="link" href="/zh-hant/#apps">返回所有應用程式</a>
+        </div>
+      </div>
+    </section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/zh-hant/#apps">應用程式</a></li>
+        <li><a href="/zh-hant/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/zh-hant/ssh/">SSH 指南與工具</a></li>
+        <li><a href="/zh-hant/privacy/">隱私權</a></li>
+        <li><a href="/zh-hant/support/">支援</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上設計和構建</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

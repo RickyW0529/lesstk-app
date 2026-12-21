@@ -76,7 +76,7 @@ export function buildResources({site, app, esc, renderLayout, writeOut, renderPr
           <button type="submit" class="btn" id="run" disabled>${esc(action)} <span class="arr" aria-hidden="true">→</span></button></div>
         </div><div class="ssh-result">
           <div class="ssh-bar"><label class="mono" for="output">Result</label><span id="notice" role="status"></span><button id="copy" type="button" disabled>Copy</button></div>
-          <textarea id="output" readonly spellcheck="false" wrap="off" aria-label="Result"></textarea>
+          <textarea id="output" readonly spellcheck="false" wrap="off"></textarea>
         </div>
       </form><noscript>Enable JavaScript to run the tool locally.</noscript>
       <p class="ssh-note">Your input stays in this tab. Use a redacted sample and remove secrets before pasting. <a href="/privacy/">Site privacy ↗</a></p>

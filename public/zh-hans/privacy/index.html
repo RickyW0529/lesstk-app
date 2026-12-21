@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-Hans" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/privacy/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/privacy/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/privacy/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/privacy/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/privacy/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/privacy/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/privacy/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/privacy/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私政策 — lesstk</title>
+<meta name="description" content="lesstk 应用和 lesstk.app 的隐私政策 — 本地优先、零帐户、零第三方跟踪器。">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/zh-hans/privacy/">
+<meta property="og:title" content="隐私政策 — lesstk">
+<meta property="og:description" content="lesstk 应用和 lesstk.app 的隐私政策 — 本地优先、零帐户、零第三方跟踪器。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/zh-hans/privacy/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+
+
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/zh-hans/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="语言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans" selected>简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/zh-hans/#apps">应用</a>
+      <a class="l" href="/zh-hans/#details">设计细节</a>
+      <a class="l" href="/zh-hans/#promise">价格</a>
+      <a class="l" href="/zh-hans/#letter">关于</a>
+      <a class="l" href="/zh-hans/support/">支持</a>
+      <a class="btn" href="/zh-hans/#beta">申请试用 <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero">
+  <div class="container">
+    <div class="breadcrumb mono"><a href="/zh-hans/">lesstk</a><span>/</span><span>隐私政策</span></div>
+    <h1 style="font-size:clamp(42px,6vw,78px);font-weight:800;letter-spacing:-.05em;line-height:.98">隐私政策</h1>
+    <p class="sub-summary">lesstk 构建本地优先的 Apple 软件。我们不运行用户帐户、广告网络或第三方分析 SDK。以下是每个 lesstk 应用如何处理设备上的数据。</p>
+  </div>
+</header>
+
+<section class="sub-sec" style="border-bottom:0">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>网站（lesstk.app）</h3>
+        <p>我们使用 Cloudflare Web Analytics 来统计参与访问、更深层次浏览、App Store 点击以及对我们社交资料的点击。我们按第一个推荐来源或活动来源标签对访问进行分组。我们绝不会将完整的推荐 URL 或原始活动标签发送到我们的活动数据库。为了避免对访问进行两次计数，我们将源类别、活动时间、产品和点击信息保留在选项卡的会话存储中。 30 分钟不活动后，访问就会过期。我们的事件数据库按来源、页面或产品和目的地存储每日总计，无需访客 ID 或 IP 地址。我们不使用跟踪 cookie 或广告跟踪器。如果您通过电子邮件加入抢先体验列表，您的地址将仅用于 TestFlight 和启动通知。</p>
+        <ul>
+          <li>托管在具有 TLS 加密的 Cloudflare Pages 上。</li>
+          <li>请随时联系 hello@lesstk.app 以删除电子邮件查询。</li>
+        </ul>
+      </div>
+      <div class="info-box" id="ai-server">
+            <h3>Lesstk SSH <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">已上架，商店名称为 AI Server</span></h3>
+            <p>您的设备直接连接到您输入的 SSH 主机。每个设备在本地数据库中保存自己的服务器列表、指标快照、对话和报告。 Apple Keychain 存储保存的密码、SSH 密钥、密码和模型 API 密钥。</p>
+            <ul><li>诊断共享默认处于关闭状态。如果启用它并使用 AI，您选择的模型端点可以接收提示、主机详细信息、指标、命令输出以及日志或文件的摘录。</li><li>该应用在本地过滤已知的秘密。其他敏感文本可能会保留。查看您共享的内容并检查提供商的保留政策。</li><li>测试模型连接会联系选定的端点并可以发送测试提示。当身份验证需要时，端点会收到您的 API 密钥。</li><li>本地网络访问使应用可以访问网络上的主机。在 Mac 上，沙箱还允许对您选择的文件进行读写访问。</li><li>Apple 处理购买。 AI Server 不包含广告或第三方分析 SDK。</li></ul>
+          </div>
+      <div class="info-box" id="pick">
+            <h3>Pick <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">开发中</span></h3>
+            <p>Pick 读取并更新设备上的本地照片库。任何照片或元数据都不会离开您的 Mac 或 iPad。</p>
+            <ul><li>对您的图像进行零云上传或人工智能训练。</li><li>零帐户或分析。</li></ul>
+          </div>
+      <div class="info-box" id="squeeze">
+            <h3>Squeeze <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">开发中</span></h3>
+            <p>所有视频转码均使用 Apple 硬件编码器在本地运行。您的剪辑永远不会离开您的设备。</p>
+            <ul><li>零服务器上传。</li><li>导出前可选的元数据剥离。</li></ul>
+          </div>
+      <div class="info-box" id="paper">
+            <h3>Paper <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">开发中</span></h3>
+            <p>文档保留在您的设备上。签名存储在 Apple Keychain 中，OCR 使用 Apple 的设备上 Vision 框架。</p>
+            <ul><li>零云 PDF 处理。</li><li>零文档遥测。</li></ul>
+          </div>
+      <div class="info-box" id="mood">
+            <h3>Lesstk Mood <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">已在 App Store 上架</span></h3>
+            <p>默认情况下，Mood 会将您的日记保存在您的设备上。它不会将您的条目发送到 Lesstk。您可以通过设备验证锁定应用并选择是否与 iCloud 同步。两种选择都是免费的。</p>
+            <ul><li>如果您启用 iCloud 同步，您的 Apple 帐户可以同步条目、标签、每日评论和语音笔记，包括早期版本中保存的内容。打开或关闭同步后重新启动 Mood。关闭它会在 iCloud 中保留现有副本。</li><li>语音笔记在您允许的情况下使用麦克风。加密备份包括音频。 CSV 和详细的 PDF 导出仅标记哪些条目有录音。</li><li>每个时刻的四个可选评级、您的药物清单和安全卡不会与 Mood 的 iCloud 同步。加密的日志备份包含它们。</li><li>通过 Lifetime，您可以授予 Mood 对 Apple Health 中的睡眠、步数或心率变异性的只读访问权限。 Mood 将导入的读数保留在您的设备上，并将其从备份和 iCloud 同步中排除。您可以选择将“健康”中的睡眠纳入摘要中。</li><li>默认情况下，CSV 和 PDF 导出会忽略私人注释。在选择保存或共享位置之前预览文件。</li><li>Apple 负责处理购买和恢复。 Mood 没有广告或第三方分析 SDK。</li></ul>
+          </div>
+      <div class="info-box" id="tidy-sense">
+            <h3>TidySense <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">开发中</span></h3>
+            <p>TidySense 读取您选择的文件夹并分析 Mac 上的文件。它不会上传文档或照片进行命名或比较。</p>
+            <ul><li>本地历史记录存储文件路径、标识符和操作详细信息。文件夹书签可帮助应用在您重新打开应用时重新获得访问权限。</li><li>默认情况下，扫描结果保留在内存中。如果启用跨会话重用，本地索引可以包括路径、文本摘录、图像特征和建议名称。您可以为每个文件夹清除它。</li><li>当销售开始时，Dodo Payments 将在您的浏览器中处理结账。激活页面将收到产品名称、许可证密钥和随机安装 ID。 Mac 应用在本地检查签名的许可证。</li></ul>
+          </div>
+      <div class="info-box" id="quaver">
+            <h3>Quaver <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">已在 App Store 上架</span></h3>
+            <p>Quaver 应用可以离线工作，无需 Quaver 帐户。它将设置和练习历史记录存储在您的设备上。 Lesstk 不会收集您的练习数据或在应用中跟踪您。</p>
+            <ul><li>调音器和听力练习需要获得使用麦克风的许可。 Quaver 分析设备上的声音，无需保存或上传麦克风录音。节拍器在麦克风访问关闭的情况下工作。</li><li>如果启用 iCloud，使用同一 Apple 帐户的设备可以同步预设、和弦图表和选定的练习进度。钢琴 MIDI 录音和导入的片段保留在设备上。</li><li>您可以选择保存导出的 WAV 和 MIDI 文件的位置。如果您选择云驱动器，则其提供商会处理同步。</li><li>Apple 负责处理购买和恢复。 Quaver 检查您设备上的交易。本说明涵盖 App Store 应用。浏览器实践是一个单独的服务。</li></ul>
+          </div>
+      <div class="info-box" id="storycards">
+            <h3>What Happens Next? <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">已在 App Store 上架</span></h3>
+            <p>故事进度和图章保留在设备上。</p>
+            <ul><li>无需帐户。</li><li>该应用不会录制您孩子的声音。</li><li>故事可以离线播放，没有广告。</li></ul>
+          </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="语言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans" selected>简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/zh-hans/#apps">应用</a></li>
+        <li><a href="/zh-hans/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/zh-hans/ssh/">SSH 指南与工具</a></li>
+        <li><a href="/zh-hans/privacy/">隐私</a></li>
+        <li><a href="/zh-hans/support/">支持</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上设计和构建</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

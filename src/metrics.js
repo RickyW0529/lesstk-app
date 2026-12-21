@@ -1,28 +1,18 @@
-// Loaded after traffic.js is prepended by the site builder.
-// Only these coarse categories can leave the browser.
-function entrySource() {
-  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
-  let host = '';
-  try { host = new URL(document.referrer).hostname; } catch {}
-  const name = tag || host;
-  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
-  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
-  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
-  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
-  if (matches('github', 'github.com')) return 'github';
-  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
-  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
-  return 'other';
-}
-
 function startMetrics() {
   if (!['lesstk.app', 'www.lesstk.app'].includes(location.hostname) ||
       navigator.webdriver || automated(navigator.userAgent) || window !== window.top) return;
 
-  const product = location.pathname.match(/^\/apps\/([\w-]+)\/$/)?.[1];
-  const page = product || (document.querySelector?.('meta[name="ssh-resource"]') ? 'ai-server' : null) || ({ '/': 'home', '/privacy/': 'privacy', '/support/': 'support' })[location.pathname];
+  if (document.documentElement?.dataset?.redirecting) return;
+  const route = location.pathname.replace(/^\/(?:zh-hans|zh-hant|ja|ko|fr|de|es)(?=\/)/, '');
+  const product = route.match(/^\/apps\/([\w-]+)\/$/)?.[1];
+  const page = product || (document.querySelector?.('meta[name="ssh-resource"]') ? 'ai-server' : null) || ({ '/': 'home', '/privacy/': 'privacy', '/support/': 'support' })[route];
   if (!page) return;
   let source = entrySource();
+  try {
+    const arrival = JSON.parse(sessionStorage.getItem('lesstk.arrival'));
+    sessionStorage.removeItem('lesstk.arrival');
+    if (arrival && Date.now() - arrival.at < 15000 && source === 'direct') source = arrival.source;
+  } catch {}
   const key = 'lesstk.visit.v1';
   const idle = 30 * 60 * 1000;
   let visit = {};

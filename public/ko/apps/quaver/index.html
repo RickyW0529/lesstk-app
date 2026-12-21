@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/apps/quaver/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/apps/quaver/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/apps/quaver/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/apps/quaver/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/apps/quaver/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/apps/quaver/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/apps/quaver/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/apps/quaver/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/apps/quaver/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quaver: iPhone, iPad 및 Mac용 메트로놈 및 튜너 - lesstk</title>
+<meta name="description" content="메트로놈으로 연습하고, 악기를 조율하고, 어떤 탭이 일찍 또는 늦게 왔는지 확인하세요. Quaver는 iPhone, iPad 및 Mac에서 오프라인으로 작동합니다.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/ko/apps/quaver/">
+<meta property="og:title" content="Quaver: iPhone, iPad 및 Mac용 메트로놈 및 튜너 - lesstk">
+<meta property="og:description" content="메트로놈으로 연습하고, 악기를 조율하고, 어떤 탭이 일찍 또는 늦게 왔는지 확인하세요. Quaver는 iPhone, iPad 및 Mac에서 오프라인으로 작동합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/ko/apps/quaver/">
+<meta property="og:image" content="https://lesstk.app/assets/quaver/metronome.jpg">
+<meta property="og:image:alt" content="Mac의 Quaver 메트로놈은 다이얼이 112BPM으로 설정되어 있고 악센트와 세분화를 제어합니다.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+
+
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/ko/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="언어"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko" selected>한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/ko/#apps" aria-current="page">앱</a>
+      <a class="l" href="/ko/#details">세부 정보</a>
+      <a class="l" href="/ko/#promise">가격</a>
+      <a class="l" href="/ko/#letter">소개</a>
+      <a class="l" href="/ko/support/">지원</a>
+      <a class="btn" href="/ko/#beta">베타 참여 <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero">
+  <div class="container">
+    <div class="breadcrumb mono">
+      <a href="/ko/">lesstk</a><span>/</span><a href="/ko/#apps">앱</a><span>/</span><span>Quaver</span>
+    </div>
+    <div class="sub-head">
+      <div>
+        <span class="status-pill released mono">App Store에서 이용 가능</span>
+        <div class="sub-title-row">
+          <div class="icon img-icon"><img src="/assets/quaver/icon.webp" alt="Quaver 아이콘"></div>
+          <h1>Quaver</h1>
+        </div>
+        <p class="sub-lede">한 마디를 무음으로. 박자를 유지할 수 있나요?</p>
+        <p class="sub-summary">세 마디 동안 박자에 맞춰 탭하세요. Quaver Pro에서는 네 번째 마디에 소리가 멈춥니다. 계속 탭하다가 소리가 돌아올 때 첫 박자가 맞는지 확인하세요.</p>
+        <div class="app-actions" style="margin-top:28px">
+          <div class="store-links" data-regions="US CN HK TW SG JP KR DE FR ES GB CA AU MX"><a class="btn big" href="https://apps.apple.com/us/app/quaver-metronome-tuner/id6752542780" data-download="quaver:store" target="_blank" rel="noopener">App Store에서 다운로드 <span class="arr">→</span></a><a class="link" lang="zh-CN" data-download="quaver:cn" href="https://apps.apple.com/cn/app/quaver-%E8%8A%82%E6%8B%8D%E5%99%A8%E4%B8%8E%E8%B0%83%E9%9F%B3%E5%99%A8/id6752542780" target="_blank" rel="noopener" aria-label="中国区下载 Quaver">中国区下载 ↗</a></div>
+          <a class="link" href="https://lesstk.com/en">브라우저에서 연습하세요</a>
+          <a class="link" href="https://lesstk.com/en/quaver">Quaver 웹사이트를 방문하세요</a>
+          <a class="link" href="/ko/privacy/#quaver">개인정보 보호 및 데이터 처리</a>
+        </div>
+      </div>
+      <figure class="app-demo" style="min-width:0">
+        <video controls playsinline preload="none" width="336" style="max-width:100%;height:auto" poster="/assets/quaver/silent-bar.jpg" src="/assets/quaver/silent-bar.mp4" aria-label="10초 챌린지 · 120 BPM · 소리 켜기" aria-describedby="demo-description">
+          <a href="/assets/quaver/silent-bar.mp4">데모 보기</a>
+        </video>
+        <figcaption>10초 챌린지 · 120 BPM · 소리 켜기</figcaption>
+        <span id="demo-description" hidden>소절당 4비트를 탭합니다. 메트로놈은 6초 후에 멈추고 8초 후에 다시 시작됩니다. 4개의 무음 비트를 모두 계속해서 탭하세요.</span>
+      </figure>
+    </div>
+
+    <div class="stage" style="margin-top:56px;padding:0">
+      <div class="shot-frame"><img src="/assets/quaver/metronome.jpg" alt="Mac의 Quaver 메트로놈은 다이얼이 112BPM으로 설정되어 있고 악센트와 세분화를 제어합니다." loading="eager"></div>
+      <div class="caption mono">
+        <span>Mac용 Quaver</span>
+        <span>메트로놈 · 112BPM</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sub-sec">
+      <div class="container">
+        <h2>기능 <span class="serif">및 구조</span></h2>
+        <div class="cap-grid">
+          <div class="cap-card">
+                <h3>조용히 측정해 보세요</h3>
+                <ul><li>비디오와 일치하도록 4/4를 120BPM으로 설정하거나 80BPM에서 시작합니다. 4까지 세고 각 비트를 한 번씩 두드립니다.</li><li>Quaver Pro 메트로놈에서 Gap 모드를 선택합니다. 소리로 세 마디를 설정하고 무음 마디를 한 마디로 설정합니다.</li><li>무음 측정 중에 계속 숫자를 센다. 메트로놈이 울리기 전에 다음 강박을 연주하면 너무 빠른 것입니다. 나중에 플레이하면 너무 느려집니다.</li></ul>
+              </div>
+          <div class="cap-card">
+                <h3>한 번에 두 개의 리듬 듣기</h3>
+                <ul><li>3 대 2를 시도해 보세요. 각각의 벨소리를 단독으로 듣고, 두 가지를 모두 연주하여 첫 번째 비트가 만나는 위치를 들어보세요.</li><li>태핑 연습에 패턴을 적용하세요. 문제를 일으킨 비트를 검토하고 더 느린 템포로 해당 마디를 다시 시도해보세요.</li></ul>
+              </div>
+          <div class="cap-card">
+                <h3>악보 연습하기</h3>
+                <ul><li>악기를 조율한 다음 기타 지판이나 피아노 키보드에서 코드를 찾아보세요. 반전을 전환할 때 음표가 어떻게 변경되는지 들어보세요.</li><li>피아노에서 느린 템포로 몇 소절을 반복합니다. 편안하게 악절을 연주할 수 있게 되면 드럼을 따라 연주해 보세요.</li></ul>
+              </div>
+        </div>
+      </div>
+    </section>
+
+<section class="sub-sec">
+  <div class="container">
+    <div class="info-grid">
+      <div class="meta-card">
+        <div class="meta-row"><span>카테고리</span><b>iPhone, iPad 및 Mac용 메트로놈 및 튜너</b></div>
+        <div class="meta-row"><span>플랫폼</span><b>iOS 17+, iPadOS 17+, macOS 14+, watchOS 10+ remote</b></div>
+        <div class="meta-row"><span>언어</span><b>English, 简体中文, 繁體中文</b></div>
+        <div class="meta-row"><span>가격</span><b>무료 메트로놈 및 표준 튜닝. App Store를 한 번 구매하면 iPhone, iPad 및 Mac에서 평생 동안 Quaver Pro가 잠금 해제됩니다. 웹프로는 별도입니다.</b></div>
+        <div class="meta-row"><span>하이라이트</span><b>오프라인 연습 · 앱에 계정이 필요하지 않음 · 옵션 테마는 별도로 판매됨</b></div>
+      </div><div class="info-box">
+        <h3>개인 정보 보호 및 로컬 보안</h3>
+        <p>Quaver 앱은 Quaver 계정 없이 오프라인으로 작동합니다. 장치에 설정 및 연습 기록을 저장합니다. Lesstk는 귀하의 연습 데이터를 수집하거나 앱에서 귀하를 추적하지 않습니다.</p>
+        <ul><li>튜너 및 듣기 연습에서는 마이크 사용 권한을 요청합니다. Quaver는 마이크 녹음을 저장하거나 업로드하지 않고도 장치의 사운드를 분석합니다. 메트로놈은 마이크 액세스가 꺼진 상태에서 작동합니다.</li><li>iCloud를 활성화하면 동일한 Apple 계정을 사용하는 장치는 사전 설정, 코드 차트 및 선택한 연습 진행 상황을 동기화할 수 있습니다. 피아노 MIDI 녹음 및 가져온 곡은 장치에 유지됩니다.</li><li>내보낸 WAV 및 MIDI 파일을 저장할 위치를 선택합니다. 클라우드 드라이브를 선택하면 해당 공급자가 동기화를 처리합니다.</li><li>Apple은 구매 및 복원을 처리합니다. Quaver는 장치의 거래를 확인합니다. 이 설명은 App Store 앱에 대해 설명합니다. 브라우저 실습은 별도의 서비스입니다.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sub-sec" style="border-bottom:0">
+      <div class="container">
+        <h2>자주 묻는 질문 <span class="serif">및 지원</span></h2>
+        <div class="faq-list">
+          <div class="faq-item"><h4>한 마디의 클릭 소리를 조용하게 하려면 어떻게 해야 합니까?</h4><p>메트로놈을 열고 간격을 선택합니다. 소리로 세 마디를 설정하고 무음 마디를 한 마디로 설정합니다. 그런 다음 재생을 시작합니다. 갭 트레이닝에는 Quaver Pro가 필요합니다. 표준 메트로놈은 무료입니다.</p></div>
+          <div class="faq-item"><h4>다운로드 링크가 App Store 홈 페이지를 열면 어떻게 Quaver를 찾을 수 있나요?</h4><p>Quaver 페이지의 App Store 지역 메뉴에서 중국을 선택하고 다운로드 버튼을 사용하세요. App Store에서 Quaver: Metronome &amp; Tuner 또는 Quaver 节拍器与调Music器를 검색할 수도 있습니다. 두 목록 모두 앱 ID가 6752542780입니다.</p></div>
+          <div class="faq-item"><h4>App Store 구매를 브라우저에서 사용할 수 있나요?</h4><p>아니요. 일회성 App Store 구매에는 iPhone, iPad 및 Mac의 Quaver Pro가 포함됩니다. 동일한 Apple 계정을 사용하고 Quaver Pro에서 구매 복원을 선택하세요. Web Pro는 별도이며 동일한 계정을 사용하는 경우 WeChat mini 프로그램과 액세스를 공유합니다.</p></div>
+          <div class="faq-item"><h4>Apple Watch를 사용할 때 사운드는 어디에서 재생됩니까?</h4><p>페어링된 iPhone가 클릭을 재생합니다. 시계를 iPhone에 연결된 상태로 유지하고 시계 다이얼을 사용하여 재생을 시작하거나 중지하세요.</p></div>
+          <div class="faq-item"><h4>마이크를 활성화하지 않고 튜닝할 수 있나요?</h4><p>예. 참고음을 연주하고 귀에 맞게 피치를 맞추세요. 현이 얼마나 날카로운지 또는 평평한지 확인하려면 시스템 설정에서 Quaver에 대한 마이크 액세스를 허용하세요.</p></div>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+          <a class="btn" href="mailto:hello@lesstk.app?subject=Quaver%20support">이메일 지원 <span class="arr">→</span></a>
+          <a class="link" href="/ko/privacy/#quaver">개인 정보 보호 정책</a>
+          <a class="link" href="/ko/#apps">모든 앱으로 돌아가기</a>
+        </div>
+      </div>
+    </section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="언어"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko" selected>한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/ko/#apps">앱</a></li>
+        <li><a href="/ko/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/ko/ssh/">SSH 가이드 및 도구</a></li>
+        <li><a href="/ko/privacy/">개인정보 보호</a></li>
+        <li><a href="/ko/support/">지원</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac를 기반으로 설계 및 제작</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

@@ -2,7 +2,6 @@ export function automated(ua) {
   return !ua?.trim() || /bot\b|bot[-_\d]|crawler|spider|slurp|headless|lighthouse|pagespeed|phantomjs|playwright|puppeteer|selenium|facebookexternalhit|facebookcatalog|meta-external|preview|monitoring|uptime|pingdom|curl\/|wget\/|python-|go-http-client|httpclient|scrapy|bytespider|chatgpt-user|claude-user|perplexity-user|googleother|google-inspectiontool|yandex|bingpreview/i.test(ua);
 }
 
-// Loaded after traffic.js is prepended by the site builder.
 // Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -23,10 +22,17 @@ function startMetrics() {
   if (!['lesstk.app', 'www.lesstk.app'].includes(location.hostname) ||
       navigator.webdriver || automated(navigator.userAgent) || window !== window.top) return;
 
-  const product = location.pathname.match(/^\/apps\/([\w-]+)\/$/)?.[1];
-  const page = product || (document.querySelector?.('meta[name="ssh-resource"]') ? 'ai-server' : null) || ({ '/': 'home', '/privacy/': 'privacy', '/support/': 'support' })[location.pathname];
+  if (document.documentElement?.dataset?.redirecting) return;
+  const route = location.pathname.replace(/^\/(?:zh-hans|zh-hant|ja|ko|fr|de|es)(?=\/)/, '');
+  const product = route.match(/^\/apps\/([\w-]+)\/$/)?.[1];
+  const page = product || (document.querySelector?.('meta[name="ssh-resource"]') ? 'ai-server' : null) || ({ '/': 'home', '/privacy/': 'privacy', '/support/': 'support' })[route];
   if (!page) return;
   let source = entrySource();
+  try {
+    const arrival = JSON.parse(sessionStorage.getItem('lesstk.arrival'));
+    sessionStorage.removeItem('lesstk.arrival');
+    if (arrival && Date.now() - arrival.at < 15000 && source === 'direct') source = arrival.source;
+  } catch {}
   const key = 'lesstk.visit.v1';
   const idle = 30 * 60 * 1000;
   let visit = {};

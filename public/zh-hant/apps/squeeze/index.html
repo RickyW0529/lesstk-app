@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-Hant" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/apps/squeeze/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/apps/squeeze/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/apps/squeeze/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/apps/squeeze/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/apps/squeeze/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/apps/squeeze/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/apps/squeeze/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/apps/squeeze/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/apps/squeeze/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squeeze — lesstk</title>
+<meta name="description" content="放下剪輯，確定檔案大小，然後使用裝置上的 Apple Silicon HEVC 進行編碼。">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/zh-hant/apps/squeeze/">
+<meta property="og:title" content="Squeeze — lesstk">
+<meta property="og:description" content="放下剪輯，確定檔案大小，然後使用裝置上的 Apple Silicon HEVC 進行編碼。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/zh-hant/apps/squeeze/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+
+
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/zh-hant/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/zh-hant/#apps" aria-current="page">應用程式</a>
+      <a class="l" href="/zh-hant/#details">設計細節</a>
+      <a class="l" href="/zh-hant/#promise">價格</a>
+      <a class="l" href="/zh-hant/#letter">關於</a>
+      <a class="l" href="/zh-hant/support/">支援</a>
+      <a class="btn" href="/zh-hant/#beta">申請試用 <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero">
+  <div class="container">
+    <div class="breadcrumb mono">
+      <a href="/zh-hant/">lesstk</a><span>/</span><a href="/zh-hant/#apps">應用程式</a><span>/</span><span>Squeeze</span>
+    </div>
+    <div class="sub-head">
+      <div>
+        <span class="status-pill concept mono">開發中</span>
+        <div class="sub-title-row">
+          <div class="icon squeeze" aria-hidden="true"><i></i></div>
+          <h1>Squeeze</h1>
+        </div>
+        <p class="sub-lede">選好檔案大小，編碼交給我們。</p>
+        <p class="sub-summary">選取影片，設定目標大小。從「照片」的分享選單就能啟動 HEVC 硬體壓縮。</p>
+        <div class="app-actions" style="margin-top:28px">
+          <a class="btn big" href="/zh-hant/#beta">申請試用或上架通知 <span class="arr">→</span></a>
+          <a class="link" href="/zh-hant/privacy/#squeeze">隱私和資料處理</a>
+        </div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-row"><span>類別</span><b>iPhone 和 Mac 的視訊壓縮</b></div>
+        <div class="meta-row"><span>平台</span><b>iOS, macOS</b></div>
+        <div class="meta-row"><span>語言</span><b>English, 简体中文</b></div>
+        <div class="meta-row"><span>價格</span><b>計劃作為一次性購買並免費試用。</b></div>
+        <div class="meta-row"><span>亮點</span><b>無需訂閱 · 原生共享工作表 · 100% 在裝置上</b></div>
+      </div>
+    </div>
+
+    <div class="stage" style="margin-top:56px;padding:0">
+      <div class="phone-wrap">
+      <div class="phone">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="sq-title">Squeeze</div>
+          <div class="clip"><span class="badge">4K·HDR</span><span class="badge r">2:41</span></div>
+          <div class="fname"><b>IMG_4127.MOV</b><span>4.21 GB</span></div>
+          <div class="segm"><span>郵件</span><span class="on">訊息</span><span>自訂</span></div>
+          <div class="result">
+            <div class="from">4.21 GB</div>
+            <div class="to">380<small>MB</small></div>
+            <div class="note">1080p HEVC · HDR 保留 · 估計</div>
+          </div>
+          <div class="slider"></div>
+          <div class="sq-btn">Squeeze</div>
+        </div>
+      </div>
+      <div class="sq-side">
+        <div><div class="n">點一下</div>從「照片」分享選單啟動</div>
+        <div><div class="n">0 位元組</div>上傳至伺服器</div>
+      </div>
+    </div>
+      <div class="caption mono">
+        <span>設計預覽·數位說明</span>
+        <span>概念介面</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sub-sec">
+      <div class="container">
+        <h2>功能 <span class="serif">與架構</span></h2>
+        <div class="cap-grid">
+          <div class="cap-card">
+                <h3>圍繞結果構建</h3>
+                <ul><li>郵件、訊息和自訂位元組目標的預設，而不是神秘的 CRF 滑桿。</li><li>用於在共享之前保留或剝離位置和相機元資料的明確切換。</li></ul>
+              </div>
+        </div>
+      </div>
+    </section>
+
+<section class="sub-sec">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>隱私和本地安全</h3>
+        <p>所有視訊轉碼均使用 Apple 硬體編碼器在本地運行。您的剪輯永遠不會離開您的裝置。</p>
+        <ul><li>零伺服器上傳。</li><li>導出前可選的元資料剝離。</li></ul>
+      </div>
+      <div class="info-box">
+        <h3>接下來是什麼</h3>
+        <p>這些功能都是計劃中的。它們只有在真實設備上測試後才會發布。</p>
+        <ul><li>iOS Share Extension prototype</li><li>macOS 的批次投放窗口</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sub-sec" style="border-bottom:0">
+      <div class="container">
+        <h2>常見問題 <span class="serif">與支援</span></h2>
+        <div class="faq-list">
+          <div class="faq-item"><h4>Squeeze 是否上傳影片進行壓縮？</h4><p>從來沒有。一切都使用 Apple 矽媒體引擎在 iPhone、iPad 或 Mac 上本地運行。</p></div>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+          <a class="btn" href="mailto:hello@lesstk.app?subject=Squeeze%20support">電子郵件支援 <span class="arr">→</span></a>
+          <a class="link" href="/zh-hant/privacy/#squeeze">隱私權政策</a>
+          <a class="link" href="/zh-hant/#apps">返回所有應用程式</a>
+        </div>
+      </div>
+    </section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/zh-hant/#apps">應用程式</a></li>
+        <li><a href="/zh-hant/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/zh-hant/ssh/">SSH 指南與工具</a></li>
+        <li><a href="/zh-hant/privacy/">隱私權</a></li>
+        <li><a href="/zh-hant/support/">支援</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上設計和構建</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

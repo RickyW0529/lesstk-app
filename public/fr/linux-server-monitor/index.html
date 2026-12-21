@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/linux-server-monitor/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/linux-server-monitor/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/linux-server-monitor/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/linux-server-monitor/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/linux-server-monitor/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/linux-server-monitor/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/linux-server-monitor/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/linux-server-monitor/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/linux-server-monitor/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surveiller un serveur Linux sur SSH — Lesstk SSH</title>
+<meta name="description" content="Lisez les chiffres de la mémoire et du disque du Linux en contexte. Vérifiez l&#39;heure de collecte, comparez la mémoire disponible et libre, puis inspectez le support qui contient vos données.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/fr/linux-server-monitor/">
+<meta property="og:title" content="Surveiller un serveur Linux sur SSH — Lesstk SSH">
+<meta property="og:description" content="Lisez les chiffres de la mémoire et du disque du Linux en contexte. Vérifiez l&#39;heure de collecte, comparez la mémoire disponible et libre, puis inspectez le support qui contient vos données.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/fr/linux-server-monitor/">
+<meta property="og:image" content="https://lesstk.app/assets/ai-server/skills-mac.png">
+<meta property="og:image:alt" content="AI Server sur Mac montrant les compétences en lecture seule pour le processeur, la mémoire, le disque et le Docker à côté du panneau assistant.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+<meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Surveiller un serveur Linux sur SSH","description":"Lisez les chiffres de la mémoire et du disque du Linux en contexte. Vérifiez l'heure de collecte, comparez la mémoire disponible et libre, puis inspectez le support qui contient vos données.","mainEntityOfPage":"https://lesstk.app/fr/linux-server-monitor/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://docs.kernel.org/filesystems/proc.html","https://man7.org/linux/man-pages/man1/df.1.html","https://prometheus.io/docs/guides/node-exporter/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Que signifie une lecture manquante ?","acceptedAnswer":{"@type":"Answer","text":"Traitez une valeur vide comme inconnue. Vérifiez la connexion et si le compte peut lire les compteurs Linux pertinents. Ne comptez pas une lecture manquante comme une utilisation nulle."}},{"@type":"Question","name":"Mon Mac me préviendra-t-il chaque fois qu'un serveur se déconnecte ?","acceptedAnswer":{"@type":"Answer","text":"L'application Mac peut vous informer de l'utilisation soutenue des ressources sur les hôtes connectés. Pour la détection des pannes, exécutez une vérification de disponibilité distincte à partir d'une machine qui reste en ligne."}}]}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/fr/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Langue"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr" selected>Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/fr/#apps">Apps</a>
+      <a class="l" href="/fr/#details">Détails</a>
+      <a class="l" href="/fr/#promise">Tarifs</a>
+      <a class="l" href="/fr/#letter">À propos</a>
+      <a class="l" href="/fr/support/">Assistance</a>
+      <a class="btn" href="/fr/apps/ai-server/">Lesstk SSH <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<main class="ssh container"><div class="ssh-crumb mono"><a href="/fr/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/fr/ssh/">Guides et outils</a><span>/</span>Guide 04</div><article class="ssh-reading">
+      <header class="ssh-title"><h1>Surveiller un serveur Linux sur SSH</h1><p>Avant d&#39;agir sur une lecture élevée, vérifiez son horodatage. Le Lesstk SSH enregistre le dernier instantané lorsqu&#39;un hôte se déconnecte. Reconnectez et actualisez l&#39;hôte pour voir si la lecture est toujours valable.</p></header>
+      <div><section><h2>Faites une deuxième lecture</h2><p>Sur le Mac, ouvrez l&#39;aperçu de la surveillance avec ⌘1 et actualisez avec ⌘R. Comparez l&#39;utilisation du processeur pendant une tâche chargée et à nouveau une fois celle-ci terminée. Un seul échantillon vous en dit peu sur la durée d’un pic. Pour les tendances du jour au lendemain, utilisez un collecteur qui continue de fonctionner pendant que votre Mac dort.</p></section><section><h2>Vérifier la mémoire disponible</h2><p>Le Linux utilise de la mémoire disponible pour les caches. Dans le terminal SSH de l&#39;hôte, comparez le MemFree au MemAvailable. Ce dernier estime la quantité de mémoire que les nouvelles applications pourraient utiliser sans échange. Un petit chiffre MemFree à lui seul est une faible preuve de pression.</p><pre tabindex="0"><code>grep -E &#39;^(MemTotal|MemFree|MemAvailable):&#39; /proc/meminfo</code></pre></section><section><h2>Vérifiez le système de fichiers qui compte</h2><p>Remplacez /var/log par le répertoire dans lequel l&#39;application défaillante écrit. La première commande signale l&#39;espace de stockage sur ce système de fichiers. Le second rapporte les inodes. Un système de fichiers avec un pool d&#39;inodes fixe peut manquer d&#39;entrées pour les nouveaux fichiers même s&#39;il reste de l&#39;espace de stockage.</p><pre tabindex="0"><code>df -h /var/log
+df -i /var/log</code></pre></section>
+      <div class="ssh-faq"><h3>Que signifie une lecture manquante ?</h3><p>Traitez une valeur vide comme inconnue. Vérifiez la connexion et si le compte peut lire les compteurs Linux pertinents. Ne comptez pas une lecture manquante comme une utilisation nulle.</p><h3>Mon Mac me préviendra-t-il chaque fois qu&#39;un serveur se déconnecte ?</h3><p>L&#39;application Mac peut vous informer de l&#39;utilisation soutenue des ressources sur les hôtes connectés. Pour la détection des pannes, exécutez une vérification de disponibilité distincte à partir d&#39;une machine qui reste en ligne.</p></div></div>
+      <aside class="ssh-rail"><h2 class="mono">Essayez dans votre navigateur</h2>
+        <a class="ssh-tool-link" href="/fr/tools/cron/">Décodeur d’expressions cron ↗</a>
+        <h2 class="mono">Lectures complémentaires</h2><a href="https://docs.kernel.org/filesystems/proc.html" rel="noreferrer">Noyau Linux · Compteurs de mémoire dans /proc ↗</a><a href="https://man7.org/linux/man-pages/man1/df.1.html" rel="noreferrer">Manuel du Linux · Espace du système de fichiers et inodes ↗</a><a href="https://prometheus.io/docs/guides/node-exporter/" rel="noreferrer">Prometheus · Collecter les métriques de l&#39;hôte ↗</a>
+      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/fr/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Deux hôtes gratuits sur Mac, iPhone et iPad. Répertorié comme AI Server.</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="fr">Indisponible sur la App Store en Chine continentale et en France.</small></div></aside><h2>Continuez à lire</h2><ul class="ssh-index"><li><a href="/fr/homelab-monitoring/"><span class="mono">01</span>Surveillez un homelab pendant que votre Mac dort<span aria-hidden="true">↗</span></a></li><li><a href="/fr/docker-logs-mac/"><span class="mono">02</span>Lire les journaux Docker distants à partir d&#39;un Mac<span aria-hidden="true">↗</span></a></li></ul></main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Langue"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr" selected>Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/fr/#apps">Apps</a></li>
+        <li><a href="/fr/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/fr/ssh/">Guides et outils SSH</a></li>
+        <li><a href="/fr/privacy/">Confidentialité</a></li>
+        <li><a href="/fr/support/">Assistance</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Conçu et construit sur un Mac</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>

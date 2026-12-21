@@ -4,6 +4,17 @@ import { explain, json, sql } from './ssh-data.mjs';
 const form = document.querySelector('.ssh-desk');
 const byId = id => document.getElementById(id);
 const input = byId('input'), output = byId('output'), copy = byId('copy'), notice = byId('notice');
+const words = JSON.parse(byId('messages').textContent);
+const t = key => Object.hasOwn(words,key) ? words[key] : key;
+const lang = document.documentElement.lang;
+function errorMessage(message) {
+  if (lang === 'en' || Object.hasOwn(words,message)) return t(message);
+  const line = /^Line (\d+)(?:, column (\d+))?/.exec(message);
+  if (line) return t('Line') + ' ' + line[1] + (line[2]
+    ? ' · ' + t('Column') + ' ' + line[2] + ' — ' + t('Invalid YAML')
+    : ' — ' + t('Check the timestamp, format and stream on this line.'));
+  return form.dataset.tool === 'cron' ? t('Use a valid cron field and check the range and step.') : message;
+}
 const format = byId('format');
 const transform = { chmod, cron, docker, explain, json, sql }[form.dataset.tool];
 
@@ -12,19 +23,19 @@ function reset(message='') {
   output.removeAttribute('aria-invalid');
   input.removeAttribute('aria-invalid');
   copy.disabled = true;
-  notice.textContent = message;
+  notice.textContent = t(message);
 }
 function run() {
   reset();
   try {
-    output.value = format ? transform(input.value,format.value) : transform(input.value);
+    output.value = format ? transform(input.value,format.value) : transform(input.value, lang === 'en' ? undefined : t, lang);
     copy.disabled = false;
-    notice.textContent = 'Ready';
+    notice.textContent = t('Ready');
   } catch (e) {
     input.setAttribute('aria-invalid','true');
     output.setAttribute('aria-invalid','true');
-    output.value = e.message;
-    notice.textContent = 'Check input';
+    output.value = errorMessage(e.message);
+    notice.textContent = t('Check input');
   }
 }
 input.addEventListener('input',()=>reset('Edited'));

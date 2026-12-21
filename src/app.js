@@ -39,7 +39,7 @@ if (grid) {
   const sel = () => cells.forEach((c, i) => c.classList.toggle('sel', i === cur));
   sel();
   addEventListener('keydown', (e) => {
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.target.matches('input, textarea, select, button')) return;
     const k = e.key.toLowerCase();
     if (k === 'p' || k === 'x') {
       cells[cur].classList.remove('keep', 'rej');
@@ -65,16 +65,17 @@ if (grid) {
 // beta form: opens a pre-filled email to the configured contact address
 const form = document.getElementById('form');
 if (form) {
+  const messages = JSON.parse(document.getElementById('messages').textContent);
   const targetEmail = form.dataset.email || 'hello@lesstk.app';
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const apps = [...document.querySelectorAll('input[name=app]:checked')].map((i) => i.value).join(', ') || 'any';
+    const apps = [...document.querySelectorAll('input[name=app]:checked')].map((i) => i.value).join(', ') || messages.any;
     const email = document.getElementById('email').value;
     location.href = `mailto:${targetEmail}?subject=${encodeURIComponent('lesstk beta')}&body=${encodeURIComponent(
-      'Email: ' + email + '\nInterested in: ' + apps
+      messages.Email + ': ' + email + '\n' + messages['Interested in'] + ': ' + apps
     )}`;
     const note = document.getElementById('formnote');
-    if (note) note.textContent = 'Opening your mail app — thanks for your interest.';
+    if (note) note.textContent = messages['Opening your mail app — thanks for your interest.'];
   });
 }
 

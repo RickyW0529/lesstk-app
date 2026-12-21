@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ja" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/apps/squeeze/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/apps/squeeze/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/apps/squeeze/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/apps/squeeze/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/apps/squeeze/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/apps/squeeze/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/apps/squeeze/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/apps/squeeze/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/apps/squeeze/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squeeze — lesstk</title>
+<meta name="description" content="クリップをドロップし、ファイル サイズを指定して、デバイス上の Apple シリコン HEVC でエンコードします。">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/ja/apps/squeeze/">
+<meta property="og:title" content="Squeeze — lesstk">
+<meta property="og:description" content="クリップをドロップし、ファイル サイズを指定して、デバイス上の Apple シリコン HEVC でエンコードします。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/ja/apps/squeeze/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
+
+
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/ja/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="言語"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja" selected>日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/ja/#apps" aria-current="page">アプリ</a>
+      <a class="l" href="/ja/#details">こだわり</a>
+      <a class="l" href="/ja/#promise">料金</a>
+      <a class="l" href="/ja/#letter">私たちについて</a>
+      <a class="l" href="/ja/support/">サポート</a>
+      <a class="btn" href="/ja/#beta">ベータに参加 <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="sub-hero">
+  <div class="container">
+    <div class="breadcrumb mono">
+      <a href="/ja/">lesstk</a><span>/</span><a href="/ja/#apps">アプリ</a><span>/</span><span>Squeeze</span>
+    </div>
+    <div class="sub-head">
+      <div>
+        <span class="status-pill concept mono">開発中</span>
+        <div class="sub-title-row">
+          <div class="icon squeeze" aria-hidden="true"><i></i></div>
+          <h1>Squeeze</h1>
+        </div>
+        <p class="sub-lede">サイズを選ぶだけ。エンコードはおまかせ。</p>
+        <p class="sub-summary">ビデオを選択し、ターゲットファイルサイズを設定します。写真の共有メニューからHEVCのハードウェア圧縮を開始します。</p>
+        <div class="app-actions" style="margin-top:28px">
+          <a class="btn big" href="/ja/#beta">ベータ参加・リリース通知 <span class="arr">→</span></a>
+          <a class="link" href="/ja/privacy/#squeeze">プライバシーとデータの取り扱い</a>
+        </div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-row"><span>カテゴリ</span><b>iPhone &amp; Mac のビデオ圧縮</b></div>
+        <div class="meta-row"><span>プラットフォーム</span><b>iOS, macOS</b></div>
+        <div class="meta-row"><span>言語</span><b>English, 简体中文</b></div>
+        <div class="meta-row"><span>料金</span><b>無料トライアル付きの 1 回限りの購入として計画されています。</b></div>
+        <div class="meta-row"><span>ハイライト</span><b>サブスクリプションなし · シートをネイティブに共有 · 100% オンデバイス</b></div>
+      </div>
+    </div>
+
+    <div class="stage" style="margin-top:56px;padding:0">
+      <div class="phone-wrap">
+      <div class="phone">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="sq-title">Squeeze</div>
+          <div class="clip"><span class="badge">4K・HDR</span><span class="badge r">2:41</span></div>
+          <div class="fname"><b>IMG_4127.MOV</b><span>4.21 GB</span></div>
+          <div class="segm"><span>メール</span><span class="on">メッセージ</span><span>カスタム</span></div>
+          <div class="result">
+            <div class="from">4.21 GB</div>
+            <div class="to">380<small>MB</small></div>
+            <div class="note">1080p HEVC・HDR維持・推定</div>
+          </div>
+          <div class="slider"></div>
+          <div class="sq-btn">Squeeze</div>
+        </div>
+      </div>
+      <div class="sq-side">
+        <div><div class="n">1タップ</div>写真の共有シートから</div>
+        <div><div class="n">0バイト</div>これまでにあらゆるサーバーに送信される</div>
+      </div>
+    </div>
+      <div class="caption mono">
+        <span>デザインプレビュー・数値説明</span>
+        <span>コンセプトインターフェイス</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sub-sec">
+      <div class="container">
+        <h2>機能 <span class="serif">と構成</span></h2>
+        <div class="cap-grid">
+          <div class="cap-card">
+                <h3>成果を中心に構築</h3>
+                <ul><li>難解な CRF スライダーの代わりに、メール、メッセージ、カスタム バイト ターゲットのプリセット。</li><li>共有前に位置情報とカメラのメタデータを保存または削除するための明示的な切り替え。</li></ul>
+              </div>
+        </div>
+      </div>
+    </section>
+
+<section class="sub-sec">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>プライバシーとローカルセキュリティ</h3>
+        <p>すべてのビデオのトランスコーディングは、Apple ハードウェア エンコーダを使用してローカルで実行されます。クリップがデバイスから離れることはありません。</p>
+        <ul><li>サーバーへのアップロードはゼロです。</li><li>エクスポート前のオプションのメタデータの除去。</li></ul>
+      </div>
+      <div class="info-box">
+        <h3>次は何ですか</h3>
+        <p>これらの機能は計画されています。これらは実際のデバイスでテストした後にのみリリースされます。</p>
+        <ul><li>iOS Share Extension prototype</li><li>macOSのバッチドロップウィンドウ</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sub-sec" style="border-bottom:0">
+      <div class="container">
+        <h2>よくある質問 <span class="serif">とサポート</span></h2>
+        <div class="faq-list">
+          <div class="faq-item"><h4>Squeeze はビデオをアップロードして圧縮しますか?</h4><p>決して。 Apple シリコン メディア エンジンを使用して、すべてが iPhone、iPad、または Mac 上でローカルに実行されます。</p></div>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+          <a class="btn" href="mailto:hello@lesstk.app?subject=Squeeze%20support">電子メールサポート <span class="arr">→</span></a>
+          <a class="link" href="/ja/privacy/#squeeze">プライバシーポリシー</a>
+          <a class="link" href="/ja/#apps">すべてのアプリに戻る</a>
+        </div>
+      </div>
+    </section>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="言語"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja" selected>日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/ja/#apps">アプリ</a></li>
+        <li><a href="/ja/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/ja/ssh/">SSH ガイドとツール</a></li>
+        <li><a href="/ja/privacy/">プライバシー</a></li>
+        <li><a href="/ja/support/">サポート</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac をベースに設計および構築</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=00da39229335"></script>
+<script type="module" src="/storefront.mjs?v=4c6f5a64b84c"></script>
+<script type="module" src="/metrics.js?v=0db07d5cb678"></script>
+</body>
+</html>
