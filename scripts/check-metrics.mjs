@@ -27,7 +27,7 @@ assert.equal(await post(event, {}, {verifiedBot:true}), 204);
 assert.equal(await post(event, {}, {score:12}), 204);
 assert.equal(await post(event, {'sec-purpose':'prefetch'}), 204);
 assert.equal(await post(event, {origin:'https://example.org'}), 403);
-for (const invalid of [{...event, email:'bad'}, {...event, app:'bogus'}, {event:'click',app:'mood',channel:'cn'}, {event:'click',app:'pick',channel:'store'}]) {
+for (const invalid of [{...event, email:'bad'}, {...event, app:'bogus'}, {event:'click',app:'pick',channel:'cn'}, {event:'click',app:'pick',channel:'store'}]) {
   assert.equal(await post(invalid), 400);
 }
 assert.equal(db.prepare('SELECT count(*) AS n FROM daily_metrics').get().n, 0);
@@ -74,7 +74,9 @@ p.handlers.scroll();
 p.handlers.scroll();
 assert.deepEqual(sent.map(e=>e.event),['engaged','deep']);
 p=load('/apps/quaver/');
-const click={isTrusted:true,target:{closest:()=>({dataset:{download:'quaver:cn'}})}};
+const catalog = JSON.parse(readFileSync('public/apps.json','utf8')).apps;
+const channel = catalog.find(app=>app.slug==='quaver').appStoreUrlCN ? 'cn' : 'store';
+const click={isTrusted:true,target:{closest:()=>({dataset:{download:'quaver:'+channel}})}};
 p.handlers.click(click);
 p.handlers.click(click);
 assert.equal(sent.length,3);
@@ -86,8 +88,8 @@ for (const data of sent) assert.equal(await post(data),202);
 assert.equal(await post(event),202);
 assert.deepEqual(
   Object.values(db.prepare('SELECT sum(engaged),sum(deep),sum(clicks) FROM daily_metrics').get()),[3,2,1]);
-assert.equal(db.prepare("SELECT clicks FROM daily_metrics WHERE app='quaver' AND channel='cn'").get().clicks,1);
-for (const app of JSON.parse(readFileSync('public/apps.json','utf8')).apps) {
+assert.equal(db.prepare("SELECT clicks FROM daily_metrics WHERE app='quaver' AND channel=?").get(channel).clicks,1);
+for (const app of catalog) {
   for (const file of ['public/index.html', 'public/apps/'+app.slug+'/index.html']) {
     const html = readFileSync(file,'utf8');
     assert.equal(html.includes('data-download="'+app.slug+':store"'), !!app.appStoreUrl);

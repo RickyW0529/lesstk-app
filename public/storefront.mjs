@@ -1,4 +1,4 @@
-// Apple Lookup, 2026-12-21. Only offer storefronts checked for this listing.
+// The daily Apple check covers this same list of selectable storefronts.
 export const regions = 'US CN HK TW SG JP KR DE FR ES GB CA AU MX'.split(' ');
 const copy = {
   en: ['App Store region', 'Not listed in this region.', 'Download on the App Store'],
@@ -22,7 +22,7 @@ export function destination(url, china, region, verified) {
   if (!region) return url;
   if (!verified.includes(region)) return null;
   if (region === 'CN') return china || null;
-  return url.replace('/us/app/', '/' + region.toLowerCase() + '/app/');
+  return url.replace(/\/[a-z]{2}\/app\//, '/' + region.toLowerCase() + '/app/');
 }
 
 export function localizeSites(lang, links) {
@@ -54,7 +54,7 @@ if (typeof document !== 'undefined') {
     if (regions.includes(saved)) selected = saved;
   } catch {}
   const controls = [];
-  // The statically rendered US quote and the selector share the same regional
+  // The statically rendered quote and the selector share the same regional
   // offers. No request to Apple or currency conversion runs in the browser.
   const offers = new Map();
   if (document.querySelector('.store-price')) {
@@ -74,6 +74,7 @@ if (typeof document !== 'undefined') {
     const china = box.querySelector('[data-download$=":cn"]');
     const slug = main.dataset.download.split(':')[0];
     const original = main.href;
+    const available = box.dataset.regions.split(' ');
     const citations = references.filter(link => link.href === original);
     const status = box.closest('.chapter, .sub-head')?.querySelector('.status-pill');
     const originalStatus = status?.textContent;
@@ -92,15 +93,15 @@ if (typeof document !== 'undefined') {
     const price = box.querySelector('.store-price');
     function render() {
       select.value = selected;
-      const target = destination(original, china?.href, selected, box.dataset.regions.split(' '));
-      const quote = offers.get(original)?.find(item => item.eligibleRegion === (selected || 'US'));
+      const target = destination(original, china?.href, selected, available);
+      const quote = offers.get(original)?.find(item => item.eligibleRegion === (selected || available[0]));
       const href = target && (quote?.url || target);
       if (price) {
         price.hidden = !href || !quote;
         const output = price.querySelector('[role="status"]');
         output.replaceChildren();
         if (!price.hidden) {
-          // The selector already names the region, except for the US fallback.
+          // The selector already names the region, unless the default quote is shown.
           const parts = quote.description.split(' · ').slice(selected ? 1 : 0);
           for (const part of parts) {
             const item = document.createElement('span');
@@ -111,7 +112,7 @@ if (typeof document !== 'undefined') {
         }
       }
       if (fallback) fallback.hidden = !!selected;
-      if (china) china.hidden = !!selected;
+      if (china) china.hidden = !!selected || original === china.href;
       if (status) {
         status.textContent = href ? originalStatus : unavailable;
         status.lang = lang;
@@ -127,7 +128,7 @@ if (typeof document !== 'undefined') {
       if (!href) return;
       main.href = href;
       main.firstChild.textContent = (main.classList.contains('big') ? download : 'App Store') + ' ';
-      main.dataset.download = slug + (selected === 'CN' ? ':cn' : ':store');
+      main.dataset.download = slug + ((selected || available[0]) === 'CN' ? ':cn' : ':store');
     }
     controls.push(render);
     select.onchange = () => {

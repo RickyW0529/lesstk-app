@@ -824,6 +824,9 @@
   "Pro yearly": "Pro 年付",
   "Pro lifetime": "Pro 买断",
   "Lifetime upgrade": "Lifetime 买断",
+  "Download in mainland China ↗": "中国大陆区下载 ↗",
+  "Unavailable in these App Store regions — {regions}": "以下 App Store 地区暂未上架 — {regions}",
+  "7-day trial": "试用 7 天",
   "7-day free trial": "免费试用 7 天",
   "Per theme": "每款主题",
   "Prices checked {date}. The App Store shows the current price.": "价格更新于 {date}，以 App Store 实际显示为准。"

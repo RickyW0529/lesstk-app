@@ -4,7 +4,20 @@
 
 首页标题、描述、工作室简介和 FAQ 的英文原文在 `content/seo.json`，其余语言在 `content/locales/`。FAQ 页面文字和 JSON-LD 共用同一组问答。更新商店名称、平台或付费权益时，同时核对这组文案。已上架应用的链接来自各自的 `appStoreUrl`，语言与商店地区分别选择。
 
-## App Store 价格核对记录
+## App Store 每日同步
+
+[同步任务](https://github.com/xlryan/lesstk-app/actions/workflows/store-sync.yml) 在北京时间每天 08:37 计划运行。也可在 Actions 里对 main 选择 Run workflow。读取 Apple 的公开数据，不需要 App Store Connect 密钥，也不会修改 App Store 上的定价。
+
+- 当前报价以 [商店快照](../content/store-prices.json) 为准。覆盖官网地区选择器的 14 个地区，清单见 `src/storefront.mjs`。每次逐区向 Apple Lookup 查询 5 个应用 ID，验证发布者、Bundle ID、地区、币种和下载价。再从对应地区商品页读取内购并交叉检查下载价。历史上架记录消失时，会用单独的 ID 再次查询。
+- `download` 表示下载价。`monthly`、`yearly`、`lifetime`、`trial` 和 `themes` 分别记录月付、年付、买断、试用和每款主题价格。主题同价时网页合并显示。商店链接优先使用美区，其次选择其他可用地区。路径名不同时使用 `storeSlug`，中国大陆链接使用 `appStoreUrlCN`。
+- 币种、可用性和价格取决于商店地区，语言决定标签和数字格式。无地区偏好时显示标明地区的默认报价。静态 HTML 与 llms.txt 含默认报价，JSON-LD 为每个有售地区生成独立的 Offer。price 仅描述下载价，内购金额列入 description。
+- `checkedAt` 是发布快照的核验日期。日常无变化时仅记录 Actions 摘要。若发现变化，任务更新清单和快照，执行 `npm run check`，通过后提交并直接调用 Cloudflare 发布流程。发布后核验 8 个首页和 40 个产品页。上轮若提交成功但未上线，下次检查到首页报价不匹配会重新发布。
+- 请求出错、商店跳转、数据矛盾、内购缺项、出现未知内购或某款应用在全部地区消失时，同步停止并在 Actions 报错。先查看运行记录，再决定重跑或更新 `scripts/apple-store.mjs` 的识别规则和测试。更换收费模式时，还需复核产品权益与 FAQ 文案。
+- 本地只读检查使用 `npm run store:check`。需要落盘时运行 `npm run store:sync`，再执行 `npm run check`。可用 `node scripts/verify-store.mjs` 比对当前构建与线上报价。误发布时先暂停同步，回退对应同步提交并推送 main，核对官网后修复规则再启用。公开仓库连续 60 天无活动时，[GitHub 可能停用计划任务](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)，可在 Actions 里重新启用。
+
+### 2026 年 12 月 21 日的初始核对记录
+
+以下为迁移到每日同步前的历史记录，最新价格请查看上方商店快照。
 
 2026 年 12 月 21 日核对官网支持的 14 个商店地区。按地区查询 [Apple Lookup](https://itunes.apple.com/lookup?id=6841816432,6847154504,6754647237,6752542780,6841764234&country=us) 的商店 ID、上架状态、下载价、币种和详情链接，再逐区查看 App Store 页面列出的内购项目。下表的金额为商店原价，没有按汇率折算。横线代表该地区未上架。
 
@@ -30,13 +43,6 @@
 | CA | CAD | 4.99 | 39.99 | 119.99 | 3.99 | 4.99 | 4.99 | 1.00 | 0.99 |
 | AU | AUD | 5.99 | 49.99 | 149.99 | 4.99 | 5.99 | 5.99 | 2.00 | 1.99 |
 | MX | MXN | 89.00 | 599.00 | 1,999.00 | 69.00 | 89.00 | 89.00 | 19.00 | 19.00 |
-
-### 更新价格
-
-1. 通过 [Apple 查询接口](https://itunes.apple.com/lookup?id=6752542780&country=cn) 按 ID 和地区确认下载价、币种与实际商店地址。从对应地区的商品页内购清单核对各项金额。若页面跳转至 Today，不能把它当作商品页。
-2. 更新 `content/store-prices.json` 和上表。`download` 对应下载价格，`monthly`、`yearly`、`lifetime`、`trial`、`theme` 分别记录月付、年付、买断、试用及单款主题。商店路径名称与美区不同时用 `storeSlug`，中国大陆使用清单中的 `appStoreUrlCN`。全量核对后再更新 `checkedAt`。
-3. 页面文字和数字格式随所选语言变化。商店地区决定可用性、币种、金额和下载地址。没有地区信息时标明美区参考价。静态 HTML 与 llms.txt 使用标有地区的美区价格，JSON-LD 为各区分别提供带 eligibleRegion 的 Offer。Offer 的 price 仅描述下载价，内购金额写在 description 里。
-4. 运行 `npm run check`，验证商店 ID、地区覆盖、币种、金额、各语言的报价和下载链接。官网显示核价快照，实际购买以 App Store 为准。
 
 ## TODO 待确认的商业信息
 

@@ -127,10 +127,10 @@ export function validateAll() {
 
     if (app.storeRegions !== undefined) {
       const codes = app.storeRegions;
-      assert(Array.isArray(codes) && codes.includes('US') && codes.every(code => regions.includes(code))
+      assert(Array.isArray(codes) && codes.length > 0 && codes.every(code => regions.includes(code))
         && new Set(codes).size === codes.length && codes.includes('CN') === !!app.appStoreUrlCN
-        && app.status === 'released' && /^https:\/\/apps\.apple\.com\/us\/app\//.test(app.appStoreUrl),
-        `${rel}: check storeRegions against the US listing and mainland China URL`, errors);
+        && app.status === 'released' && String(app.appStoreUrl).startsWith('https://apps.apple.com/'+codes[0].toLowerCase()+'/app/'),
+        `${rel}: check storeRegions against the default listing and mainland China URL`, errors);
     }
     if (app.appStoreUrlCN !== undefined) {
       const primaryId = String(app.appStoreUrl).match(/\/id([0-9]+)\/?(?:[?#]|$)/)?.[1];

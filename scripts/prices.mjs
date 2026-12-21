@@ -1,7 +1,18 @@
 import { readFileSync } from 'node:fs';
-import { destination } from '../src/storefront.mjs';
+import { themes } from './apple-store.mjs';
+import { destination, regions } from '../src/storefront.mjs';
 
 export const prices = JSON.parse(readFileSync(new URL('../content/store-prices.json', import.meta.url), 'utf8'));
+
+export function storeNotice(app, lang, translate) {
+  const missing = regions.filter(code=>!app.storeRegions.includes(code));
+  if (!missing.length) return '';
+  if (missing.join(' ')==='CN') return translate('Unavailable on the App Store in mainland China.');
+  if (missing.join(' ')==='CN FR') return translate('Unavailable on the App Store in mainland China and France.');
+  const names = new Intl.DisplayNames([lang], {type:'region'});
+  const list = new Intl.ListFormat(lang).format(missing.map(code=>names.of(code)));
+  return translate('Unavailable in these App Store regions — {regions}').replace('{regions}',list);
+}
 
 // Store region determines currency. Page language determines labels and number formatting.
 export function storeOffer(app, region, lang, translate) {
@@ -20,7 +31,15 @@ export function storeOffer(app, region, lang, translate) {
   if (row.yearly != null) parts.push(price('Pro yearly', row.yearly));
   if (row.lifetime != null) parts.push(price(app.slug === 'mood' ? 'Lifetime upgrade' : 'Pro lifetime', row.lifetime));
   if (row.trial === 0) parts.push(translate('7-day free trial'));
-  if (row.theme != null) parts.push(price('Per theme', row.theme));
+  else if (row.trial != null) parts.push(price('7-day trial', row.trial));
+  const distinct = [...new Set(Object.values(row.themes ?? {}))];
+  if (row.theme != null || distinct.length===1) parts.push(price('Per theme', row.theme ?? distinct[0]));
+  else if (row.themes) {
+    for (const [name,hans,hant] of themes) {
+      const label = lang==='zh-Hant' ? hant || hans : lang==='zh-Hans' ? hans : name;
+      parts.push(label+' '+money.format(row.themes[name]));
+    }
+  }
   // The offer price is for getting the app. In-app purchases are optional.
   return {
     '@type':'Offer', eligibleRegion:region, url:url.href,

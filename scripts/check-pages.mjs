@@ -40,8 +40,9 @@ for (const [i, app] of apps.entries()) {
   assert.ok(detail.includes('href="/privacy/#' + slug + '"'), slug + ' missing privacy link');
   assert.ok(privacy.includes('id="' + slug + '"') && privacy.includes(escape(app.privacy.summary)), slug + ' missing privacy');
   assert.ok(support.includes('id="' + slug + '"') && support.includes('href="' + route + '"'), slug + ' missing support');
-  for (const {q} of app.support?.faq ?? []) {
-    assert.ok(detail.includes(escape(q)) && support.includes(escape(q)), slug + ' missing FAQ');
+  for (const {q,storeRegion} of app.support?.faq ?? []) {
+    const show = !storeRegion || app.storeRegions.includes(storeRegion);
+    for (const page of [detail,support]) assert.equal(page.includes(escape(q)),show,slug+' regional FAQ');
   }
   assert.equal(home.includes('name="app" value="' + escape(app.shortName) + '"'), !released, slug + ' beta picker');
   if (released) {

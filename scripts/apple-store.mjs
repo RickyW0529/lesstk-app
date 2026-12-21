@@ -78,8 +78,8 @@ export function purchases(slug, pairs, currency) {
   }
   if (slug==='quaver') {
     requireValue(Object.keys(themePrices).length===themes.length,'Incomplete Quaver themes');
-    if (new Set(Object.values(themePrices)).size===1) values.theme=Object.values(themePrices)[0];
-    else values.themes=Object.fromEntries(themes.map(([name])=>[name,themePrices[name]]));
+    // Preserve each verified item even if all current prices are equal.
+    values.themes=Object.fromEntries(themes.map(([name])=>[name,themePrices[name]]));
   }
   return values;
 }

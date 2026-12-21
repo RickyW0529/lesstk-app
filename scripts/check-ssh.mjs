@@ -6,10 +6,13 @@ const read = path => readFileSync(file(path), 'utf8');
 const { brand: { domain } } = JSON.parse(read('content/site.json'));
 const guides = JSON.parse(read('content/ssh-guides.json'));
 const tools = ['cron', 'chmod', 'docker', 'sql', 'explain', 'json'];
+const app = JSON.parse(read('public/apps.json')).apps.find(a => a.slug === 'ai-server');
 const product = '/apps/ai-server/';
 for (const route of ['/', product, '/ssh/', ...guides.map(g=>'/'+g.slug+'/'), ...tools.map(t=>'/tools/'+t+'/')]) {
   const html = read('public'+route+'index.html');
-  assert.match(html, /data-download="ai-server:store"[\s\S]{1,300}?<small[^>]*>Unavailable on the App Store in mainland China and France\.<\/small>/, route + ' missing storefront notice');
+  assert.ok(html.includes('data-regions="'+app.storeRegions.join(' ')+'"'), route+' wrong storefronts');
+  assert.ok(html.includes('data-download="ai-server:store"'), route+' missing download');
+  assert.equal(html.includes('data-download="ai-server:cn"'),!!app.appStoreUrlCN,route+' China download');
 }
 const sitemap = [...read('public/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 const titles = new Set();
@@ -86,7 +89,6 @@ function inspect(route) {
   return { heading, body, visible: plain(body), links, schema };
 }
 
-const app = JSON.parse(read('public/apps.json')).apps.find(a => a.slug === 'ai-server');
 assert.equal(app?.name, 'Lesstk SSH', 'public catalog brand');
 assert.equal(app.status, 'released', 'public catalog status');
 assert.match(app.appStoreUrl, /^https:\/\/apps\.apple\.com\/(?:[^?#]*\/)?id6841816432\/?(?:[?#]|$)/);

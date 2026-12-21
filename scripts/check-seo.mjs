@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { locales } from './messages.mjs';
 import { validateAll } from './validate.mjs';
+import { themes } from './apple-store.mjs';
 import { prices } from './prices.mjs';
 
 const {site, apps} = validateAll();
@@ -19,8 +20,19 @@ const currencies = {
 };
 const paidItems = {
   'ai-server':['monthly','yearly','lifetime'], squeeze:['lifetime'], mood:['lifetime'],
-  quaver:['lifetime','theme'], storycards:['download']
+  quaver:['lifetime','trial'], storycards:[]
 };
+function amounts(slug,row) {
+  const fields = ['download',...paidItems[slug]];
+  if (slug==='quaver') {
+    if (!row.themes) fields.push('theme');
+    else {
+      assert.equal(row.theme,undefined);
+      assert.deepEqual(Object.keys(row.themes).sort(),themes.map(([name])=>name).sort());
+    }
+  }
+  return {...Object.fromEntries(fields.map(k=>[k,row[k]])),...row.themes};
+}
 assert.deepEqual(Object.keys(prices.apps).sort(),Object.keys(paidItems).sort());
 assert.equal(new Date(prices.checkedAt).toISOString().slice(0,10),prices.checkedAt);
 for (const [slug,record] of Object.entries(prices.apps)) {
@@ -30,11 +42,9 @@ for (const [slug,record] of Object.entries(prices.apps)) {
   for (const [code,row] of Object.entries(record.regions)) {
     const key = slug+' '+code;
     assert.equal(row.currency,currencies[code],key);
-    if (app.pricing.model==='freemium_with_lifetime') assert.equal(row.download,0,key);
-    if (slug==='quaver') assert.equal(row.trial,0,key);
-    for (const field of paidItems[slug]) {
-      assert.ok(Number.isFinite(row[field]) && row[field]>0,key+' '+field);
-      if (['KRW','JPY'].includes(row.currency)) assert.ok(Number.isInteger(row[field]),key);
+    for (const [field,value] of Object.entries(amounts(slug,row))) {
+      assert.ok(Number.isFinite(value) && value>=0,key+' '+field);
+      if (['KRW','JPY'].includes(row.currency)) assert.ok(Number.isInteger(value),key);
     }
   }
 }
@@ -48,7 +58,7 @@ function checkPage(path) {
   assert.equal(head.match(/rel="canonical"/g)?.length,1,path);
   assert.equal(head.match(/rel="alternate" hreflang=/g)?.length,languages.length+1,path);
   assert.equal(head.includes('content="noindex"'),path.endsWith('/404.html'),path);
-  assert.doesNotMatch(html,/<!-- entities -->|<!-- store-price:|待填|TODO/,path);
+  assert.doesNotMatch(html,/<!-- entities -->|<!-- store-(?:notice|price):|待填|TODO/,path);
   if (path.startsWith('/zh-')) assert.doesNotMatch(html,/您|60\s*兆像素|Quaver 适用于 Mac/i,path);
 
   const levels = [...body.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/g)].map(([,level,label])=>{
@@ -133,14 +143,19 @@ for (const id of languages) {
       assert.equal(offer.price,row.download);
       assert.equal(offer.priceCurrency,row.currency);
       const money = new Intl.NumberFormat(id,{style:'currency',currency:row.currency,currencyDisplay:'code'});
-      for (const key of paidItems[app.slug]) assert.ok(offer.description.includes(money.format(row[key])),detail+region+key);
+      for (const [key,value] of Object.entries(amounts(app.slug,row))) {
+        const freeLabel = key==='download' ? 'Free download' : key==='trial' ? '7-day free trial' : null;
+        const expected = value===0 && freeLabel ? dictionary[freeLabel] ?? freeLabel : money.format(value);
+        assert.ok(offer.description.includes(expected),detail+region+key);
+      }
       if (app.slug==='squeeze') {
-        const free = dictionary['Free download'] ?? 'Free download';
+        const base = row.download===0 ? dictionary['Free download'] ?? 'Free download'
+          : (dictionary['One-time purchase'] ?? 'One-time purchase')+' '+money.format(row.download);
         const pro = dictionary['Pro lifetime'] ?? 'Pro lifetime';
-        assert.deepEqual(offer.description.split(' · ').slice(1),[free,pro+' '+money.format(row.lifetime)],detail+region);
+        assert.deepEqual(offer.description.split(' · ').slice(1),[base,pro+' '+money.format(row.lifetime)],detail+region);
       }
       if (region==='CN') assert.equal(offer.url,app.appStoreUrlCN);
-      if (region==='US') {
+      if (region===app.storeRegions[0]) {
         assert.equal(offer.url,app.appStoreUrl);
         for (const page of [html,read(detail+'index.html')]) {
           assert.ok(page.includes('<span role="status">'+offer.description+'</span>'),detail);

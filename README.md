@@ -60,6 +60,14 @@ The build versions image URLs by content and checks both Twitter and Open
 Graph tags against the local JPEGs. To preview after deployment, paste the
 page URL into the X composer without publishing.
 
+## Daily App Store checks
+
+[Sync App Store prices](https://github.com/xlryan/lesstk-app/actions/workflows/store-sync.yml)
+checks five apps across the 14 supported storefronts at 00:37 UTC daily.
+Use `npm run store:check` for a read-only check. The scheduled job validates
+all eight languages and publishes changed prices and availability. See
+[the sync and recovery instructions](docs/SEO.md) for details.
+
 ## CI/CD Setup (GitHub Actions → Cloudflare Pages)
 
 Configure the following repository secrets in **Settings → Secrets and variables → Actions**:

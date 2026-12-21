@@ -14,6 +14,8 @@ for (const app of catalog.filter(a => a.storeRegions)) {
     assert.equal(href.split('/').at(-1), app.appStoreUrl.split('/').at(-1));
   }
 }
+assert.equal(destination('https://apps.apple.com/hk/app/test/id1',null,'GB',['HK','GB']),
+  'https://apps.apple.com/gb/app/test/id1');
 assert.deepEqual(preferences('zh-Hant-US'), {lang:'zh-Hant',region:'US'});
 assert.deepEqual(preferences('en-CN'), {lang:'en',region:'CN'});
 assert.deepEqual(preferences('zh-HK'), {lang:'zh-Hant',region:'HK'});

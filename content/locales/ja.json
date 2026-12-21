@@ -824,6 +824,9 @@
   "Pro yearly": "Pro 年額",
   "Pro lifetime": "Pro 買い切り",
   "Lifetime upgrade": "Lifetime 買い切り",
+  "Download in mainland China ↗": "中国本土でダウンロード ↗",
+  "Unavailable in these App Store regions — {regions}": "以下の地域の App Store では配信されていません — {regions}",
+  "7-day trial": "7日間のトライアル",
   "7-day free trial": "7 日間無料体験",
   "Per theme": "テーマ 1 点につき",
   "Prices checked {date}. The App Store shows the current price.": "{date} 確認。最新の価格は App Store でご確認ください。"

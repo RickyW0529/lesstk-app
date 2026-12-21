@@ -271,13 +271,11 @@ function renderProductAction(app, detail = false) {
   const target = url === app.appStoreUrl ? ` data-download="${esc(app.slug)}:store" target="_blank" rel="noopener"` : '';
   const primary = `<a class="btn${detail ? ' big' : ''}" href="${esc(url)}"${target}>${esc(label)} <span class="arr">→</span></a>`;
   if (!app.storeRegions && !app.appStoreUrlCN) return primary;
-  const notice = app.slug === 'ai-server' ? 'Unavailable on the App Store in mainland China and France.'
-    : 'Unavailable on the App Store in mainland China.';
   const alternate = app.appStoreUrlCN
-    ? `<a class="link" lang="zh-CN" data-download="${esc(app.slug)}:cn" href="${esc(app.appStoreUrlCN)}" target="_blank" rel="noopener" aria-label="中国区下载 ${esc(app.shortName)}">中国区下载 ↗</a>`
-    : `<small lang="en">${notice}</small>`;
+    ? `<a class="link" data-download="${esc(app.slug)}:cn" href="${esc(app.appStoreUrlCN)}" target="_blank" rel="noopener"${url===app.appStoreUrlCN ? ' hidden' : ''}>Download in mainland China ↗</a>`
+    : '';
   const regions = app.storeRegions ? ` data-regions="${esc(app.storeRegions.join(' '))}"` : '';
-  return `<div class="store-links"${regions}>${primary}${alternate}<!-- store-price:${app.slug} --></div>`;
+  return `<div class="store-links"${regions}>${primary}${alternate}<!-- store-notice:${app.slug} --><!-- store-price:${app.slug} --></div>`;
 }
 
 function renderChapter(app, index) {
@@ -735,6 +733,11 @@ export function buildSite() {
     process.exit(1);
   }
 
+  for (const app of apps) {
+    if (app.support?.faq) {
+      app.support.faq = app.support.faq.filter(faq => !faq.storeRegion || app.storeRegions?.includes(faq.storeRegion));
+    }
+  }
   fs.rmSync(PUBLIC_DIR, { recursive: true, force: true });
   fs.mkdirSync(PUBLIC_DIR, { recursive: true });
 

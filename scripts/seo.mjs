@@ -62,7 +62,7 @@ export function llmsText(site, apps, base, lang, translate) {
       translate(status), platformNames(app,translate).join(', '),
       translate(priceLabel), translate(privacyLabel)
     ].join(' · '), '  '+[translate(storeName ? app.category : app.tagline), spec && translate(spec)].filter(Boolean).join(storeName ? ' · ' : ' '));
-    const offer = storeOffer(app,'US',lang,translate);
+    const offer = storeOffer(app,app.storeRegions?.[0],lang,translate);
     if (offer) lines.push('  - App Store · '+offer.description);
   }
   lines.push('', '## '+translate('Guides & tools'), '');
