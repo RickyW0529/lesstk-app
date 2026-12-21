@@ -2,8 +2,8 @@ export default new Map([
   [
     "ai-server",
     {
-      "status": "in_review",
-      "appStoreUrl": false,
+      "status": "released",
+      "appStoreUrl": true,
       "appStoreUrlCN": false
     }
   ],
@@ -53,6 +53,14 @@ export default new Map([
       "status": "released",
       "appStoreUrl": true,
       "appStoreUrlCN": true
+    }
+  ],
+  [
+    "storycards",
+    {
+      "status": "released",
+      "appStoreUrl": true,
+      "appStoreUrlCN": false
     }
   ]
 ]);

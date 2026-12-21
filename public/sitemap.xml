@@ -1,5 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://lesstk.app/ssh/</loc></url>
+  <url><loc>https://lesstk.app/ssh-client-mac/</loc></url>
+  <url><loc>https://lesstk.app/termius-alternative/</loc></url>
+  <url><loc>https://lesstk.app/docker-logs-mac/</loc></url>
+  <url><loc>https://lesstk.app/linux-server-monitor/</loc></url>
+  <url><loc>https://lesstk.app/postgres-lock-wait/</loc></url>
+  <url><loc>https://lesstk.app/ssh-without-subscription/</loc></url>
+  <url><loc>https://lesstk.app/homelab-monitoring/</loc></url>
+  <url><loc>https://lesstk.app/redis-client-mac/</loc></url>
+  <url><loc>https://lesstk.app/tools/docker/</loc></url>
+  <url><loc>https://lesstk.app/tools/cron/</loc></url>
+  <url><loc>https://lesstk.app/tools/chmod/</loc></url>
+  <url><loc>https://lesstk.app/tools/sql/</loc></url>
+  <url><loc>https://lesstk.app/tools/explain/</loc></url>
+  <url><loc>https://lesstk.app/tools/json/</loc></url>
   <url><loc>https://lesstk.app/</loc></url>
   <url><loc>https://lesstk.app/privacy/</loc></url>
   <url><loc>https://lesstk.app/support/</loc></url>
@@ -10,4 +25,5 @@
   <url><loc>https://lesstk.app/apps/mood/</loc></url>
   <url><loc>https://lesstk.app/apps/tidy-sense/</loc></url>
   <url><loc>https://lesstk.app/apps/quaver/</loc></url>
+  <url><loc>https://lesstk.app/apps/storycards/</loc></url>
 </urlset>

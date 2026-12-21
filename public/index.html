@@ -14,7 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=4b27813b0a9f">
+<link rel="stylesheet" href="/styles.css?v=b4a9710c65d2">
+
+
 </head>
 <body>
 
@@ -42,13 +44,15 @@
     <h1 class="tag">Less talk. <em>Just tools.</em></h1>
     <p class="lede">Small, deliberate apps that each do one job — fast, private, and unmistakably native.</p>
     <div class="hero-cta">
-      <a class="btn big" href="/apps/ai-server/">Explore AI Server <span class="arr">→</span></a>
-      <a class="link" href="#apps">See all 7 apps</a>
+      <a class="btn big" href="/apps/ai-server/">Explore Lesstk SSH <span class="arr">→</span></a>
+      <a class="link" href="#apps">See all 8 apps</a>
     </div>
     <div class="released-links">
       <span class="mono">Available now</span>
+      <a href="/apps/ai-server/"><img src="/assets/ai-server/icon.webp" alt="" width="24" height="24">Lesstk SSH</a>
       <a href="/apps/mood/"><img src="/assets/mood/icon.webp" alt="" width="24" height="24">Mood</a>
       <a href="/apps/quaver/"><img src="/assets/quaver/icon.webp" alt="" width="24" height="24">Quaver</a>
+      <a href="/apps/storycards/"><img src="/assets/storycards/icon.webp" alt="" width="24" height="24">What Happens Next?</a>
     </div>
   </div>
 
@@ -65,21 +69,21 @@
 <section id="apps">
   <div class="container">
     <div class="sec-head">
-      <div><span class="idx mono">01 — The kit</span><h2 class="rv">7 apps. <span class="serif">Each with one job.</span></h2></div>
+      <div><span class="idx mono">01 — The kit</span><h2 class="rv">8 apps. <span class="serif">Each with one job.</span></h2></div>
       <p class="rv">We’d rather ship focused tools that feel inevitable than one app that does everything badly. Each product has its own spec, pricing clarity, and local-first architecture.</p>
     </div>
 
     <div class="chapter" id="app-ai-server">
   <div class="copy rv">
     <div class="app-id">
-      <div class="icon img-icon"><img src="/assets/ai-server/icon.webp" alt="AI Server icon"></div>
+      <div class="icon img-icon"><img src="/assets/ai-server/icon.webp" alt="Lesstk SSH icon"></div>
       <div>
-        <h3>AI Server</h3>
-        <div class="kind">SSH &amp; Linux monitoring</div>
+        <h3>Lesstk SSH</h3>
+        <div class="kind">SSH client &amp; Linux monitoring</div>
       </div>
     </div>
-    <p class="pitch">Check the server. <em>Decide what to share.</em></p>
-    <p class="sum">Connect directly over SSH to check CPU load, memory and free disk space. You can run commands without an AI account. For a second opinion, choose a model and turn on diagnostic sharing.</p>
+    <p class="pitch">One host. <em>Two terminals on Mac.</em></p>
+    <p class="sum">Follow a Docker log in one pane and run commands in the other. On iPhone or iPad, check memory, disk space and the last few lines before a restart. Save two hosts for free.</p>
     <ul class="details">
       <li><span><b>Host fingerprints</b> are checked on each connection.</span></li>
       <li><span><b>Offline readings</b> show when the server was last checked.</span></li>
@@ -87,11 +91,12 @@
       <li><span><b>Single-use approvals</b> expire after 15 minutes.</span></li>
     </ul>
     <div class="meta mono">
-      <span class="status-pill in_review">Submitted for App Store review</span>
+      <span class="status-pill released">Available as AI Server on the App Store</span>
       <span>iOS 17+ · iPadOS 17+ · macOS 14+</span>
     </div>
     <div class="app-actions">
-      <a class="link" href="/apps/ai-server/">Explore AI Server →</a>
+      <div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="en">Unavailable on the App Store in mainland China and France.</small></div>
+      <a class="link" href="/apps/ai-server/">Explore Lesstk SSH →</a>
     </div>
   </div>
   <div class="rv">
@@ -259,7 +264,7 @@
       <span>iOS 17+ · iPadOS 17+</span>
     </div>
     <div class="app-actions">
-      <a class="btn" href="https://apps.apple.com/us/app/lesstk-mood/id6754647237" data-download="mood:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a>
+      <div class="store-links" data-regions="US HK TW SG JP KR DE FR ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/lesstk-mood/id6754647237" data-download="mood:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="en">Unavailable on the App Store in mainland China.</small></div>
       <a class="link" href="/apps/mood/">Explore Mood →</a>
     </div>
   </div>
@@ -322,9 +327,7 @@
       <span>iOS 17+ · iPadOS 17+ · macOS 14+ · watchOS 10+ remote</span>
     </div>
     <div class="app-actions">
-      <div class="store-links"><a class="btn" href="https://apps.apple.com/us/app/quaver-metronome-tuner/id6752542780" data-download="quaver:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a>
-        <a class="link" lang="zh-CN" data-download="quaver:cn" href="https://apps.apple.com/cn/app/quaver-%E8%8A%82%E6%8B%8D%E5%99%A8%E4%B8%8E%E8%B0%83%E9%9F%B3%E5%99%A8/id6752542780" target="_blank" rel="noopener" aria-label="中国区下载 Quaver">中国区下载 ↗</a>
-      </div>
+      <div class="store-links" data-regions="US CN HK TW SG JP KR DE FR ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/quaver-metronome-tuner/id6752542780" data-download="quaver:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><a class="link" lang="zh-CN" data-download="quaver:cn" href="https://apps.apple.com/cn/app/quaver-%E8%8A%82%E6%8B%8D%E5%99%A8%E4%B8%8E%E8%B0%83%E9%9F%B3%E5%99%A8/id6752542780" target="_blank" rel="noopener" aria-label="中国区下载 Quaver">中国区下载 ↗</a></div>
       <a class="link" href="https://lesstk.com/en">Practice online</a>
       <a class="link" href="/apps/quaver/">Explore Quaver →</a>
     </div>
@@ -332,6 +335,37 @@
   <div class="rv">
     <div class="shot-frame"><img src="/assets/quaver/metronome.jpg" alt="Quaver’s metronome on Mac with the dial set to 112 BPM and controls for accents and subdivisions." loading="lazy"></div>
     <div class="mock-cap mono">Quaver for Mac · Metronome · 112 BPM</div>
+  </div>
+</div>
+
+    <div class="chapter flip" id="app-storycards">
+  <div class="copy rv">
+    <div class="app-id">
+      <div class="icon img-icon"><img src="/assets/storycards/icon.webp" alt="What Happens Next? icon"></div>
+      <div>
+        <h3>What Happens Next?</h3>
+        <div class="kind">Picture stories for iPhone &amp; iPad</div>
+      </div>
+    </div>
+    <p class="pitch">A cardboard box. <em>A car or a bed for Teddy?</em></p>
+    <p class="sum">Sit down with your child and choose a picture story. Put the scenes in order or pick an ending, then go back to the first picture and let your child tell it their way.</p>
+    <ul class="details">
+      <li><span><b>Five stories</b> to put in order.</span></li>
+      <li><span><b>Three stories</b> with two possible endings each.</span></li>
+      <li><span><b>Eight languages</b> with optional spoken hints.</span></li>
+    </ul>
+    <div class="meta mono">
+      <span class="status-pill released">Available on the App Store</span>
+      <span>iOS 17+ · iPadOS 17+</span>
+    </div>
+    <div class="app-actions">
+      <div class="store-links" data-regions="US HK TW SG JP KR DE FR ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/what-happens-next-by-lesstk/id6841764234" data-download="storycards:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="en">Unavailable on the App Store in mainland China.</small></div>
+      <a class="link" href="/apps/storycards/">Explore What Happens Next? →</a>
+    </div>
+  </div>
+  <div class="rv">
+    <div class="shot-frame"><img src="/assets/storycards/shelf.webp" alt="The illustrated story shelf in What Happens Next? on iPad." loading="lazy"></div>
+    <div class="mock-cap mono">What Happens Next? on iPad · Story shelf</div>
   </div>
 </div>
   </div>
@@ -345,8 +379,8 @@
       <p class="rv">Craft is mostly invisible. Here’s some of what goes into software you can trust with real work.</p>
     </div>
     <div class="craft">
-      <div class="rv"><span class="mono">AI Server</span><h4>Approvals that bind to exact arguments.</h4><p>Write actions use SHA-256 parameter digests, expire in 15 minutes, and cannot replay after cancellation.</p></div>
-      <div class="rv"><span class="mono">AI Server</span><h4>Monitoring works even with AI turned off.</h4><p>Read-only host metrics, Docker containers, systemd units, and listening ports come straight from SSH — no LLM required.</p></div>
+      <div class="rv"><span class="mono">Lesstk SSH</span><h4>Approvals that bind to exact arguments.</h4><p>Write actions use SHA-256 parameter digests, expire in 15 minutes, and cannot replay after cancellation.</p></div>
+      <div class="rv"><span class="mono">Lesstk SSH</span><h4>Monitoring works even with AI turned off.</h4><p>Read-only host metrics, Docker containers, systemd units, and listening ports come straight from SSH — no LLM required.</p></div>
       <div class="rv"><span class="mono">Pick</span><h4>The next 40 frames are decoded before you ask.</h4><p>So the arrow key never meets a spinner — even on a 60-megapixel RAW.</p></div>
       <div class="rv"><span class="mono">Squeeze</span><h4>“Fits in Mail” is a real setting.</h4><p>You choose where the clip is going. Apple silicon hardware HEVC does the bitrate math.</p></div>
       <div class="rv"><span class="mono">Paper</span><h4>Redaction that can’t be copy-pasted back.</h4><p>Text is stripped from the PDF structure, not hidden under a black rectangle.</p></div>
@@ -378,7 +412,7 @@
       <span class="mono">04 — A note from the maker</span>
       <p>Most apps I open want something from me first — an account, a cloud sync lock-in, a tour of features I didn’t ask for. I just wanted to check a server or shrink a video.</p>
       <p>lesstk is my answer: a small set of native tools built in Swift for the Apple devices I use every day. No growth hacks, no dark patterns. Just the job, done carefully, and a fair price for it.</p>
-      <p>You can practice a tricky rhythm with Quaver or look back on your week with Mood. I’m also building AI Server for iPhone and Mac. Join the early access list below if you’d like to try what’s next.</p>
+      <p>You can practice a tricky rhythm with Quaver or look back on your week with Mood. For a quick server check, open Lesstk SSH on iPhone, iPad or Mac. It’s listed as AI Server on the App Store. Join the early access list below if you’d like to try what’s next.</p>
       <div class="sign">
         <div><div class="sig">— lesstk</div><small>Independent studio · lesstk.app</small></div>
       </div>
@@ -395,9 +429,8 @@
       <h2>Be first in line. <span class="serif">Shape what ships.</span></h2>
       <p>Join the TestFlight beta or get notified when new tools launch. One email per launch — nothing else.</p>
       <div class="picker" role="group" aria-label="Apps you're interested in">
-        <label><input type="checkbox" name="app" value="AI Server" checked><span>AI Server</span></label>
         <label><input type="checkbox" name="app" value="Pick" checked><span>Pick</span></label>
-        <label><input type="checkbox" name="app" value="Squeeze"><span>Squeeze</span></label>
+        <label><input type="checkbox" name="app" value="Squeeze" checked><span>Squeeze</span></label>
         <label><input type="checkbox" name="app" value="Paper"><span>Paper</span></label>
         <label><input type="checkbox" name="app" value="TidySense"><span>TidySense</span></label>
       </div>
@@ -418,7 +451,8 @@
         <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
         <ul>
           <li><a href="/#apps">Apps</a></li>
-        <li><a href="/apps/ai-server/">AI Server</a></li>
+        <li><a href="/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/ssh/">SSH guides &amp; tools</a></li>
         <li><a href="/privacy/">Privacy</a></li>
         <li><a href="/support/">Support</a></li>
         <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
@@ -430,6 +464,7 @@
 </footer>
 
 <script src="/app.js"></script>
-<script type="module" src="/metrics.js?v=43106333abb3"></script>
+<script type="module" src="/storefront.mjs?v=b07a920cb3f3"></script>
+<script type="module" src="/metrics.js?v=4dde4a7a9746"></script>
 </body>
 </html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux permissions calculator — Lesstk SSH</title>
+<meta name="description" content="Convert octal permissions, ls -l output or an absolute u=,g=,o= expression. Includes setuid, setgid and sticky bits.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/tools/chmod/">
+<meta property="og:title" content="Linux permissions calculator — Lesstk SSH">
+<meta property="og:description" content="Convert octal permissions, ls -l output or an absolute u=,g=,o= expression. Includes setuid, setgid and sticky bits.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/tools/chmod/">
+<meta property="og:image" content="https://lesstk.app/assets/ai-server/skills-mac.png">
+<meta property="og:image:alt" content="AI Server on Mac showing the read-only skills for CPU, memory, disk and Docker beside the assistant panel.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=b4a9710c65d2">
+<meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Linux permissions calculator","description":"Convert octal permissions, ls -l output or an absolute u=,g=,o= expression. Includes setuid, setgid and sticky bits.","url":"https://lesstk.app/tools/chmod/","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"}}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r">
+      <a class="l" href="/#apps">Apps</a>
+      <a class="l" href="/#details">Details</a>
+      <a class="l" href="/#promise">Pricing</a>
+      <a class="l" href="/#letter">About</a>
+      <a class="l" href="/support/">Support</a>
+      <a class="btn" href="/apps/ai-server/">Lesstk SSH <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<main class="ssh container"><div class="ssh-crumb mono"><a href="/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/ssh/">Guides &amp; tools</a><span>/</span>Browser tool</div><header class="ssh-title ssh-compact"><h1>Linux permissions calculator</h1><p>Convert octal permissions, ls -l output or an absolute u=,g=,o= expression. Includes setuid, setgid and sticky bits.</p></header>
+      <form class="ssh-desk" data-tool="chmod" autocomplete="off" onsubmit="return false">
+        <div class="ssh-editor">
+          <div class="ssh-bar"><label class="mono" for="input">Input</label><button id="sample" type="button">Example</button><button id="clear" type="button">Clear</button></div>
+          <textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" maxlength="128">2750</textarea>
+          <div class="ssh-run">
+          <button type="submit" class="btn" id="run" disabled>Calculate <span class="arr" aria-hidden="true">→</span></button></div>
+        </div><div class="ssh-result">
+          <div class="ssh-bar"><label class="mono" for="output">Result</label><span id="notice" role="status"></span><button id="copy" type="button" disabled>Copy</button></div>
+          <textarea id="output" readonly spellcheck="false" wrap="off" aria-label="Result"></textarea>
+        </div>
+      </form><noscript>Enable JavaScript to run the tool locally.</noscript>
+      <p class="ssh-note">Your input stays in this tab. Use a redacted sample and remove secrets before pasting. <a href="/privacy/">Site privacy ↗</a></p>
+      <script type="module" src="/ssh-tools.mjs"></script>
+      <h2>Related guides</h2><ul class="ssh-index"><li><a href="/ssh-client-mac/"><span class="mono">01</span>Which SSH client do you need on a Mac?<span aria-hidden="true">↗</span></a></li><li><a href="/ssh-without-subscription/"><span class="mono">02</span>Use SSH without a subscription<span aria-hidden="true">↗</span></a></li></ul><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Two hosts free on Mac, iPhone and iPad. Listed as AI Server.</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="en">Unavailable on the App Store in mainland China and France.</small></div></aside></main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links">
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/#apps">Apps</a></li>
+        <li><a href="/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/ssh/">SSH guides &amp; tools</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Designed and built on a Mac</span></div>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+<script type="module" src="/storefront.mjs?v=b07a920cb3f3"></script>
+<script type="module" src="/metrics.js?v=4dde4a7a9746"></script>
+</body>
+</html>

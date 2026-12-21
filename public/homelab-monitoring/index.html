@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor a homelab while your Mac sleeps — Lesstk SSH</title>
+<meta name="description" content="Pair on-demand Linux checks from an iPhone or Mac with a separate collector for overnight history and alerts. Start with one backup job.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/homelab-monitoring/">
+<meta property="og:title" content="Monitor a homelab while your Mac sleeps — Lesstk SSH">
+<meta property="og:description" content="Pair on-demand Linux checks from an iPhone or Mac with a separate collector for overnight history and alerts. Start with one backup job.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/homelab-monitoring/">
+<meta property="og:image" content="https://lesstk.app/assets/ai-server/skills-mac.png">
+<meta property="og:image:alt" content="AI Server on Mac showing the read-only skills for CPU, memory, disk and Docker beside the assistant panel.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=b4a9710c65d2">
+<meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Monitor a homelab while your Mac sleeps","description":"Pair on-demand Linux checks from an iPhone or Mac with a separate collector for overnight history and alerts. Start with one backup job.","mainEntityOfPage":"https://lesstk.app/homelab-monitoring/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://prometheus.io/docs/guides/node-exporter/","https://prometheus.io/docs/alerting/latest/overview/","https://man7.org/linux/man-pages/man5/crontab.5.html"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I rely on the Mac menu bar overnight?","acceptedAnswer":{"@type":"Answer","text":"Menu bar polling covers connected hosts while the app is running and your Mac is awake. Use a separate collector for gaps when your Mac is asleep or away from the network."}},{"@type":"Question","name":"Can I monitor a NAS this way?","acceptedAnswer":{"@type":"Answer","text":"Check what your NAS supports. The SSH checks need a reachable Linux shell with readable system counters and filesystem information. For appliances with restricted shells, start with the vendor’s monitoring tools."}}]}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r">
+      <a class="l" href="/#apps">Apps</a>
+      <a class="l" href="/#details">Details</a>
+      <a class="l" href="/#promise">Pricing</a>
+      <a class="l" href="/#letter">About</a>
+      <a class="l" href="/support/">Support</a>
+      <a class="btn" href="/apps/ai-server/">Lesstk SSH <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<main class="ssh container"><div class="ssh-crumb mono"><a href="/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/ssh/">Guides &amp; tools</a><span>/</span>Guide 07</div><article class="ssh-reading">
+      <header class="ssh-title"><h1>Monitor a homelab while your Mac sleeps</h1><p>A morning snapshot can tell you how full a disk is now. To see whether it filled up during last night’s backup, you need measurements from last night. Give those two jobs to different tools.</p></header>
+      <div><section><h2>Pick one job you can verify</h2><p>Start with the host that runs your backup and the filesystem that receives it. Note the schedule, the scheduler’s time zone and the usual finish time. For a five-field cron schedule, this example runs every day at 02:15 in the scheduler’s time zone.</p><pre tabindex="0"><code>15 2 * * *</code></pre></section><section><h2>Keep an overnight record</h2><p>For a Linux host, Node Exporter exposes filesystem and other system metrics. Have a Prometheus instance that stays online collect them. Compare free space on the destination mount before, during and after the job. For notifications, configure alert rules and an Alertmanager receiver. Keep a separate check for whether the backup actually succeeded.</p></section><section><h2>Check the host from your phone</h2><p>When the host is reachable, open Lesstk SSH and refresh its disk readings. Check the timestamp against the backup window. If a container ran the job, inspect its recent Docker output for a completion message. On Mac, enable resource notifications if you want them while connected.</p></section>
+      <div class="ssh-faq"><h3>Can I rely on the Mac menu bar overnight?</h3><p>Menu bar polling covers connected hosts while the app is running and your Mac is awake. Use a separate collector for gaps when your Mac is asleep or away from the network.</p><h3>Can I monitor a NAS this way?</h3><p>Check what your NAS supports. The SSH checks need a reachable Linux shell with readable system counters and filesystem information. For appliances with restricted shells, start with the vendor’s monitoring tools.</p></div></div>
+      <aside class="ssh-rail"><h2 class="mono">Try in your browser</h2>
+        <a class="ssh-tool-link" href="/tools/cron/">Cron expression explainer ↗</a>
+        <h2 class="mono">Further reading</h2><a href="https://prometheus.io/docs/guides/node-exporter/" rel="noreferrer">Prometheus · Collect Linux host metrics ↗</a><a href="https://prometheus.io/docs/alerting/latest/overview/" rel="noreferrer">Prometheus · Alerts and notifications ↗</a><a href="https://man7.org/linux/man-pages/man5/crontab.5.html" rel="noreferrer">Linux manual · Cron schedule fields ↗</a>
+      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Two hosts free on Mac, iPhone and iPad. Listed as AI Server.</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="en">Unavailable on the App Store in mainland China and France.</small></div></aside><h2>Keep reading</h2><ul class="ssh-index"><li><a href="/linux-server-monitor/"><span class="mono">01</span>Monitor a Linux server over SSH<span aria-hidden="true">↗</span></a></li><li><a href="/ssh-client-mac/"><span class="mono">02</span>Which SSH client do you need on a Mac?<span aria-hidden="true">↗</span></a></li></ul></main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links">
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/#apps">Apps</a></li>
+        <li><a href="/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/ssh/">SSH guides &amp; tools</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Designed and built on a Mac</span></div>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+<script type="module" src="/storefront.mjs?v=b07a920cb3f3"></script>
+<script type="module" src="/metrics.js?v=4dde4a7a9746"></script>
+</body>
+</html>

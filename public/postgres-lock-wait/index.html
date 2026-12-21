@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a PostgreSQL lock wait and its blocker — Lesstk SSH</title>
+<meta name="description" content="Use pg_stat_activity and pg_blocking_pids to identify blocked sessions, read transaction ages and recognize a chain of PostgreSQL lock waits.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/postgres-lock-wait/">
+<meta property="og:title" content="Find a PostgreSQL lock wait and its blocker — Lesstk SSH">
+<meta property="og:description" content="Use pg_stat_activity and pg_blocking_pids to identify blocked sessions, read transaction ages and recognize a chain of PostgreSQL lock waits.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/postgres-lock-wait/">
+<meta property="og:image" content="https://lesstk.app/assets/ai-server/skills-mac.png">
+<meta property="og:image:alt" content="AI Server on Mac showing the read-only skills for CPU, memory, disk and Docker beside the assistant panel.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=b4a9710c65d2">
+<meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Find a PostgreSQL lock wait and its blocker","description":"Use pg_stat_activity and pg_blocking_pids to identify blocked sessions, read transaction ages and recognize a chain of PostgreSQL lock waits.","mainEntityOfPage":"https://lesstk.app/postgres-lock-wait/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://www.postgresql.org/docs/current/functions-info.html","https://www.postgresql.org/docs/current/monitoring-stats.html","https://www.postgresql.org/docs/current/app-psql.html"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why did the query return no rows?","acceptedAnswer":{"@type":"Answer","text":"The wait may have ended, your role may have limited visibility, or the slow request may be waiting for something else. Check the database name and sample again during the delay."}},{"@type":"Question","name":"Why is the blocking PID zero?","acceptedAnswer":{"@type":"Answer","text":"PostgreSQL uses zero for a blocking prepared transaction. The left join keeps that row even though there is no corresponding live backend. Ask the database owner to review the prepared transaction."}}]}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r">
+      <a class="l" href="/#apps">Apps</a>
+      <a class="l" href="/#details">Details</a>
+      <a class="l" href="/#promise">Pricing</a>
+      <a class="l" href="/#letter">About</a>
+      <a class="l" href="/support/">Support</a>
+      <a class="btn" href="/apps/ai-server/">Lesstk SSH <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<main class="ssh container"><div class="ssh-crumb mono"><a href="/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/ssh/">Guides &amp; tools</a><span>/</span>Guide 05</div><article class="ssh-reading">
+      <header class="ssh-title"><h1>Find a PostgreSQL lock wait and its blocker</h1><p>A slow request may be waiting for another transaction. Start with the sessions currently waiting on a lock, then match each to its blockers. The query below reads session metadata and leaves the transactions running.</p></header>
+      <div><section><h2>Use an existing database connection</h2><p>Open your usual PostgreSQL client with an authorized monitoring role. If your Linux host already has psql configured, you can run it in the Mac terminal in Lesstk SSH. The SQL runs in psql. The app provides the SSH session.</p></section><section><h2>Match waiters to blockers</h2><p>This query limits the waiting side to the current database. Each row pairs a waiting process with a blocker. The two ages measure the waiting query’s runtime and the blocking transaction’s lifetime. Neither tells you exactly when the lock wait began.</p><pre tabindex="0"><code>SELECT w.pid AS waiting_pid,
+       b.pid AS blocking_pid,
+       w.wait_event,
+       now() - w.query_start AS query_age,
+       a.state AS blocker_state,
+       now() - a.xact_start AS blocker_tx_age
+FROM pg_stat_activity AS w
+CROSS JOIN LATERAL
+  unnest(pg_blocking_pids(w.pid)) AS b(pid)
+LEFT JOIN pg_stat_activity AS a ON a.pid = b.pid
+WHERE w.datname = current_database()
+  AND w.wait_event_type = &#39;Lock&#39;
+ORDER BY query_age DESC;</code></pre></section><section><h2>Read the chain before acting</h2><p>Suppose 41 waits for 52 and 52 waits for 63. Start with 63. A blocker may hold a conflicting lock or be ahead in the wait queue. If its state is idle in transaction, ask the application owner whether a transaction was left open. Capture the time and IDs so they can match the event to their logs.</p></section>
+      <div class="ssh-faq"><h3>Why did the query return no rows?</h3><p>The wait may have ended, your role may have limited visibility, or the slow request may be waiting for something else. Check the database name and sample again during the delay.</p><h3>Why is the blocking PID zero?</h3><p>PostgreSQL uses zero for a blocking prepared transaction. The left join keeps that row even though there is no corresponding live backend. Ask the database owner to review the prepared transaction.</p></div></div>
+      <aside class="ssh-rail"><h2 class="mono">Try in your browser</h2>
+        <a class="ssh-tool-link" href="/tools/sql/">SQL formatter ↗</a>
+        <h2 class="mono">Further reading</h2><a href="https://www.postgresql.org/docs/current/functions-info.html" rel="noreferrer">PostgreSQL · Lock information functions ↗</a><a href="https://www.postgresql.org/docs/current/monitoring-stats.html" rel="noreferrer">PostgreSQL · Session activity and wait events ↗</a><a href="https://www.postgresql.org/docs/current/app-psql.html" rel="noreferrer">PostgreSQL · psql ↗</a>
+      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Two hosts free on Mac, iPhone and iPad. Listed as AI Server.</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="en">Unavailable on the App Store in mainland China and France.</small></div></aside><h2>Keep reading</h2><ul class="ssh-index"><li><a href="/linux-server-monitor/"><span class="mono">01</span>Monitor a Linux server over SSH<span aria-hidden="true">↗</span></a></li><li><a href="/redis-client-mac/"><span class="mono">02</span>Use a Redis client from your Mac<span aria-hidden="true">↗</span></a></li></ul></main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links">
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/#apps">Apps</a></li>
+        <li><a href="/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/ssh/">SSH guides &amp; tools</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Designed and built on a Mac</span></div>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+<script type="module" src="/storefront.mjs?v=b07a920cb3f3"></script>
+<script type="module" src="/metrics.js?v=4dde4a7a9746"></script>
+</body>
+</html>

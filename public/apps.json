@@ -1,21 +1,35 @@
 {
   "brand": "lesstk",
   "domain": "https://lesstk.app",
-  "generatedAt": "2026-12-20",
+  "generatedAt": "2026-12-21",
   "apps": [
     {
       "slug": "ai-server",
-      "name": "AI Server",
-      "category": "SSH & Linux monitoring",
-      "status": "in_review",
-      "statusLabel": "Submitted for App Store review",
+      "name": "Lesstk SSH",
+      "category": "SSH client & Linux monitoring",
+      "status": "released",
+      "statusLabel": "Available as AI Server on the App Store",
       "platforms": [
         "iOS 17+",
         "iPadOS 17+",
         "macOS 14+"
       ],
       "url": "https://lesstk.app/apps/ai-server/",
-      "appStoreUrl": null
+      "appStoreUrl": "https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432",
+      "storeRegions": [
+        "US",
+        "HK",
+        "TW",
+        "SG",
+        "JP",
+        "KR",
+        "DE",
+        "ES",
+        "GB",
+        "CA",
+        "AU",
+        "MX"
+      ]
     },
     {
       "slug": "pick",
@@ -68,7 +82,22 @@
         "iPadOS 17+"
       ],
       "url": "https://lesstk.app/apps/mood/",
-      "appStoreUrl": "https://apps.apple.com/us/app/lesstk-mood/id6754647237"
+      "appStoreUrl": "https://apps.apple.com/us/app/lesstk-mood/id6754647237",
+      "storeRegions": [
+        "US",
+        "HK",
+        "TW",
+        "SG",
+        "JP",
+        "KR",
+        "DE",
+        "FR",
+        "ES",
+        "GB",
+        "CA",
+        "AU",
+        "MX"
+      ]
     },
     {
       "slug": "tidy-sense",
@@ -97,9 +126,53 @@
       ],
       "url": "https://lesstk.app/apps/quaver/",
       "appStoreUrl": "https://apps.apple.com/us/app/quaver-metronome-tuner/id6752542780",
+      "storeRegions": [
+        "US",
+        "CN",
+        "HK",
+        "TW",
+        "SG",
+        "JP",
+        "KR",
+        "DE",
+        "FR",
+        "ES",
+        "GB",
+        "CA",
+        "AU",
+        "MX"
+      ],
       "appStoreUrlCN": "https://apps.apple.com/cn/app/quaver-%E8%8A%82%E6%8B%8D%E5%99%A8%E4%B8%8E%E8%B0%83%E9%9F%B3%E5%99%A8/id6752542780",
       "productUrl": "https://lesstk.com/en/quaver",
       "practiceUrl": "https://lesstk.com/en"
+    },
+    {
+      "slug": "storycards",
+      "name": "What Happens Next?",
+      "category": "Picture stories for iPhone & iPad",
+      "status": "released",
+      "statusLabel": "Available on the App Store",
+      "platforms": [
+        "iOS 17+",
+        "iPadOS 17+"
+      ],
+      "url": "https://lesstk.app/apps/storycards/",
+      "appStoreUrl": "https://apps.apple.com/us/app/what-happens-next-by-lesstk/id6841764234",
+      "storeRegions": [
+        "US",
+        "HK",
+        "TW",
+        "SG",
+        "JP",
+        "KR",
+        "DE",
+        "FR",
+        "ES",
+        "GB",
+        "CA",
+        "AU",
+        "MX"
+      ]
     }
   ]
 }

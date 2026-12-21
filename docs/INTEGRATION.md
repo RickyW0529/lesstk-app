@@ -185,3 +185,8 @@ git diff --cached --stat
 git commit -m "feat(apps): sync Mood with lesstk.app"
 git push
 ```
+
+### App Store 地区与语言
+
+已发布应用可通过 `storeRegions` 指定已核验的商店地区代码。用 Apple Lookup 按产品 ID 和 country 查询，核对开发者、产品名和 trackViewUrl。HTTP 200 也可能是 Today 首页。请勿以应用的界面语言推断上架地区。
+启用地区选择器时，`appStoreUrl` 使用美国区的产品链接。核实国区可用后同时加入 `CN` 和 `appStoreUrlCN`。新增地区需要同步更新 `src/storefront.mjs` 和其余产品的核验结果。地区选择仅保存在当前标签页，国区下载沿用 cn 埋点，其他地区沿用 store。

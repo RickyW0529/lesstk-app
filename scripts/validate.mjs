@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { regions } from '../src/storefront.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -125,6 +126,13 @@ export function validateAll() {
         `${rel}: demo caption and description are required`, errors);
     }
 
+    if (app.storeRegions !== undefined) {
+      const codes = app.storeRegions;
+      assert(Array.isArray(codes) && codes.includes('US') && codes.every(code => regions.includes(code))
+        && new Set(codes).size === codes.length && codes.includes('CN') === !!app.appStoreUrlCN
+        && app.status === 'released' && /^https:\/\/apps\.apple\.com\/us\/app\//.test(app.appStoreUrl),
+        `${rel}: check storeRegions against the US listing and mainland China URL`, errors);
+    }
     if (app.appStoreUrlCN !== undefined) {
       const primaryId = String(app.appStoreUrl).match(/\/id([0-9]+)\/?(?:[?#]|$)/)?.[1];
       const chinaId = String(app.appStoreUrlCN).match(/^https:\/\/apps\.apple\.com\/cn\/app\/(?:[^/?#\s]+\/)?id([0-9]+)\/?$/)?.[1];

@@ -12,6 +12,8 @@ const PUBLIC_DIR = path.join(ROOT, 'public');
 
 const metrics = ['traffic.js', 'metrics.js'].map(file => fs.readFileSync(path.join(SRC_DIR, file), 'utf8')).join('\n');
 const metricsVersion = createHash('sha256').update(metrics).digest('hex').slice(0, 12);
+const storefront = fs.readFileSync(path.join(SRC_DIR, 'storefront.mjs'));
+const storefrontVersion = createHash('sha256').update(storefront).digest('hex').slice(0, 12);
 const STYLESHEET = fs.readFileSync(path.join(SRC_DIR, 'styles.css'));
 const STYLE_VERSION = createHash('sha256').update(STYLESHEET).digest('hex').slice(0, 12);
 
@@ -117,6 +119,7 @@ ${body}
 ${renderFooter(site)}
 
 <script src="/app.js"></script>
+<script type="module" src="/storefront.mjs?v=${storefrontVersion}"></script>
 <script type="module" src="/metrics.js?v=${metricsVersion}"></script>
 </body>
 </html>
@@ -290,16 +293,14 @@ function renderProductAction(app, detail = false) {
   }
   const target = url === app.appStoreUrl ? ` data-download="${esc(app.slug)}:store" target="_blank" rel="noopener"` : '';
   const primary = `<a class="btn${detail ? ' big' : ''}" href="${esc(url)}"${target}>${esc(label)} <span class="arr">→</span></a>`;
-  if (app.slug === 'ai-server' && app.status === 'released' && !app.appStoreUrlCN) {
-    return `<div class="store-links" style="flex-direction:column;align-items:flex-start;gap:8px">
-        ${primary}
-        <small style="font:14px/1.4 var(--sans);color:var(--ink-2);max-width:34ch">Unavailable on the App Store in mainland China and France.</small>
-      </div>`;
-  }
-  if (!app.appStoreUrlCN) return primary;
-  return `<div class="store-links">${primary}
-        <a class="link" lang="zh-CN" data-download="${esc(app.slug)}:cn" href="${esc(app.appStoreUrlCN)}" target="_blank" rel="noopener" aria-label="中国区下载 ${esc(app.shortName)}">中国区下载 ↗</a>
-      </div>`;
+  if (!app.storeRegions && !app.appStoreUrlCN) return primary;
+  const notice = app.slug === 'ai-server' ? 'Unavailable on the App Store in mainland China and France.'
+    : 'Unavailable on the App Store in mainland China.';
+  const alternate = app.appStoreUrlCN
+    ? `<a class="link" lang="zh-CN" data-download="${esc(app.slug)}:cn" href="${esc(app.appStoreUrlCN)}" target="_blank" rel="noopener" aria-label="中国区下载 ${esc(app.shortName)}">中国区下载 ↗</a>`
+    : `<small lang="en">${notice}</small>`;
+  const regions = app.storeRegions ? ` data-regions="${esc(app.storeRegions.join(' '))}"` : '';
+  return `<div class="store-links"${regions}>${primary}${alternate}</div>`;
 }
 
 function renderChapter(app, index) {
@@ -724,6 +725,7 @@ export function buildSite() {
   fs.mkdirSync(PUBLIC_DIR, { recursive: true });
 
   writeOut('styles.css', STYLESHEET);
+  writeOut('storefront.mjs', storefront);
   writeOut('metrics.js', metrics);
   writeOut('_routes.json', JSON.stringify({ version: 1, include: ['/api/metrics'], exclude: [] }) + '\n');
   fs.copyFileSync(path.join(SRC_DIR, 'app.js'), path.join(PUBLIC_DIR, 'app.js'));
@@ -750,6 +752,7 @@ export function buildSite() {
       platforms: a.platforms,
       url: `${site.brand.domain}/apps/${a.slug}/`,
       appStoreUrl: a.appStoreUrl || null,
+      ...(a.storeRegions ? { storeRegions: a.storeRegions } : {}),
       ...(a.appStoreUrlCN ? { appStoreUrlCN: a.appStoreUrlCN } : {}),
       ...(a.productUrl ? { productUrl: a.productUrl } : {}),
       ...(a.practiceUrl ? { practiceUrl: a.practiceUrl } : {}),

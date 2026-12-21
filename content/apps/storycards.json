@@ -1,0 +1,49 @@
+{
+  "slug": "storycards",
+  "order": 8,
+  "name": "What Happens Next?",
+  "shortName": "What Happens Next?",
+  "category": "Picture stories for iPhone & iPad",
+  "tagline": "Put pictures in order, choose an ending and tell a story together.",
+  "status": "released",
+  "statusLabel": "Available on the App Store",
+  "platforms": ["iOS 17+", "iPadOS 17+"],
+  "languages": ["English", "简体中文", "繁體中文", "日本語", "한국어", "Español", "Français", "Deutsch"],
+  "storeRegions": ["US", "HK", "TW", "SG", "JP", "KR", "DE", "FR", "ES", "GB", "CA", "AU", "MX"],
+  "appStoreUrl": "https://apps.apple.com/us/app/what-happens-next-by-lesstk/id6841764234",
+  "pricing": {
+    "model": "paid",
+    "summary": "One purchase includes all eight stories.",
+    "highlights": ["No ads", "No in-app purchases", "Works offline"]
+  },
+  "icon": {"type": "image", "src": "/assets/storycards/icon.webp"},
+  "preview": {
+    "type": "image",
+    "src": "/assets/storycards/shelf.webp",
+    "alt": "The illustrated story shelf in What Happens Next? on iPad.",
+    "captionLeft": "What Happens Next? on iPad",
+    "captionRight": "Story shelf"
+  },
+  "pitch": "A cardboard box.",
+  "pitchEmphasis": "A car or a bed for Teddy?",
+  "summary": "Sit down with your child and choose a picture story. Put the scenes in order or pick an ending, then go back to the first picture and let your child tell it their way.",
+  "highlights": [
+    {"lead": "Five stories", "tail": "to put in order."},
+    {"lead": "Three stories", "tail": "with two possible endings each."},
+    {"lead": "Eight languages", "tail": "with optional spoken hints."}
+  ],
+  "sections": [
+    {"title": "Look closely", "items": ["Find clues in the pictures and talk about what happened first."]},
+    {"title": "Tell it again", "items": ["Revisit each picture at your own pace. Tap for a question or a spoken line."]},
+    {"title": "Keep playing", "items": ["Try a hands-on activity together after each story."]}
+  ],
+  "roadmap": [],
+  "privacy": {
+    "summary": "Story progress and stamps stay on the device.",
+    "bullets": ["No account is needed.", "The app does not record your child’s voice.", "Stories work offline without ads."]
+  },
+  "support": {"faq": [
+    {"q": "Can siblings share an iPad?", "a": "Choose a different animal profile for each child. The three profiles keep progress separate."},
+    {"q": "Do I need to buy more stories?", "a": "No. All eight stories are included."}
+  ]}
+}

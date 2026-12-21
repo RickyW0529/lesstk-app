@@ -162,3 +162,15 @@ for (const tool of tools) {
 }
 
 console.log('Verified Lesstk SSH release, demo, hub, 8 guides, 6 tools, internal links and structured data.');
+
+// Check all generated catalog, support and privacy destinations as well as guide pages.
+for (const url of [...sitemap, domain + '/404.html']) {
+  const route = new URL(url).pathname;
+  const html = page(route);
+  localLinks(route, html);
+  for (const [, src] of html.matchAll(/\s(?:src|poster)="([^"]+)"/g)) {
+    const asset = new URL(src, url);
+    if (asset.origin === domain) assert.ok(statSync(file(pathFor(asset.pathname))).isFile(), src);
+  }
+}
+console.log('Verified internal links, fragments and local assets on ' + (sitemap.length+1) + ' pages.');

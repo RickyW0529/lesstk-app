@@ -14,7 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=4b27813b0a9f">
+<link rel="stylesheet" href="/styles.css?v=b4a9710c65d2">
+
+
 </head>
 <body>
 
@@ -45,15 +47,15 @@
     <div class="info-grid">
       <div class="cap-card" id="ai-server">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
-              <h3>AI Server</h3>
-              <span class="status-pill in_review mono">Submitted for App Store review</span>
+              <h3>Lesstk SSH</h3>
+              <span class="status-pill released mono">Available as AI Server on the App Store</span>
             </div>
-            <p style="color:var(--ink-2);font-size:14.5px;line-height:1.55;margin-bottom:16px">Check Linux servers over SSH from iPhone, iPad or Mac. See when each reading was taken and choose whether to share diagnostics with an AI model.</p>
+            <p style="color:var(--ink-2);font-size:14.5px;line-height:1.55;margin-bottom:16px">An SSH client for Mac, iPhone and iPad. Check Linux metrics and Docker logs, split terminals on Mac and save two hosts for free. Listed as AI Server.</p>
             <div class="mono" style="color:var(--ink-3);margin-bottom:16px">iOS 17+ · iPadOS 17+ · macOS 14+</div>
-            <ul><li><b>Do I need an AI API key to check a server?</b> — No. Connect over SSH to run commands and check CPU, memory and disk usage. Leave diagnostic sharing off if you only need these tools.</li><li><b>Why do I see an old reading?</b> — When a server disconnects, the app shows the last saved reading with its collection time. Reconnect and refresh to collect a new one.</li><li><b>Can I use an SFTP-only account on iPhone or iPad?</b> — The mobile file browser runs commands over SSH. An account restricted to the SFTP subsystem cannot run those commands.</li></ul>
+            <ul><li><b>Why does the App Store say AI Server?</b> — Lesstk SSH is the new name for AI Server. The App Store still lists version 1.0 as AI Server. Use the same listing and Apple Account to restore eligible purchases.</li><li><b>Do I need an AI API key to check a server?</b> — No. Connect over SSH to run commands and check CPU, memory and disk usage. Leave diagnostic sharing off if you only need these tools.</li><li><b>Why do I see an old reading?</b> — When a server disconnects, the app shows the last saved reading with its collection time. Reconnect and refresh to collect a new one.</li><li><b>Can I use an SFTP-only account on iPhone or iPad?</b> — The mobile file browser runs commands over SSH. An account restricted to the SFTP subsystem cannot run those commands.</li></ul>
             <div style="margin-top:20px;display:flex;gap:16px;flex-wrap:wrap">
               <a class="link" href="/apps/ai-server/">App page →</a>
-              <a class="link" href="mailto:hello@lesstk.app?subject=AI%20Server%20support">Email about AI Server</a>
+              <a class="link" href="mailto:hello@lesstk.app?subject=Lesstk%20SSH%20support">Email about Lesstk SSH</a>
             </div>
           </div>
       <div class="cap-card" id="pick">
@@ -134,6 +136,19 @@
               <a class="link" href="mailto:hello@lesstk.app?subject=Quaver%20support">Email about Quaver</a>
             </div>
           </div>
+      <div class="cap-card" id="storycards">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+              <h3>What Happens Next?</h3>
+              <span class="status-pill released mono">Available on the App Store</span>
+            </div>
+            <p style="color:var(--ink-2);font-size:14.5px;line-height:1.55;margin-bottom:16px">Put pictures in order, choose an ending and tell a story together.</p>
+            <div class="mono" style="color:var(--ink-3);margin-bottom:16px">iOS 17+ · iPadOS 17+</div>
+            <ul><li><b>Can siblings share an iPad?</b> — Choose a different animal profile for each child. The three profiles keep progress separate.</li><li><b>Do I need to buy more stories?</b> — No. All eight stories are included.</li></ul>
+            <div style="margin-top:20px;display:flex;gap:16px;flex-wrap:wrap">
+              <a class="link" href="/apps/storycards/">App page →</a>
+              <a class="link" href="mailto:hello@lesstk.app?subject=What%20Happens%20Next%3F%20support">Email about What Happens Next?</a>
+            </div>
+          </div>
     </div>
   </div>
 </section>
@@ -146,7 +161,8 @@
         <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
         <ul>
           <li><a href="/#apps">Apps</a></li>
-        <li><a href="/apps/ai-server/">AI Server</a></li>
+        <li><a href="/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/ssh/">SSH guides &amp; tools</a></li>
         <li><a href="/privacy/">Privacy</a></li>
         <li><a href="/support/">Support</a></li>
         <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
@@ -158,6 +174,7 @@
 </footer>
 
 <script src="/app.js"></script>
-<script type="module" src="/metrics.js?v=43106333abb3"></script>
+<script type="module" src="/storefront.mjs?v=b07a920cb3f3"></script>
+<script type="module" src="/metrics.js?v=4dde4a7a9746"></script>
 </body>
 </html>

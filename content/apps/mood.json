@@ -10,6 +10,7 @@
   "statusLabel": "Available on the App Store",
   "platforms": ["iOS 17+", "iPadOS 17+"],
   "languages": ["English", "简体中文"],
+  "storeRegions": ["US", "HK", "TW", "SG", "JP", "KR", "DE", "FR", "ES", "GB", "CA", "AU", "MX"],
   "appStoreUrl": "https://apps.apple.com/us/app/lesstk-mood/id6754647237",
   "pricing": {
     "model": "freemium_with_lifetime",

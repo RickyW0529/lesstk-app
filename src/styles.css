@@ -399,3 +399,12 @@ footer{padding:80px 0 36px}
 /* The Mac icon already includes its own squircle, edge and transparent inset. */
 .icon.img-icon:has(>img[src="/assets/ai-server/icon.webp"]){overflow:visible;border-radius:0;box-shadow:none}
 .icon.img-icon>img[src="/assets/ai-server/icon.webp"]{filter:drop-shadow(0 3px 4px #1413121a)}
+
+/* Keep regional actions usable even inside the narrow guide cards. */
+.store-links [hidden]{display:none}
+.store-links small{font:14px/1.4 var(--sans);color:var(--ink-2);max-width:34ch}
+.store-links select{max-width:100%;min-height:40px;font:inherit;font-size:14px;color:var(--ink-2);background:transparent;border:0;border-bottom:1px solid var(--line);cursor:pointer}
+.store-links .btn{max-width:100%;white-space:normal;line-height:1.35;text-align:center}
+.store-links small[lang]{order:2;flex-basis:100%}
+.app-id h3,.sub-title-row h1{overflow-wrap:anywhere}
+.store-links label{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 8px;font-size:14px;color:var(--ink-2);max-width:100%}
