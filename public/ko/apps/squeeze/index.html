@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Squeeze — lesstk</title>
-<meta name="description" content="클립을 삭제하고, 파일 크기를 지정하고, 기기에서 Apple Silicon HEVC로 인코딩하세요.">
+<meta name="description" content="동영상을 끌어다 놓고 원하는 파일 크기를 지정하세요. Apple Silicon으로 기기에서 바로 HEVC로 인코딩합니다.">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/ko/apps/squeeze/">
-<meta property="og:title" content="Squeeze — lesstk">
-<meta property="og:description" content="클립을 삭제하고, 파일 크기를 지정하고, 기기에서 Apple Silicon HEVC로 인코딩하세요.">
+<meta property="og:description" content="동영상을 끌어다 놓고 원하는 파일 크기를 지정하세요. Apple Silicon으로 기기에서 바로 HEVC로 인코딩합니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/ko/apps/squeeze/">
-<meta name="twitter:title" content="Squeeze — lesstk">
-<meta name="twitter:description" content="클립을 삭제하고, 파일 크기를 지정하고, 기기에서 Apple Silicon HEVC로 인코딩하세요.">
+<meta name="twitter:description" content="동영상을 끌어다 놓고 원하는 파일 크기를 지정하세요. Apple Silicon으로 기기에서 바로 HEVC로 인코딩합니다.">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/ko/squeeze.jpg?v=eeff3941089e">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="Squeeze — 원하는 파일 크기에 맞춰 동영상 압축하기">
+<meta property="og:image" content="https://lesstk.app/assets/posters/ko/squeeze-og.jpg?v=9ff765701355">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Squeeze · iPhone 및 Mac용 비디오 압축 · 개발 중">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Squeeze — 원하는 파일 크기에 맞춰 동영상 압축하기 · 개발 중">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/ko/squeeze.jpg?v=eeff3941089e">
-<meta name="twitter:image:alt" content="Squeeze · iPhone 및 Mac용 비디오 압축 · 개발 중">
+<meta name="twitter:title" content="Squeeze — 원하는 파일 크기에 맞춰 동영상 압축하기">
+<meta name="twitter:image" content="https://lesstk.app/assets/share/ko/squeeze.jpg?v=c0a9990c798d">
+<meta name="twitter:image:alt" content="Squeeze · iPhone 및 Mac용 동영상 압축 도구 · 개발 중">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -136,18 +137,18 @@ function entrySource() {
           <h1>Squeeze</h1>
         </div>
         <p class="sub-lede">파일 크기만 정하세요. 인코딩은 맡겨 주세요.</p>
-        <p class="sub-summary">비디오를 선택하고 대상 파일 크기를 설정하십시오. 사진의 공유 메뉴에서 HEVC 하드웨어 압축을 시작하세요.</p>
+        <p class="sub-summary">사진 앱의 공유 메뉴에서 동영상을 선택하고 원하는 파일 크기를 지정하세요. Apple Silicon의 하드웨어 인코더가 기기에서 HEVC로 압축합니다.</p>
         <div class="app-actions" style="margin-top:28px">
-          <a class="btn big" href="/ko/#beta">베타 및 출시 알림 신청 <span class="arr">→</span></a>
+          <a class="btn big" href="/ko/#beta">TestFlight 참여 또는 출시 알림 신청 <span class="arr">→</span></a>
           <a class="link" href="/ko/privacy/#squeeze">개인정보 보호 및 데이터 처리</a>
         </div>
       </div>
       <div class="meta-card">
-        <div class="meta-row"><span>카테고리</span><b>iPhone 및 Mac용 비디오 압축</b></div>
+        <div class="meta-row"><span>카테고리</span><b>iPhone 및 Mac용 동영상 압축 도구</b></div>
         <div class="meta-row"><span>플랫폼</span><b>iOS, macOS</b></div>
-        <div class="meta-row"><span>언어</span><b>English, 简体中文</b></div>
+        <div class="meta-row"><span>언어</span><b>영어, 중국어(간체)</b></div>
         <div class="meta-row"><span>가격</span><b>무료 평가판을 포함한 일회성 구매로 계획되었습니다.</b></div>
-        <div class="meta-row"><span>하이라이트</span><b>구독 없음 · 공유 시트 기본 · 100% 기기 내</b></div>
+        <div class="meta-row"><span>하이라이트</span><b>구독 불필요 · 시스템 공유 메뉴 지원 · 기기 내 처리</b></div>
       </div>
     </div>
 
@@ -189,7 +190,7 @@ function entrySource() {
         <div class="cap-grid">
           <div class="cap-card">
                 <h3>결과를 중심으로 구축됨</h3>
-                <ul><li>신비한 CRF 슬라이더 대신 메일, 메시지 및 사용자 정의 바이트 대상에 대한 사전 설정.</li><li>공유하기 전에 위치 및 카메라 메타데이터를 보존하거나 제거하기 위한 명시적 토글입니다.</li></ul>
+                <ul><li>메일이나 메시지용 프리셋을 선택하거나 파일 크기를 직접 입력하세요. CRF 값을 따로 조정할 필요가 없습니다.</li><li>공유하기 전에 위치 및 카메라 메타데이터를 보존하거나 제거하기 위한 명시적 토글입니다.</li></ul>
               </div>
         </div>
       </div>
@@ -201,12 +202,12 @@ function entrySource() {
       <div class="info-box">
         <h3>개인 정보 보호 및 로컬 보안</h3>
         <p>모든 비디오 트랜스코딩은 Apple 하드웨어 인코더를 사용하여 로컬로 실행됩니다. 클립은 절대 장치를 떠나지 않습니다.</p>
-        <ul><li>서버 업로드가 없습니다.</li><li>내보내기 전 선택적 메타데이터 제거.</li></ul>
+        <ul><li>파일을 서버에 업로드하지 않습니다.</li><li>내보내기 전 선택적 메타데이터 제거.</li></ul>
       </div>
       <div class="info-box">
         <h3>다음 단계</h3>
         <p>이러한 기능은 예정되어 있습니다. 실제 기기에서 테스트를 거쳐 출시될 예정입니다.</p>
-        <ul><li>iOS Share Extension prototype</li><li>macOS의 일괄 삭제 창</li></ul>
+        <ul><li>iOS 공유 확장 프로그램 시제품</li><li>macOS에서 여러 파일을 한 번에 끌어다 놓는 창</li></ul>
       </div>
     </div>
   </div>
@@ -216,7 +217,7 @@ function entrySource() {
       <div class="container">
         <h2>자주 묻는 질문 <span class="serif">및 지원</span></h2>
         <div class="faq-list">
-          <div class="faq-item"><h4>Squeeze는 비디오를 업로드하여 압축합니까?</h4><p>결코. 모든 것이 Apple 실리콘 미디어 엔진을 사용하여 iPhone, iPad 또는 Mac에서 로컬로 실행됩니다.</p></div>
+          <div class="faq-item"><h4>Squeeze는 비디오를 업로드하여 압축합니까?</h4><p>아니요. Apple Silicon의 미디어 엔진을 사용해 iPhone, iPad 또는 Mac에서 모든 작업을 처리합니다.</p></div>
         </div>
         <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
           <a class="btn" href="mailto:hello@lesstk.app?subject=Squeeze%20support">이메일 지원 <span class="arr">→</span></a>
@@ -242,7 +243,7 @@ function entrySource() {
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac를 기반으로 설계 및 제작</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac에서 디자인하고 개발했습니다</span></div>
   </div>
 </footer>
 

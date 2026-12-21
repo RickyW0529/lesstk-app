@@ -7,22 +7,23 @@
 <meta name="description" content="将来自 iPhone 或 Mac 的按需 Linux 检查与单独的收集器配对，以获取隔夜历史记录和警报。从一项备份作业开始。">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/zh-hans/homelab-monitoring/">
-<meta property="og:title" content="在 Mac 睡眠时监控家庭实验室 — Lesstk SSH">
 <meta property="og:description" content="将来自 iPhone 或 Mac 的按需 Linux 检查与单独的收集器配对，以获取隔夜历史记录和警报。从一项备份作业开始。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/zh-hans/homelab-monitoring/">
-<meta name="twitter:title" content="在 Mac 睡眠时监控家庭实验室 — Lesstk SSH">
 <meta name="twitter:description" content="将来自 iPhone 或 Mac 的按需 Linux 检查与单独的收集器配对，以获取隔夜历史记录和警报。从一项备份作业开始。">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/zh-hans/ai-server.jpg?v=da21a5f08f3b">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Mac 休眠时如何监控家庭服务器 — Lesstk SSH">
+<meta property="og:image" content="https://lesstk.app/assets/posters/zh-hans/homelab-monitoring-og.jpg?v=c81c11003df3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Lesstk SSH · SSH 客户端与 Linux 监控">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mac 休眠时如何监控家庭服务器 — Lesstk SSH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/zh-hans/ai-server.jpg?v=da21a5f08f3b">
-<meta name="twitter:image:alt" content="Lesstk SSH · SSH 客户端与 Linux 监控">
+<meta name="twitter:title" content="Mac 休眠时如何监控家庭服务器 — Lesstk SSH">
+<meta name="twitter:image" content="https://lesstk.app/assets/posters/zh-hans/homelab-monitoring-x.jpg?v=2a96cb29a18c">
+<meta name="twitter:image:alt" content="Mac 休眠时如何监控家庭服务器 — Lesstk SSH">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -125,11 +126,11 @@ function entrySource() {
 
 <main class="ssh container"><div class="ssh-crumb mono"><a href="/zh-hans/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/zh-hans/ssh/">指南和工具</a><span>/</span>指南 07</div><article class="ssh-reading">
       <header class="ssh-title"><h1>在 Mac 睡眠时监控家庭实验室</h1><p>早上的快照可以告诉您磁盘现在有多满。要查看昨晚的备份期间它是否已填满，您需要昨晚的测量值。将这两项工作交给不同的工具。</p></header>
-      <div><section><h2>选择具有可验证结果的任务</h2><p>从运行备份的主机和接收备份的文件系统开始。记下时间表、调度者的时区和通常的完成时间。对于五字段 cron 计划，此示例在计划程序时区的每天 02:15 运行。</p><pre tabindex="0"><code>15 2 * * *</code></pre></section><section><h2>保留过夜记录</h2><p>对于 Linux 主机，节点导出器公开文件系统和其他系统指标。让一个保持在线的 Prometheus 实例收集它们。在作业之前、期间和之后比较目标安装上的可用空间。对于通知，配置警报规则和 Alertmanager 接收器。单独检查备份是否确实成功。</p></section><section><h2>通过手机查看主机</h2><p>当主机可访问时，打开 Lesstk SSH 并刷新其磁盘读数。根据备份窗口检查时间戳。如果容器运行该作业，请检查其最近的 Docker 输出以获取完成消息。在 Mac 上，如果您希望在连接时获得资源通知，请启用资源通知。</p></section>
+      <div><section><h2>选择具有可验证结果的任务</h2><p>从运行备份的主机和接收备份的文件系统开始。记下时间表、调度者的时区和通常的完成时间。对于五字段 cron 计划，此示例在计划程序时区的每天 02:15 运行。</p><pre tabindex="0"><code>15 2 * * *</code></pre></section><section><h2>保留过夜记录</h2><p>对于 Linux 主机，Node Exporter公开文件系统和其他系统指标。让一个保持在线的 Prometheus 实例收集它们。在作业之前、期间和之后比较目标安装上的可用空间。对于通知，配置警报规则和 Alertmanager 接收器。单独检查备份是否确实成功。</p></section><section><h2>通过手机查看主机</h2><p>当主机可访问时，打开 Lesstk SSH 并刷新其磁盘读数。根据备份窗口检查时间戳。如果容器运行该作业，请检查其最近的 Docker 输出以获取完成消息。在 Mac 上，如果您希望在连接时获得资源通知，请启用资源通知。</p></section>
       <div class="ssh-faq"><h3>我可以依靠 Mac 菜单栏过夜吗？</h3><p>当应用运行并且您的 Mac 处于唤醒状态时，菜单栏轮询将覆盖已连接的主机。当 Mac 处于睡眠状态或远离网络时，请使用单独的收集器来处理间隙。</p><h3>我可以通过这种方式监控 NAS 吗？</h3><p>检查您的 NAS 支持什么。 SSH 检查需要具有可读系统计数器和文件系统信息的可访问 Linux shell。对于外壳受限的设备，请从供应商的监控工具开始。</p></div></div>
       <aside class="ssh-rail"><h2 class="mono">在浏览器中尝试</h2>
         <a class="ssh-tool-link" href="/zh-hans/tools/cron/">Cron 表达式解析器 ↗</a>
-        <h2 class="mono">进一步阅读</h2><a href="https://prometheus.io/docs/guides/node-exporter/" rel="noreferrer">Prometheus · 收集 Linux 主机指标 ↗</a><a href="https://prometheus.io/docs/alerting/latest/overview/" rel="noreferrer">普罗米修斯 · 警报和通知 ↗</a><a href="https://man7.org/linux/man-pages/man5/crontab.5.html" rel="noreferrer">Linux 手册·Cron 时间表字段↗</a>
+        <h2 class="mono">进一步阅读</h2><a href="https://prometheus.io/docs/guides/node-exporter/" rel="noreferrer">Prometheus · 收集 Linux 主机指标 ↗</a><a href="https://prometheus.io/docs/alerting/latest/overview/" rel="noreferrer">Prometheus · 告警与通知 ↗</a><a href="https://man7.org/linux/man-pages/man5/crontab.5.html" rel="noreferrer">Linux 手册·Cron 时间表字段↗</a>
       </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/zh-hans/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Mac、iPhone 和 iPad 上有两台免费主机。列为 AI Server。</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="zh-Hans">在中国大陆和法国的 App Store 上不可用。</small></div></aside><h2>继续阅读</h2><ul class="ssh-index"><li><a href="/zh-hans/linux-server-monitor/"><span class="mono">01</span>通过 SSH 监控 Linux 服务器<span aria-hidden="true">↗</span></a></li><li><a href="/zh-hans/ssh-client-mac/"><span class="mono">02</span>您需要在 Mac 上使用哪种 SSH 客户端？<span aria-hidden="true">↗</span></a></li></ul></main>
 
 <footer>
@@ -148,7 +149,7 @@ function entrySource() {
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上设计和构建</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上设计与开发</span></div>
   </div>
 </footer>
 

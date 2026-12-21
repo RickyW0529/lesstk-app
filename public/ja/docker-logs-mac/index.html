@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mac からリモート Docker ログを読み取る — Lesstk SSH</title>
-<meta name="description" content="コンテナが再起動される前の行を見つけます。 SSH ではなく Docker を使用し、時間枠を制限し、新しい出力に従って、ログが空になる理由を確認してください。">
+<meta name="description" content="SSH 経由で Docker コンテナの再起動直前のログを確認します。時間帯を絞り込み、新しい出力を追跡して、ログが空になる原因も調べます。">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/ja/docker-logs-mac/">
-<meta property="og:title" content="Mac からリモート Docker ログを読み取る — Lesstk SSH">
-<meta property="og:description" content="コンテナが再起動される前の行を見つけます。 SSH ではなく Docker を使用し、時間枠を制限し、新しい出力に従って、ログが空になる理由を確認してください。">
+<meta property="og:description" content="SSH 経由で Docker コンテナの再起動直前のログを確認します。時間帯を絞り込み、新しい出力を追跡して、ログが空になる原因も調べます。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/ja/docker-logs-mac/">
-<meta name="twitter:title" content="Mac からリモート Docker ログを読み取る — Lesstk SSH">
-<meta name="twitter:description" content="コンテナが再起動される前の行を見つけます。 SSH ではなく Docker を使用し、時間枠を制限し、新しい出力に従って、ログが空になる理由を確認してください。">
+<meta name="twitter:description" content="SSH 経由で Docker コンテナの再起動直前のログを確認します。時間帯を絞り込み、新しい出力を追跡して、ログが空になる原因も調べます。">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/ja/ai-server.jpg?v=18b15bab10e6">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="Mac でリモートの Docker ログを確認 — Lesstk SSH">
+<meta property="og:image" content="https://lesstk.app/assets/posters/ja/docker-logs-mac-og.jpg?v=61d31095d378">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Lesstk SSH · SSH クライアント &amp; Linux モニタリング">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mac でリモートの Docker ログを確認 — Lesstk SSH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/ja/ai-server.jpg?v=18b15bab10e6">
-<meta name="twitter:image:alt" content="Lesstk SSH · SSH クライアント &amp; Linux モニタリング">
+<meta name="twitter:title" content="Mac でリモートの Docker ログを確認 — Lesstk SSH">
+<meta name="twitter:image" content="https://lesstk.app/assets/posters/ja/docker-logs-mac-x.jpg?v=e98f00fdd246">
+<meta name="twitter:image:alt" content="Mac でリモートの Docker ログを確認 — Lesstk SSH">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -105,7 +106,7 @@ function entrySource() {
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Mac からリモート Docker ログを読み取る","description":"コンテナが再起動される前の行を見つけます。 SSH ではなく Docker を使用し、時間枠を制限し、新しい出力に従って、ログが空になる理由を確認してください。","mainEntityOfPage":"https://lesstk.app/ja/docker-logs-mac/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://docs.docker.com/reference/cli/docker/container/ls/","https://docs.docker.com/reference/cli/docker/container/logs/","https://docs.docker.com/engine/logging/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Docker ログが空なのはなぜですか?","acceptedAnswer":{"@type":"Answer","text":"まずコンテナ ID と時間枠を確認します。一部のアプリケーションは、標準出力または標準エラーの代わりにファイルに書き込みます。デュアル ログが無効になっている外部ログ ドライバーは、ローカル コピーなしで Docker を残すこともできます。"}},{"@type":"Question","name":"Mac には Docker デスクトップが必要ですか?","acceptedAnswer":{"@type":"Answer","text":"いいえ。このワークフローでは、Docker CLI は Linux ホスト上で実行されます。リモート アカウントには、そこにあるコンテナ情報を読み取る権限が必要です。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Mac からリモート Docker ログを読み取る","description":"SSH 経由で Docker コンテナの再起動直前のログを確認します。時間帯を絞り込み、新しい出力を追跡して、ログが空になる原因も調べます。","mainEntityOfPage":"https://lesstk.app/ja/docker-logs-mac/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://docs.docker.com/reference/cli/docker/container/ls/","https://docs.docker.com/reference/cli/docker/container/logs/","https://docs.docker.com/engine/logging/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Docker ログが空なのはなぜですか?","acceptedAnswer":{"@type":"Answer","text":"まずコンテナ ID と時間枠を確認します。一部のアプリケーションは、標準出力または標準エラーの代わりにファイルに書き込みます。デュアル ログが無効になっている外部ログ ドライバーは、ローカル コピーなしで Docker を残すこともできます。"}},{"@type":"Question","name":"Mac には Docker デスクトップが必要ですか?","acceptedAnswer":{"@type":"Answer","text":"いいえ。このワークフローでは、Docker CLI は Linux ホスト上で実行されます。リモート アカウントには、そこにあるコンテナ情報を読み取る権限が必要です。"}}]}</script>
 </head>
 <body>
 
@@ -124,13 +125,13 @@ function entrySource() {
 </nav>
 
 <main class="ssh container"><div class="ssh-crumb mono"><a href="/ja/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/ja/ssh/">ガイドとツール</a><span>/</span>ガイド 03</div><article class="ssh-reading">
-      <header class="ssh-title"><h1>Mac からリモート Docker ログを読み取る</h1><p>ガイドとツール</p></header>
+      <header class="ssh-title"><h1>Mac からリモート Docker ログを読み取る</h1><p>まず、再起動直前のログを数行確認します。起動メッセージで画面が埋まり、そのすぐ上の重要なエラーを見落としがちです。リモートの Linux ホストで Docker を使っている場合は、そのホストの SSH ターミナルで次のコマンドを実行します。</p></header>
       <div><section><h2>適切なコンテナを見つける</h2><p>Mac 上の Lesstk SSH では、接続されているホストを選択し、Docker の場合は ⌘5 を押し、ターミナルの場合は ⌘3 を押します。以下のコマンドには、停止したコンテナが含まれています。名前、ステータス、IDを確認してください。代替コンテナでは古い名前を再利用できます。</p><pre tabindex="0"><code>docker ps -a --format &#39;table {{.ID}}\t{{.Names}}\t{{.Status}}&#39;</code></pre></section><section><h2>境界のあるウィンドウを読み取る</h2><p>web を、先ほど確認した名前または ID に置き換えます。これは、最後の 15 分間から最大 100 行をリクエストします。始動の最初の兆候を見つけて、上に読んでください。起動メッセージのみが表示される場合は、行数を増やすか、より早い時間枠を使用してください。</p><pre tabindex="0"><code>docker logs --since 15m --tail 100 --timestamps web</code></pre></section><section><h2>次の試みを見てください</h2><p>新しい出力には別のターミナル ペインを使用します。末尾がゼロの場合、バックログがスキップされます。次のエラー時刻と前のエラー時刻を比較し、十分なコンテキストがわかったら Ctrl+C キーを押します。抜粋を共有する前に機密情報を削除してください。</p><pre tabindex="0"><code>docker logs --follow --tail 0 --timestamps web</code></pre></section>
       <div class="ssh-faq"><h3>Docker ログが空なのはなぜですか?</h3><p>まずコンテナ ID と時間枠を確認します。一部のアプリケーションは、標準出力または標準エラーの代わりにファイルに書き込みます。デュアル ログが無効になっている外部ログ ドライバーは、ローカル コピーなしで Docker を残すこともできます。</p><h3>Mac には Docker デスクトップが必要ですか?</h3><p>いいえ。このワークフローでは、Docker CLI は Linux ホスト上で実行されます。リモート アカウントには、そこにあるコンテナ情報を読み取る権限が必要です。</p></div></div>
       <aside class="ssh-rail"><h2 class="mono">ブラウザで試してください</h2>
         <a class="ssh-tool-link" href="/ja/tools/docker/">Docker ログ整形ツール ↗</a>
         <h2 class="mono">さらに読む</h2><a href="https://docs.docker.com/reference/cli/docker/container/ls/" rel="noreferrer">Docker · コンテナ一覧 ↗</a><a href="https://docs.docker.com/reference/cli/docker/container/logs/" rel="noreferrer">Docker · ログオプションとタイムスタンプ ↗</a><a href="https://docs.docker.com/engine/logging/" rel="noreferrer">Docker · コンテナログの行き先 ↗</a>
-      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/ja/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Mac、iPhone、iPad では 2 台のホストが無料。 AI Serverとして記載されています。</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="ja">中国本土とフランスの App Store では利用できません。</small></div></aside><h2>読み続けてください</h2><ul class="ssh-index"><li><a href="/ja/linux-server-monitor/"><span class="mono">01</span>SSH 経由で Linux サーバーを監視する<span aria-hidden="true">↗</span></a></li><li><a href="/ja/postgres-lock-wait/"><span class="mono">02</span>PostgreSQL のロック待機とそのブロッカーを見つける<span aria-hidden="true">↗</span></a></li></ul></main>
+      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/ja/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Mac、iPhone、iPad では 2 台のホストが無料。 AI Serverとして記載されています。</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="ja">中国本土とフランスの App Store では利用できません。</small></div></aside><h2>読み続けてください</h2><ul class="ssh-index"><li><a href="/ja/linux-server-monitor/"><span class="mono">01</span>SSH 経由で Linux サーバーを監視する<span aria-hidden="true">↗</span></a></li><li><a href="/ja/postgres-lock-wait/"><span class="mono">02</span>PostgreSQL のロック待ちとブロック元を調べる<span aria-hidden="true">↗</span></a></li></ul></main>
 
 <footer>
   <div class="container">
@@ -148,7 +149,7 @@ function entrySource() {
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac をベースに設計および構築</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac でデザイン・開発</span></div>
   </div>
 </footer>
 

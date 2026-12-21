@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Squeeze — lesstk</title>
-<meta name="description" content="クリップをドロップし、ファイル サイズを指定して、デバイス上の Apple シリコン HEVC でエンコードします。">
+<meta name="description" content="動画をドラッグして目標のファイルサイズを指定。Apple シリコンを使い、デバイス上で HEVC にエンコードします。">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/ja/apps/squeeze/">
-<meta property="og:title" content="Squeeze — lesstk">
-<meta property="og:description" content="クリップをドロップし、ファイル サイズを指定して、デバイス上の Apple シリコン HEVC でエンコードします。">
+<meta property="og:description" content="動画をドラッグして目標のファイルサイズを指定。Apple シリコンを使い、デバイス上で HEVC にエンコードします。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/ja/apps/squeeze/">
-<meta name="twitter:title" content="Squeeze — lesstk">
-<meta name="twitter:description" content="クリップをドロップし、ファイル サイズを指定して、デバイス上の Apple シリコン HEVC でエンコードします。">
+<meta name="twitter:description" content="動画をドラッグして目標のファイルサイズを指定。Apple シリコンを使い、デバイス上で HEVC にエンコードします。">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/ja/squeeze.jpg?v=e9c52848869f">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="Squeeze — 目標サイズを指定して動画を圧縮">
+<meta property="og:image" content="https://lesstk.app/assets/posters/ja/squeeze-og.jpg?v=575118b6189a">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Squeeze · iPhone &amp; Mac のビデオ圧縮 · 開発中">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Squeeze — 目標サイズを指定して動画を圧縮 · 開発中">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/ja/squeeze.jpg?v=e9c52848869f">
-<meta name="twitter:image:alt" content="Squeeze · iPhone &amp; Mac のビデオ圧縮 · 開発中">
+<meta name="twitter:title" content="Squeeze — 目標サイズを指定して動画を圧縮">
+<meta name="twitter:image" content="https://lesstk.app/assets/share/ja/squeeze.jpg?v=83782e7adf4c">
+<meta name="twitter:image:alt" content="Squeeze · iPhone と Mac で動画を圧縮 · 開発中">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -136,18 +137,18 @@ function entrySource() {
           <h1>Squeeze</h1>
         </div>
         <p class="sub-lede">サイズを選ぶだけ。エンコードはおまかせ。</p>
-        <p class="sub-summary">ビデオを選択し、ターゲットファイルサイズを設定します。写真の共有メニューからHEVCのハードウェア圧縮を開始します。</p>
+        <p class="sub-summary">「写真」の共有メニューから動画を選んで、希望のサイズを指定。Apple シリコンのハードウェアで HEVC にエンコードします。</p>
         <div class="app-actions" style="margin-top:28px">
-          <a class="btn big" href="/ja/#beta">ベータ参加・リリース通知 <span class="arr">→</span></a>
+          <a class="btn big" href="/ja/#beta">TestFlight への参加・リリース通知を希望する <span class="arr">→</span></a>
           <a class="link" href="/ja/privacy/#squeeze">プライバシーとデータの取り扱い</a>
         </div>
       </div>
       <div class="meta-card">
-        <div class="meta-row"><span>カテゴリ</span><b>iPhone &amp; Mac のビデオ圧縮</b></div>
+        <div class="meta-row"><span>カテゴリ</span><b>iPhone と Mac で動画を圧縮</b></div>
         <div class="meta-row"><span>プラットフォーム</span><b>iOS, macOS</b></div>
-        <div class="meta-row"><span>言語</span><b>English, 简体中文</b></div>
+        <div class="meta-row"><span>言語</span><b>英語、簡体中国語</b></div>
         <div class="meta-row"><span>料金</span><b>無料トライアル付きの 1 回限りの購入として計画されています。</b></div>
-        <div class="meta-row"><span>ハイライト</span><b>サブスクリプションなし · シートをネイティブに共有 · 100% オンデバイス</b></div>
+        <div class="meta-row"><span>ハイライト</span><b>サブスクリプション不要 · 共有メニューに対応 · デバイス上で完結</b></div>
       </div>
     </div>
 
@@ -189,7 +190,7 @@ function entrySource() {
         <div class="cap-grid">
           <div class="cap-card">
                 <h3>成果を中心に構築</h3>
-                <ul><li>難解な CRF スライダーの代わりに、メール、メッセージ、カスタム バイト ターゲットのプリセット。</li><li>共有前に位置情報とカメラのメタデータを保存または削除するための明示的な切り替え。</li></ul>
+                <ul><li>メールやメッセージ向けの設定を選ぶか、ファイルサイズを直接指定。CRF を手動で調整する必要はありません。</li><li>共有前に位置情報とカメラのメタデータを保存または削除するための明示的な切り替え。</li></ul>
               </div>
         </div>
       </div>
@@ -201,12 +202,12 @@ function entrySource() {
       <div class="info-box">
         <h3>プライバシーとローカルセキュリティ</h3>
         <p>すべてのビデオのトランスコーディングは、Apple ハードウェア エンコーダを使用してローカルで実行されます。クリップがデバイスから離れることはありません。</p>
-        <ul><li>サーバーへのアップロードはゼロです。</li><li>エクスポート前のオプションのメタデータの除去。</li></ul>
+        <ul><li>ファイルをサーバーに送信しません。</li><li>エクスポート前のオプションのメタデータの除去。</li></ul>
       </div>
       <div class="info-box">
         <h3>次は何ですか</h3>
         <p>これらの機能は計画されています。これらは実際のデバイスでテストした後にのみリリースされます。</p>
-        <ul><li>iOS Share Extension prototype</li><li>macOSのバッチドロップウィンドウ</li></ul>
+        <ul><li>iOS 共有拡張機能の試作版</li><li>macOS 用の一括ドラッグ＆ドロップウインドウ</li></ul>
       </div>
     </div>
   </div>
@@ -216,7 +217,7 @@ function entrySource() {
       <div class="container">
         <h2>よくある質問 <span class="serif">とサポート</span></h2>
         <div class="faq-list">
-          <div class="faq-item"><h4>Squeeze はビデオをアップロードして圧縮しますか?</h4><p>決して。 Apple シリコン メディア エンジンを使用して、すべてが iPhone、iPad、または Mac 上でローカルに実行されます。</p></div>
+          <div class="faq-item"><h4>Squeeze はビデオをアップロードして圧縮しますか?</h4><p>いいえ。Apple シリコンのメディアエンジンを使い、iPhone、iPad、Mac 上ですべて処理します。</p></div>
         </div>
         <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
           <a class="btn" href="mailto:hello@lesstk.app?subject=Squeeze%20support">電子メールサポート <span class="arr">→</span></a>
@@ -242,7 +243,7 @@ function entrySource() {
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac をベースに設計および構築</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac でデザイン・開発</span></div>
   </div>
 </footer>
 

@@ -40,7 +40,7 @@ export function buildLanguages(root, domain, urls, socialCard) {
       const keys = route.startsWith('/tools/') ? toolKeys : route==='/' ? dynamic.slice(5,9) : [];
       const messages = Object.fromEntries(keys.map(k=>[k,translate(k)]));
       const data = keys.length ? '<script id="messages" type="application/json">'+JSON.stringify(messages).replaceAll('<','\\u003c')+'</script>' : '';
-      let html = id === 'en' ? original : transform(original, translate)
+      let html = id === 'en' ? original : transform(original, translate, id)
         .replaceAll('<small lang="en">', '<small lang="'+id+'">')
         // Only rewrite the exact page URL, never an asset or a longer URL on the same host.
         .replaceAll(JSON.stringify(domain+route), JSON.stringify(localized))

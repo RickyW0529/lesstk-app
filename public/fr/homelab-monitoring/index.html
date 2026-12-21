@@ -7,22 +7,23 @@
 <meta name="description" content="Associez les contrôles Linux à la demande d&#39;un iPhone ou d&#39;un Mac à un collecteur séparé pour l&#39;historique et les alertes nocturnes. Commencez par une tâche de sauvegarde.">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/fr/homelab-monitoring/">
-<meta property="og:title" content="Surveillez un homelab pendant que votre Mac dort — Lesstk SSH">
 <meta property="og:description" content="Associez les contrôles Linux à la demande d&#39;un iPhone ou d&#39;un Mac à un collecteur séparé pour l&#39;historique et les alertes nocturnes. Commencez par une tâche de sauvegarde.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/fr/homelab-monitoring/">
-<meta name="twitter:title" content="Surveillez un homelab pendant que votre Mac dort — Lesstk SSH">
 <meta name="twitter:description" content="Associez les contrôles Linux à la demande d&#39;un iPhone ou d&#39;un Mac à un collecteur séparé pour l&#39;historique et les alertes nocturnes. Commencez par une tâche de sauvegarde.">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/fr/ai-server.jpg?v=36acf2548773">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Surveillez votre serveur quand le Mac est en veille — Lesstk SSH">
+<meta property="og:image" content="https://lesstk.app/assets/posters/fr/homelab-monitoring-og.jpg?v=56bb09aaf287">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Lesstk SSH · Client SSH et surveillance Linux">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Surveillez votre serveur quand le Mac est en veille — Lesstk SSH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/fr/ai-server.jpg?v=36acf2548773">
-<meta name="twitter:image:alt" content="Lesstk SSH · Client SSH et surveillance Linux">
+<meta name="twitter:title" content="Surveillez votre serveur quand le Mac est en veille — Lesstk SSH">
+<meta name="twitter:image" content="https://lesstk.app/assets/posters/fr/homelab-monitoring-x.jpg?v=20cf0b83b877">
+<meta name="twitter:image:alt" content="Surveillez votre serveur quand le Mac est en veille — Lesstk SSH">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -125,11 +126,11 @@ function entrySource() {
 
 <main class="ssh container"><div class="ssh-crumb mono"><a href="/fr/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/fr/ssh/">Guides et outils</a><span>/</span>Guide 07</div><article class="ssh-reading">
       <header class="ssh-title"><h1>Surveillez un homelab pendant que votre Mac dort</h1><p>Un instantané du matin peut vous indiquer le niveau de remplissage actuel d&#39;un disque. Pour voir s’il s’est rempli lors de la sauvegarde de la nuit dernière, vous avez besoin des mesures de la nuit dernière. Confiez ces deux tâches à des outils différents.</p></header>
-      <div><section><h2>Choisissez une tâche avec un résultat vérifiable</h2><p>Commencez par l&#39;hôte qui exécute votre sauvegarde et le système de fichiers qui la reçoit. Notez l’horaire, le fuseau horaire du planificateur et l’heure habituelle de fin. Pour une planification cron à cinq champs, cet exemple s&#39;exécute tous les jours à 02h15 dans le fuseau horaire du planificateur.</p><pre tabindex="0"><code>15 2 * * *</code></pre></section><section><h2>Tenir un registre du jour au lendemain</h2><p>Pour un hôte Linux, Node Exporter expose le système de fichiers et d&#39;autres métriques du système. Demandez à une instance Prometheus qui reste en ligne de les collecter. Comparez l&#39;espace libre sur le support de destination avant, pendant et après le travail. Pour les notifications, configurez des règles d&#39;alerte et un récepteur Alertmanager. Vérifiez séparément si la sauvegarde a réellement réussi.</p></section><section><h2>Vérifiez l&#39;hôte depuis votre téléphone</h2><p>Lorsque l&#39;hôte est accessible, ouvrez le Lesstk SSH et actualisez ses lectures de disque. Vérifiez l&#39;horodatage par rapport à la fenêtre de sauvegarde. Si un conteneur a exécuté la tâche, inspectez sa sortie récente du Docker pour détecter un message d&#39;achèvement. Sur le Mac, activez les notifications de ressources si vous les souhaitez lorsque vous êtes connecté.</p></section>
+      <div><section><h2>Choisissez une tâche avec un résultat vérifiable</h2><p>Commencez par l&#39;hôte qui exécute votre sauvegarde et le système de fichiers qui la reçoit. Notez l’horaire, le fuseau horaire du planificateur et l’heure habituelle de fin. Pour une planification cron à cinq champs, cet exemple s&#39;exécute tous les jours à 02h15 dans le fuseau horaire du planificateur.</p><pre tabindex="0"><code>15 2 * * *</code></pre></section><section><h2>Tenir un registre du jour au lendemain</h2><p>Pour un hôte Linux, Node Exporter expose le système de fichiers et d&#39;autres métriques du système. Demandez à une instance Prometheus qui reste en ligne de les collecter. Comparez l&#39;espace libre sur le support de destination avant, pendant et après le travail. Pour les notifications, configurez des règles d&#39;alerte et un récepteur Alertmanager. Vérifiez séparément si la sauvegarde a réellement réussi.</p></section><section><h2>Vérifiez l&#39;hôte depuis votre téléphone</h2><p>Lorsque l&#39;hôte est accessible, ouvrez Lesstk SSH et actualisez ses lectures de disque. Vérifiez l&#39;horodatage par rapport à la fenêtre de sauvegarde. Si un conteneur a exécuté la tâche, inspectez sa sortie récente de Docker pour détecter un message d&#39;achèvement. Sur le Mac, activez les notifications de ressources si vous les souhaitez lorsque vous êtes connecté.</p></section>
       <div class="ssh-faq"><h3>Puis-je compter sur la barre de menus du Mac pendant la nuit ?</h3><p>L&#39;interrogation de la barre de menu couvre les hôtes connectés pendant que l&#39;application est en cours d&#39;exécution et que votre Mac est réveillé. Utilisez un collecteur séparé pour les lacunes lorsque votre Mac est en veille ou éloigné du réseau.</p><h3>Puis-je surveiller un NAS de cette façon ?</h3><p>Vérifiez ce que votre NAS prend en charge. Les vérifications SSH nécessitent un shell Linux accessible avec des compteurs système et des informations sur le système de fichiers lisibles. Pour les appliances dotées de shells restreints, commencez par les outils de surveillance du fournisseur.</p></div></div>
       <aside class="ssh-rail"><h2 class="mono">Essayez dans votre navigateur</h2>
         <a class="ssh-tool-link" href="/fr/tools/cron/">Décodeur d’expressions cron ↗</a>
-        <h2 class="mono">Lectures complémentaires</h2><a href="https://prometheus.io/docs/guides/node-exporter/" rel="noreferrer">Prometheus · Collecter les métriques de l&#39;hôte Linux ↗</a><a href="https://prometheus.io/docs/alerting/latest/overview/" rel="noreferrer">Prometheus · Alertes et notifications ↗</a><a href="https://man7.org/linux/man-pages/man5/crontab.5.html" rel="noreferrer">Manuel du Linux · Champs de planification Cron ↗</a>
+        <h2 class="mono">Lectures complémentaires</h2><a href="https://prometheus.io/docs/guides/node-exporter/" rel="noreferrer">Prometheus · Collecter les métriques de l&#39;hôte Linux ↗</a><a href="https://prometheus.io/docs/alerting/latest/overview/" rel="noreferrer">Prometheus · Alertes et notifications ↗</a><a href="https://man7.org/linux/man-pages/man5/crontab.5.html" rel="noreferrer">Manuel de Linux · Champs de planification Cron ↗</a>
       </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/fr/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Deux hôtes gratuits sur Mac, iPhone et iPad. Répertorié comme AI Server.</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="fr">Indisponible sur la App Store en Chine continentale et en France.</small></div></aside><h2>Continuez à lire</h2><ul class="ssh-index"><li><a href="/fr/linux-server-monitor/"><span class="mono">01</span>Surveiller un serveur Linux sur SSH<span aria-hidden="true">↗</span></a></li><li><a href="/fr/ssh-client-mac/"><span class="mono">02</span>De quel client SSH avez-vous besoin sur un Mac ?<span aria-hidden="true">↗</span></a></li></ul></main>
 
 <footer>
@@ -148,7 +149,7 @@ function entrySource() {
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>Conçu et construit sur un Mac</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Conçu et développé sur Mac</span></div>
   </div>
 </footer>
 

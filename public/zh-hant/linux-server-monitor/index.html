@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>透過 SSH 監控 Linux 伺服器 — Lesstk SSH</title>
-<meta name="description" content="請結合上下文閱讀 Linux 記憶體和磁碟資料。檢查收集時間，比較可用內存和空閒內存，然後檢查保存資料的安裝。">
+<meta name="description" content="判讀 Linux 記憶體與磁碟資料時，先確認擷取時間，再比較可用與閒置記憶體，最後檢查資料所在的掛載點。">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/zh-hant/linux-server-monitor/">
-<meta property="og:title" content="透過 SSH 監控 Linux 伺服器 — Lesstk SSH">
-<meta property="og:description" content="請結合上下文閱讀 Linux 記憶體和磁碟資料。檢查收集時間，比較可用內存和空閒內存，然後檢查保存資料的安裝。">
+<meta property="og:description" content="判讀 Linux 記憶體與磁碟資料時，先確認擷取時間，再比較可用與閒置記憶體，最後檢查資料所在的掛載點。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/zh-hant/linux-server-monitor/">
-<meta name="twitter:title" content="透過 SSH 監控 Linux 伺服器 — Lesstk SSH">
-<meta name="twitter:description" content="請結合上下文閱讀 Linux 記憶體和磁碟資料。檢查收集時間，比較可用內存和空閒內存，然後檢查保存資料的安裝。">
+<meta name="twitter:description" content="判讀 Linux 記憶體與磁碟資料時，先確認擷取時間，再比較可用與閒置記憶體，最後檢查資料所在的掛載點。">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/zh-hant/ai-server.jpg?v=16c5abaaa7c7">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="透過 SSH 監控 Linux 伺服器 — Lesstk SSH">
+<meta property="og:image" content="https://lesstk.app/assets/posters/zh-hant/linux-server-monitor-og.jpg?v=04dd445c8e5c">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Lesstk SSH · SSH 客戶端&amp;Linux 監控">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="透過 SSH 監控 Linux 伺服器 — Lesstk SSH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/zh-hant/ai-server.jpg?v=16c5abaaa7c7">
-<meta name="twitter:image:alt" content="Lesstk SSH · SSH 客戶端&amp;Linux 監控">
+<meta name="twitter:title" content="透過 SSH 監控 Linux 伺服器 — Lesstk SSH">
+<meta name="twitter:image" content="https://lesstk.app/assets/posters/zh-hant/linux-server-monitor-x.jpg?v=9f19d1bbcaa1">
+<meta name="twitter:image:alt" content="透過 SSH 監控 Linux 伺服器 — Lesstk SSH">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -105,7 +106,7 @@ function entrySource() {
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"透過 SSH 監控 Linux 伺服器","description":"請結合上下文閱讀 Linux 記憶體和磁碟資料。檢查收集時間，比較可用內存和空閒內存，然後檢查保存資料的安裝。","mainEntityOfPage":"https://lesstk.app/zh-hant/linux-server-monitor/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://docs.kernel.org/filesystems/proc.html","https://man7.org/linux/man-pages/man1/df.1.html","https://prometheus.io/docs/guides/node-exporter/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"缺失讀數是什麼意思？","acceptedAnswer":{"@type":"Answer","text":"將空白值視為未知。檢查連線狀況以及帳戶是否可以讀取相關 Linux 計數器。請勿將缺失的讀數視為零使用。"}},{"@type":"Question","name":"當伺服器離線時，我的 Mac 會通知我嗎？","acceptedAnswer":{"@type":"Answer","text":"Mac 應用程式可以通知您有關連接主機上的持續資源使用情況。對於中斷檢測，請從保持在線狀態的電腦執行單獨的可用性檢查。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"透過 SSH 監控 Linux 伺服器","description":"判讀 Linux 記憶體與磁碟資料時，先確認擷取時間，再比較可用與閒置記憶體，最後檢查資料所在的掛載點。","mainEntityOfPage":"https://lesstk.app/zh-hant/linux-server-monitor/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://docs.kernel.org/filesystems/proc.html","https://man7.org/linux/man-pages/man1/df.1.html","https://prometheus.io/docs/guides/node-exporter/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"缺失讀數是什麼意思？","acceptedAnswer":{"@type":"Answer","text":"將空白值視為未知。檢查連線狀況以及帳戶是否可以讀取相關 Linux 計數器。請勿將缺失的讀數視為零使用。"}},{"@type":"Question","name":"當伺服器離線時，我的 Mac 會通知我嗎？","acceptedAnswer":{"@type":"Answer","text":"Mac 應用程式可以通知您有關連接主機上的持續資源使用情況。對於中斷檢測，請從保持在線狀態的電腦執行單獨的可用性檢查。"}}]}</script>
 </head>
 <body>
 
@@ -125,7 +126,7 @@ function entrySource() {
 
 <main class="ssh container"><div class="ssh-crumb mono"><a href="/zh-hant/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/zh-hant/ssh/">指南和工具</a><span>/</span>指南 04</div><article class="ssh-reading">
       <header class="ssh-title"><h1>透過 SSH 監控 Linux 伺服器</h1><p>在對高讀數採取行動之前，請檢查其時間戳記。當主機中斷連線時，Lesstk SSH 會儲存最後一次快照。重新連接並刷新主機以查看讀數是否仍然有效。</p></header>
-      <div><section><h2>進行第二次閱讀</h2><p>在 Mac 上，使用 ⌘1 開啟監控概覽並使用 ⌘R 重新整理。比較繁忙任務期間的 CPU 使用情況以及任務完成後的情況。單一樣本幾乎無法告訴您尖峰持續了多長時間。對於夜間趨勢，請使用在 Mac 睡眠時保持運作的收集器。</p></section><section><h2>檢查可用內存</h2><p>Linux 使用備用記憶體進行快取。在主機的 SSH 終端機中，將 MemFree 與 MemAvailable 進行比較。後者估計新應用程式在不交換的情況下可以使用多少記憶體。 MemFree 的小數字本身就不足以證明壓力。</p><pre tabindex="0"><code>grep -E &#39;^(MemTotal|MemFree|MemAvailable):&#39; /proc/meminfo</code></pre></section><section><h2>檢查重要的檔案系統</h2><p>將 /var/log 替換為失敗的應用程式寫入的目錄。第一個指令報告該檔案系統上的儲存空間。第二個報告 inode。即使有剩餘儲存空間，具有固定 inode 池的檔案系統也可能會耗盡新檔案的條目。</p><pre tabindex="0"><code>df -h /var/log
+      <div><section><h2>再次取樣，比較兩次讀數</h2><p>在 Mac 上，使用 ⌘1 開啟監控概覽並使用 ⌘R 重新整理。比較繁忙任務期間的 CPU 使用情況以及任務完成後的情況。單一樣本幾乎無法告訴您尖峰持續了多長時間。對於夜間趨勢，請使用在 Mac 睡眠時保持運作的收集器。</p></section><section><h2>檢查可用內存</h2><p>Linux 會利用閒置記憶體做快取。在主機的 SSH 終端機中比較 MemFree 與 MemAvailable。後者估算新程式無需使用交換空間即可使用的記憶體。單憑 MemFree 偏低，無法判斷記憶體是否吃緊。</p><pre tabindex="0"><code>grep -E &#39;^(MemTotal|MemFree|MemAvailable):&#39; /proc/meminfo</code></pre></section><section><h2>檢查重要的檔案系統</h2><p>將 /var/log 替換為失敗的應用程式寫入的目錄。第一個指令報告該檔案系統上的儲存空間。第二個報告 inode。即使有剩餘儲存空間，具有固定 inode 池的檔案系統也可能會耗盡新檔案的條目。</p><pre tabindex="0"><code>df -h /var/log
 df -i /var/log</code></pre></section>
       <div class="ssh-faq"><h3>缺失讀數是什麼意思？</h3><p>將空白值視為未知。檢查連線狀況以及帳戶是否可以讀取相關 Linux 計數器。請勿將缺失的讀數視為零使用。</p><h3>當伺服器離線時，我的 Mac 會通知我嗎？</h3><p>Mac 應用程式可以通知您有關連接主機上的持續資源使用情況。對於中斷檢測，請從保持在線狀態的電腦執行單獨的可用性檢查。</p></div></div>
       <aside class="ssh-rail"><h2 class="mono">在瀏覽器中嘗試</h2>
@@ -149,7 +150,7 @@ df -i /var/log</code></pre></section>
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上設計和構建</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上設計與開發</span></div>
   </div>
 </footer>
 

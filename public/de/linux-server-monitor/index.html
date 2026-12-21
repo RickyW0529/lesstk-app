@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Überwachen Sie einen Linux-Server über SSH — Lesstk SSH</title>
-<meta name="description" content="Lesen Sie die Speicher- und Festplattenzahlen des Linux im Kontext. Überprüfen Sie die Erfassungszeit, vergleichen Sie den verfügbaren und den freien Speicher und überprüfen Sie dann den Mount, der Ihre Daten enthält.">
+<meta name="description" content="Prüfen Sie bei Linux zuerst den Messzeitpunkt, vergleichen Sie verfügbaren und freien Arbeitsspeicher und kontrollieren Sie dann den Einhängepunkt Ihrer Daten.">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/de/linux-server-monitor/">
-<meta property="og:title" content="Überwachen Sie einen Linux-Server über SSH — Lesstk SSH">
-<meta property="og:description" content="Lesen Sie die Speicher- und Festplattenzahlen des Linux im Kontext. Überprüfen Sie die Erfassungszeit, vergleichen Sie den verfügbaren und den freien Speicher und überprüfen Sie dann den Mount, der Ihre Daten enthält.">
+<meta property="og:description" content="Prüfen Sie bei Linux zuerst den Messzeitpunkt, vergleichen Sie verfügbaren und freien Arbeitsspeicher und kontrollieren Sie dann den Einhängepunkt Ihrer Daten.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/de/linux-server-monitor/">
-<meta name="twitter:title" content="Überwachen Sie einen Linux-Server über SSH — Lesstk SSH">
-<meta name="twitter:description" content="Lesen Sie die Speicher- und Festplattenzahlen des Linux im Kontext. Überprüfen Sie die Erfassungszeit, vergleichen Sie den verfügbaren und den freien Speicher und überprüfen Sie dann den Mount, der Ihre Daten enthält.">
+<meta name="twitter:description" content="Prüfen Sie bei Linux zuerst den Messzeitpunkt, vergleichen Sie verfügbaren und freien Arbeitsspeicher und kontrollieren Sie dann den Einhängepunkt Ihrer Daten.">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/de/ai-server.jpg?v=0bb316df033c">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Linux-Server per SSH überwachen — Lesstk SSH">
+<meta property="og:image" content="https://lesstk.app/assets/posters/de/linux-server-monitor-og.jpg?v=84a9271ad3df">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Lesstk SSH · SSH-Client und Linux-Überwachung">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Linux-Server per SSH überwachen — Lesstk SSH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/de/ai-server.jpg?v=0bb316df033c">
-<meta name="twitter:image:alt" content="Lesstk SSH · SSH-Client und Linux-Überwachung">
+<meta name="twitter:title" content="Linux-Server per SSH überwachen — Lesstk SSH">
+<meta name="twitter:image" content="https://lesstk.app/assets/posters/de/linux-server-monitor-x.jpg?v=47a685cbf2b8">
+<meta name="twitter:image:alt" content="Linux-Server per SSH überwachen — Lesstk SSH">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -105,7 +106,7 @@ function entrySource() {
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Überwachen Sie einen Linux-Server über SSH","description":"Lesen Sie die Speicher- und Festplattenzahlen des Linux im Kontext. Überprüfen Sie die Erfassungszeit, vergleichen Sie den verfügbaren und den freien Speicher und überprüfen Sie dann den Mount, der Ihre Daten enthält.","mainEntityOfPage":"https://lesstk.app/de/linux-server-monitor/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://docs.kernel.org/filesystems/proc.html","https://man7.org/linux/man-pages/man1/df.1.html","https://prometheus.io/docs/guides/node-exporter/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Was bedeutet ein fehlender Messwert?","acceptedAnswer":{"@type":"Answer","text":"Behandeln Sie einen leeren Wert als unbekannt. Überprüfen Sie die Verbindung und ob das Konto die relevanten Linux-Zähler lesen kann. Zählen Sie einen fehlenden Messwert nicht als Nullnutzung."}},{"@type":"Question","name":"Benachrichtigt mich mein Mac, wenn ein Server offline geht?","acceptedAnswer":{"@type":"Answer","text":"Die Mac-App kann Sie über die anhaltende Ressourcennutzung auf verbundenen Hosts benachrichtigen. Führen Sie zur Ausfallerkennung eine separate Verfügbarkeitsprüfung von einer Maschine aus, die online bleibt."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Überwachen Sie einen Linux-Server über SSH","description":"Prüfen Sie bei Linux zuerst den Messzeitpunkt, vergleichen Sie verfügbaren und freien Arbeitsspeicher und kontrollieren Sie dann den Einhängepunkt Ihrer Daten.","mainEntityOfPage":"https://lesstk.app/de/linux-server-monitor/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://docs.kernel.org/filesystems/proc.html","https://man7.org/linux/man-pages/man1/df.1.html","https://prometheus.io/docs/guides/node-exporter/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Was bedeutet ein fehlender Messwert?","acceptedAnswer":{"@type":"Answer","text":"Behandeln Sie einen leeren Wert als unbekannt. Überprüfen Sie die Verbindung und ob das Konto die relevanten Linux-Zähler lesen kann. Zählen Sie einen fehlenden Messwert nicht als Nullnutzung."}},{"@type":"Question","name":"Benachrichtigt mich mein Mac, wenn ein Server offline geht?","acceptedAnswer":{"@type":"Answer","text":"Die Mac-App kann Sie über die anhaltende Ressourcennutzung auf verbundenen Hosts benachrichtigen. Führen Sie zur Ausfallerkennung eine separate Verfügbarkeitsprüfung von einer Maschine aus, die online bleibt."}}]}</script>
 </head>
 <body>
 
@@ -125,7 +126,7 @@ function entrySource() {
 
 <main class="ssh container"><div class="ssh-crumb mono"><a href="/de/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/de/ssh/">Anleitungen und Werkzeuge</a><span>/</span>Anleitung 04</div><article class="ssh-reading">
       <header class="ssh-title"><h1>Überwachen Sie einen Linux-Server über SSH</h1><p>Bevor Sie bei einem hohen Messwert Maßnahmen ergreifen, überprüfen Sie dessen Zeitstempel. Lesstk SSH speichert den letzten Snapshot, wenn ein Host die Verbindung trennt. Stellen Sie eine erneute Verbindung her und aktualisieren Sie den Host, um zu sehen, ob der Messwert weiterhin gültig ist.</p></header>
-      <div><section><h2>Machen Sie eine zweite Lesung</h2><p>Öffnen Sie auf dem Mac die Überwachungsübersicht mit ⌘1 und aktualisieren Sie sie mit ⌘R. Vergleichen Sie die CPU-Auslastung während einer geschäftigen Aufgabe und erneut, wenn diese abgeschlossen ist. Eine einzelne Probe sagt wenig darüber aus, wie lange ein Anstieg anhielt. Für Trends über Nacht verwenden Sie einen Kollektor, der weiterläuft, während Ihr Mac schläft.</p></section><section><h2>Überprüfen Sie den verfügbaren Speicher</h2><p>Linux verwendet Ersatzspeicher für Caches. Vergleichen Sie im SSH-Terminal des Hosts MemFree mit MemAvailable. Letzterer schätzt, wie viel Speicher neue Anwendungen ohne Swapping nutzen könnten. Eine kleine MemFree-Figur allein ist ein schwacher Beweis für Druck.</p><pre tabindex="0"><code>grep -E &#39;^(MemTotal|MemFree|MemAvailable):&#39; /proc/meminfo</code></pre></section><section><h2>Überprüfen Sie das Dateisystem, das wichtig ist</h2><p>Ersetzen Sie /var/log durch das Verzeichnis, in das die fehlerhafte Anwendung schreibt. Der erste Befehl meldet den Speicherplatz auf diesem Dateisystem. Der zweite meldet Inodes. Einem Dateisystem mit einem festen Inode-Pool können selbst bei verbleibendem Speicherplatz die Einträge für neue Dateien ausgehen.</p><pre tabindex="0"><code>df -h /var/log
+      <div><section><h2>Ein zweites Mal messen</h2><p>Öffnen Sie auf dem Mac die Überwachungsübersicht mit ⌘1 und aktualisieren Sie sie mit ⌘R. Vergleichen Sie die CPU-Auslastung während einer geschäftigen Aufgabe und erneut, wenn diese abgeschlossen ist. Eine einzelne Probe sagt wenig darüber aus, wie lange ein Anstieg anhielt. Für Trends über Nacht verwenden Sie einen Kollektor, der weiterläuft, während Ihr Mac schläft.</p></section><section><h2>Überprüfen Sie den verfügbaren Speicher</h2><p>Linux verwendet Ersatzspeicher für Caches. Vergleichen Sie im SSH-Terminal des Hosts MemFree mit MemAvailable. Letzterer schätzt, wie viel Speicher neue Anwendungen ohne Swapping nutzen könnten. Eine kleine MemFree-Figur allein ist ein schwacher Beweis für Druck.</p><pre tabindex="0"><code>grep -E &#39;^(MemTotal|MemFree|MemAvailable):&#39; /proc/meminfo</code></pre></section><section><h2>Überprüfen Sie das Dateisystem, das wichtig ist</h2><p>Ersetzen Sie /var/log durch das Verzeichnis, in das die fehlerhafte Anwendung schreibt. Der erste Befehl meldet den Speicherplatz auf diesem Dateisystem. Der zweite meldet Inodes. Einem Dateisystem mit einem festen Inode-Pool können selbst bei verbleibendem Speicherplatz die Einträge für neue Dateien ausgehen.</p><pre tabindex="0"><code>df -h /var/log
 df -i /var/log</code></pre></section>
       <div class="ssh-faq"><h3>Was bedeutet ein fehlender Messwert?</h3><p>Behandeln Sie einen leeren Wert als unbekannt. Überprüfen Sie die Verbindung und ob das Konto die relevanten Linux-Zähler lesen kann. Zählen Sie einen fehlenden Messwert nicht als Nullnutzung.</p><h3>Benachrichtigt mich mein Mac, wenn ein Server offline geht?</h3><p>Die Mac-App kann Sie über die anhaltende Ressourcennutzung auf verbundenen Hosts benachrichtigen. Führen Sie zur Ausfallerkennung eine separate Verfügbarkeitsprüfung von einer Maschine aus, die online bleibt.</p></div></div>
       <aside class="ssh-rail"><h2 class="mono">Versuchen Sie es in Ihrem Browser</h2>
@@ -149,7 +150,7 @@ df -i /var/log</code></pre></section>
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>Entworfen und gebaut auf einem Mac</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Auf dem Mac gestaltet und entwickelt</span></div>
   </div>
 </footer>
 

@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lesstk SSH (AI Server) Mac、iPhone、iPad - lesstk用</title>
-<meta name="description" content="Mac、iPhone、iPad用のSSHクライアント。 Linux メトリクスと Docker ログを確認し、Mac で端末を分割し、2 つのホストを無料で保存します。 AI Serverとして記載されています。">
+<meta name="description" content="Mac、iPhone、iPad 用の SSH クライアント。Linux の稼働状況や Docker のログを確認でき、Mac ではターミナルの分割にも対応。ホストは2台まで無料で保存できます。App Store での名称は AI Server です。">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/ja/apps/ai-server/">
-<meta property="og:title" content="Lesstk SSH (AI Server) Mac、iPhone、iPad - lesstk用">
-<meta property="og:description" content="Mac、iPhone、iPad用のSSHクライアント。 Linux メトリクスと Docker ログを確認し、Mac で端末を分割し、2 つのホストを無料で保存します。 AI Serverとして記載されています。">
+<meta property="og:description" content="Mac、iPhone、iPad 用の SSH クライアント。Linux の稼働状況や Docker のログを確認でき、Mac ではターミナルの分割にも対応。ホストは2台まで無料で保存できます。App Store での名称は AI Server です。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/ja/apps/ai-server/">
-<meta name="twitter:title" content="Lesstk SSH (AI Server) Mac、iPhone、iPad - lesstk用">
-<meta name="twitter:description" content="Mac、iPhone、iPad用のSSHクライアント。 Linux メトリクスと Docker ログを確認し、Mac で端末を分割し、2 つのホストを無料で保存します。 AI Serverとして記載されています。">
+<meta name="twitter:description" content="Mac、iPhone、iPad 用の SSH クライアント。Linux の稼働状況や Docker のログを確認でき、Mac ではターミナルの分割にも対応。ホストは2台まで無料で保存できます。App Store での名称は AI Server です。">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/ja/ai-server.jpg?v=18b15bab10e6">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="Lesstk SSH — Mac の2つのターミナルで1台の Linux サーバーを管理">
+<meta property="og:image" content="https://lesstk.app/assets/posters/ja/ai-server-og.jpg?v=ad9db3ce32c7">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Lesstk SSH · SSH クライアント &amp; Linux モニタリング">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lesstk SSH — Mac の2つのターミナルで1台の Linux サーバーを管理">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/ja/ai-server.jpg?v=18b15bab10e6">
-<meta name="twitter:image:alt" content="Lesstk SSH · SSH クライアント &amp; Linux モニタリング">
+<meta name="twitter:title" content="Lesstk SSH — Mac の2つのターミナルで1台の Linux サーバーを管理">
+<meta name="twitter:image" content="https://lesstk.app/assets/share/ja/ai-server.jpg?v=5de8ec18aeba">
+<meta name="twitter:image:alt" content="Lesstk SSH · SSH クライアントと Linux 監視ツール">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -105,7 +106,7 @@ function entrySource() {
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lesstk SSH","alternateName":"AI Server","url":"https://lesstk.app/ja/apps/ai-server/","downloadUrl":"https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432","operatingSystem":"iOS 17+, iPadOS 17+, macOS 14+","description":"Mac、iPhone、iPad用のSSHクライアント。 Linux メトリクスと Docker ログを確認し、Mac で端末を分割し、2 つのホストを無料で保存します。 AI Serverとして記載されています。","applicationCategory":"DeveloperApplication"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lesstk SSH","alternateName":"AI Server","url":"https://lesstk.app/ja/apps/ai-server/","downloadUrl":"https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432","operatingSystem":"iOS 17+, iPadOS 17+, macOS 14+","description":"Mac、iPhone、iPad 用の SSH クライアント。Linux の稼働状況や Docker のログを確認でき、Mac ではターミナルの分割にも対応。ホストは2台まで無料で保存できます。App Store での名称は AI Server です。","applicationCategory":"DeveloperApplication"}</script>
 </head>
 <body>
 
@@ -136,7 +137,7 @@ function entrySource() {
           <h1>Lesstk SSH</h1>
         </div>
         <p class="sub-lede">1台のホスト。Mac でターミナルを2つ並べて。</p>
-        <p class="sub-summary">ある端末で Docker ログを読み取り、別の端末でコマンドを実行します。 iPhone および iPad では、再起動する前にメモリ、ディスク容量、ログ エントリを確認してください。 2 つのサーバーを無料で保存します。</p>
+        <p class="sub-summary">Mac では片方のペインで Docker のログを追いながら、もう片方でコマンドを実行できます。iPhone や iPad では、再起動前にメモリ、ディスクの空き容量、直近のログを確認。ホストは2台まで無料で保存できます。</p>
         <div class="app-actions" style="margin-top:28px">
           <div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn big" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Storeでダウンロード <span class="arr">→</span></a><small lang="ja">中国本土とフランスの App Store では利用できません。</small></div><a class="link" href="/ja/ssh/">ガイドと無料ツール</a>
           <a class="link" href="/ja/privacy/#ai-server">プライバシーとデータの取り扱い</a>
@@ -170,12 +171,12 @@ function entrySource() {
                 <ul><li>インタラクティブな SSH 端末を Mac 上で並べて開くか、SFTP 経由でファイルを転送します。</li><li>初めて使用するときにホストのフィンガープリントを確認します。保存されている指紋が変更されると、AI Server は接続を停止します。</li><li>iPhone および iPad では、コマンドは SSH 上で一度に 1 つずつ実行されます。リモート ファイル操作には、SSH コマンド アクセスも必要です。</li></ul>
               </div>
           <div class="cap-card">
-                <h3>Linux メトリクス</h3>
+                <h3>Linux の監視指標</h3>
                 <ul><li>AI Server は、/proc から CPU とメモリのカウンターを読み取り、df を使用して各マウントの空き領域をチェックします。</li><li>ホストがオフラインの場合、最後に保存されたスナップショットにはその収集時間が表示されます。欠落している測定値は空白のままです。</li><li>Docker ビューを開いてコンテナーのステータスを確認し、最近のログ行を検査します。</li></ul>
               </div>
           <div class="cap-card">
                 <h3>オプションの AI 診断</h3>
-                <ul><li>このライブラリには、高い CPU 使用率の調査、フルディスク、コンテナの再起動などのタスク用の 12 個の読み取り専用スキルが含まれています。</li><li>承認が必要な変更の場合、アプリはホスト、ツール、および正確な引数をローカルでチェックします。各承認は 1 回有効で、15 分後に期限切れになります。</li></ul>
+                <ul><li>ライブラリには読み取り専用のスキルが12種類あり、CPU 使用率の上昇、ディスク容量の不足、コンテナの再起動の繰り返しなどを調べられます。</li><li>承認が必要な変更の場合、アプリはホスト、ツール、および正確な引数をローカルでチェックします。各承認は 1 回有効で、15 分後に期限切れになります。</li></ul>
               </div>
         </div>
       </div>
@@ -185,11 +186,11 @@ function entrySource() {
   <div class="container">
     <div class="info-grid">
       <div class="meta-card">
-        <div class="meta-row"><span>カテゴリ</span><b>SSH クライアント &amp; Linux モニタリング</b></div>
+        <div class="meta-row"><span>カテゴリ</span><b>SSH クライアントと Linux 監視ツール</b></div>
         <div class="meta-row"><span>プラットフォーム</span><b>iOS 17+, iPadOS 17+, macOS 14+</b></div>
-        <div class="meta-row"><span>言語</span><b>English, 简体中文, 繁體中文, 日本語, Español</b></div>
+        <div class="meta-row"><span>言語</span><b>英語、簡体中国語、繁体中国語、日本語、スペイン語</b></div>
         <div class="meta-row"><span>料金</span><b>最大 2 台のサーバーを無料で保存できます。 Pro では制限がなくなり、5 つの診断スキルが追加されます。</b></div>
-        <div class="meta-row"><span>ハイライト</span><b>毎月または毎年のサブスクリプション · 生涯 1 回限りの購入</b></div>
+        <div class="meta-row"><span>ハイライト</span><b>月額・年額プラン、または買い切り</b></div>
       </div><div class="info-box">
         <h3>プライバシーとローカルセキュリティ</h3>
         <p>デバイスは、入力した SSH ホストに直接接続します。各デバイスは、独自のサーバー リスト、メトリック スナップショット、会話、レポートをローカル データベースに保持します。 Apple Keychain は、保存されたパスワード、SSH キー、パスフレーズ、モデル API キーを保存します。</p>
@@ -203,9 +204,9 @@ function entrySource() {
       <div class="container">
         <h2>よくある質問 <span class="serif">とサポート</span></h2>
         <div class="faq-list">
-          <div class="faq-item"><h4>なぜ App Store は AI Server なのか?</h4><p>Lesstk SSHはAI Serverの新しい名前です。 App Store は引き続きバージョン 1.0 を AI Server として表示します。対象となる購入を復元するには、同じリストと Apple アカウントを使用します。</p></div>
+          <div class="faq-item"><h4>App Store ではなぜ AI Server と表示されますか？</h4><p>Lesstk SSHはAI Serverの新しい名前です。 App Store は引き続きバージョン 1.0 を AI Server として表示します。対象となる購入を復元するには、同じリストと Apple アカウントを使用します。</p></div>
           <div class="faq-item"><h4>サーバーをチェックするには AI API キーが必要ですか?</h4><p>いいえ。SSH 経由で接続してコマンドを実行し、CPU、メモリ、ディスクの使用状況を確認します。これらのツールのみが必要な場合は、診断共有をオフのままにしてください。</p></div>
-          <div class="faq-item"><h4>古い読み方が表示されるのはなぜですか?</h4><p>サーバーが切断されると、アプリは最後に保存された測定値とその収集時間を表示します。再接続して更新し、新しいものを収集します。</p></div>
+          <div class="faq-item"><h4>以前の測定値が表示されるのはなぜですか？</h4><p>サーバーが切断されると、アプリは最後に保存された測定値とその収集時間を表示します。再接続して更新し、新しいものを収集します。</p></div>
           <div class="faq-item"><h4>SFTP 専用アカウントを iPhone または iPad で使用できますか?</h4><p>モバイル ファイル ブラウザは SSH 経由でコマンドを実行します。 SFTP サブシステムに制限されたアカウントでは、これらのコマンドを実行できません。</p></div>
         </div>
         <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
@@ -232,7 +233,7 @@ function entrySource() {
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac をベースに設計および構築</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac でデザイン・開発</span></div>
   </div>
 </footer>
 

@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leer registros remotos de Docker desde un Mac — Lesstk SSH</title>
-<meta name="description" content="Encuentre las líneas antes de que se reiniciara un contenedor. Utilice Docker sobre SSH, limite la ventana de tiempo, siga los nuevos resultados y compruebe por qué un registro puede estar vacío.">
+<meta name="description" content="Consulta los registros de Docker por SSH antes del reinicio de un contenedor. Acota el intervalo, sigue las nuevas líneas y averigua por qué el registro puede estar vacío.">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/es/docker-logs-mac/">
-<meta property="og:title" content="Leer registros remotos de Docker desde un Mac — Lesstk SSH">
-<meta property="og:description" content="Encuentre las líneas antes de que se reiniciara un contenedor. Utilice Docker sobre SSH, limite la ventana de tiempo, siga los nuevos resultados y compruebe por qué un registro puede estar vacío.">
+<meta property="og:description" content="Consulta los registros de Docker por SSH antes del reinicio de un contenedor. Acota el intervalo, sigue las nuevas líneas y averigua por qué el registro puede estar vacío.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/es/docker-logs-mac/">
-<meta name="twitter:title" content="Leer registros remotos de Docker desde un Mac — Lesstk SSH">
-<meta name="twitter:description" content="Encuentre las líneas antes de que se reiniciara un contenedor. Utilice Docker sobre SSH, limite la ventana de tiempo, siga los nuevos resultados y compruebe por qué un registro puede estar vacío.">
+<meta name="twitter:description" content="Consulta los registros de Docker por SSH antes del reinicio de un contenedor. Acota el intervalo, sigue las nuevas líneas y averigua por qué el registro puede estar vacío.">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/es/ai-server.jpg?v=5b127fba4f84">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Consulta registros remotos de Docker desde el Mac — Lesstk SSH">
+<meta property="og:image" content="https://lesstk.app/assets/posters/es/docker-logs-mac-og.jpg?v=c43d5e3a803d">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Lesstk SSH · Cliente SSH y monitoreo Linux">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Consulta registros remotos de Docker desde el Mac — Lesstk SSH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/es/ai-server.jpg?v=5b127fba4f84">
-<meta name="twitter:image:alt" content="Lesstk SSH · Cliente SSH y monitoreo Linux">
+<meta name="twitter:title" content="Consulta registros remotos de Docker desde el Mac — Lesstk SSH">
+<meta name="twitter:image" content="https://lesstk.app/assets/posters/es/docker-logs-mac-x.jpg?v=2fcd08ac34a5">
+<meta name="twitter:image:alt" content="Consulta registros remotos de Docker desde el Mac — Lesstk SSH">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -105,7 +106,7 @@ function entrySource() {
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Leer registros remotos de Docker desde un Mac","description":"Encuentre las líneas antes de que se reiniciara un contenedor. Utilice Docker sobre SSH, limite la ventana de tiempo, siga los nuevos resultados y compruebe por qué un registro puede estar vacío.","mainEntityOfPage":"https://lesstk.app/es/docker-logs-mac/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://docs.docker.com/reference/cli/docker/container/ls/","https://docs.docker.com/reference/cli/docker/container/logs/","https://docs.docker.com/engine/logging/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Por qué los registros de Docker están vacíos?","acceptedAnswer":{"@type":"Answer","text":"Primero verifique el ID del contenedor y la ventana de tiempo. Algunas aplicaciones escriben en archivos en lugar de en la salida estándar o en el error estándar. Un controlador de registro externo con el registro dual deshabilitado también puede dejar el Docker sin una copia local."}},{"@type":"Question","name":"¿Necesito una computadora de escritorio Docker en mi Mac?","acceptedAnswer":{"@type":"Answer","text":"No. En este flujo de trabajo, la CLI del Docker se ejecuta en el host del Linux. Su cuenta remota necesita permiso para leer la información del contenedor allí."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Leer registros remotos de Docker desde un Mac","description":"Consulta los registros de Docker por SSH antes del reinicio de un contenedor. Acota el intervalo, sigue las nuevas líneas y averigua por qué el registro puede estar vacío.","mainEntityOfPage":"https://lesstk.app/es/docker-logs-mac/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://docs.docker.com/reference/cli/docker/container/ls/","https://docs.docker.com/reference/cli/docker/container/logs/","https://docs.docker.com/engine/logging/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Por qué los registros de Docker están vacíos?","acceptedAnswer":{"@type":"Answer","text":"Primero verifique el ID del contenedor y la ventana de tiempo. Algunas aplicaciones escriben en archivos en lugar de en la salida estándar o en el error estándar. Un controlador de registro externo con el registro dual deshabilitado también puede dejar Docker sin una copia local."}},{"@type":"Question","name":"¿Necesito una computadora de escritorio Docker en mi Mac?","acceptedAnswer":{"@type":"Answer","text":"No. En este flujo de trabajo, la CLI de Docker se ejecuta en el host de Linux. Su cuenta remota necesita permiso para leer la información del contenedor allí."}}]}</script>
 </head>
 <body>
 
@@ -124,13 +125,13 @@ function entrySource() {
 </nav>
 
 <main class="ssh container"><div class="ssh-crumb mono"><a href="/es/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/es/ssh/">Guías y herramientas</a><span>/</span>Guía 03</div><article class="ssh-reading">
-      <header class="ssh-title"><h1>Leer registros remotos de Docker desde un Mac</h1><p>Guías y herramientas</p></header>
+      <header class="ssh-title"><h1>Leer registros remotos de Docker desde un Mac</h1><p>Revisa las últimas líneas anteriores al reinicio. Los mensajes de arranque pueden llenar la pantalla y ocultar el error que aparece justo antes. Si Docker se ejecuta en un equipo Linux remoto, usa estos comandos en la terminal SSH de ese equipo.</p></header>
       <div><section><h2>Encuentra el contenedor adecuado</h2><p>En Lesstk SSH en Mac, seleccione el host conectado y presione ⌘5 para Docker o ⌘3 para el terminal. El siguiente comando incluye contenedores detenidos. Verifique el nombre, estado y DNI. Un contenedor de reemplazo puede reutilizar el nombre anterior.</p><pre tabindex="0"><code>docker ps -a --format &#39;table {{.ID}}\t{{.Names}}\t{{.Status}}&#39;</code></pre></section><section><h2>Leer una ventana acotada</h2><p>Reemplace web con el nombre o ID que acaba de marcar. Esto solicita como máximo 100 líneas de los últimos 15 minutos. Encuentre la primera señal de inicio y luego lea hacia arriba. Si solo ve mensajes de inicio, aumente el número de líneas o utilice una ventana de tiempo anterior.</p><pre tabindex="0"><code>docker logs --since 15m --tail 100 --timestamps web</code></pre></section><section><h2>Mira el próximo intento</h2><p>Utilice un panel de terminal independiente para obtener nuevos resultados. Una cola de cero evita el trabajo atrasado. Compara el siguiente tiempo de error con el anterior y presiona Control-C cuando tengas suficiente contexto. Elimine los detalles confidenciales antes de compartir un extracto.</p><pre tabindex="0"><code>docker logs --follow --tail 0 --timestamps web</code></pre></section>
-      <div class="ssh-faq"><h3>¿Por qué los registros de Docker están vacíos?</h3><p>Primero verifique el ID del contenedor y la ventana de tiempo. Algunas aplicaciones escriben en archivos en lugar de en la salida estándar o en el error estándar. Un controlador de registro externo con el registro dual deshabilitado también puede dejar el Docker sin una copia local.</p><h3>¿Necesito una computadora de escritorio Docker en mi Mac?</h3><p>No. En este flujo de trabajo, la CLI del Docker se ejecuta en el host del Linux. Su cuenta remota necesita permiso para leer la información del contenedor allí.</p></div></div>
+      <div class="ssh-faq"><h3>¿Por qué los registros de Docker están vacíos?</h3><p>Primero verifique el ID del contenedor y la ventana de tiempo. Algunas aplicaciones escriben en archivos en lugar de en la salida estándar o en el error estándar. Un controlador de registro externo con el registro dual deshabilitado también puede dejar Docker sin una copia local.</p><h3>¿Necesito una computadora de escritorio Docker en mi Mac?</h3><p>No. En este flujo de trabajo, la CLI de Docker se ejecuta en el host de Linux. Su cuenta remota necesita permiso para leer la información del contenedor allí.</p></div></div>
       <aside class="ssh-rail"><h2 class="mono">Prueba en tu navegador</h2>
         <a class="ssh-tool-link" href="/es/tools/docker/">Formateador de registros de Docker ↗</a>
         <h2 class="mono">Lectura adicional</h2><a href="https://docs.docker.com/reference/cli/docker/container/ls/" rel="noreferrer">Docker · Listado de contenedores ↗</a><a href="https://docs.docker.com/reference/cli/docker/container/logs/" rel="noreferrer">Docker · Opciones de registro y marcas de tiempo ↗</a><a href="https://docs.docker.com/engine/logging/" rel="noreferrer">Docker · Adónde van los registros de contenedores ↗</a>
-      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/es/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Dos hosts gratuitos en Mac, iPhone y iPad. Catalogado como AI Server.</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="es">No disponible en la App Store en China continental y Francia.</small></div></aside><h2>Sigue leyendo</h2><ul class="ssh-index"><li><a href="/es/linux-server-monitor/"><span class="mono">01</span>Monitorear un servidor Linux sobre SSH<span aria-hidden="true">↗</span></a></li><li><a href="/es/postgres-lock-wait/"><span class="mono">02</span>Encuentre una espera de bloqueo PostgreSQL y su bloqueador<span aria-hidden="true">↗</span></a></li></ul></main>
+      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/es/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Dos hosts gratuitos en Mac, iPhone y iPad. Catalogado como AI Server.</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="es">No disponible en la App Store en China continental y Francia.</small></div></aside><h2>Sigue leyendo</h2><ul class="ssh-index"><li><a href="/es/linux-server-monitor/"><span class="mono">01</span>Monitorear un servidor Linux sobre SSH<span aria-hidden="true">↗</span></a></li><li><a href="/es/postgres-lock-wait/"><span class="mono">02</span>Detecta las esperas de bloqueo en PostgreSQL y su origen<span aria-hidden="true">↗</span></a></li></ul></main>
 
 <footer>
   <div class="container">
@@ -148,7 +149,7 @@ function entrySource() {
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>Diseñado y construido sobre una Mac</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Diseñado y desarrollado en un Mac</span></div>
   </div>
 </footer>
 

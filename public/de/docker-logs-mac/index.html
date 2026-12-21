@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lesen Sie entfernte Docker-Protokolle von einem Mac — Lesstk SSH</title>
-<meta name="description" content="Finden Sie die Zeilen vor dem Neustart eines Containers. Verwenden Sie Docker über SSH, begrenzen Sie das Zeitfenster, verfolgen Sie neue Ausgaben und prüfen Sie, warum ein Protokoll möglicherweise leer ist.">
+<meta name="description" content="Lesen Sie Docker-Logs per SSH. Grenzen Sie die Zeit vor dem Neustart eines Containers ein, verfolgen Sie neue Ausgaben und klären Sie, warum das Protokoll leer sein kann.">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/de/docker-logs-mac/">
-<meta property="og:title" content="Lesen Sie entfernte Docker-Protokolle von einem Mac — Lesstk SSH">
-<meta property="og:description" content="Finden Sie die Zeilen vor dem Neustart eines Containers. Verwenden Sie Docker über SSH, begrenzen Sie das Zeitfenster, verfolgen Sie neue Ausgaben und prüfen Sie, warum ein Protokoll möglicherweise leer ist.">
+<meta property="og:description" content="Lesen Sie Docker-Logs per SSH. Grenzen Sie die Zeit vor dem Neustart eines Containers ein, verfolgen Sie neue Ausgaben und klären Sie, warum das Protokoll leer sein kann.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/de/docker-logs-mac/">
-<meta name="twitter:title" content="Lesen Sie entfernte Docker-Protokolle von einem Mac — Lesstk SSH">
-<meta name="twitter:description" content="Finden Sie die Zeilen vor dem Neustart eines Containers. Verwenden Sie Docker über SSH, begrenzen Sie das Zeitfenster, verfolgen Sie neue Ausgaben und prüfen Sie, warum ein Protokoll möglicherweise leer ist.">
+<meta name="twitter:description" content="Lesen Sie Docker-Logs per SSH. Grenzen Sie die Zeit vor dem Neustart eines Containers ein, verfolgen Sie neue Ausgaben und klären Sie, warum das Protokoll leer sein kann.">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/de/ai-server.jpg?v=0bb316df033c">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Docker-Logs auf entfernten Hosts am Mac lesen — Lesstk SSH">
+<meta property="og:image" content="https://lesstk.app/assets/posters/de/docker-logs-mac-og.jpg?v=caa1ab68237a">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Lesstk SSH · SSH-Client und Linux-Überwachung">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Docker-Logs auf entfernten Hosts am Mac lesen — Lesstk SSH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/de/ai-server.jpg?v=0bb316df033c">
-<meta name="twitter:image:alt" content="Lesstk SSH · SSH-Client und Linux-Überwachung">
+<meta name="twitter:title" content="Docker-Logs auf entfernten Hosts am Mac lesen — Lesstk SSH">
+<meta name="twitter:image" content="https://lesstk.app/assets/posters/de/docker-logs-mac-x.jpg?v=6dc8ebcfc3fc">
+<meta name="twitter:image:alt" content="Docker-Logs auf entfernten Hosts am Mac lesen — Lesstk SSH">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -105,7 +106,7 @@ function entrySource() {
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Lesen Sie entfernte Docker-Protokolle von einem Mac","description":"Finden Sie die Zeilen vor dem Neustart eines Containers. Verwenden Sie Docker über SSH, begrenzen Sie das Zeitfenster, verfolgen Sie neue Ausgaben und prüfen Sie, warum ein Protokoll möglicherweise leer ist.","mainEntityOfPage":"https://lesstk.app/de/docker-logs-mac/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://docs.docker.com/reference/cli/docker/container/ls/","https://docs.docker.com/reference/cli/docker/container/logs/","https://docs.docker.com/engine/logging/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Warum sind Docker-Protokolle leer?","acceptedAnswer":{"@type":"Answer","text":"Überprüfen Sie zunächst die Container-ID und das Zeitfenster. Einige Anwendungen schreiben in Dateien anstelle der Standardausgabe oder der Standardfehlerausgabe. Ein externer Protokollierungstreiber mit deaktivierter Dual-Protokollierung kann Docker auch ohne lokale Kopie verlassen."}},{"@type":"Question","name":"Benötige ich den Docker Desktop auf meinem Mac?","acceptedAnswer":{"@type":"Answer","text":"Nein. In diesem Workflow wird die Docker-CLI auf dem Linux-Host ausgeführt. Ihr Remote-Konto benötigt die Berechtigung, dort Containerinformationen zu lesen."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Lesen Sie entfernte Docker-Protokolle von einem Mac","description":"Lesen Sie Docker-Logs per SSH. Grenzen Sie die Zeit vor dem Neustart eines Containers ein, verfolgen Sie neue Ausgaben und klären Sie, warum das Protokoll leer sein kann.","mainEntityOfPage":"https://lesstk.app/de/docker-logs-mac/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://docs.docker.com/reference/cli/docker/container/ls/","https://docs.docker.com/reference/cli/docker/container/logs/","https://docs.docker.com/engine/logging/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Warum sind Docker-Protokolle leer?","acceptedAnswer":{"@type":"Answer","text":"Überprüfen Sie zunächst die Container-ID und das Zeitfenster. Einige Anwendungen schreiben in Dateien anstelle der Standardausgabe oder der Standardfehlerausgabe. Ein externer Protokollierungstreiber mit deaktivierter Dual-Protokollierung kann Docker auch ohne lokale Kopie verlassen."}},{"@type":"Question","name":"Benötige ich den Docker Desktop auf meinem Mac?","acceptedAnswer":{"@type":"Answer","text":"Nein. In diesem Workflow wird die Docker-CLI auf dem Linux-Host ausgeführt. Ihr Remote-Konto benötigt die Berechtigung, dort Containerinformationen zu lesen."}}]}</script>
 </head>
 <body>
 
@@ -124,13 +125,13 @@ function entrySource() {
 </nav>
 
 <main class="ssh container"><div class="ssh-crumb mono"><a href="/de/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/de/ssh/">Anleitungen und Werkzeuge</a><span>/</span>Anleitung 03</div><article class="ssh-reading">
-      <header class="ssh-title"><h1>Lesen Sie entfernte Docker-Protokolle von einem Mac</h1><p>Anleitungen und Tools</p></header>
+      <header class="ssh-title"><h1>Lesen Sie entfernte Docker-Protokolle von einem Mac</h1><p>Prüfen Sie zuerst die letzten Zeilen vor dem Neustart. Die Startmeldungen können den ganzen Bildschirm füllen und die entscheidende Fehlermeldung direkt darüber verdrängen. Läuft Docker auf einem entfernten Linux-Host, führen Sie die folgenden Befehle in dessen SSH-Terminal aus.</p></header>
       <div><section><h2>Finden Sie den richtigen Behälter</h2><p>Wählen Sie in Lesstk SSH auf Mac den verbundenen Host aus und drücken Sie ⌘5 für Docker oder ⌘3 für das Terminal. Der folgende Befehl schließt gestoppte Container ein. Überprüfen Sie den Namen, den Status und die ID. Ein Ersatzcontainer kann den alten Namen wiederverwenden.</p><pre tabindex="0"><code>docker ps -a --format &#39;table {{.ID}}\t{{.Names}}\t{{.Status}}&#39;</code></pre></section><section><h2>Lesen Sie ein begrenztes Fenster</h2><p>Ersetzen Sie web durch den Namen oder die ID, die Sie gerade überprüft haben. Dabei werden maximal 100 Zeilen der letzten 15 Minuten abgefragt. Finden Sie das erste Anzeichen eines Startvorgangs und lesen Sie dann nach oben. Wenn Sie nur Startmeldungen sehen, erhöhen Sie die Zeilenanzahl oder verwenden Sie ein früheres Zeitfenster.</p><pre tabindex="0"><code>docker logs --since 15m --tail 100 --timestamps web</code></pre></section><section><h2>Sehen Sie sich den nächsten Versuch an</h2><p>Verwenden Sie für die neue Ausgabe einen separaten Terminalbereich. Ein Schwanz von Null überspringt den Rückstand. Vergleichen Sie die nächste Fehlerzeit mit der vorherigen und drücken Sie Strg-C, wenn Sie über genügend Kontext verfügen. Entfernen Sie vertrauliche Details, bevor Sie einen Auszug teilen.</p><pre tabindex="0"><code>docker logs --follow --tail 0 --timestamps web</code></pre></section>
       <div class="ssh-faq"><h3>Warum sind Docker-Protokolle leer?</h3><p>Überprüfen Sie zunächst die Container-ID und das Zeitfenster. Einige Anwendungen schreiben in Dateien anstelle der Standardausgabe oder der Standardfehlerausgabe. Ein externer Protokollierungstreiber mit deaktivierter Dual-Protokollierung kann Docker auch ohne lokale Kopie verlassen.</p><h3>Benötige ich den Docker Desktop auf meinem Mac?</h3><p>Nein. In diesem Workflow wird die Docker-CLI auf dem Linux-Host ausgeführt. Ihr Remote-Konto benötigt die Berechtigung, dort Containerinformationen zu lesen.</p></div></div>
       <aside class="ssh-rail"><h2 class="mono">Versuchen Sie es in Ihrem Browser</h2>
         <a class="ssh-tool-link" href="/de/tools/docker/">Docker-Log-Formatierer ↗</a>
         <h2 class="mono">Weiterführende Literatur</h2><a href="https://docs.docker.com/reference/cli/docker/container/ls/" rel="noreferrer">Docker · Container auflisten ↗</a><a href="https://docs.docker.com/reference/cli/docker/container/logs/" rel="noreferrer">Docker · Protokolloptionen und Zeitstempel ↗</a><a href="https://docs.docker.com/engine/logging/" rel="noreferrer">Docker · Wohin Containerprotokolle gehen ↗</a>
-      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/de/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Zwei Hosts kostenlos auf Mac, iPhone und iPad. Gelistet als AI Server.</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="de">Nicht verfügbar für den App Store in Festlandchina und Frankreich.</small></div></aside><h2>Lesen Sie weiter</h2><ul class="ssh-index"><li><a href="/de/linux-server-monitor/"><span class="mono">01</span>Überwachen Sie einen Linux-Server über SSH<span aria-hidden="true">↗</span></a></li><li><a href="/de/postgres-lock-wait/"><span class="mono">02</span>Finden Sie eine PostgreSQL-Sperrwartezeit und ihren Blocker<span aria-hidden="true">↗</span></a></li></ul></main>
+      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/de/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Zwei Hosts kostenlos auf Mac, iPhone und iPad. Gelistet als AI Server.</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="de">Nicht verfügbar für den App Store in Festlandchina und Frankreich.</small></div></aside><h2>Lesen Sie weiter</h2><ul class="ssh-index"><li><a href="/de/linux-server-monitor/"><span class="mono">01</span>Überwachen Sie einen Linux-Server über SSH<span aria-hidden="true">↗</span></a></li><li><a href="/de/postgres-lock-wait/"><span class="mono">02</span>PostgreSQL-Sperren und blockierende Sitzungen finden<span aria-hidden="true">↗</span></a></li></ul></main>
 
 <footer>
   <div class="container">
@@ -148,7 +149,7 @@ function entrySource() {
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>Entworfen und gebaut auf einem Mac</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Auf dem Mac gestaltet und entwickelt</span></div>
   </div>
 </footer>
 

@@ -1,4 +1,5 @@
 import { buildLanguages } from './languages.mjs';
+import { headline, languageTags, pageKey, pathForCard } from './social-copy.mjs';
 import { cardCopy, cardPath } from './share-cards.mjs';
 import fs from 'node:fs';
 import { buildResources, structured } from './ssh.mjs';
@@ -98,11 +99,9 @@ function renderLayout({ site, title, description, canonicalPath, currentPath, bo
 <meta name="description" content="${esc(description)}">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="${esc(canonicalUrl)}">
-<meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${esc(canonicalUrl)}">${canonicalPath === '/404.html' ? '' : `
-<meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <!-- share-card -->`}
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -710,32 +709,36 @@ function build404(site) {
   });
 }
 
-function socialCards(site, apps, resources) {
+function socialCards(site, apps) {
   const { brand, social } = site;
   const handle = new URL(social.find(link => link.id === 'x').href).pathname.slice(1);
   const products = new Map(apps.map(app => [brand.domain + '/apps/' + app.slug + '/', app]));
-  const ssh = apps.find(app => app.slug === 'ai-server');
-  for (const url of resources) products.set(url, ssh);
-  const versions = new Map();
+  function asset(file) {
+    const bytes = fs.readFileSync(path.join(PUBLIC_DIR, file));
+    const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+    return esc(brand.domain + file + '?v=' + hash);
+  }
   return (url, lang, translate) => {
     const app = products.get(url);
-    const file = cardPath(lang, app);
-    if (!versions.has(file)) {
-      const bytes = fs.readFileSync(path.join(PUBLIC_DIR, file));
-      versions.set(file, createHash('sha256').update(bytes).digest('hex').slice(0, 12));
-    }
-    const image = esc(brand.domain + file + '?v=' + versions.get(file));
-    const alt = esc(cardCopy(brand, app, translate).alt);
+    const key = pageKey(new URL(url).pathname);
+    const { title, alt } = headline(lang, key, translate, app);
+    const image = asset(pathForCard(lang, key, 'og'));
+    const iconEdition = app || key === 'lesstk';
+    const twitter = asset(iconEdition ? cardPath(lang, app) : pathForCard(lang, key, 'x'));
+    const twitterAlt = iconEdition ? cardCopy(brand, app, translate).alt : alt;
     return `<meta property="og:site_name" content="${esc(brand.name)}">
+<meta property="og:locale" content="${languageTags[lang]}">
+<meta property="og:title" content="${esc(title)}">
 <meta property="og:image" content="${image}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="${alt}">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@${esc(handle)}">
-<meta name="twitter:image" content="${image}">
-<meta name="twitter:image:alt" content="${alt}">`;
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:image" content="${twitter}">
+<meta name="twitter:image:alt" content="${esc(twitterAlt)}">`;
   };
 }
 
@@ -810,7 +813,7 @@ export function buildSite() {
     `${site.brand.domain}/support/`,
     ...apps.map((a) => `${site.brand.domain}/apps/${a.slug}/`),
   ];
-  urls.push(...buildLanguages(PUBLIC_DIR, site.brand.domain, urls, socialCards(site, apps, resources)));
+  urls.push(...buildLanguages(PUBLIC_DIR, site.brand.domain, urls, socialCards(site, apps)));
   writeOut(
     'sitemap.xml',
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls

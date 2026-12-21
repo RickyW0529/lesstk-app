@@ -7,22 +7,23 @@
 <meta name="description" content="lesstk 應用程式和 lesstk.app 的隱私權政策 — 本地優先、零帳戶、零第三方追蹤器。">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/zh-hant/privacy/">
-<meta property="og:title" content="隱私權政策 — lesstk">
 <meta property="og:description" content="lesstk 應用程式和 lesstk.app 的隱私權政策 — 本地優先、零帳戶、零第三方追蹤器。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/zh-hant/privacy/">
-<meta name="twitter:title" content="隱私權政策 — lesstk">
 <meta name="twitter:description" content="lesstk 應用程式和 lesstk.app 的隱私權政策 — 本地優先、零帳戶、零第三方追蹤器。">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/zh-hant/lesstk.jpg?v=15d7b299a51b">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="lesstk 如何處理你的資料 — lesstk">
+<meta property="og:image" content="https://lesstk.app/assets/posters/zh-hant/privacy-og.jpg?v=c26cbfc1288a">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="lesstk — 少說一點。 工具做好一點。">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="lesstk 如何處理你的資料 — lesstk">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/zh-hant/lesstk.jpg?v=15d7b299a51b">
-<meta name="twitter:image:alt" content="lesstk — 少說一點。 工具做好一點。">
+<meta name="twitter:title" content="lesstk 如何處理你的資料 — lesstk">
+<meta name="twitter:image" content="https://lesstk.app/assets/posters/zh-hant/privacy-x.jpg?v=ff721d81c6ed">
+<meta name="twitter:image:alt" content="lesstk 如何處理你的資料 — lesstk">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -144,23 +145,23 @@ function entrySource() {
       </div>
       <div class="info-box" id="ai-server">
             <h3>Lesstk SSH <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">已上架，商店名稱為 AI Server</span></h3>
-            <p>您的裝置直接連接到您輸入的 SSH 主機。每個設備在本機資料庫中保存自己的伺服器清單、指標快照、對話和報告。 Apple Keychain 儲存保存的密碼、SSH 金鑰、密碼和模型 API 金鑰。</p>
+            <p>裝置會直接連線至你指定的 SSH 主機。每部裝置分別在本機資料庫中儲存伺服器清單、指標快照、對話和報告。已儲存的登入密碼、SSH 金鑰、金鑰密碼和模型 API 金鑰由 Apple 鑰匙圈保管。</p>
             <ul><li>診斷共享預設為關閉狀態。如果啟用它並使用 AI，您選擇的模型端點可以接收提示、主機詳細資訊、指標、命令輸出以及日誌或檔案的摘錄。</li><li>該應用程式在本地過濾已知的秘密。其他敏感文字可能會保留。查看您共享的內容並檢查提供者的保留政策。</li><li>測試模型連線會聯絡選定的端點並可以傳送測試提示。當身份驗證需要時，端點會收到您的 API 金鑰。</li><li>本機網路存取可讓應用程式存取網路上的主機。在 Mac 上，沙箱還允許對您選擇的檔案進行讀寫存取。</li><li>Apple 處理購買。 AI Server 不包含廣告或第三方分析 SDK。</li></ul>
           </div>
       <div class="info-box" id="pick">
             <h3>Pick <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">開發中</span></h3>
             <p>Pick 讀取並更新裝置上的本機照片庫。任何照片或元資料都不會離開您的 Mac 或 iPad。</p>
-            <ul><li>對您的影像進行零雲上傳或人工智慧訓練。</li><li>零帳戶或分析。</li></ul>
+            <ul><li>照片不會上傳至雲端，也不會用於訓練 AI。</li><li>無需帳號，不蒐集使用分析資料。</li></ul>
           </div>
       <div class="info-box" id="squeeze">
             <h3>Squeeze <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">開發中</span></h3>
             <p>所有視訊轉碼均使用 Apple 硬體編碼器在本地運行。您的剪輯永遠不會離開您的裝置。</p>
-            <ul><li>零伺服器上傳。</li><li>導出前可選的元資料剝離。</li></ul>
+            <ul><li>不會將檔案上傳至伺服器。</li><li>匯出前可選擇移除中繼資料。</li></ul>
           </div>
       <div class="info-box" id="paper">
             <h3>Paper <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">開發中</span></h3>
             <p>文件保留在您的裝置上。簽名儲存在 Apple Keychain 中，OCR 使用 Apple 的裝置上 Vision 框架。</p>
-            <ul><li>零雲 PDF 處理。</li><li>零文檔遙測。</li></ul>
+            <ul><li>PDF 不會在雲端處理。</li><li>不蒐集文件遙測資料。</li></ul>
           </div>
       <div class="info-box" id="mood">
             <h3>Lesstk Mood <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">已在 App Store 上架</span></h3>
@@ -202,7 +203,7 @@ function entrySource() {
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上設計和構建</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上設計與開發</span></div>
   </div>
 </footer>
 

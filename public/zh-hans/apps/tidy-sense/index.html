@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TidySense — lesstk</title>
-<meta name="description" content="预览 Mac 文件的新名称和文件夹、检查重复副本并在任何内容移动之前批准每个批次。">
+<meta name="description" content="在 Mac 上预览文件的新名称和目标文件夹，核对重复文件。每批操作都由你确认后再执行。">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/zh-hans/apps/tidy-sense/">
-<meta property="og:title" content="TidySense — lesstk">
-<meta property="og:description" content="预览 Mac 文件的新名称和文件夹、检查重复副本并在任何内容移动之前批准每个批次。">
+<meta property="og:description" content="在 Mac 上预览文件的新名称和目标文件夹，核对重复文件。每批操作都由你确认后再执行。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/zh-hans/apps/tidy-sense/">
-<meta name="twitter:title" content="TidySense — lesstk">
-<meta name="twitter:description" content="预览 Mac 文件的新名称和文件夹、检查重复副本并在任何内容移动之前批准每个批次。">
+<meta name="twitter:description" content="在 Mac 上预览文件的新名称和目标文件夹，核对重复文件。每批操作都由你确认后再执行。">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/zh-hans/tidy-sense.jpg?v=fd9fc09f84b9">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="TidySense — 批量重命名之前，先看看新文件名">
+<meta property="og:image" content="https://lesstk.app/assets/posters/zh-hans/tidy-sense-og.jpg?v=6550182d59f8">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="TidySense · Mac 文件管理器 · 开发中">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TidySense — 批量重命名之前，先看看新文件名 · 开发中">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/zh-hans/tidy-sense.jpg?v=fd9fc09f84b9">
-<meta name="twitter:image:alt" content="TidySense · Mac 文件管理器 · 开发中">
+<meta name="twitter:title" content="TidySense — 批量重命名之前，先看看新文件名">
+<meta name="twitter:image" content="https://lesstk.app/assets/share/zh-hans/tidy-sense.jpg?v=d0b0959c0943">
+<meta name="twitter:image:alt" content="TidySense · Mac 文件整理工具 · 开发中">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -135,15 +136,15 @@ function entrySource() {
           <div class="icon img-icon"><img src="/assets/tidy-sense/icon.webp" alt="TidySense 图标"></div>
           <h1>TidySense</h1>
         </div>
-        <p class="sub-lede">scan_0092.pdf 是哪张发票？重命名之前请先查看它。</p>
-        <p class="sub-summary">放入一个文件夹并将每个原件与其建议的名称和目的地进行比较。根据预览检查收据，编辑名称并仅批准您要移动的文件。</p>
+        <p class="sub-lede">scan_0092.pdf 是哪张发票？改名前先看一眼。</p>
+        <p class="sub-summary">拖入文件夹，逐个对照原文件、建议名称和目标位置。预览收据、改好文件名，只移动你确认过的文件。</p>
         <div class="app-actions" style="margin-top:28px">
           <a class="btn big" href="https://tidysense.lesstk.app/">访问 TidySense 网站 <span class="arr">→</span></a>
           <a class="link" href="/zh-hans/privacy/#tidy-sense">隐私和数据处理</a>
         </div>
       </div>
       <div class="meta-card">
-        <div class="meta-row"><span>类别</span><b>Mac 文件管理器</b></div>
+        <div class="meta-row"><span>类别</span><b>Mac 文件整理工具</b></div>
         <div class="meta-row"><span>平台</span><b>macOS 15+ · Apple silicon</b></div>
         <div class="meta-row"><span>语言</span><b>简体中文</b></div>
         <div class="meta-row"><span>价格</span><b>计划售价 19 美元，最多可购买两台 Mac。销售尚未开始。</b></div>
@@ -175,7 +176,7 @@ function entrySource() {
               </div>
           <div class="cap-card">
                 <h3>检查结果</h3>
-                <ul><li>历史记录了原来的位置和新的位置。撤消以相反的顺序进行批处理。</li><li>如果文件已更改或另一个文件占用了其以前的位置，TidySense 会报告冲突并跳过该项目。</li></ul>
+                <ul><li>历史记录会保留文件移动前后的位置。撤销时，系统按相反顺序逐项还原这一批文件。</li><li>如果文件已更改或另一个文件占用了其以前的位置，TidySense 会报告冲突并跳过该项目。</li></ul>
               </div>
         </div>
       </div>
@@ -225,7 +226,7 @@ function entrySource() {
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上设计和构建</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上设计与开发</span></div>
   </div>
 </footer>
 

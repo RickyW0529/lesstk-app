@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Squeeze — lesstk</title>
-<meta name="description" content="放下剪辑，确定文件大小，然后使用设备上的 Apple Silicon HEVC 进行编码。">
+<meta name="description" content="拖入视频，设定目标文件大小，利用 Apple 芯片在设备上完成 HEVC 编码。">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/zh-hans/apps/squeeze/">
-<meta property="og:title" content="Squeeze — lesstk">
-<meta property="og:description" content="放下剪辑，确定文件大小，然后使用设备上的 Apple Silicon HEVC 进行编码。">
+<meta property="og:description" content="拖入视频，设定目标文件大小，利用 Apple 芯片在设备上完成 HEVC 编码。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/zh-hans/apps/squeeze/">
-<meta name="twitter:title" content="Squeeze — lesstk">
-<meta name="twitter:description" content="放下剪辑，确定文件大小，然后使用设备上的 Apple Silicon HEVC 进行编码。">
+<meta name="twitter:description" content="拖入视频，设定目标文件大小，利用 Apple 芯片在设备上完成 HEVC 编码。">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/zh-hans/squeeze.jpg?v=d16f93cfc6ca">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Squeeze — 按目标文件大小压缩视频">
+<meta property="og:image" content="https://lesstk.app/assets/posters/zh-hans/squeeze-og.jpg?v=d740a2e6ef91">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Squeeze · iPhone 和 Mac 的视频压缩 · 开发中">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Squeeze — 按目标文件大小压缩视频 · 开发中">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/zh-hans/squeeze.jpg?v=d16f93cfc6ca">
-<meta name="twitter:image:alt" content="Squeeze · iPhone 和 Mac 的视频压缩 · 开发中">
+<meta name="twitter:title" content="Squeeze — 按目标文件大小压缩视频">
+<meta name="twitter:image" content="https://lesstk.app/assets/share/zh-hans/squeeze.jpg?v=4c33cf1fdaab">
+<meta name="twitter:image:alt" content="Squeeze · 适用于 iPhone 和 Mac 的视频压缩工具 · 开发中">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -136,18 +137,18 @@ function entrySource() {
           <h1>Squeeze</h1>
         </div>
         <p class="sub-lede">选好文件大小，编码交给我们。</p>
-        <p class="sub-summary">选择视频，设定目标大小。从「照片」的分享菜单就能启动 HEVC 硬件压缩。</p>
+        <p class="sub-summary">从「照片」的分享菜单选取视频，设定目标文件大小。Apple 芯片会在设备上完成 HEVC 硬件编码。</p>
         <div class="app-actions" style="margin-top:28px">
-          <a class="btn big" href="/zh-hans/#beta">申请试用或上线提醒 <span class="arr">→</span></a>
+          <a class="btn big" href="/zh-hans/#beta">申请 TestFlight 测试或订阅上线提醒 <span class="arr">→</span></a>
           <a class="link" href="/zh-hans/privacy/#squeeze">隐私和数据处理</a>
         </div>
       </div>
       <div class="meta-card">
-        <div class="meta-row"><span>类别</span><b>iPhone 和 Mac 的视频压缩</b></div>
+        <div class="meta-row"><span>类别</span><b>适用于 iPhone 和 Mac 的视频压缩工具</b></div>
         <div class="meta-row"><span>平台</span><b>iOS, macOS</b></div>
-        <div class="meta-row"><span>语言</span><b>English, 简体中文</b></div>
+        <div class="meta-row"><span>语言</span><b>英语、简体中文</b></div>
         <div class="meta-row"><span>价格</span><b>计划作为一次性购买并免费试用。</b></div>
-        <div class="meta-row"><span>亮点</span><b>无需订阅 · 原生共享工作表 · 100% 在设备上</b></div>
+        <div class="meta-row"><span>亮点</span><b>无需订阅 · 从系统分享菜单启动 · 全程本地处理</b></div>
       </div>
     </div>
 
@@ -189,7 +190,7 @@ function entrySource() {
         <div class="cap-grid">
           <div class="cap-card">
                 <h3>围绕结果构建</h3>
-                <ul><li>邮件、消息和自定义字节目标的预设，而不是神秘的 CRF 滑块。</li><li>用于在共享之前保留或剥离位置和相机元数据的显式切换。</li></ul>
+                <ul><li>选择「邮件」「信息」预设或自定文件大小，不必手动调整 CRF（恒定质量系数）。</li><li>用于在共享之前保留或剥离位置和相机元数据的显式切换。</li></ul>
               </div>
         </div>
       </div>
@@ -201,12 +202,12 @@ function entrySource() {
       <div class="info-box">
         <h3>隐私和本地安全</h3>
         <p>所有视频转码均使用 Apple 硬件编码器在本地运行。您的剪辑永远不会离开您的设备。</p>
-        <ul><li>零服务器上传。</li><li>导出前可选的元数据剥离。</li></ul>
+        <ul><li>不会向服务器上传文件。</li><li>导出前可选择移除元数据。</li></ul>
       </div>
       <div class="info-box">
         <h3>接下来是什么</h3>
         <p>这些功能都是计划中的。它们只有在真实设备上测试后才会发布。</p>
-        <ul><li>iOS Share Extension prototype</li><li>macOS 的批量投放窗口</li></ul>
+        <ul><li>iOS 分享扩展原型</li><li>macOS 批量拖放窗口</li></ul>
       </div>
     </div>
   </div>
@@ -216,7 +217,7 @@ function entrySource() {
       <div class="container">
         <h2>常见问题 <span class="serif">与支持</span></h2>
         <div class="faq-list">
-          <div class="faq-item"><h4>Squeeze 是否上传视频进行压缩？</h4><p>从来没有。一切都使用 Apple 硅媒体引擎在 iPhone、iPad 或 Mac 上本地运行。</p></div>
+          <div class="faq-item"><h4>Squeeze 是否上传视频进行压缩？</h4><p>不会。视频压缩全程在 iPhone、iPad 或 Mac 上完成，使用的是 Apple 芯片内置的媒体引擎。</p></div>
         </div>
         <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
           <a class="btn" href="mailto:hello@lesstk.app?subject=Squeeze%20support">电子邮件支持 <span class="arr">→</span></a>
@@ -242,7 +243,7 @@ function entrySource() {
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上设计和构建</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上设计与开发</span></div>
   </div>
 </footer>
 

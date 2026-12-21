@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mac에서 원격 Docker 로그 읽기 — Lesstk SSH</title>
-<meta name="description" content="컨테이너가 다시 시작되기 전의 줄을 찾으세요. SSH 대신 Docker를 사용하고, 시간 범위를 제한하고, 새로운 출력을 따르고, 로그가 비어 있는 이유를 확인하세요.">
+<meta name="description" content="SSH로 Docker 컨테이너의 재시작 직전 로그를 확인하세요. 시간 범위를 좁히고 새 출력을 추적하며 로그가 비어 있는 원인을 찾아보세요.">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/ko/docker-logs-mac/">
-<meta property="og:title" content="Mac에서 원격 Docker 로그 읽기 — Lesstk SSH">
-<meta property="og:description" content="컨테이너가 다시 시작되기 전의 줄을 찾으세요. SSH 대신 Docker를 사용하고, 시간 범위를 제한하고, 새로운 출력을 따르고, 로그가 비어 있는 이유를 확인하세요.">
+<meta property="og:description" content="SSH로 Docker 컨테이너의 재시작 직전 로그를 확인하세요. 시간 범위를 좁히고 새 출력을 추적하며 로그가 비어 있는 원인을 찾아보세요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/ko/docker-logs-mac/">
-<meta name="twitter:title" content="Mac에서 원격 Docker 로그 읽기 — Lesstk SSH">
-<meta name="twitter:description" content="컨테이너가 다시 시작되기 전의 줄을 찾으세요. SSH 대신 Docker를 사용하고, 시간 범위를 제한하고, 새로운 출력을 따르고, 로그가 비어 있는 이유를 확인하세요.">
+<meta name="twitter:description" content="SSH로 Docker 컨테이너의 재시작 직전 로그를 확인하세요. 시간 범위를 좁히고 새 출력을 추적하며 로그가 비어 있는 원인을 찾아보세요.">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/ko/ai-server.jpg?v=d21b8884bbc6">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="Mac에서 원격 Docker 로그 확인하기 — Lesstk SSH">
+<meta property="og:image" content="https://lesstk.app/assets/posters/ko/docker-logs-mac-og.jpg?v=3e8321f04dd1">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Lesstk SSH · SSH 클라이언트 및 Linux 모니터링">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mac에서 원격 Docker 로그 확인하기 — Lesstk SSH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/ko/ai-server.jpg?v=d21b8884bbc6">
-<meta name="twitter:image:alt" content="Lesstk SSH · SSH 클라이언트 및 Linux 모니터링">
+<meta name="twitter:title" content="Mac에서 원격 Docker 로그 확인하기 — Lesstk SSH">
+<meta name="twitter:image" content="https://lesstk.app/assets/posters/ko/docker-logs-mac-x.jpg?v=0b647247083c">
+<meta name="twitter:image:alt" content="Mac에서 원격 Docker 로그 확인하기 — Lesstk SSH">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -105,7 +106,7 @@ function entrySource() {
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Mac에서 원격 Docker 로그 읽기","description":"컨테이너가 다시 시작되기 전의 줄을 찾으세요. SSH 대신 Docker를 사용하고, 시간 범위를 제한하고, 새로운 출력을 따르고, 로그가 비어 있는 이유를 확인하세요.","mainEntityOfPage":"https://lesstk.app/ko/docker-logs-mac/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://docs.docker.com/reference/cli/docker/container/ls/","https://docs.docker.com/reference/cli/docker/container/logs/","https://docs.docker.com/engine/logging/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Docker 로그가 비어 있는 이유는 무엇입니까?","acceptedAnswer":{"@type":"Answer","text":"먼저 컨테이너 ID와 기간을 확인하세요. 일부 응용 프로그램은 표준 출력이나 표준 오류 대신 파일에 기록합니다. 이중 로깅이 비활성화된 외부 로깅 드라이버는 로컬 복사본 없이 Docker를 떠날 수도 있습니다."}},{"@type":"Question","name":"Mac에 Docker 데스크탑이 필요합니까?","acceptedAnswer":{"@type":"Answer","text":"아니요. 이 워크플로에서 Docker CLI는 Linux 호스트에서 실행됩니다. 원격 계정에 컨테이너 정보를 읽을 수 있는 권한이 필요합니다."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Mac에서 원격 Docker 로그 읽기","description":"SSH로 Docker 컨테이너의 재시작 직전 로그를 확인하세요. 시간 범위를 좁히고 새 출력을 추적하며 로그가 비어 있는 원인을 찾아보세요.","mainEntityOfPage":"https://lesstk.app/ko/docker-logs-mac/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://docs.docker.com/reference/cli/docker/container/ls/","https://docs.docker.com/reference/cli/docker/container/logs/","https://docs.docker.com/engine/logging/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Docker 로그가 비어 있는 이유는 무엇입니까?","acceptedAnswer":{"@type":"Answer","text":"먼저 컨테이너 ID와 기간을 확인하세요. 일부 응용 프로그램은 표준 출력이나 표준 오류 대신 파일에 기록합니다. 이중 로깅이 비활성화된 외부 로깅 드라이버는 로컬 복사본 없이 Docker를 떠날 수도 있습니다."}},{"@type":"Question","name":"Mac에 Docker 데스크탑이 필요합니까?","acceptedAnswer":{"@type":"Answer","text":"아니요. 이 워크플로에서 Docker CLI는 Linux 호스트에서 실행됩니다. 원격 계정에 컨테이너 정보를 읽을 수 있는 권한이 필요합니다."}}]}</script>
 </head>
 <body>
 
@@ -124,13 +125,13 @@ function entrySource() {
 </nav>
 
 <main class="ssh container"><div class="ssh-crumb mono"><a href="/ko/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/ko/ssh/">가이드 및 도구</a><span>/</span>가이드 03</div><article class="ssh-reading">
-      <header class="ssh-title"><h1>Mac에서 원격 Docker 로그 읽기</h1><p>가이드 및 도구</p></header>
+      <header class="ssh-title"><h1>Mac에서 원격 Docker 로그 읽기</h1><p>먼저 재시작 직전의 로그 몇 줄을 확인하세요. 시작 메시지가 화면을 가득 채우면 바로 위의 중요한 오류를 놓칠 수 있습니다. 원격 Linux 호스트에서 Docker를 실행 중이라면 해당 호스트의 SSH 터미널에서 다음 명령을 실행하세요.</p></header>
       <div><section><h2>적합한 컨테이너 찾기</h2><p>Mac의 Lesstk SSH에서 연결된 호스트를 선택하고 Docker의 경우 ⌘5, 터미널의 경우 ⌘3을 누릅니다. 아래 명령에는 중지된 컨테이너가 포함됩니다. 이름, 상태, ID를 확인하세요. 교체 컨테이너는 이전 이름을 재사용할 수 있습니다.</p><pre tabindex="0"><code>docker ps -a --format &#39;table {{.ID}}\t{{.Names}}\t{{.Status}}&#39;</code></pre></section><section><h2>제한된 창 읽기</h2><p>web을 방금 확인한 이름이나 ID로 바꿉니다. 지난 15분 동안 최대 100줄을 요청합니다. 시작의 첫 번째 신호를 찾은 다음 위쪽으로 읽으십시오. 시작 메시지만 표시되는 경우 줄 수를 늘리거나 이전 시간 창을 사용하세요.</p><pre tabindex="0"><code>docker logs --since 15m --tail 100 --timestamps web</code></pre></section><section><h2>다음 시도 보기</h2><p>새 출력에는 별도의 터미널 창을 사용하십시오. 0의 꼬리는 백로그를 건너뜁니다. 다음 오류 시간을 이전 오류 시간과 비교하고 컨텍스트가 충분할 때 Ctrl-C를 누르세요. 발췌문을 공유하기 전에 민감한 세부정보를 삭제하세요.</p><pre tabindex="0"><code>docker logs --follow --tail 0 --timestamps web</code></pre></section>
       <div class="ssh-faq"><h3>Docker 로그가 비어 있는 이유는 무엇입니까?</h3><p>먼저 컨테이너 ID와 기간을 확인하세요. 일부 응용 프로그램은 표준 출력이나 표준 오류 대신 파일에 기록합니다. 이중 로깅이 비활성화된 외부 로깅 드라이버는 로컬 복사본 없이 Docker를 떠날 수도 있습니다.</p><h3>Mac에 Docker 데스크탑이 필요합니까?</h3><p>아니요. 이 워크플로에서 Docker CLI는 Linux 호스트에서 실행됩니다. 원격 계정에 컨테이너 정보를 읽을 수 있는 권한이 필요합니다.</p></div></div>
       <aside class="ssh-rail"><h2 class="mono">브라우저에서 시도해 보세요</h2>
         <a class="ssh-tool-link" href="/ko/tools/docker/">Docker 로그 포매터 ↗</a>
         <h2 class="mono">추가 읽기</h2><a href="https://docs.docker.com/reference/cli/docker/container/ls/" rel="noreferrer">Docker · 컨테이너 목록 ↗</a><a href="https://docs.docker.com/reference/cli/docker/container/logs/" rel="noreferrer">Docker · 로그 옵션 및 타임스탬프 ↗</a><a href="https://docs.docker.com/engine/logging/" rel="noreferrer">Docker · 컨테이너 로그가 가는 곳 ↗</a>
-      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/ko/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Mac, iPhone 및 iPad에서는 두 개의 호스트가 무료입니다. AI Server로 표시됩니다.</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="ko">중국 본토와 프랑스의 App Store에서는 사용할 수 없습니다.</small></div></aside><h2>계속 읽으세요</h2><ul class="ssh-index"><li><a href="/ko/linux-server-monitor/"><span class="mono">01</span>SSH를 통해 Linux 서버 모니터링<span aria-hidden="true">↗</span></a></li><li><a href="/ko/postgres-lock-wait/"><span class="mono">02</span>PostgreSQL 잠금 대기 및 해당 차단기 찾기<span aria-hidden="true">↗</span></a></li></ul></main>
+      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/ko/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Mac, iPhone 및 iPad에서는 두 개의 호스트가 무료입니다. AI Server로 표시됩니다.</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="ko">중국 본토와 프랑스의 App Store에서는 사용할 수 없습니다.</small></div></aside><h2>계속 읽으세요</h2><ul class="ssh-index"><li><a href="/ko/linux-server-monitor/"><span class="mono">01</span>SSH를 통해 Linux 서버 모니터링<span aria-hidden="true">↗</span></a></li><li><a href="/ko/postgres-lock-wait/"><span class="mono">02</span>PostgreSQL 잠금 대기와 차단 세션 찾기<span aria-hidden="true">↗</span></a></li></ul></main>
 
 <footer>
   <div class="container">
@@ -148,7 +149,7 @@ function entrySource() {
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac를 기반으로 설계 및 제작</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac에서 디자인하고 개발했습니다</span></div>
   </div>
 </footer>
 

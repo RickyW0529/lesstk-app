@@ -7,22 +7,23 @@
 <meta name="description" content="Mac ターミナルまたは SSH ホストで redis-cli を実行します。データベースの内容をダンプせずに、キー数と Redis メモリ数値を読み取ります。">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/ja/redis-client-mac/">
-<meta property="og:title" content="Mac から Redis クライアントを使用する — Lesstk SSH">
 <meta property="og:description" content="Mac ターミナルまたは SSH ホストで redis-cli を実行します。データベースの内容をダンプせずに、キー数と Redis メモリ数値を読み取ります。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/ja/redis-client-mac/">
-<meta name="twitter:title" content="Mac から Redis クライアントを使用する — Lesstk SSH">
 <meta name="twitter:description" content="Mac ターミナルまたは SSH ホストで redis-cli を実行します。データベースの内容をダンプせずに、キー数と Redis メモリ数値を読み取ります。">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/ja/ai-server.jpg?v=18b15bab10e6">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="Mac で Redis クライアントを使う — Lesstk SSH">
+<meta property="og:image" content="https://lesstk.app/assets/posters/ja/redis-client-mac-og.jpg?v=0e9bf50af3cb">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Lesstk SSH · SSH クライアント &amp; Linux モニタリング">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mac で Redis クライアントを使う — Lesstk SSH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/ja/ai-server.jpg?v=18b15bab10e6">
-<meta name="twitter:image:alt" content="Lesstk SSH · SSH クライアント &amp; Linux モニタリング">
+<meta name="twitter:title" content="Mac で Redis クライアントを使う — Lesstk SSH">
+<meta name="twitter:image" content="https://lesstk.app/assets/posters/ja/redis-client-mac-x.jpg?v=01dc2f330a38">
+<meta name="twitter:image:alt" content="Mac で Redis クライアントを使う — Lesstk SSH">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -125,12 +126,12 @@ function entrySource() {
 
 <main class="ssh container"><div class="ssh-crumb mono"><a href="/ja/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/ja/ssh/">ガイドとツール</a><span>/</span>ガイド 08</div><article class="ssh-reading">
       <header class="ssh-title"><h1>Mac から Redis クライアントを使用する</h1><p>簡単な確認のために、Redis には redis-cli と呼ばれるコマンドライン クライアントが同梱されています。チームがすでにデータベースにアクセスできる Linux ホスト上で実行している場合は、そのホスト上で SSH ターミナルを開き、既存の接続セットアップを使用します。</p></header>
-      <div><section><h2>クライアントがどこで実行されているかを把握する</h2><p>ローカル redis-cli セッションは、Mac のネットワークを使用します。 Lesstk SSH ターミナルのセッションは、Linux ホストのネットワークを使用します。どちらの場合も、チームの承認された接続設定を使用してください。数値を比較する前に、対象のインスタンスとデータベースを確認してください。 Lesstk SSH はリモート シェルを提供し、redis-cli は Redis コマンドを処理します。</p></section><section><h2>選択したデータベース内のキーを数える</h2><p>承認された redis-cli プロンプトで、DBSIZE を実行します。キー名や値を出力せずにカウントを返します。数が予想外に少ない場合は、選択したデータベースとインスタンスを最初に確認する必要があります。シャード展開の場合は、エンドポイントが 1 つのシャードを報告するかデータベース全体を報告するかを確認してください。</p><pre tabindex="0"><code>DBSIZE</code></pre></section><section><h2>2 つのメモリ数値を一緒に読み取る</h2><p>アカウントで許可されている場合は、INFO memory を実行します。 Redis が割り当てるバイト used_memory と、オペレーティング システムがプロセスに対して報告する常駐メモリ used_memory_rss を比較します。スパイク後にギャップが続く場合があります。結論を下す前に、連続した読み取り値とホストのメモリを比較してください。</p><pre tabindex="0"><code>INFO memory</code></pre></section>
+      <div><section><h2>クライアントがどこで実行されているかを把握する</h2><p>ローカル redis-cli セッションは、Mac のネットワークを使用します。 Lesstk SSH ターミナルのセッションは、Linux ホストのネットワークを使用します。どちらの場合も、チームの承認された接続設定を使用してください。数値を比較する前に、対象のインスタンスとデータベースを確認してください。 Lesstk SSH はリモート シェルを提供し、redis-cli は Redis コマンドを処理します。</p></section><section><h2>選択したデータベース内のキーを数える</h2><p>承認された redis-cli プロンプトで、DBSIZE を実行します。キー名や値を出力せずにカウントを返します。数が予想外に少ない場合は、選択したデータベースとインスタンスを最初に確認する必要があります。シャード展開の場合は、エンドポイントが 1 つのシャードを報告するかデータベース全体を報告するかを確認してください。</p><pre tabindex="0"><code>DBSIZE</code></pre></section><section><h2>2つのメモリ指標を比較する</h2><p>アカウントで許可されている場合は、INFO memory を実行します。 Redis が割り当てるバイト used_memory と、オペレーティング システムがプロセスに対して報告する常駐メモリ used_memory_rss を比較します。スパイク後にギャップが続く場合があります。結論を下す前に、連続した読み取り値とホストのメモリを比較してください。</p><pre tabindex="0"><code>INFO memory</code></pre></section>
       <div class="ssh-faq"><h3>INFO memory は私が選択したデータベースのみを説明しますか?</h3><p>Redis サーバーのプロセスについて説明します。 DBSIZE は、選択された論理データベース内のキーをカウントします。これら 2 つの数値の変化を相互に追跡する必要はありません。</p><h3>ネイティブ Redis グリッドで値を参照できますか?</h3><p>このワークフローでは、インタラクティブな Mac SSH ターミナルおよび redis-cli を使用します。キーの参照と構造化された値の編集が主なタスクである場合は、専用の Redis GUI を選択してください。</p></div></div>
       <aside class="ssh-rail"><h2 class="mono">ブラウザで試してください</h2>
         <a class="ssh-tool-link" href="/ja/tools/json/">JSON・YAML 整形ツール ↗</a>
         <h2 class="mono">さらに読む</h2><a href="https://redis.io/docs/latest/develop/tools/cli/" rel="noreferrer">Redis · コマンドラインクライアント ↗</a><a href="https://redis.io/docs/latest/commands/dbsize/" rel="noreferrer">Redis・DBSIZE ↗</a><a href="https://redis.io/docs/latest/commands/info/" rel="noreferrer">Redis・INFO memoryフィールド ↗</a>
-      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/ja/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Mac、iPhone、iPad では 2 台のホストが無料。 AI Serverとして記載されています。</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="ja">中国本土とフランスの App Store では利用できません。</small></div></aside><h2>読み続けてください</h2><ul class="ssh-index"><li><a href="/ja/linux-server-monitor/"><span class="mono">01</span>SSH 経由で Linux サーバーを監視する<span aria-hidden="true">↗</span></a></li><li><a href="/ja/postgres-lock-wait/"><span class="mono">02</span>PostgreSQL のロック待機とそのブロッカーを見つける<span aria-hidden="true">↗</span></a></li></ul></main>
+      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/ja/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Mac、iPhone、iPad では 2 台のホストが無料。 AI Serverとして記載されています。</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="ja">中国本土とフランスの App Store では利用できません。</small></div></aside><h2>読み続けてください</h2><ul class="ssh-index"><li><a href="/ja/linux-server-monitor/"><span class="mono">01</span>SSH 経由で Linux サーバーを監視する<span aria-hidden="true">↗</span></a></li><li><a href="/ja/postgres-lock-wait/"><span class="mono">02</span>PostgreSQL のロック待ちとブロック元を調べる<span aria-hidden="true">↗</span></a></li></ul></main>
 
 <footer>
   <div class="container">
@@ -148,7 +149,7 @@ function entrySource() {
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac をベースに設計および構築</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac でデザイン・開発</span></div>
   </div>
 </footer>
 

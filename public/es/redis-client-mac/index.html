@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Utilice un cliente Redis desde su Mac — Lesstk SSH</title>
-<meta name="description" content="Ejecute redis-cli en un terminal Mac o en un host SSH. Lea recuentos de claves y cifras de memoria del Redis sin desechar el contenido de su base de datos.">
+<meta name="description" content="Ejecute redis-cli en un terminal Mac o en un host SSH. Lea recuentos de claves y cifras de memoria de Redis sin desechar el contenido de su base de datos.">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/es/redis-client-mac/">
-<meta property="og:title" content="Utilice un cliente Redis desde su Mac — Lesstk SSH">
-<meta property="og:description" content="Ejecute redis-cli en un terminal Mac o en un host SSH. Lea recuentos de claves y cifras de memoria del Redis sin desechar el contenido de su base de datos.">
+<meta property="og:description" content="Ejecute redis-cli en un terminal Mac o en un host SSH. Lea recuentos de claves y cifras de memoria de Redis sin desechar el contenido de su base de datos.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/es/redis-client-mac/">
-<meta name="twitter:title" content="Utilice un cliente Redis desde su Mac — Lesstk SSH">
-<meta name="twitter:description" content="Ejecute redis-cli en un terminal Mac o en un host SSH. Lea recuentos de claves y cifras de memoria del Redis sin desechar el contenido de su base de datos.">
+<meta name="twitter:description" content="Ejecute redis-cli en un terminal Mac o en un host SSH. Lea recuentos de claves y cifras de memoria de Redis sin desechar el contenido de su base de datos.">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/es/ai-server.jpg?v=5b127fba4f84">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Usa un cliente de Redis en el Mac — Lesstk SSH">
+<meta property="og:image" content="https://lesstk.app/assets/posters/es/redis-client-mac-og.jpg?v=e952126e4fc6">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Lesstk SSH · Cliente SSH y monitoreo Linux">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Usa un cliente de Redis en el Mac — Lesstk SSH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/es/ai-server.jpg?v=5b127fba4f84">
-<meta name="twitter:image:alt" content="Lesstk SSH · Cliente SSH y monitoreo Linux">
+<meta name="twitter:title" content="Usa un cliente de Redis en el Mac — Lesstk SSH">
+<meta name="twitter:image" content="https://lesstk.app/assets/posters/es/redis-client-mac-x.jpg?v=65d9eee659a4">
+<meta name="twitter:image:alt" content="Usa un cliente de Redis en el Mac — Lesstk SSH">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -105,7 +106,7 @@ function entrySource() {
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Utilice un cliente Redis desde su Mac","description":"Ejecute redis-cli en un terminal Mac o en un host SSH. Lea recuentos de claves y cifras de memoria del Redis sin desechar el contenido de su base de datos.","mainEntityOfPage":"https://lesstk.app/es/redis-client-mac/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://redis.io/docs/latest/develop/tools/cli/","https://redis.io/docs/latest/commands/dbsize/","https://redis.io/docs/latest/commands/info/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿INFO memory describe solo mi base de datos seleccionada?","acceptedAnswer":{"@type":"Answer","text":"Describe el proceso del servidor Redis. DBSIZE cuenta las claves en la base de datos lógica seleccionada. Los cambios en esos dos números no necesitan seguirse entre sí."}},{"@type":"Question","name":"¿Puedo buscar valores en una cuadrícula nativa de Redis?","acceptedAnswer":{"@type":"Answer","text":"Este flujo de trabajo utiliza el terminal interactivo Mac, SSH y redis-cli. Elija una GUI Redis dedicada si su tarea principal es explorar claves y editar valores estructurados."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Utilice un cliente Redis desde su Mac","description":"Ejecute redis-cli en un terminal Mac o en un host SSH. Lea recuentos de claves y cifras de memoria de Redis sin desechar el contenido de su base de datos.","mainEntityOfPage":"https://lesstk.app/es/redis-client-mac/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://redis.io/docs/latest/develop/tools/cli/","https://redis.io/docs/latest/commands/dbsize/","https://redis.io/docs/latest/commands/info/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿INFO memory describe solo mi base de datos seleccionada?","acceptedAnswer":{"@type":"Answer","text":"Describe el proceso del servidor Redis. DBSIZE cuenta las claves en la base de datos lógica seleccionada. Los cambios en esos dos números no necesitan seguirse entre sí."}},{"@type":"Question","name":"¿Puedo buscar valores en una cuadrícula nativa de Redis?","acceptedAnswer":{"@type":"Answer","text":"Este flujo de trabajo utiliza el terminal interactivo Mac, SSH y redis-cli. Elija una GUI Redis dedicada si su tarea principal es explorar claves y editar valores estructurados."}}]}</script>
 </head>
 <body>
 
@@ -125,12 +126,12 @@ function entrySource() {
 
 <main class="ssh container"><div class="ssh-crumb mono"><a href="/es/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/es/ssh/">Guías y herramientas</a><span>/</span>Guía 08</div><article class="ssh-reading">
       <header class="ssh-title"><h1>Utilice un cliente Redis desde su Mac</h1><p>Para una verificación rápida, Redis incluye un cliente de línea de comandos llamado redis-cli. Si su equipo ya lo ejecuta en un host Linux con acceso a la base de datos, abra una terminal SSH en ese host y use la configuración de conexión existente.</p></header>
-      <div><section><h2>Sepa dónde se está ejecutando el cliente</h2><p>Una sesión local de redis-cli utiliza la red de su Mac. Una sesión en el terminal Lesstk SSH utiliza la red del host Linux. En cualquier caso, utilice la configuración de conexión aprobada por su equipo. Verifique la instancia y la base de datos deseada antes de comparar cifras. Lesstk SSH proporciona el shell remoto y redis-cli maneja los comandos de Redis.</p></section><section><h2>Contar claves en la base de datos seleccionada.</h2><p>En un mensaje autorizado de redis-cli, ejecute DBSIZE. Devuelve un recuento sin imprimir nombres o valores clave. Un recuento inesperadamente pequeño es un motivo para comprobar primero la base de datos y la instancia seleccionadas. Para una implementación fragmentada, verifique si su punto final informa sobre un fragmento o sobre toda la base de datos.</p><pre tabindex="0"><code>DBSIZE</code></pre></section><section><h2>Leer dos figuras de memoria juntas.</h2><p>Ejecute INFO memory si su cuenta lo permite. Compare used_memory, los bytes que asigna el Redis, con used_memory_rss, la memoria residente que el sistema operativo informa para el proceso. Una brecha puede persistir después de un pico. Compare las lecturas sucesivas y la memoria del anfitrión antes de sacar una conclusión.</p><pre tabindex="0"><code>INFO memory</code></pre></section>
+      <div><section><h2>Sepa dónde se está ejecutando el cliente</h2><p>Una sesión local de redis-cli utiliza la red de su Mac. Una sesión en el terminal Lesstk SSH utiliza la red del host Linux. En cualquier caso, utilice la configuración de conexión aprobada por su equipo. Verifique la instancia y la base de datos deseada antes de comparar cifras. Lesstk SSH proporciona el shell remoto y redis-cli maneja los comandos de Redis.</p></section><section><h2>Contar claves en la base de datos seleccionada.</h2><p>En un mensaje autorizado de redis-cli, ejecute DBSIZE. Devuelve un recuento sin imprimir nombres o valores clave. Un recuento inesperadamente pequeño es un motivo para comprobar primero la base de datos y la instancia seleccionadas. Para una implementación fragmentada, verifique si su punto final informa sobre un fragmento o sobre toda la base de datos.</p><pre tabindex="0"><code>DBSIZE</code></pre></section><section><h2>Compara las dos métricas de memoria</h2><p>Ejecute INFO memory si su cuenta lo permite. Compare used_memory, los bytes que asigna Redis, con used_memory_rss, la memoria residente que el sistema operativo informa para el proceso. Una brecha puede persistir después de un pico. Compare las lecturas sucesivas y la memoria del anfitrión antes de sacar una conclusión.</p><pre tabindex="0"><code>INFO memory</code></pre></section>
       <div class="ssh-faq"><h3>¿INFO memory describe solo mi base de datos seleccionada?</h3><p>Describe el proceso del servidor Redis. DBSIZE cuenta las claves en la base de datos lógica seleccionada. Los cambios en esos dos números no necesitan seguirse entre sí.</p><h3>¿Puedo buscar valores en una cuadrícula nativa de Redis?</h3><p>Este flujo de trabajo utiliza el terminal interactivo Mac, SSH y redis-cli. Elija una GUI Redis dedicada si su tarea principal es explorar claves y editar valores estructurados.</p></div></div>
       <aside class="ssh-rail"><h2 class="mono">Prueba en tu navegador</h2>
         <a class="ssh-tool-link" href="/es/tools/json/">Formateador de JSON y YAML ↗</a>
         <h2 class="mono">Lectura adicional</h2><a href="https://redis.io/docs/latest/develop/tools/cli/" rel="noreferrer">Redis · Cliente de línea de comandos ↗</a><a href="https://redis.io/docs/latest/commands/dbsize/" rel="noreferrer">Redis · DBSIZE ↗</a><a href="https://redis.io/docs/latest/commands/info/" rel="noreferrer">Campos Redis · INFO memory ↗</a>
-      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/es/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Dos hosts gratuitos en Mac, iPhone y iPad. Catalogado como AI Server.</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="es">No disponible en la App Store en China continental y Francia.</small></div></aside><h2>Sigue leyendo</h2><ul class="ssh-index"><li><a href="/es/linux-server-monitor/"><span class="mono">01</span>Monitorear un servidor Linux sobre SSH<span aria-hidden="true">↗</span></a></li><li><a href="/es/postgres-lock-wait/"><span class="mono">02</span>Encuentre una espera de bloqueo PostgreSQL y su bloqueador<span aria-hidden="true">↗</span></a></li></ul></main>
+      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/es/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Dos hosts gratuitos en Mac, iPhone y iPad. Catalogado como AI Server.</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="es">No disponible en la App Store en China continental y Francia.</small></div></aside><h2>Sigue leyendo</h2><ul class="ssh-index"><li><a href="/es/linux-server-monitor/"><span class="mono">01</span>Monitorear un servidor Linux sobre SSH<span aria-hidden="true">↗</span></a></li><li><a href="/es/postgres-lock-wait/"><span class="mono">02</span>Detecta las esperas de bloqueo en PostgreSQL y su origen<span aria-hidden="true">↗</span></a></li></ul></main>
 
 <footer>
   <div class="container">
@@ -148,7 +149,7 @@ function entrySource() {
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>Diseñado y construido sobre una Mac</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Diseñado y desarrollado en un Mac</span></div>
   </div>
 </footer>
 

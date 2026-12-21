@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SSH를 통해 Linux 서버 모니터링 — Lesstk SSH</title>
-<meta name="description" content="Linux 메모리 및 디스크 수치를 맥락에 맞게 읽어보세요. 수집 시간을 확인하고, 사용 가능한 메모리와 사용 가능한 메모리를 비교한 다음, 데이터가 보관된 마운트를 검사하세요.">
+<meta name="description" content="Linux 메모리와 디스크 수치를 해석하려면 수집 시각을 확인하고 가용 메모리와 여유 메모리를 비교한 뒤 데이터가 있는 마운트 지점을 확인하세요.">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/ko/linux-server-monitor/">
-<meta property="og:title" content="SSH를 통해 Linux 서버 모니터링 — Lesstk SSH">
-<meta property="og:description" content="Linux 메모리 및 디스크 수치를 맥락에 맞게 읽어보세요. 수집 시간을 확인하고, 사용 가능한 메모리와 사용 가능한 메모리를 비교한 다음, 데이터가 보관된 마운트를 검사하세요.">
+<meta property="og:description" content="Linux 메모리와 디스크 수치를 해석하려면 수집 시각을 확인하고 가용 메모리와 여유 메모리를 비교한 뒤 데이터가 있는 마운트 지점을 확인하세요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/ko/linux-server-monitor/">
-<meta name="twitter:title" content="SSH를 통해 Linux 서버 모니터링 — Lesstk SSH">
-<meta name="twitter:description" content="Linux 메모리 및 디스크 수치를 맥락에 맞게 읽어보세요. 수집 시간을 확인하고, 사용 가능한 메모리와 사용 가능한 메모리를 비교한 다음, 데이터가 보관된 마운트를 검사하세요.">
+<meta name="twitter:description" content="Linux 메모리와 디스크 수치를 해석하려면 수집 시각을 확인하고 가용 메모리와 여유 메모리를 비교한 뒤 데이터가 있는 마운트 지점을 확인하세요.">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/ko/ai-server.jpg?v=d21b8884bbc6">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="SSH로 Linux 서버 모니터링하기 — Lesstk SSH">
+<meta property="og:image" content="https://lesstk.app/assets/posters/ko/linux-server-monitor-og.jpg?v=b59ee64b86a7">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Lesstk SSH · SSH 클라이언트 및 Linux 모니터링">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SSH로 Linux 서버 모니터링하기 — Lesstk SSH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/ko/ai-server.jpg?v=d21b8884bbc6">
-<meta name="twitter:image:alt" content="Lesstk SSH · SSH 클라이언트 및 Linux 모니터링">
+<meta name="twitter:title" content="SSH로 Linux 서버 모니터링하기 — Lesstk SSH">
+<meta name="twitter:image" content="https://lesstk.app/assets/posters/ko/linux-server-monitor-x.jpg?v=117e853ca960">
+<meta name="twitter:image:alt" content="SSH로 Linux 서버 모니터링하기 — Lesstk SSH">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -105,7 +106,7 @@ function entrySource() {
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"SSH를 통해 Linux 서버 모니터링","description":"Linux 메모리 및 디스크 수치를 맥락에 맞게 읽어보세요. 수집 시간을 확인하고, 사용 가능한 메모리와 사용 가능한 메모리를 비교한 다음, 데이터가 보관된 마운트를 검사하세요.","mainEntityOfPage":"https://lesstk.app/ko/linux-server-monitor/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://docs.kernel.org/filesystems/proc.html","https://man7.org/linux/man-pages/man1/df.1.html","https://prometheus.io/docs/guides/node-exporter/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"누락된 판독값은 무엇을 의미합니까?","acceptedAnswer":{"@type":"Answer","text":"빈 값을 알 수 없는 값으로 처리합니다. 연결을 확인하고 계정이 관련 Linux 카운터를 읽을 수 있는지 여부를 확인하세요. 누락된 판독값을 사용량이 0인 것으로 간주하지 마십시오."}},{"@type":"Question","name":"서버가 오프라인 상태가 될 때마다 Mac가 나에게 알림을 보내나요?","acceptedAnswer":{"@type":"Answer","text":"Mac 앱은 연결된 호스트의 지속적인 리소스 사용에 대해 알려줄 수 있습니다. 중단 감지를 위해 온라인 상태를 유지하는 머신에서 별도의 가용성 확인을 실행하세요."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"SSH를 통해 Linux 서버 모니터링","description":"Linux 메모리와 디스크 수치를 해석하려면 수집 시각을 확인하고 가용 메모리와 여유 메모리를 비교한 뒤 데이터가 있는 마운트 지점을 확인하세요.","mainEntityOfPage":"https://lesstk.app/ko/linux-server-monitor/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://docs.kernel.org/filesystems/proc.html","https://man7.org/linux/man-pages/man1/df.1.html","https://prometheus.io/docs/guides/node-exporter/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"누락된 판독값은 무엇을 의미합니까?","acceptedAnswer":{"@type":"Answer","text":"빈 값을 알 수 없는 값으로 처리합니다. 연결을 확인하고 계정이 관련 Linux 카운터를 읽을 수 있는지 여부를 확인하세요. 누락된 판독값을 사용량이 0인 것으로 간주하지 마십시오."}},{"@type":"Question","name":"서버가 오프라인 상태가 될 때마다 Mac가 나에게 알림을 보내나요?","acceptedAnswer":{"@type":"Answer","text":"Mac 앱은 연결된 호스트의 지속적인 리소스 사용에 대해 알려줄 수 있습니다. 중단 감지를 위해 온라인 상태를 유지하는 머신에서 별도의 가용성 확인을 실행하세요."}}]}</script>
 </head>
 <body>
 
@@ -125,7 +126,7 @@ function entrySource() {
 
 <main class="ssh container"><div class="ssh-crumb mono"><a href="/ko/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/ko/ssh/">가이드 및 도구</a><span>/</span>가이드 04</div><article class="ssh-reading">
       <header class="ssh-title"><h1>SSH를 통해 Linux 서버 모니터링</h1><p>높은 판독값을 실행하기 전에 타임스탬프를 확인하세요. Lesstk SSH는 호스트 연결이 끊어지면 마지막 스냅샷을 저장합니다. 호스트를 다시 연결하고 새로 고쳐 판독값이 여전히 유지되는지 확인하세요.</p></header>
-      <div><section><h2>두 번째 읽기</h2><p>Mac에서는 ⌘1을 사용하여 모니터링 개요를 열고 ⌘R을 사용하여 새로 고칩니다. 바쁜 작업 중 CPU 사용량을 비교하고 작업이 완료된 후 다시 비교하세요. 단일 샘플은 스파이크가 지속된 기간에 대해 거의 알려주지 않습니다. 밤새 추세를 보려면 Mac가 절전 모드인 동안에도 계속 실행되는 수집기를 사용하십시오.</p></section><section><h2>사용 가능한 메모리 확인</h2><p>Linux는 캐시를 위해 예비 메모리를 사용합니다. 호스트의 SSH 터미널에서 MemFree와 MemAvailable를 비교합니다. 후자는 새 응용 프로그램이 교체 없이 사용할 수 있는 메모리 양을 추정합니다. 작은 MemFree 수치 자체는 압력이 있다는 약한 증거입니다.</p><pre tabindex="0"><code>grep -E &#39;^(MemTotal|MemFree|MemAvailable):&#39; /proc/meminfo</code></pre></section><section><h2>중요한 파일 시스템을 확인하세요</h2><p>/var/log를 실패한 애플리케이션이 기록하는 디렉터리로 바꿉니다. 첫 번째 명령은 해당 파일 시스템의 저장 공간을 보고합니다. 두 번째는 inode를 보고합니다. 고정된 inode 풀이 있는 파일 시스템에서는 저장 공간이 남아 있어도 새 파일에 대한 항목이 부족할 수 있습니다.</p><pre tabindex="0"><code>df -h /var/log
+      <div><section><h2>다시 측정해 비교하기</h2><p>Mac에서는 ⌘1을 사용하여 모니터링 개요를 열고 ⌘R을 사용하여 새로 고칩니다. 바쁜 작업 중 CPU 사용량을 비교하고 작업이 완료된 후 다시 비교하세요. 단일 샘플은 스파이크가 지속된 기간에 대해 거의 알려주지 않습니다. 밤새 추세를 보려면 Mac가 절전 모드인 동안에도 계속 실행되는 수집기를 사용하십시오.</p></section><section><h2>사용 가능한 메모리 확인</h2><p>Linux는 캐시를 위해 예비 메모리를 사용합니다. 호스트의 SSH 터미널에서 MemFree와 MemAvailable를 비교합니다. 후자는 새 응용 프로그램이 교체 없이 사용할 수 있는 메모리 양을 추정합니다. 작은 MemFree 수치 자체는 압력이 있다는 약한 증거입니다.</p><pre tabindex="0"><code>grep -E &#39;^(MemTotal|MemFree|MemAvailable):&#39; /proc/meminfo</code></pre></section><section><h2>중요한 파일 시스템을 확인하세요</h2><p>/var/log를 실패한 애플리케이션이 기록하는 디렉터리로 바꿉니다. 첫 번째 명령은 해당 파일 시스템의 저장 공간을 보고합니다. 두 번째는 inode를 보고합니다. 고정된 inode 풀이 있는 파일 시스템에서는 저장 공간이 남아 있어도 새 파일에 대한 항목이 부족할 수 있습니다.</p><pre tabindex="0"><code>df -h /var/log
 df -i /var/log</code></pre></section>
       <div class="ssh-faq"><h3>누락된 판독값은 무엇을 의미합니까?</h3><p>빈 값을 알 수 없는 값으로 처리합니다. 연결을 확인하고 계정이 관련 Linux 카운터를 읽을 수 있는지 여부를 확인하세요. 누락된 판독값을 사용량이 0인 것으로 간주하지 마십시오.</p><h3>서버가 오프라인 상태가 될 때마다 Mac가 나에게 알림을 보내나요?</h3><p>Mac 앱은 연결된 호스트의 지속적인 리소스 사용에 대해 알려줄 수 있습니다. 중단 감지를 위해 온라인 상태를 유지하는 머신에서 별도의 가용성 확인을 실행하세요.</p></div></div>
       <aside class="ssh-rail"><h2 class="mono">브라우저에서 시도해 보세요</h2>
@@ -149,7 +150,7 @@ df -i /var/log</code></pre></section>
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac를 기반으로 설계 및 제작</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac에서 디자인하고 개발했습니다</span></div>
   </div>
 </footer>
 

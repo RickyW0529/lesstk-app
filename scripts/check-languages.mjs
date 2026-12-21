@@ -10,6 +10,7 @@ const base = id => id === 'en' ? '' : '/' + id.toLowerCase();
 const read = file => readFileSync('public' + file, 'utf8');
 const urls = new Set([...read('/sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname));
 const routes = [...urls].filter(route=>!langs.slice(1).some(id=>route.startsWith(base(id)+'/')));
+const titles = new Set();
 const checkedImages = new Set();
 function checkShare(html, route, id) {
   const path = base(id) + route;
@@ -22,25 +23,37 @@ function checkShare(html, route, id) {
   };
   assert.equal(meta('twitter:card'), 'summary_large_image', path);
   assert.equal(meta('twitter:site'), '@xiaolianme', path);
-  for (const key of ['title','description','image','image:alt']) {
+  for (const key of ['title','description']) {
     assert.equal(meta('twitter:' + key), meta('og:' + key), path + ' ' + key);
   }
+  const title = id + ':' + meta('og:title');
+  assert.ok(!titles.has(title),title);
+  titles.add(title);
+  assert.ok(meta('og:locale').startsWith(id.split('-')[0]+'_'));
   assert.equal(meta('og:image:type'), 'image/jpeg');
   assert.equal(meta('og:image:width'), '1200');
-  assert.equal(meta('og:image:height'), '600');
-  const slug = route.startsWith('/apps/') ? route.split('/')[2]
-    : ['/', '/support/', '/privacy/'].includes(route) ? 'lesstk' : 'ai-server';
-  const file = '/assets/share/' + id.toLowerCase() + '/' + slug + '.jpg';
-  const image = new URL(meta('og:image'));
-  assert.equal(image.origin + image.pathname, origin + file, path);
-  if (checkedImages.has(image.href)) return;
+  assert.equal(meta('og:image:height'), '630');
+  const slug = route.split('/').filter(Boolean).at(-1) || 'lesstk';
+  for (const network of ['og','twitter']) {
+    const icon = network==='twitter' && (route==='/' || route.startsWith('/apps/'));
+    const suffix = network==='twitter' ? '-x' : '-og';
+    const file = '/assets/'+(icon?'share':'posters')+'/'+id.toLowerCase()+'/'+slug+(icon?'':suffix)+'.jpg';
+    const image = new URL(meta(network+':image'));
+    assert.ok(meta(network+':image:alt').trim());
+    assert.equal(image.origin + image.pathname, origin + file, path);
+    assert.ok(!checkedImages.has(image.href),image.href);
+    checkJpeg(file, image, network==='twitter'?600:630);
+  }
+}
+function checkJpeg(file, image, height) {
+  const path = file;
   const bytes = readFileSync('public' + file);
   const version = createHash('sha256').update(bytes).digest('hex').slice(0,12);
   assert.equal(image.search, '?v=' + version, path);
   assert.ok(bytes.length < 5_000_000 && bytes.readUInt16BE(0) === 0xffd8, file);
   // Chrome exports baseline JPEG. Check dimensions in the start-of-frame segment.
   const frame = bytes.indexOf(Buffer.from([0xff, 0xc0]));
-  assert.ok(frame > 0 && bytes.readUInt16BE(frame + 5) === 600 && bytes.readUInt16BE(frame + 7) === 1200, file);
+  assert.ok(frame > 0 && bytes.readUInt16BE(frame + 5) === height && bytes.readUInt16BE(frame + 7) === 1200, file);
   checkedImages.add(image.href);
 }
 assert.equal(urls.size, routes.length * langs.length);
@@ -70,6 +83,20 @@ for (const route of [...routes, '/404.html']) {
     for (const [,json] of html.matchAll(/<script [^>]*type="application\/(?:ld\+)?json">([\s\S]*?)<\/script>/g)) JSON.parse(json);
     assert.deepEqual(protectedParts(html),protectedParts(original),path);
   }
+}
+
+assert.equal(checkedImages.size,urls.size*2);
+for(const id of langs.slice(1)) {
+  const dictionary = JSON.parse(readFileSync('content/locales/'+id+'.json','utf8'));
+  for (const [source,translation] of Object.entries(dictionary)) {
+    if (source.length>150) assert.ok(translation.length>=source.length*0.15, id+' translation unusually short: '+source);
+    for (const token of ['Docker','PostgreSQL','Redis','SSH','TestFlight','HEVC','systemd','RAW','Prometheus','SHA-256']) {
+      if (source.includes(token)) assert.ok(translation.includes(token),id+' missing '+token+' in '+source);
+    }
+  }
+  const product = slug => read(base(id)+'/apps/'+slug+'/index.html');
+  assert.ok(!product('quaver').includes('watchOS 10+ remote'));
+  assert.ok(!product('squeeze').includes('iOS Share Extension prototype'));
 }
 
 function visit(languages, saved, current='en', manual) {

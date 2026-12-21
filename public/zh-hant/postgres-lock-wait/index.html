@@ -3,26 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>尋找 PostgreSQL 鎖等待及其阻止程序 — Lesstk SSH</title>
-<meta name="description" content="使用 pg_stat_activity 和 pg_blocking_pids 識別阻塞的會話、讀取事務期限並識別 PostgreSQL 鎖定等待鏈。">
+<title>找出 PostgreSQL 鎖定等待與阻塞來源 — Lesstk SSH</title>
+<meta name="description" content="透過 pg_stat_activity 和 pg_blocking_pids 找出遭阻塞的工作階段，查看交易持續時間，釐清 PostgreSQL 鎖定等待鏈。">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/zh-hant/postgres-lock-wait/">
-<meta property="og:title" content="尋找 PostgreSQL 鎖等待及其阻止程序 — Lesstk SSH">
-<meta property="og:description" content="使用 pg_stat_activity 和 pg_blocking_pids 識別阻塞的會話、讀取事務期限並識別 PostgreSQL 鎖定等待鏈。">
+<meta property="og:description" content="透過 pg_stat_activity 和 pg_blocking_pids 找出遭阻塞的工作階段，查看交易持續時間，釐清 PostgreSQL 鎖定等待鏈。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/zh-hant/postgres-lock-wait/">
-<meta name="twitter:title" content="尋找 PostgreSQL 鎖等待及其阻止程序 — Lesstk SSH">
-<meta name="twitter:description" content="使用 pg_stat_activity 和 pg_blocking_pids 識別阻塞的會話、讀取事務期限並識別 PostgreSQL 鎖定等待鏈。">
+<meta name="twitter:description" content="透過 pg_stat_activity 和 pg_blocking_pids 找出遭阻塞的工作階段，查看交易持續時間，釐清 PostgreSQL 鎖定等待鏈。">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/zh-hant/ai-server.jpg?v=16c5abaaa7c7">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="找出 PostgreSQL 鎖定等待與阻塞來源 — Lesstk SSH">
+<meta property="og:image" content="https://lesstk.app/assets/posters/zh-hant/postgres-lock-wait-og.jpg?v=7586af08e064">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Lesstk SSH · SSH 客戶端&amp;Linux 監控">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="找出 PostgreSQL 鎖定等待與阻塞來源 — Lesstk SSH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/zh-hant/ai-server.jpg?v=16c5abaaa7c7">
-<meta name="twitter:image:alt" content="Lesstk SSH · SSH 客戶端&amp;Linux 監控">
+<meta name="twitter:title" content="找出 PostgreSQL 鎖定等待與阻塞來源 — Lesstk SSH">
+<meta name="twitter:image" content="https://lesstk.app/assets/posters/zh-hant/postgres-lock-wait-x.jpg?v=f77ab66a5ed7">
+<meta name="twitter:image:alt" content="找出 PostgreSQL 鎖定等待與阻塞來源 — Lesstk SSH">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -105,7 +106,7 @@ function entrySource() {
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"尋找 PostgreSQL 鎖等待及其阻止程序","description":"使用 pg_stat_activity 和 pg_blocking_pids 識別阻塞的會話、讀取事務期限並識別 PostgreSQL 鎖定等待鏈。","mainEntityOfPage":"https://lesstk.app/zh-hant/postgres-lock-wait/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://www.postgresql.org/docs/current/functions-info.html","https://www.postgresql.org/docs/current/monitoring-stats.html","https://www.postgresql.org/docs/current/app-psql.html"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"為什麼查詢沒有回傳任何行？","acceptedAnswer":{"@type":"Answer","text":"等待可能已結束，您的角色可見性可能有限，或者緩慢的請求可能正在等待其他內容。在延遲期間再次檢查資料庫名稱和樣本。"}},{"@type":"Question","name":"為什麼阻塞 PID 為零？","acceptedAnswer":{"@type":"Answer","text":"PostgreSQL 使用零來表示阻塞準備事務。即使沒有對應的即時後端，左連接也會保留該行。要求資料庫擁有者檢查準備好的事務。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"找出 PostgreSQL 鎖定等待與阻塞來源","description":"透過 pg_stat_activity 和 pg_blocking_pids 找出遭阻塞的工作階段，查看交易持續時間，釐清 PostgreSQL 鎖定等待鏈。","mainEntityOfPage":"https://lesstk.app/zh-hant/postgres-lock-wait/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://www.postgresql.org/docs/current/functions-info.html","https://www.postgresql.org/docs/current/monitoring-stats.html","https://www.postgresql.org/docs/current/app-psql.html"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"為什麼查詢沒有回傳任何行？","acceptedAnswer":{"@type":"Answer","text":"等待可能已結束，您的角色可見性可能有限，或者緩慢的請求可能正在等待其他內容。在延遲期間再次檢查資料庫名稱和樣本。"}},{"@type":"Question","name":"為什麼阻塞 PID 為零？","acceptedAnswer":{"@type":"Answer","text":"如果阻塞來源是已備妥的交易，PostgreSQL 會傳回 0。即使沒有對應的執行中後端程序，左外連接也會保留該列。請資料庫負責人檢查已備妥的交易。"}}]}</script>
 </head>
 <body>
 
@@ -124,7 +125,7 @@ function entrySource() {
 </nav>
 
 <main class="ssh container"><div class="ssh-crumb mono"><a href="/zh-hant/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/zh-hant/ssh/">指南和工具</a><span>/</span>指南 05</div><article class="ssh-reading">
-      <header class="ssh-title"><h1>尋找 PostgreSQL 鎖等待及其阻止程序</h1><p>緩慢的請求可能正在等待另一個事務。從目前等待鎖定的會話開始，然後將每個會話與其封鎖程式進行比對。下面的查詢讀取會話元資料並使事務保持運作。</p></header>
+      <header class="ssh-title"><h1>找出 PostgreSQL 鎖定等待與阻塞來源</h1><p>緩慢的請求可能正在等待另一個事務。從目前等待鎖定的會話開始，然後將每個會話與其封鎖程式進行比對。下面的查詢讀取會話元資料並使事務保持運作。</p></header>
       <div><section><h2>使用現有的資料庫連接</h2><p>使用授權監控角色開啟常用的 PostgreSQL 用戶端。如果您的 Linux 主機已經配置了 psql，您可以在 Lesstk SSH 中的 Mac 終端中運行它。 SQL 在 psql 中運作。該應用程式提供 SSH 會話。</p></section><section><h2>將服務生與阻擋者匹配</h2><p>該查詢將等待端限制為目前資料庫。每行將一個等待進程與一個阻塞程序配對。這兩個年齡衡量等待查詢的運行時間和阻塞事務的生命週期。兩者都沒有告訴您鎖定等待何時開始的確切時間。</p><pre tabindex="0"><code>SELECT w.pid AS waiting_pid,
        b.pid AS blocking_pid,
        w.wait_event,
@@ -138,7 +139,7 @@ LEFT JOIN pg_stat_activity AS a ON a.pid = b.pid
 WHERE w.datname = current_database()
   AND w.wait_event_type = &#39;Lock&#39;
 ORDER BY query_age DESC;</code></pre></section><section><h2>行動前先閱讀鏈條</h2><p>假設 41 等待 52，52 等待 63。從 63 開始。阻塞者可能持有衝突鎖，或在等待佇列中排在前面。如果交易狀態為空閒，則詢問應用程式擁有者是否有事務處於開啟狀態。捕獲時間和 ID，以便他們可以將事件與其日誌進行匹配。</p></section>
-      <div class="ssh-faq"><h3>為什麼查詢沒有回傳任何行？</h3><p>等待可能已結束，您的角色可見性可能有限，或者緩慢的請求可能正在等待其他內容。在延遲期間再次檢查資料庫名稱和樣本。</p><h3>為什麼阻塞 PID 為零？</h3><p>PostgreSQL 使用零來表示阻塞準備事務。即使沒有對應的即時後端，左連接也會保留該行。要求資料庫擁有者檢查準備好的事務。</p></div></div>
+      <div class="ssh-faq"><h3>為什麼查詢沒有回傳任何行？</h3><p>等待可能已結束，您的角色可見性可能有限，或者緩慢的請求可能正在等待其他內容。在延遲期間再次檢查資料庫名稱和樣本。</p><h3>為什麼阻塞 PID 為零？</h3><p>如果阻塞來源是已備妥的交易，PostgreSQL 會傳回 0。即使沒有對應的執行中後端程序，左外連接也會保留該列。請資料庫負責人檢查已備妥的交易。</p></div></div>
       <aside class="ssh-rail"><h2 class="mono">在瀏覽器中嘗試</h2>
         <a class="ssh-tool-link" href="/zh-hant/tools/sql/">SQL 格式化工具 ↗</a>
         <h2 class="mono">進一步閱讀</h2><a href="https://www.postgresql.org/docs/current/functions-info.html" rel="noreferrer">PostgreSQL · 鎖定資訊功能 ↗</a><a href="https://www.postgresql.org/docs/current/monitoring-stats.html" rel="noreferrer">PostgreSQL · 會話活動與等待事件 ↗</a><a href="https://www.postgresql.org/docs/current/app-psql.html" rel="noreferrer">PostgreSQL · psql ↗</a>
@@ -160,7 +161,7 @@ ORDER BY query_age DESC;</code></pre></section><section><h2>行動前先閱讀�
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上設計和構建</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上設計與開發</span></div>
   </div>
 </footer>
 

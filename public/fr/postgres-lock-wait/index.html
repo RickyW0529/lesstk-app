@@ -3,26 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trouver une attente de verrouillage PostgreSQL et son bloqueur — Lesstk SSH</title>
+<title>Identifiez les attentes de verrou et leur origine dans PostgreSQL — Lesstk SSH</title>
 <meta name="description" content="Utilisez pg_stat_activity et pg_blocking_pids pour identifier les sessions bloquées, lire l&#39;âge des transactions et reconnaître une chaîne d&#39;attentes de verrouillage PostgreSQL.">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/fr/postgres-lock-wait/">
-<meta property="og:title" content="Trouver une attente de verrouillage PostgreSQL et son bloqueur — Lesstk SSH">
 <meta property="og:description" content="Utilisez pg_stat_activity et pg_blocking_pids pour identifier les sessions bloquées, lire l&#39;âge des transactions et reconnaître une chaîne d&#39;attentes de verrouillage PostgreSQL.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/fr/postgres-lock-wait/">
-<meta name="twitter:title" content="Trouver une attente de verrouillage PostgreSQL et son bloqueur — Lesstk SSH">
 <meta name="twitter:description" content="Utilisez pg_stat_activity et pg_blocking_pids pour identifier les sessions bloquées, lire l&#39;âge des transactions et reconnaître une chaîne d&#39;attentes de verrouillage PostgreSQL.">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/fr/ai-server.jpg?v=36acf2548773">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Identifiez ce qui bloque une requête PostgreSQL — Lesstk SSH">
+<meta property="og:image" content="https://lesstk.app/assets/posters/fr/postgres-lock-wait-og.jpg?v=93224d578c6a">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Lesstk SSH · Client SSH et surveillance Linux">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Identifiez ce qui bloque une requête PostgreSQL — Lesstk SSH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/fr/ai-server.jpg?v=36acf2548773">
-<meta name="twitter:image:alt" content="Lesstk SSH · Client SSH et surveillance Linux">
+<meta name="twitter:title" content="Identifiez ce qui bloque une requête PostgreSQL — Lesstk SSH">
+<meta name="twitter:image" content="https://lesstk.app/assets/posters/fr/postgres-lock-wait-x.jpg?v=315b6faa0c85">
+<meta name="twitter:image:alt" content="Identifiez ce qui bloque une requête PostgreSQL — Lesstk SSH">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -105,7 +106,7 @@ function entrySource() {
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Trouver une attente de verrouillage PostgreSQL et son bloqueur","description":"Utilisez pg_stat_activity et pg_blocking_pids pour identifier les sessions bloquées, lire l'âge des transactions et reconnaître une chaîne d'attentes de verrouillage PostgreSQL.","mainEntityOfPage":"https://lesstk.app/fr/postgres-lock-wait/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://www.postgresql.org/docs/current/functions-info.html","https://www.postgresql.org/docs/current/monitoring-stats.html","https://www.postgresql.org/docs/current/app-psql.html"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Pourquoi la requête n’a-t-elle renvoyé aucune ligne ?","acceptedAnswer":{"@type":"Answer","text":"L'attente est peut-être terminée, votre rôle peut avoir une visibilité limitée ou la requête lente attend peut-être autre chose. Vérifiez le nom de la base de données et échantillonnez à nouveau pendant le délai."}},{"@type":"Question","name":"Pourquoi le PID bloquant est-il nul ?","acceptedAnswer":{"@type":"Answer","text":"Le PostgreSQL utilise zéro pour une transaction préparée bloquante. La jointure de gauche conserve cette ligne même s'il n'y a pas de backend en direct correspondant. Demandez au propriétaire de la base de données d'examiner la transaction préparée."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Identifiez les attentes de verrou et leur origine dans PostgreSQL","description":"Utilisez pg_stat_activity et pg_blocking_pids pour identifier les sessions bloquées, lire l'âge des transactions et reconnaître une chaîne d'attentes de verrouillage PostgreSQL.","mainEntityOfPage":"https://lesstk.app/fr/postgres-lock-wait/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://www.postgresql.org/docs/current/functions-info.html","https://www.postgresql.org/docs/current/monitoring-stats.html","https://www.postgresql.org/docs/current/app-psql.html"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Pourquoi la requête n’a-t-elle renvoyé aucune ligne ?","acceptedAnswer":{"@type":"Answer","text":"L'attente est peut-être terminée, votre rôle peut avoir une visibilité limitée ou la requête lente attend peut-être autre chose. Vérifiez le nom de la base de données et échantillonnez à nouveau pendant le délai."}},{"@type":"Question","name":"Pourquoi le PID bloquant est-il nul ?","acceptedAnswer":{"@type":"Answer","text":"PostgreSQL utilise zéro pour une transaction préparée bloquante. La jointure de gauche conserve cette ligne même s'il n'y a pas de backend en direct correspondant. Demandez au propriétaire de la base de données d'examiner la transaction préparée."}}]}</script>
 </head>
 <body>
 
@@ -124,8 +125,8 @@ function entrySource() {
 </nav>
 
 <main class="ssh container"><div class="ssh-crumb mono"><a href="/fr/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/fr/ssh/">Guides et outils</a><span>/</span>Guide 05</div><article class="ssh-reading">
-      <header class="ssh-title"><h1>Trouver une attente de verrouillage PostgreSQL et son bloqueur</h1><p>Une requête lente peut attendre une autre transaction. Commencez par les sessions actuellement en attente d&#39;un verrou, puis associez chacune à ses bloqueurs. La requête ci-dessous lit les métadonnées de session et laisse les transactions en cours d&#39;exécution.</p></header>
-      <div><section><h2>Utiliser une connexion à une base de données existante</h2><p>Ouvrez votre client PostgreSQL habituel avec un rôle de surveillance autorisé. Si votre hôte Linux a déjà configuré psql, vous pouvez l&#39;exécuter dans le terminal Mac du Lesstk SSH. Le SQL fonctionne en psql. L&#39;application propose la session SSH.</p></section><section><h2>Associez les serveurs aux bloqueurs</h2><p>Cette requête limite le côté attente à la base de données actuelle. Chaque ligne associe un processus en attente à un bloqueur. Les deux âges mesurent le temps d’exécution de la requête en attente et la durée de vie de la transaction bloquante. Ni l’un ni l’autre ne vous indique exactement quand l’attente de verrouillage a commencé.</p><pre tabindex="0"><code>SELECT w.pid AS waiting_pid,
+      <header class="ssh-title"><h1>Identifiez les attentes de verrou et leur origine dans PostgreSQL</h1><p>Une requête lente peut attendre une autre transaction. Commencez par les sessions actuellement en attente d&#39;un verrou, puis associez chacune à ses bloqueurs. La requête ci-dessous lit les métadonnées de session et laisse les transactions en cours d&#39;exécution.</p></header>
+      <div><section><h2>Utiliser une connexion à une base de données existante</h2><p>Ouvrez votre client PostgreSQL habituel avec un rôle de surveillance autorisé. Si votre hôte Linux a déjà configuré psql, vous pouvez l&#39;exécuter dans le terminal Mac de Lesstk SSH. Le SQL fonctionne en psql. L&#39;application propose la session SSH.</p></section><section><h2>Associez les serveurs aux bloqueurs</h2><p>Cette requête limite le côté attente à la base de données actuelle. Chaque ligne associe un processus en attente à un bloqueur. Les deux âges mesurent le temps d’exécution de la requête en attente et la durée de vie de la transaction bloquante. Ni l’un ni l’autre ne vous indique exactement quand l’attente de verrouillage a commencé.</p><pre tabindex="0"><code>SELECT w.pid AS waiting_pid,
        b.pid AS blocking_pid,
        w.wait_event,
        now() - w.query_start AS query_age,
@@ -138,7 +139,7 @@ LEFT JOIN pg_stat_activity AS a ON a.pid = b.pid
 WHERE w.datname = current_database()
   AND w.wait_event_type = &#39;Lock&#39;
 ORDER BY query_age DESC;</code></pre></section><section><h2>Lisez la chaîne avant d&#39;agir</h2><p>Supposons que 41 attende 52 et que 52 attende 63. Commencez par 63. Un bloqueur peut détenir un verrou en conflit ou être en avance dans la file d&#39;attente. Si son état est inactif dans la transaction, demandez au propriétaire de l&#39;application si une transaction est restée ouverte. Capturez l&#39;heure et les identifiants afin qu&#39;ils puissent faire correspondre l&#39;événement à leurs journaux.</p></section>
-      <div class="ssh-faq"><h3>Pourquoi la requête n’a-t-elle renvoyé aucune ligne ?</h3><p>L&#39;attente est peut-être terminée, votre rôle peut avoir une visibilité limitée ou la requête lente attend peut-être autre chose. Vérifiez le nom de la base de données et échantillonnez à nouveau pendant le délai.</p><h3>Pourquoi le PID bloquant est-il nul ?</h3><p>Le PostgreSQL utilise zéro pour une transaction préparée bloquante. La jointure de gauche conserve cette ligne même s&#39;il n&#39;y a pas de backend en direct correspondant. Demandez au propriétaire de la base de données d&#39;examiner la transaction préparée.</p></div></div>
+      <div class="ssh-faq"><h3>Pourquoi la requête n’a-t-elle renvoyé aucune ligne ?</h3><p>L&#39;attente est peut-être terminée, votre rôle peut avoir une visibilité limitée ou la requête lente attend peut-être autre chose. Vérifiez le nom de la base de données et échantillonnez à nouveau pendant le délai.</p><h3>Pourquoi le PID bloquant est-il nul ?</h3><p>PostgreSQL utilise zéro pour une transaction préparée bloquante. La jointure de gauche conserve cette ligne même s&#39;il n&#39;y a pas de backend en direct correspondant. Demandez au propriétaire de la base de données d&#39;examiner la transaction préparée.</p></div></div>
       <aside class="ssh-rail"><h2 class="mono">Essayez dans votre navigateur</h2>
         <a class="ssh-tool-link" href="/fr/tools/sql/">Formatage SQL ↗</a>
         <h2 class="mono">Lectures complémentaires</h2><a href="https://www.postgresql.org/docs/current/functions-info.html" rel="noreferrer">PostgreSQL · Fonctions d&#39;informations de verrouillage ↗</a><a href="https://www.postgresql.org/docs/current/monitoring-stats.html" rel="noreferrer">PostgreSQL · Activité de session et événements d&#39;attente ↗</a><a href="https://www.postgresql.org/docs/current/app-psql.html" rel="noreferrer">PostgreSQL · psql ↗</a>
@@ -160,7 +161,7 @@ ORDER BY query_age DESC;</code></pre></section><section><h2>Lisez la chaîne ava
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>Conçu et construit sur un Mac</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Conçu et développé sur Mac</span></div>
   </div>
 </footer>
 

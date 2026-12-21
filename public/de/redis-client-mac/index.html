@@ -7,22 +7,23 @@
 <meta name="description" content="Führen Sie redis-cli in einem Mac-Terminal oder auf einem SSH-Host aus. Lesen Sie Schlüsselzahlen und Redis-Speicherzahlen, ohne den Inhalt Ihrer Datenbank zu sichern.">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/de/redis-client-mac/">
-<meta property="og:title" content="Verwenden Sie einen Redis-Client von Ihrem Mac — Lesstk SSH">
 <meta property="og:description" content="Führen Sie redis-cli in einem Mac-Terminal oder auf einem SSH-Host aus. Lesen Sie Schlüsselzahlen und Redis-Speicherzahlen, ohne den Inhalt Ihrer Datenbank zu sichern.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/de/redis-client-mac/">
-<meta name="twitter:title" content="Verwenden Sie einen Redis-Client von Ihrem Mac — Lesstk SSH">
 <meta name="twitter:description" content="Führen Sie redis-cli in einem Mac-Terminal oder auf einem SSH-Host aus. Lesen Sie Schlüsselzahlen und Redis-Speicherzahlen, ohne den Inhalt Ihrer Datenbank zu sichern.">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/de/ai-server.jpg?v=0bb316df033c">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Redis-Clients auf dem Mac nutzen — Lesstk SSH">
+<meta property="og:image" content="https://lesstk.app/assets/posters/de/redis-client-mac-og.jpg?v=ad15ad3f3483">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Lesstk SSH · SSH-Client und Linux-Überwachung">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Redis-Clients auf dem Mac nutzen — Lesstk SSH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/de/ai-server.jpg?v=0bb316df033c">
-<meta name="twitter:image:alt" content="Lesstk SSH · SSH-Client und Linux-Überwachung">
+<meta name="twitter:title" content="Redis-Clients auf dem Mac nutzen — Lesstk SSH">
+<meta name="twitter:image" content="https://lesstk.app/assets/posters/de/redis-client-mac-x.jpg?v=575eeae99691">
+<meta name="twitter:image:alt" content="Redis-Clients auf dem Mac nutzen — Lesstk SSH">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -125,12 +126,12 @@ function entrySource() {
 
 <main class="ssh container"><div class="ssh-crumb mono"><a href="/de/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/de/ssh/">Anleitungen und Werkzeuge</a><span>/</span>Anleitung 08</div><article class="ssh-reading">
       <header class="ssh-title"><h1>Verwenden Sie einen Redis-Client von Ihrem Mac</h1><p>Zur schnellen Überprüfung liefert Redis einen Befehlszeilen-Client namens redis-cli mit. Wenn Ihr Team es bereits auf einem Linux-Host mit Datenbankzugriff ausführt, öffnen Sie ein SSH-Terminal auf diesem Host und verwenden Sie den vorhandenen Verbindungsaufbau.</p></header>
-      <div><section><h2>Wissen Sie, wo der Client ausgeführt wird</h2><p>Eine lokale redis-cli-Sitzung nutzt das Netzwerk Ihres Mac. Eine Sitzung im Lesstk SSH-Terminal nutzt das Netzwerk des Linux-Hosts. Verwenden Sie in jedem Fall die von Ihrem Team genehmigten Verbindungseinstellungen. Überprüfen Sie die beabsichtigte Instanz und Datenbank, bevor Sie Zahlen vergleichen. Lesstk SSH stellt die Remote-Shell bereit und redis-cli verarbeitet Redis-Befehle.</p></section><section><h2>Schlüssel in der ausgewählten Datenbank zählen</h2><p>Führen Sie an einer autorisierten redis-cli-Eingabeaufforderung DBSIZE aus. Es gibt eine Anzahl zurück, ohne Schlüsselnamen oder -werte auszugeben. Eine unerwartet kleine Anzahl ist ein Grund, zunächst die ausgewählte Datenbank und Instanz zu überprüfen. Überprüfen Sie bei einer Shard-Bereitstellung, ob Ihr Endpunkt einen Shard oder die gesamte Datenbank meldet.</p><pre tabindex="0"><code>DBSIZE</code></pre></section><section><h2>Lesen Sie gemeinsam zwei Gedächtnisfiguren</h2><p>Führen Sie INFO memory aus, wenn Ihr Konto dies zulässt. Vergleichen Sie used_memory, die Bytes, die Redis zuweist, mit used_memory_rss, den residenten Speicher, den das Betriebssystem für den Prozess meldet. Nach einer Spitze kann eine Lücke bestehen bleiben. Vergleichen Sie aufeinanderfolgende Messwerte und den Hostspeicher, bevor Sie eine Schlussfolgerung ziehen.</p><pre tabindex="0"><code>INFO memory</code></pre></section>
+      <div><section><h2>Wissen Sie, wo der Client ausgeführt wird</h2><p>Eine lokale redis-cli-Sitzung nutzt das Netzwerk Ihres Mac. Eine Sitzung im Lesstk SSH-Terminal nutzt das Netzwerk des Linux-Hosts. Verwenden Sie in jedem Fall die von Ihrem Team genehmigten Verbindungseinstellungen. Überprüfen Sie die beabsichtigte Instanz und Datenbank, bevor Sie Zahlen vergleichen. Lesstk SSH stellt die Remote-Shell bereit und redis-cli verarbeitet Redis-Befehle.</p></section><section><h2>Schlüssel in der ausgewählten Datenbank zählen</h2><p>Führen Sie an einer autorisierten redis-cli-Eingabeaufforderung DBSIZE aus. Es gibt eine Anzahl zurück, ohne Schlüsselnamen oder -werte auszugeben. Eine unerwartet kleine Anzahl ist ein Grund, zunächst die ausgewählte Datenbank und Instanz zu überprüfen. Überprüfen Sie bei einer Shard-Bereitstellung, ob Ihr Endpunkt einen Shard oder die gesamte Datenbank meldet.</p><pre tabindex="0"><code>DBSIZE</code></pre></section><section><h2>Zwei Speicherkennzahlen vergleichen</h2><p>Führen Sie INFO memory aus, wenn Ihr Konto dies zulässt. Vergleichen Sie used_memory, die Bytes, die Redis zuweist, mit used_memory_rss, den residenten Speicher, den das Betriebssystem für den Prozess meldet. Nach einer Spitze kann eine Lücke bestehen bleiben. Vergleichen Sie aufeinanderfolgende Messwerte und den Hostspeicher, bevor Sie eine Schlussfolgerung ziehen.</p><pre tabindex="0"><code>INFO memory</code></pre></section>
       <div class="ssh-faq"><h3>Beschreibt INFO memory nur meine ausgewählte Datenbank?</h3><p>Es beschreibt den Redis-Serverprozess. DBSIZE zählt Schlüssel in der ausgewählten logischen Datenbank. Änderungen dieser beiden Zahlen müssen sich nicht gegenseitig verfolgen.</p><h3>Kann ich Werte in einem nativen Redis-Raster durchsuchen?</h3><p>Dieser Workflow verwendet die interaktiven Terminals Mac, SSH und redis-cli. Wählen Sie eine dedizierte Redis-GUI, wenn das Durchsuchen von Tasten und das Bearbeiten strukturierter Werte Ihre Hauptaufgabe ist.</p></div></div>
       <aside class="ssh-rail"><h2 class="mono">Versuchen Sie es in Ihrem Browser</h2>
         <a class="ssh-tool-link" href="/de/tools/json/">JSON- und YAML-Formatierer ↗</a>
         <h2 class="mono">Weiterführende Literatur</h2><a href="https://redis.io/docs/latest/develop/tools/cli/" rel="noreferrer">Redis · Befehlszeilen-Client ↗</a><a href="https://redis.io/docs/latest/commands/dbsize/" rel="noreferrer">Redis · DBSIZE ↗</a><a href="https://redis.io/docs/latest/commands/info/" rel="noreferrer">Felder Redis · INFO memory ↗</a>
-      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/de/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Zwei Hosts kostenlos auf Mac, iPhone und iPad. Gelistet als AI Server.</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="de">Nicht verfügbar für den App Store in Festlandchina und Frankreich.</small></div></aside><h2>Lesen Sie weiter</h2><ul class="ssh-index"><li><a href="/de/linux-server-monitor/"><span class="mono">01</span>Überwachen Sie einen Linux-Server über SSH<span aria-hidden="true">↗</span></a></li><li><a href="/de/postgres-lock-wait/"><span class="mono">02</span>Finden Sie eine PostgreSQL-Sperrwartezeit und ihren Blocker<span aria-hidden="true">↗</span></a></li></ul></main>
+      </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/de/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Zwei Hosts kostenlos auf Mac, iPhone und iPad. Gelistet als AI Server.</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="de">Nicht verfügbar für den App Store in Festlandchina und Frankreich.</small></div></aside><h2>Lesen Sie weiter</h2><ul class="ssh-index"><li><a href="/de/linux-server-monitor/"><span class="mono">01</span>Überwachen Sie einen Linux-Server über SSH<span aria-hidden="true">↗</span></a></li><li><a href="/de/postgres-lock-wait/"><span class="mono">02</span>PostgreSQL-Sperren und blockierende Sitzungen finden<span aria-hidden="true">↗</span></a></li></ul></main>
 
 <footer>
   <div class="container">
@@ -148,7 +149,7 @@ function entrySource() {
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>Entworfen und gebaut auf einem Mac</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Auf dem Mac gestaltet und entwickelt</span></div>
   </div>
 </footer>
 

@@ -1,0 +1,202 @@
+{
+  "lesstk": {
+    "en": "Independent apps for iPhone, iPad and Mac",
+    "zh-Hans": "为 iPhone、iPad 和 Mac 打造的独立应用",
+    "zh-Hant": "為 iPhone、iPad 和 Mac 打造的獨立 App",
+    "ja": "iPhone・iPad・Mac のための個人開発アプリ",
+    "ko": "iPhone, iPad, Mac을 위한 독립 개발 앱",
+    "es": "Apps independientes para iPhone, iPad y Mac",
+    "fr": "Des apps indépendantes pour iPhone, iPad et Mac",
+    "de": "Unabhängige Apps für iPhone, iPad und Mac"
+  },
+  "ai-server": {
+    "en": "Two terminals, one Linux server",
+    "zh-Hans": "在 Mac 上用两个终端查看同一台 Linux 服务器",
+    "zh-Hant": "在 Mac 上用兩個終端機查看同一台 Linux 伺服器",
+    "ja": "Mac の2つのターミナルで1台の Linux サーバーを管理",
+    "ko": "Mac 터미널 두 개로 Linux 서버 한 대 관리하기",
+    "es": "Dos terminales para un servidor Linux",
+    "fr": "Deux terminaux pour un serveur Linux",
+    "de": "Zwei Terminals für einen Linux-Server"
+  },
+  "quaver": {
+    "en": "One silent bar. Still on the beat?",
+    "zh-Hans": "静音一小节，还能跟上节拍吗？",
+    "zh-Hant": "靜音一小節，還能跟上節拍嗎？",
+    "ja": "1小節だけ無音に。テンポを保てますか？",
+    "ko": "한 마디가 들리지 않아도 박자를 지킬 수 있나요?",
+    "es": "Un compás en silencio. ¿Sigues el ritmo?",
+    "fr": "Une mesure en silence. Gardez-vous le tempo ?",
+    "de": "Ein Takt ohne Klick. Bleiben Sie im Tempo?"
+  },
+  "mood": {
+    "en": "How did your mood change today?",
+    "zh-Hans": "今天，你的心情有哪些变化？",
+    "zh-Hant": "今天，你的心情有哪些變化？",
+    "ja": "今日の気分はどう変わった？",
+    "ko": "오늘 하루 기분이 어떻게 달라졌나요?",
+    "es": "¿Cómo ha cambiado tu ánimo hoy?",
+    "fr": "Comment votre humeur a-t-elle évolué aujourd’hui ?",
+    "de": "Wie hat sich Ihre Stimmung heute verändert?"
+  },
+  "pick": {
+    "en": "Sort RAW and JPEG photos with the keyboard",
+    "zh-Hans": "用键盘快速筛选 RAW 和 JPEG 照片",
+    "zh-Hant": "用鍵盤快速篩選 RAW 和 JPEG 照片",
+    "ja": "キーボードで RAW と JPEG の写真を選別",
+    "ko": "키보드로 RAW와 JPEG 사진 선별하기",
+    "es": "Selecciona fotos RAW y JPEG con el teclado",
+    "fr": "Triez vos photos RAW et JPEG au clavier",
+    "de": "RAW- und JPEG-Fotos per Tastatur sortieren"
+  },
+  "paper": {
+    "en": "Sign, merge and redact PDFs on your device",
+    "zh-Hans": "在设备上签署、合并 PDF，永久移除敏感文字",
+    "zh-Hant": "在裝置上簽署、合併 PDF，永久移除敏感文字",
+    "ja": "PDF の署名・結合・墨消しをデバイス上で",
+    "ko": "기기에서 PDF 서명, 병합, 민감한 정보 삭제까지",
+    "es": "Firma, combina y censura PDF en tu dispositivo",
+    "fr": "Signez, fusionnez et caviardez vos PDF en local",
+    "de": "PDFs lokal signieren, verbinden und schwärzen"
+  },
+  "squeeze": {
+    "en": "Compress a video to a target size",
+    "zh-Hans": "按目标文件大小压缩视频",
+    "zh-Hant": "依目標檔案大小壓縮影片",
+    "ja": "目標サイズを指定して動画を圧縮",
+    "ko": "원하는 파일 크기에 맞춰 동영상 압축하기",
+    "es": "Comprime un vídeo al tamaño que necesites",
+    "fr": "Choisissez la taille de votre vidéo compressée",
+    "de": "Videos auf die gewünschte Größe komprimieren"
+  },
+  "storycards": {
+    "en": "A box, a bear and two possible endings",
+    "zh-Hans": "一个纸箱，一只小熊，两种结局",
+    "zh-Hant": "一個紙箱，一隻小熊，兩種結局",
+    "ja": "段ボール箱とくまさん、2つの結末",
+    "ko": "상자 하나와 곰 인형, 두 가지 결말",
+    "es": "Una caja, un osito y dos finales posibles",
+    "fr": "Un carton, un ourson et deux fins possibles",
+    "de": "Ein Karton, ein Teddy und zwei mögliche Enden"
+  },
+  "tidy-sense": {
+    "en": "Preview file names before you rename them",
+    "zh-Hans": "批量重命名之前，先看看新文件名",
+    "zh-Hant": "批次重新命名前，先看看新檔名",
+    "ja": "ファイル名を一括変更する前にプレビュー",
+    "ko": "파일 이름을 한꺼번에 바꾸기 전에 미리 확인하세요",
+    "es": "Revisa los nombres de archivo antes de cambiarlos",
+    "fr": "Vérifiez les nouveaux noms avant de renommer vos fichiers",
+    "de": "Neue Dateinamen vor dem Umbenennen prüfen"
+  },
+  "privacy": {
+    "en": "How lesstk handles your data",
+    "zh-Hans": "lesstk 如何处理你的数据",
+    "zh-Hant": "lesstk 如何處理你的資料",
+    "ja": "lesstk のデータの取り扱い",
+    "ko": "lesstk의 데이터 처리 방식",
+    "es": "Cómo trata lesstk tus datos",
+    "fr": "Comment lesstk traite vos données",
+    "de": "So verarbeitet lesstk Ihre Daten"
+  },
+  "support": {
+    "en": "App support and frequently asked questions",
+    "zh-Hans": "应用支持与常见问题",
+    "zh-Hant": "App 支援與常見問題",
+    "ja": "アプリのサポートとよくある質問",
+    "ko": "앱 지원 및 자주 묻는 질문",
+    "es": "Ayuda y preguntas frecuentes",
+    "fr": "Assistance et questions fréquentes",
+    "de": "App-Support und häufige Fragen"
+  },
+  "ssh": {
+    "en": "SSH guides and free developer tools",
+    "zh-Hans": "SSH 实用指南与免费开发工具",
+    "zh-Hant": "SSH 實用指南與免費開發工具",
+    "ja": "SSH ガイドと無料の開発ツール",
+    "ko": "SSH 가이드와 무료 개발 도구",
+    "es": "Guías de SSH y herramientas gratuitas",
+    "fr": "Guides SSH et outils de développement gratuits",
+    "de": "SSH-Anleitungen und kostenlose Entwicklertools"
+  },
+  "docker-logs-mac": {
+    "en": "Read remote Docker logs from a Mac",
+    "zh-Hans": "在 Mac 上查看远程 Docker 日志",
+    "zh-Hant": "在 Mac 上查看遠端 Docker 日誌",
+    "ja": "Mac でリモートの Docker ログを確認",
+    "ko": "Mac에서 원격 Docker 로그 확인하기",
+    "es": "Consulta registros remotos de Docker desde el Mac",
+    "fr": "Consultez les journaux Docker distants sur Mac",
+    "de": "Docker-Logs auf entfernten Hosts am Mac lesen"
+  },
+  "homelab-monitoring": {
+    "en": "Monitor your home lab while your Mac sleeps",
+    "zh-Hans": "Mac 休眠时如何监控家庭服务器",
+    "zh-Hant": "Mac 睡眠時如何監控家用伺服器",
+    "ja": "Mac のスリープ中も自宅サーバーを監視する",
+    "ko": "Mac이 잠자기 상태일 때도 홈 서버 모니터링하기",
+    "es": "Supervisa tu servidor doméstico con el Mac en reposo",
+    "fr": "Surveillez votre serveur quand le Mac est en veille",
+    "de": "Das Heimlabor überwachen, wenn der Mac schläft"
+  },
+  "linux-server-monitor": {
+    "en": "Monitor Linux servers over SSH",
+    "zh-Hans": "通过 SSH 监控 Linux 服务器",
+    "zh-Hant": "透過 SSH 監控 Linux 伺服器",
+    "ja": "SSH で Linux サーバーを監視する",
+    "ko": "SSH로 Linux 서버 모니터링하기",
+    "es": "Supervisa servidores Linux por SSH",
+    "fr": "Surveillez vos serveurs Linux via SSH",
+    "de": "Linux-Server per SSH überwachen"
+  },
+  "postgres-lock-wait": {
+    "en": "Find what’s blocking a PostgreSQL query",
+    "zh-Hans": "定位 PostgreSQL 锁等待与阻塞会话",
+    "zh-Hant": "找出 PostgreSQL 鎖定等待與阻塞來源",
+    "ja": "PostgreSQL のロック待ちの原因を調べる",
+    "ko": "PostgreSQL 잠금 대기 원인 찾기",
+    "es": "Identifica qué bloquea una consulta en PostgreSQL",
+    "fr": "Identifiez ce qui bloque une requête PostgreSQL",
+    "de": "Blockierte PostgreSQL-Abfragen untersuchen"
+  },
+  "redis-client-mac": {
+    "en": "Use a Redis client on your Mac",
+    "zh-Hans": "在 Mac 上使用 Redis 客户端",
+    "zh-Hant": "在 Mac 上使用 Redis 用戶端",
+    "ja": "Mac で Redis クライアントを使う",
+    "ko": "Mac에서 Redis 클라이언트 사용하기",
+    "es": "Usa un cliente de Redis en el Mac",
+    "fr": "Utilisez un client Redis sur Mac",
+    "de": "Redis-Clients auf dem Mac nutzen"
+  },
+  "ssh-client-mac": {
+    "en": "Which SSH client do you need on a Mac?",
+    "zh-Hans": "在 Mac 上如何选择 SSH 客户端？",
+    "zh-Hant": "在 Mac 上如何選擇 SSH 用戶端？",
+    "ja": "Mac の SSH クライアント、どれを選ぶ？",
+    "ko": "Mac용 SSH 클라이언트, 무엇을 고를까요?",
+    "es": "¿Qué cliente SSH necesitas en el Mac?",
+    "fr": "Quel client SSH choisir sur Mac ?",
+    "de": "Welcher SSH-Client passt zu Ihrem Mac?"
+  },
+  "ssh-without-subscription": {
+    "en": "Use SSH without a subscription",
+    "zh-Hans": "无需订阅，如何使用 SSH？",
+    "zh-Hant": "不訂閱也能使用 SSH",
+    "ja": "サブスクリプションなしで SSH を使う",
+    "ko": "구독 없이 SSH 사용하기",
+    "es": "Usa SSH sin suscripción",
+    "fr": "Utilisez SSH sans abonnement",
+    "de": "SSH ohne Abo nutzen"
+  },
+  "termius-alternative": {
+    "en": "A Termius alternative for a few Linux hosts",
+    "zh-Hans": "管理少量 Linux 主机，有哪些 Termius 替代方案？",
+    "zh-Hant": "管理少量 Linux 主機的 Termius 替代方案",
+    "ja": "少数の Linux ホスト向けの Termius 代替アプリ",
+    "ko": "소규모 Linux 환경을 위한 Termius 대안",
+    "es": "Una alternativa a Termius para pocos equipos Linux",
+    "fr": "Une alternative à Termius pour quelques hôtes Linux",
+    "de": "Eine Termius-Alternative für wenige Linux-Hosts"
+  }
+}

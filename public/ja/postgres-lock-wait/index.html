@@ -3,26 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PostgreSQL のロック待機とそのブロッカーを見つける — Lesstk SSH</title>
+<title>PostgreSQL のロック待ちとブロック元を調べる — Lesstk SSH</title>
 <meta name="description" content="pg_stat_activity と pg_blocking_pids を使用して、ブロックされたセッションを特定し、トランザクション経過時間を読み取り、PostgreSQL ロック待機のチェーンを認識します。">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/ja/postgres-lock-wait/">
-<meta property="og:title" content="PostgreSQL のロック待機とそのブロッカーを見つける — Lesstk SSH">
 <meta property="og:description" content="pg_stat_activity と pg_blocking_pids を使用して、ブロックされたセッションを特定し、トランザクション経過時間を読み取り、PostgreSQL ロック待機のチェーンを認識します。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/ja/postgres-lock-wait/">
-<meta name="twitter:title" content="PostgreSQL のロック待機とそのブロッカーを見つける — Lesstk SSH">
 <meta name="twitter:description" content="pg_stat_activity と pg_blocking_pids を使用して、ブロックされたセッションを特定し、トランザクション経過時間を読み取り、PostgreSQL ロック待機のチェーンを認識します。">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/ja/ai-server.jpg?v=18b15bab10e6">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="PostgreSQL のロック待ちの原因を調べる — Lesstk SSH">
+<meta property="og:image" content="https://lesstk.app/assets/posters/ja/postgres-lock-wait-og.jpg?v=83299f48c138">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Lesstk SSH · SSH クライアント &amp; Linux モニタリング">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PostgreSQL のロック待ちの原因を調べる — Lesstk SSH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/ja/ai-server.jpg?v=18b15bab10e6">
-<meta name="twitter:image:alt" content="Lesstk SSH · SSH クライアント &amp; Linux モニタリング">
+<meta name="twitter:title" content="PostgreSQL のロック待ちの原因を調べる — Lesstk SSH">
+<meta name="twitter:image" content="https://lesstk.app/assets/posters/ja/postgres-lock-wait-x.jpg?v=4dc221e8c516">
+<meta name="twitter:image:alt" content="PostgreSQL のロック待ちの原因を調べる — Lesstk SSH">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -105,7 +106,7 @@ function entrySource() {
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"PostgreSQL のロック待機とそのブロッカーを見つける","description":"pg_stat_activity と pg_blocking_pids を使用して、ブロックされたセッションを特定し、トランザクション経過時間を読み取り、PostgreSQL ロック待機のチェーンを認識します。","mainEntityOfPage":"https://lesstk.app/ja/postgres-lock-wait/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://www.postgresql.org/docs/current/functions-info.html","https://www.postgresql.org/docs/current/monitoring-stats.html","https://www.postgresql.org/docs/current/app-psql.html"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"クエリが行を返さなかったのはなぜですか?","acceptedAnswer":{"@type":"Answer","text":"待機が終了したか、ロールの可視性が制限されているか、遅いリクエストが他のものを待機している可能性があります。データベース名を確認し、遅延中に再度サンプリングを行ってください。"}},{"@type":"Question","name":"ブロッキング PID がゼロなのはなぜですか?","acceptedAnswer":{"@type":"Answer","text":"PostgreSQL は、ブロッキング準備済みトランザクションにゼロを使用します。対応するライブ バックエンドがない場合でも、左結合はその行を保持します。データベース所有者に、準備されたトランザクションを確認するよう依頼します。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"PostgreSQL のロック待ちとブロック元を調べる","description":"pg_stat_activity と pg_blocking_pids を使用して、ブロックされたセッションを特定し、トランザクション経過時間を読み取り、PostgreSQL ロック待機のチェーンを認識します。","mainEntityOfPage":"https://lesstk.app/ja/postgres-lock-wait/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://www.postgresql.org/docs/current/functions-info.html","https://www.postgresql.org/docs/current/monitoring-stats.html","https://www.postgresql.org/docs/current/app-psql.html"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"クエリが行を返さなかったのはなぜですか?","acceptedAnswer":{"@type":"Answer","text":"待機が終了したか、ロールの可視性が制限されているか、遅いリクエストが他のものを待機している可能性があります。データベース名を確認し、遅延中に再度サンプリングを行ってください。"}},{"@type":"Question","name":"ブロッキング PID がゼロなのはなぜですか?","acceptedAnswer":{"@type":"Answer","text":"PostgreSQL は、ブロッキング準備済みトランザクションにゼロを使用します。対応するライブ バックエンドがない場合でも、左結合はその行を保持します。データベース所有者に、準備されたトランザクションを確認するよう依頼します。"}}]}</script>
 </head>
 <body>
 
@@ -124,7 +125,7 @@ function entrySource() {
 </nav>
 
 <main class="ssh container"><div class="ssh-crumb mono"><a href="/ja/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/ja/ssh/">ガイドとツール</a><span>/</span>ガイド 05</div><article class="ssh-reading">
-      <header class="ssh-title"><h1>PostgreSQL のロック待機とそのブロッカーを見つける</h1><p>遅いリクエストは別のトランザクションを待っている可能性があります。現在ロックを待機しているセッションから始めて、それぞれをそのブロッカーと照合します。以下のクエリはセッション メタデータを読み取り、トランザクションを実行したままにします。</p></header>
+      <header class="ssh-title"><h1>PostgreSQL のロック待ちとブロック元を調べる</h1><p>遅いリクエストは別のトランザクションを待っている可能性があります。現在ロックを待機しているセッションから始めて、それぞれをそのブロッカーと照合します。以下のクエリはセッション メタデータを読み取り、トランザクションを実行したままにします。</p></header>
       <div><section><h2>既存のデータベース接続を使用する</h2><p>承認された監視ロールを使用して、通常の PostgreSQL クライアントを開きます。 Linux ホストに既に psql が設定されている場合は、Lesstk SSH の Mac ターミナルで psql を実行できます。 SQL は psql で動作します。アプリは SSH セッションを提供します。</p></section><section><h2>ウェイターとブロッカーをマッチさせる</h2><p>このクエリは、待機側を現在のデータベースに制限します。各行は、待機中のプロセスとブロッカーを組み合わせます。 2 つの期間は、待機中のクエリの実行時間とブロックしているトランザクションの存続期間を測定します。どちらも、ロック待機がいつ始まったかを正確には示しません。</p><pre tabindex="0"><code>SELECT w.pid AS waiting_pid,
        b.pid AS blocking_pid,
        w.wait_event,
@@ -160,7 +161,7 @@ ORDER BY query_age DESC;</code></pre></section><section><h2>行動する前に�
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac をベースに設計および構築</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac でデザイン・開発</span></div>
   </div>
 </footer>
 

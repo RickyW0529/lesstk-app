@@ -33,20 +33,24 @@ npm run dev
 
 ## Link previews
 
-The homepage, support and privacy pages use the lesstk cover. Each app has
-its own cover. SSH guides and tools reuse the Lesstk SSH cover. All eight
-languages use 1200 × 600 JPEGs in `content/assets/share/<locale>/`.
-These are separate from the screenshots displayed on product pages.
+Every indexable route has a localized 1200 × 630 Open Graph illustration and
+a separate 1200 × 600 X card. On X, the homepage and app pages use the brand
+and app icons from `content/assets/share/`. Other images live in
+`content/assets/posters/`. A content hash versions each image URL.
 
-When adding an app or changing its icon, name, category, release status or
-translated card copy, regenerate the covers on a Mac with Chrome, system
-CJK fonts and access to Google Fonts. Playwright Core is only needed for
-artwork export. Normal builds and CI use the checked-in images.
+Edit `content/share-titles.json` for headline copy. Tool names come from
+the site dictionaries. Run the exporters on a Mac with Chrome, system CJK
+fonts and access to Google Fonts for the icon editions. CI uses the checked-in
+JPEGs. Set POSTER_DIR to choose the output directory for manual posts.
+The default is `/private/tmp/lesstk-posters`. Each language gets titles.csv
+and square (1080 × 1080), portrait (1080 × 1350) and story (1080 × 1920)
+images for the homepage and eight apps. These files stay outside the website.
 
 ```bash
-npm install --no-save --package-lock=false playwright-core
-node scripts/render-cards.mjs               # all languages
-# node scripts/render-cards.mjs en zh-Hans  # selected languages only
+npm ci
+node scripts/render-cards.mjs
+node scripts/render-posters.mjs
+# To export selected languages, append locale IDs such as en zh-Hans.
 npm run check
 ```
 

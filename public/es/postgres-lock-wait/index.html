@@ -3,26 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Encuentre una espera de bloqueo PostgreSQL y su bloqueador — Lesstk SSH</title>
+<title>Detecta las esperas de bloqueo en PostgreSQL y su origen — Lesstk SSH</title>
 <meta name="description" content="Utilice pg_stat_activity y pg_blocking_pids para identificar sesiones bloqueadas, leer edades de transacciones y reconocer una cadena de esperas de bloqueo de PostgreSQL.">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/es/postgres-lock-wait/">
-<meta property="og:title" content="Encuentre una espera de bloqueo PostgreSQL y su bloqueador — Lesstk SSH">
 <meta property="og:description" content="Utilice pg_stat_activity y pg_blocking_pids para identificar sesiones bloqueadas, leer edades de transacciones y reconocer una cadena de esperas de bloqueo de PostgreSQL.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/es/postgres-lock-wait/">
-<meta name="twitter:title" content="Encuentre una espera de bloqueo PostgreSQL y su bloqueador — Lesstk SSH">
 <meta name="twitter:description" content="Utilice pg_stat_activity y pg_blocking_pids para identificar sesiones bloqueadas, leer edades de transacciones y reconocer una cadena de esperas de bloqueo de PostgreSQL.">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/es/ai-server.jpg?v=5b127fba4f84">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Identifica qué bloquea una consulta en PostgreSQL — Lesstk SSH">
+<meta property="og:image" content="https://lesstk.app/assets/posters/es/postgres-lock-wait-og.jpg?v=76e35173242f">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Lesstk SSH · Cliente SSH y monitoreo Linux">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Identifica qué bloquea una consulta en PostgreSQL — Lesstk SSH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/es/ai-server.jpg?v=5b127fba4f84">
-<meta name="twitter:image:alt" content="Lesstk SSH · Cliente SSH y monitoreo Linux">
+<meta name="twitter:title" content="Identifica qué bloquea una consulta en PostgreSQL — Lesstk SSH">
+<meta name="twitter:image" content="https://lesstk.app/assets/posters/es/postgres-lock-wait-x.jpg?v=6961041a11f0">
+<meta name="twitter:image:alt" content="Identifica qué bloquea una consulta en PostgreSQL — Lesstk SSH">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -105,7 +106,7 @@ function entrySource() {
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Encuentre una espera de bloqueo PostgreSQL y su bloqueador","description":"Utilice pg_stat_activity y pg_blocking_pids para identificar sesiones bloqueadas, leer edades de transacciones y reconocer una cadena de esperas de bloqueo de PostgreSQL.","mainEntityOfPage":"https://lesstk.app/es/postgres-lock-wait/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://www.postgresql.org/docs/current/functions-info.html","https://www.postgresql.org/docs/current/monitoring-stats.html","https://www.postgresql.org/docs/current/app-psql.html"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Por qué la consulta no arrojó filas?","acceptedAnswer":{"@type":"Answer","text":"Es posible que la espera haya terminado, que su función tenga una visibilidad limitada o que la solicitud lenta esté esperando algo más. Verifique el nombre de la base de datos y vuelva a tomar la muestra durante el retraso."}},{"@type":"Question","name":"¿Por qué el PID de bloqueo es cero?","acceptedAnswer":{"@type":"Answer","text":"PostgreSQL usa cero para una transacción preparada con bloqueo. La combinación izquierda mantiene esa fila aunque no haya un backend en vivo correspondiente. Pídale al propietario de la base de datos que revise la transacción preparada."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Detecta las esperas de bloqueo en PostgreSQL y su origen","description":"Utilice pg_stat_activity y pg_blocking_pids para identificar sesiones bloqueadas, leer edades de transacciones y reconocer una cadena de esperas de bloqueo de PostgreSQL.","mainEntityOfPage":"https://lesstk.app/es/postgres-lock-wait/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://www.postgresql.org/docs/current/functions-info.html","https://www.postgresql.org/docs/current/monitoring-stats.html","https://www.postgresql.org/docs/current/app-psql.html"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Por qué la consulta no arrojó filas?","acceptedAnswer":{"@type":"Answer","text":"Es posible que la espera haya terminado, que su función tenga una visibilidad limitada o que la solicitud lenta esté esperando algo más. Verifique el nombre de la base de datos y vuelva a tomar la muestra durante el retraso."}},{"@type":"Question","name":"¿Por qué el PID de bloqueo es cero?","acceptedAnswer":{"@type":"Answer","text":"PostgreSQL usa cero para una transacción preparada con bloqueo. La combinación izquierda mantiene esa fila aunque no haya un backend en vivo correspondiente. Pídale al propietario de la base de datos que revise la transacción preparada."}}]}</script>
 </head>
 <body>
 
@@ -124,7 +125,7 @@ function entrySource() {
 </nav>
 
 <main class="ssh container"><div class="ssh-crumb mono"><a href="/es/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/es/ssh/">Guías y herramientas</a><span>/</span>Guía 05</div><article class="ssh-reading">
-      <header class="ssh-title"><h1>Encuentre una espera de bloqueo PostgreSQL y su bloqueador</h1><p>Es posible que una solicitud lenta esté esperando otra transacción. Comience con las sesiones que actualmente esperan un bloqueo, luego haga coincidir cada una con sus bloqueadores. La siguiente consulta lee los metadatos de la sesión y deja las transacciones en ejecución.</p></header>
+      <header class="ssh-title"><h1>Detecta las esperas de bloqueo en PostgreSQL y su origen</h1><p>Es posible que una solicitud lenta esté esperando otra transacción. Comience con las sesiones que actualmente esperan un bloqueo, luego haga coincidir cada una con sus bloqueadores. La siguiente consulta lee los metadatos de la sesión y deja las transacciones en ejecución.</p></header>
       <div><section><h2>Utilice una conexión de base de datos existente</h2><p>Abra su cliente PostgreSQL habitual con rol de monitorización autorizado. Si su host Linux ya tiene psql configurado, puede ejecutarlo en la terminal Mac en Lesstk SSH. El SQL se ejecuta en psql. La aplicación proporciona la sesión SSH.</p></section><section><h2>Emparejar camareros con bloqueadores</h2><p>Esta consulta limita el lado de espera a la base de datos actual. Cada fila empareja un proceso de espera con un bloqueador. Las dos edades miden el tiempo de ejecución de la consulta en espera y la vida útil de la transacción de bloqueo. Ninguno de los dos le dice exactamente cuándo comenzó la espera del bloqueo.</p><pre tabindex="0"><code>SELECT w.pid AS waiting_pid,
        b.pid AS blocking_pid,
        w.wait_event,
@@ -160,7 +161,7 @@ ORDER BY query_age DESC;</code></pre></section><section><h2>Lee la cadena antes 
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>Diseñado y construido sobre una Mac</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Diseñado y desarrollado en un Mac</span></div>
   </div>
 </footer>
 

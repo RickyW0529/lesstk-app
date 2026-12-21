@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Squeeze — lesstk</title>
-<meta name="description" content="Suelte un clip, seleccione un tamaño de archivo y codifique con Apple Silicon HEVC en el dispositivo.">
+<meta name="description" content="Arrastra un vídeo y fija el tamaño de archivo que buscas. El chip de Apple lo codifica en HEVC en tu dispositivo.">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/es/apps/squeeze/">
-<meta property="og:title" content="Squeeze — lesstk">
-<meta property="og:description" content="Suelte un clip, seleccione un tamaño de archivo y codifique con Apple Silicon HEVC en el dispositivo.">
+<meta property="og:description" content="Arrastra un vídeo y fija el tamaño de archivo que buscas. El chip de Apple lo codifica en HEVC en tu dispositivo.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/es/apps/squeeze/">
-<meta name="twitter:title" content="Squeeze — lesstk">
-<meta name="twitter:description" content="Suelte un clip, seleccione un tamaño de archivo y codifique con Apple Silicon HEVC en el dispositivo.">
+<meta name="twitter:description" content="Arrastra un vídeo y fija el tamaño de archivo que buscas. El chip de Apple lo codifica en HEVC en tu dispositivo.">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/es/squeeze.jpg?v=46a3adc88051">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Squeeze — Comprime un vídeo al tamaño que necesites">
+<meta property="og:image" content="https://lesstk.app/assets/posters/es/squeeze-og.jpg?v=3ba00fc13443">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Squeeze · Compresión de vídeo para iPhone y Mac · En desarrollo">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Squeeze — Comprime un vídeo al tamaño que necesites · En desarrollo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/es/squeeze.jpg?v=46a3adc88051">
-<meta name="twitter:image:alt" content="Squeeze · Compresión de vídeo para iPhone y Mac · En desarrollo">
+<meta name="twitter:title" content="Squeeze — Comprime un vídeo al tamaño que necesites">
+<meta name="twitter:image" content="https://lesstk.app/assets/share/es/squeeze.jpg?v=4887e2ff3a7a">
+<meta name="twitter:image:alt" content="Squeeze · Compresión de vídeo en iPhone y Mac · En desarrollo">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -136,18 +137,18 @@ function entrySource() {
           <h1>Squeeze</h1>
         </div>
         <p class="sub-lede">Elige el tamaño. Nos ocupamos de la codificación.</p>
-        <p class="sub-summary">Elija un video y establezca el tamaño del archivo de destino. Inicie la compresión de hardware HEVC desde el menú compartir en Fotos.</p>
+        <p class="sub-summary">Elige un vídeo en el menú Compartir de Fotos e indica el tamaño que necesitas. El chip de Apple se encarga de la codificación HEVC por hardware.</p>
         <div class="app-actions" style="margin-top:28px">
-          <a class="btn big" href="/es/#beta">Solicitar beta o aviso <span class="arr">→</span></a>
+          <a class="btn big" href="/es/#beta">Solicitar acceso a TestFlight o aviso de lanzamiento <span class="arr">→</span></a>
           <a class="link" href="/es/privacy/#squeeze">Privacidad y manejo de datos</a>
         </div>
       </div>
       <div class="meta-card">
-        <div class="meta-row"><span>Categoría</span><b>Compresión de vídeo para iPhone y Mac</b></div>
+        <div class="meta-row"><span>Categoría</span><b>Compresión de vídeo en iPhone y Mac</b></div>
         <div class="meta-row"><span>Plataformas</span><b>iOS, macOS</b></div>
-        <div class="meta-row"><span>Idiomas</span><b>English, 简体中文</b></div>
+        <div class="meta-row"><span>Idiomas</span><b>inglés, chino simplificado</b></div>
         <div class="meta-row"><span>Precios</span><b>Planificado como una compra única con una prueba gratuita.</b></div>
-        <div class="meta-row"><span>Lo más destacado</span><b>Sin suscripción · Compartir hoja nativa · 100% en el dispositivo</b></div>
+        <div class="meta-row"><span>Lo más destacado</span><b>Sin suscripción · Menú Compartir del sistema · Procesamiento local</b></div>
       </div>
     </div>
 
@@ -189,7 +190,7 @@ function entrySource() {
         <div class="cap-grid">
           <div class="cap-card">
                 <h3>Construido en torno a resultados</h3>
-                <ul><li>Ajustes preestablecidos para correo, mensajes y destinos de bytes personalizados en lugar de controles deslizantes CRF arcanos.</li><li>Alternancia explícita para preservar o eliminar los metadatos de la cámara y la ubicación antes de compartirlos.</li></ul>
+                <ul><li>Elige un ajuste para Mail o Mensajes, o indica el tamaño en bytes sin tocar el control de calidad CRF.</li><li>Alternancia explícita para preservar o eliminar los metadatos de la cámara y la ubicación antes de compartirlos.</li></ul>
               </div>
         </div>
       </div>
@@ -201,12 +202,12 @@ function entrySource() {
       <div class="info-box">
         <h3>Privacidad y seguridad local</h3>
         <p>Toda la transcodificación de vídeo se ejecuta localmente utilizando codificadores de hardware de Apple. Tus clips nunca salen de tu dispositivo.</p>
-        <ul><li>Cargas de servidor cero.</li><li>Eliminación de metadatos opcional antes de la exportación.</li></ul>
+        <ul><li>No se suben archivos al servidor.</li><li>Eliminación de metadatos opcional antes de la exportación.</li></ul>
       </div>
       <div class="info-box">
         <h3>¿Qué sigue?</h3>
         <p>Estas características están planificadas. Sólo se lanzarán después de realizar pruebas en dispositivos reales.</p>
-        <ul><li>iOS Share Extension prototype</li><li>Ventana de entrega de lotes para macOS</li></ul>
+        <ul><li>Prototipo de extensión para compartir en iOS</li><li>Ventana para arrastrar varios archivos en macOS</li></ul>
       </div>
     </div>
   </div>
@@ -216,7 +217,7 @@ function entrySource() {
       <div class="container">
         <h2>Preguntas <span class="serif">y soporte</span></h2>
         <div class="faq-list">
-          <div class="faq-item"><h4>¿El Squeeze sube vídeos para comprimirlos?</h4><p>Nunca. Todo se ejecuta localmente en su iPhone, iPad o Mac utilizando los motores de medios de silicio de Apple.</p></div>
+          <div class="faq-item"><h4>¿Squeeze sube vídeos para comprimirlos?</h4><p>No. El motor multimedia del chip de Apple procesa el vídeo en tu iPhone, iPad o Mac.</p></div>
         </div>
         <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
           <a class="btn" href="mailto:hello@lesstk.app?subject=Squeeze%20support">Soporte por correo electrónico <span class="arr">→</span></a>
@@ -242,7 +243,7 @@ function entrySource() {
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>Diseñado y construido sobre una Mac</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Diseñado y desarrollado en un Mac</span></div>
   </div>
 </footer>
 

@@ -6,10 +6,17 @@ export const locales = {
 };
 const decode = s => s.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&');
 const escape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
-const literal = /^(?:\&nbsp;|MB|English, .*|(?:iOS|macOS|iPadOS)[^a-z]*[\d., a-zA-Z+]*|lesstk|lesstk\.|Lesstk SSH|AI Server|What Happens Next\?|Mood|Lesstk Mood|Pick|Squeeze|Paper|TidySense|Quaver|Bluesky|X|PDF|OCR|HDR|HEVC|RAW \+ JPEG|JSON|YAML|Mac|iPhone|iPad|App Store|TestFlight|Apple silicon|macOS|iOS|iPadOS|English · .*|© 2026 lesstk|[a-zA-Z]|[\d., ]+(?:GB|MB|KB|fps|px)|(?:iOS|macOS|iPadOS)\b[\d\s.+·a-zA-Z]+|\S+@\S+|https?:\/\/.*)$/;
-export function transform(html, translate) {
+const literal = /^(?:\&nbsp;|MB|(?:(?:iOS|macOS|iPadOS|watchOS)(?: [\d.]+\+?)?(?:, | · |$))+(?:Apple silicon)?|lesstk|lesstk\.|Lesstk SSH|AI Server|What Happens Next\?|Mood|Lesstk Mood|Pick|Squeeze|Paper|TidySense|Quaver|Bluesky|X|PDF|OCR|HDR|HEVC|RAW \+ JPEG|JSON|YAML|Mac|iPhone|iPad|App Store|TestFlight|Apple silicon|macOS|iOS|iPadOS|© 2026 lesstk|[a-zA-Z]|[\d., ]+(?:GB|MB|KB|fps|px)|\S+@\S+|https?:\/\/.*)$/;
+export function transform(html, translate, lang) {
+  const languageNames = new Intl.DisplayNames([lang], {type:'language'});
+  const display = new Map(Object.entries(locales).map(([id,label])=>[label,languageNames.of(id)]));
   function text(raw) {
     const key = decode(raw.trim());
+    if (key.endsWith('watchOS 10+ remote')) return raw.replace('watchOS 10+ remote',escape(translate('watchOS 10+ remote')));
+    const labels = key.split(', ');
+    if (labels.every(label=>display.has(label))) {
+      return labels.map(label=>escape(display.get(label))).join(/^(zh|ja)/.test(lang)?'、':', ');
+    }
     if (!/[a-zA-Z]/.test(key) || literal.test(key)) return raw;
     return raw.replace(raw.trim(), () => escape(translate(key)));
   }

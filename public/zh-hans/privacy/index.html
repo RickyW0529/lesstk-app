@@ -7,22 +7,23 @@
 <meta name="description" content="lesstk 应用和 lesstk.app 的隐私政策 — 本地优先、零帐户、零第三方跟踪器。">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/zh-hans/privacy/">
-<meta property="og:title" content="隐私政策 — lesstk">
 <meta property="og:description" content="lesstk 应用和 lesstk.app 的隐私政策 — 本地优先、零帐户、零第三方跟踪器。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/zh-hans/privacy/">
-<meta name="twitter:title" content="隐私政策 — lesstk">
 <meta name="twitter:description" content="lesstk 应用和 lesstk.app 的隐私政策 — 本地优先、零帐户、零第三方跟踪器。">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/zh-hans/lesstk.jpg?v=f77c07dfa85c">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="lesstk 如何处理你的数据 — lesstk">
+<meta property="og:image" content="https://lesstk.app/assets/posters/zh-hans/privacy-og.jpg?v=38f0eb3f1f2d">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="lesstk — 少说一点。 工具做好一点。">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="lesstk 如何处理你的数据 — lesstk">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/zh-hans/lesstk.jpg?v=f77c07dfa85c">
-<meta name="twitter:image:alt" content="lesstk — 少说一点。 工具做好一点。">
+<meta name="twitter:title" content="lesstk 如何处理你的数据 — lesstk">
+<meta name="twitter:image" content="https://lesstk.app/assets/posters/zh-hans/privacy-x.jpg?v=5d9a997ab023">
+<meta name="twitter:image:alt" content="lesstk 如何处理你的数据 — lesstk">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -144,23 +145,23 @@ function entrySource() {
       </div>
       <div class="info-box" id="ai-server">
             <h3>Lesstk SSH <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">已上架，商店名称为 AI Server</span></h3>
-            <p>您的设备直接连接到您输入的 SSH 主机。每个设备在本地数据库中保存自己的服务器列表、指标快照、对话和报告。 Apple Keychain 存储保存的密码、SSH 密钥、密码和模型 API 密钥。</p>
-            <ul><li>诊断共享默认处于关闭状态。如果启用它并使用 AI，您选择的模型端点可以接收提示、主机详细信息、指标、命令输出以及日志或文件的摘录。</li><li>该应用在本地过滤已知的秘密。其他敏感文本可能会保留。查看您共享的内容并检查提供商的保留政策。</li><li>测试模型连接会联系选定的端点并可以发送测试提示。当身份验证需要时，端点会收到您的 API 密钥。</li><li>本地网络访问使应用可以访问网络上的主机。在 Mac 上，沙箱还允许对您选择的文件进行读写访问。</li><li>Apple 处理购买。 AI Server 不包含广告或第三方分析 SDK。</li></ul>
+            <p>设备直接连接你指定的 SSH 主机。每台设备分别在本地数据库中保存服务器列表、指标快照、对话和报告。已保存的登录密码、SSH 密钥、密钥口令和模型 API 密钥由 Apple 钥匙串保管。</p>
+            <ul><li>诊断共享默认处于关闭状态。如果启用它并使用 AI，您选择的模型端点可以接收提示、主机详细信息、指标、命令输出以及日志或文件的摘录。</li><li>该应用在本地过滤已知类型的敏感信息。其他敏感文本可能会保留。查看您共享的内容并检查提供商的保留政策。</li><li>测试模型连接会联系选定的端点并可以发送测试提示。当身份验证需要时，端点会收到您的 API 密钥。</li><li>本地网络访问使应用可以访问网络上的主机。在 Mac 上，沙箱还允许对您选择的文件进行读写访问。</li><li>Apple 处理购买。 AI Server 不包含广告或第三方分析 SDK。</li></ul>
           </div>
       <div class="info-box" id="pick">
             <h3>Pick <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">开发中</span></h3>
             <p>Pick 读取并更新设备上的本地照片库。任何照片或元数据都不会离开您的 Mac 或 iPad。</p>
-            <ul><li>对您的图像进行零云上传或人工智能训练。</li><li>零帐户或分析。</li></ul>
+            <ul><li>照片不会上传到云端，也不会用于训练 AI。</li><li>无需账号，不收集使用分析数据。</li></ul>
           </div>
       <div class="info-box" id="squeeze">
             <h3>Squeeze <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">开发中</span></h3>
             <p>所有视频转码均使用 Apple 硬件编码器在本地运行。您的剪辑永远不会离开您的设备。</p>
-            <ul><li>零服务器上传。</li><li>导出前可选的元数据剥离。</li></ul>
+            <ul><li>不会向服务器上传文件。</li><li>导出前可选择移除元数据。</li></ul>
           </div>
       <div class="info-box" id="paper">
             <h3>Paper <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">开发中</span></h3>
             <p>文档保留在您的设备上。签名存储在 Apple Keychain 中，OCR 使用 Apple 的设备上 Vision 框架。</p>
-            <ul><li>零云 PDF 处理。</li><li>零文档遥测。</li></ul>
+            <ul><li>PDF 不会在云端处理。</li><li>不收集文档遥测数据。</li></ul>
           </div>
       <div class="info-box" id="mood">
             <h3>Lesstk Mood <span class="mono" style="color:var(--ink-3);font-weight:400;margin-left:8px">已在 App Store 上架</span></h3>
@@ -202,7 +203,7 @@ function entrySource() {
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上设计和构建</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上设计与开发</span></div>
   </div>
 </footer>
 

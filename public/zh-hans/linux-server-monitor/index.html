@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>通过 SSH 监控 Linux 服务器 — Lesstk SSH</title>
-<meta name="description" content="请结合上下文阅读 Linux 内存和磁盘数据。检查收集时间，比较可用内存和空闲内存，然后检查保存数据的安装。">
+<meta name="description" content="解读 Linux 内存和磁盘数据时，先核对采集时间，再比较可用内存与空闲内存，最后检查数据所在的挂载点。">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/zh-hans/linux-server-monitor/">
-<meta property="og:title" content="通过 SSH 监控 Linux 服务器 — Lesstk SSH">
-<meta property="og:description" content="请结合上下文阅读 Linux 内存和磁盘数据。检查收集时间，比较可用内存和空闲内存，然后检查保存数据的安装。">
+<meta property="og:description" content="解读 Linux 内存和磁盘数据时，先核对采集时间，再比较可用内存与空闲内存，最后检查数据所在的挂载点。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/zh-hans/linux-server-monitor/">
-<meta name="twitter:title" content="通过 SSH 监控 Linux 服务器 — Lesstk SSH">
-<meta name="twitter:description" content="请结合上下文阅读 Linux 内存和磁盘数据。检查收集时间，比较可用内存和空闲内存，然后检查保存数据的安装。">
+<meta name="twitter:description" content="解读 Linux 内存和磁盘数据时，先核对采集时间，再比较可用内存与空闲内存，最后检查数据所在的挂载点。">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/zh-hans/ai-server.jpg?v=da21a5f08f3b">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="通过 SSH 监控 Linux 服务器 — Lesstk SSH">
+<meta property="og:image" content="https://lesstk.app/assets/posters/zh-hans/linux-server-monitor-og.jpg?v=ce5559d47545">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Lesstk SSH · SSH 客户端与 Linux 监控">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="通过 SSH 监控 Linux 服务器 — Lesstk SSH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/zh-hans/ai-server.jpg?v=da21a5f08f3b">
-<meta name="twitter:image:alt" content="Lesstk SSH · SSH 客户端与 Linux 监控">
+<meta name="twitter:title" content="通过 SSH 监控 Linux 服务器 — Lesstk SSH">
+<meta name="twitter:image" content="https://lesstk.app/assets/posters/zh-hans/linux-server-monitor-x.jpg?v=3d6a5b4dd3c4">
+<meta name="twitter:image:alt" content="通过 SSH 监控 Linux 服务器 — Lesstk SSH">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -105,7 +106,7 @@ function entrySource() {
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"通过 SSH 监控 Linux 服务器","description":"请结合上下文阅读 Linux 内存和磁盘数据。检查收集时间，比较可用内存和空闲内存，然后检查保存数据的安装。","mainEntityOfPage":"https://lesstk.app/zh-hans/linux-server-monitor/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://docs.kernel.org/filesystems/proc.html","https://man7.org/linux/man-pages/man1/df.1.html","https://prometheus.io/docs/guides/node-exporter/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"缺失读数是什么意思？","acceptedAnswer":{"@type":"Answer","text":"将空白值视为未知。检查连接情况以及帐户是否可以读取相关 Linux 计数器。请勿将缺失的读数视为零使用。"}},{"@type":"Question","name":"当服务器离线时，我的 Mac 会通知我吗？","acceptedAnswer":{"@type":"Answer","text":"Mac 应用可以通知您有关连接主机上的持续资源使用情况。对于中断检测，请从保持在线状态的计算机运行单独的可用性检查。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"通过 SSH 监控 Linux 服务器","description":"解读 Linux 内存和磁盘数据时，先核对采集时间，再比较可用内存与空闲内存，最后检查数据所在的挂载点。","mainEntityOfPage":"https://lesstk.app/zh-hans/linux-server-monitor/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://docs.kernel.org/filesystems/proc.html","https://man7.org/linux/man-pages/man1/df.1.html","https://prometheus.io/docs/guides/node-exporter/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"缺失读数是什么意思？","acceptedAnswer":{"@type":"Answer","text":"将空白值视为未知。检查连接情况以及帐户是否可以读取相关 Linux 计数器。请勿将缺失的读数视为零使用。"}},{"@type":"Question","name":"当服务器离线时，我的 Mac 会通知我吗？","acceptedAnswer":{"@type":"Answer","text":"Mac 应用可以通知您有关连接主机上的持续资源使用情况。对于中断检测，请从保持在线状态的计算机运行单独的可用性检查。"}}]}</script>
 </head>
 <body>
 
@@ -125,7 +126,7 @@ function entrySource() {
 
 <main class="ssh container"><div class="ssh-crumb mono"><a href="/zh-hans/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/zh-hans/ssh/">指南和工具</a><span>/</span>指南 04</div><article class="ssh-reading">
       <header class="ssh-title"><h1>通过 SSH 监控 Linux 服务器</h1><p>在对高读数采取行动之前，请检查其时间戳。当主机断开连接时，Lesstk SSH 会保存最后一次快照。重新连接并刷新主机以查看读数是否仍然有效。</p></header>
-      <div><section><h2>进行第二次阅读</h2><p>在 Mac 上，使用 ⌘1 打开监控概览并使用 ⌘R 刷新。比较繁忙任务期间的 CPU 使用情况以及任务完成后的情况。单个样本几乎无法告诉您尖峰持续了多长时间。对于夜间趋势，请使用在 Mac 睡眠时保持运行的收集器。</p></section><section><h2>检查可用内存</h2><p>Linux 使用备用内存进行缓存。在主机的 SSH 终端中，将 MemFree 与 MemAvailable 进行比较。后者估计新应用在不交换的情况下可以使用多少内存。 MemFree 的小数字本身就不足以证明压力。</p><pre tabindex="0"><code>grep -E &#39;^(MemTotal|MemFree|MemAvailable):&#39; /proc/meminfo</code></pre></section><section><h2>检查重要的文件系统</h2><p>将 /var/log 替换为失败的应用写入的目录。第一个命令报告该文件系统上的存储空间。第二个报告 inode。即使有剩余存储空间，具有固定 inode 池的文件系统也可能会耗尽新文件的条目。</p><pre tabindex="0"><code>df -h /var/log
+      <div><section><h2>再次采样，对比两次读数</h2><p>在 Mac 上，使用 ⌘1 打开监控概览并使用 ⌘R 刷新。比较繁忙任务期间的 CPU 使用情况以及任务完成后的情况。单个样本几乎无法告诉您尖峰持续了多长时间。对于夜间趋势，请使用在 Mac 睡眠时保持运行的收集器。</p></section><section><h2>检查可用内存</h2><p>Linux 会利用空闲内存做缓存。在主机的 SSH 终端中对比 MemFree 和 MemAvailable。后者估算了新应用无需交换到磁盘就能使用的内存。仅凭 MemFree 偏低，不能断定内存紧张。</p><pre tabindex="0"><code>grep -E &#39;^(MemTotal|MemFree|MemAvailable):&#39; /proc/meminfo</code></pre></section><section><h2>检查重要的文件系统</h2><p>将 /var/log 替换为失败的应用写入的目录。第一个命令报告该文件系统上的存储空间。第二个报告 inode。即使有剩余存储空间，具有固定 inode 池的文件系统也可能会耗尽新文件的条目。</p><pre tabindex="0"><code>df -h /var/log
 df -i /var/log</code></pre></section>
       <div class="ssh-faq"><h3>缺失读数是什么意思？</h3><p>将空白值视为未知。检查连接情况以及帐户是否可以读取相关 Linux 计数器。请勿将缺失的读数视为零使用。</p><h3>当服务器离线时，我的 Mac 会通知我吗？</h3><p>Mac 应用可以通知您有关连接主机上的持续资源使用情况。对于中断检测，请从保持在线状态的计算机运行单独的可用性检查。</p></div></div>
       <aside class="ssh-rail"><h2 class="mono">在浏览器中尝试</h2>
@@ -149,7 +150,7 @@ df -i /var/log</code></pre></section>
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上设计和构建</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上设计与开发</span></div>
   </div>
 </footer>
 

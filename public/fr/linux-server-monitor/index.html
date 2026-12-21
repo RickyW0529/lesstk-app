@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Surveiller un serveur Linux sur SSH — Lesstk SSH</title>
-<meta name="description" content="Lisez les chiffres de la mémoire et du disque du Linux en contexte. Vérifiez l&#39;heure de collecte, comparez la mémoire disponible et libre, puis inspectez le support qui contient vos données.">
+<meta name="description" content="Pour interpréter les mesures de mémoire et de disque sous Linux, vérifiez l’heure du relevé, comparez mémoire disponible et mémoire libre, puis examinez le point de montage de vos données.">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/fr/linux-server-monitor/">
-<meta property="og:title" content="Surveiller un serveur Linux sur SSH — Lesstk SSH">
-<meta property="og:description" content="Lisez les chiffres de la mémoire et du disque du Linux en contexte. Vérifiez l&#39;heure de collecte, comparez la mémoire disponible et libre, puis inspectez le support qui contient vos données.">
+<meta property="og:description" content="Pour interpréter les mesures de mémoire et de disque sous Linux, vérifiez l’heure du relevé, comparez mémoire disponible et mémoire libre, puis examinez le point de montage de vos données.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/fr/linux-server-monitor/">
-<meta name="twitter:title" content="Surveiller un serveur Linux sur SSH — Lesstk SSH">
-<meta name="twitter:description" content="Lisez les chiffres de la mémoire et du disque du Linux en contexte. Vérifiez l&#39;heure de collecte, comparez la mémoire disponible et libre, puis inspectez le support qui contient vos données.">
+<meta name="twitter:description" content="Pour interpréter les mesures de mémoire et de disque sous Linux, vérifiez l’heure du relevé, comparez mémoire disponible et mémoire libre, puis examinez le point de montage de vos données.">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/fr/ai-server.jpg?v=36acf2548773">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Surveillez vos serveurs Linux via SSH — Lesstk SSH">
+<meta property="og:image" content="https://lesstk.app/assets/posters/fr/linux-server-monitor-og.jpg?v=35b102010b1d">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Lesstk SSH · Client SSH et surveillance Linux">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Surveillez vos serveurs Linux via SSH — Lesstk SSH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/fr/ai-server.jpg?v=36acf2548773">
-<meta name="twitter:image:alt" content="Lesstk SSH · Client SSH et surveillance Linux">
+<meta name="twitter:title" content="Surveillez vos serveurs Linux via SSH — Lesstk SSH">
+<meta name="twitter:image" content="https://lesstk.app/assets/posters/fr/linux-server-monitor-x.jpg?v=4a9c0ce38d5e">
+<meta name="twitter:image:alt" content="Surveillez vos serveurs Linux via SSH — Lesstk SSH">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -105,7 +106,7 @@ function entrySource() {
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Surveiller un serveur Linux sur SSH","description":"Lisez les chiffres de la mémoire et du disque du Linux en contexte. Vérifiez l'heure de collecte, comparez la mémoire disponible et libre, puis inspectez le support qui contient vos données.","mainEntityOfPage":"https://lesstk.app/fr/linux-server-monitor/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://docs.kernel.org/filesystems/proc.html","https://man7.org/linux/man-pages/man1/df.1.html","https://prometheus.io/docs/guides/node-exporter/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Que signifie une lecture manquante ?","acceptedAnswer":{"@type":"Answer","text":"Traitez une valeur vide comme inconnue. Vérifiez la connexion et si le compte peut lire les compteurs Linux pertinents. Ne comptez pas une lecture manquante comme une utilisation nulle."}},{"@type":"Question","name":"Mon Mac me préviendra-t-il chaque fois qu'un serveur se déconnecte ?","acceptedAnswer":{"@type":"Answer","text":"L'application Mac peut vous informer de l'utilisation soutenue des ressources sur les hôtes connectés. Pour la détection des pannes, exécutez une vérification de disponibilité distincte à partir d'une machine qui reste en ligne."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Surveiller un serveur Linux sur SSH","description":"Pour interpréter les mesures de mémoire et de disque sous Linux, vérifiez l’heure du relevé, comparez mémoire disponible et mémoire libre, puis examinez le point de montage de vos données.","mainEntityOfPage":"https://lesstk.app/fr/linux-server-monitor/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://docs.kernel.org/filesystems/proc.html","https://man7.org/linux/man-pages/man1/df.1.html","https://prometheus.io/docs/guides/node-exporter/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Que signifie une lecture manquante ?","acceptedAnswer":{"@type":"Answer","text":"Traitez une valeur vide comme inconnue. Vérifiez la connexion et si le compte peut lire les compteurs Linux pertinents. Ne comptez pas une lecture manquante comme une utilisation nulle."}},{"@type":"Question","name":"Mon Mac me préviendra-t-il chaque fois qu'un serveur se déconnecte ?","acceptedAnswer":{"@type":"Answer","text":"L'application Mac peut vous informer de l'utilisation soutenue des ressources sur les hôtes connectés. Pour la détection des pannes, exécutez une vérification de disponibilité distincte à partir d'une machine qui reste en ligne."}}]}</script>
 </head>
 <body>
 
@@ -124,13 +125,13 @@ function entrySource() {
 </nav>
 
 <main class="ssh container"><div class="ssh-crumb mono"><a href="/fr/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/fr/ssh/">Guides et outils</a><span>/</span>Guide 04</div><article class="ssh-reading">
-      <header class="ssh-title"><h1>Surveiller un serveur Linux sur SSH</h1><p>Avant d&#39;agir sur une lecture élevée, vérifiez son horodatage. Le Lesstk SSH enregistre le dernier instantané lorsqu&#39;un hôte se déconnecte. Reconnectez et actualisez l&#39;hôte pour voir si la lecture est toujours valable.</p></header>
-      <div><section><h2>Faites une deuxième lecture</h2><p>Sur le Mac, ouvrez l&#39;aperçu de la surveillance avec ⌘1 et actualisez avec ⌘R. Comparez l&#39;utilisation du processeur pendant une tâche chargée et à nouveau une fois celle-ci terminée. Un seul échantillon vous en dit peu sur la durée d’un pic. Pour les tendances du jour au lendemain, utilisez un collecteur qui continue de fonctionner pendant que votre Mac dort.</p></section><section><h2>Vérifier la mémoire disponible</h2><p>Le Linux utilise de la mémoire disponible pour les caches. Dans le terminal SSH de l&#39;hôte, comparez le MemFree au MemAvailable. Ce dernier estime la quantité de mémoire que les nouvelles applications pourraient utiliser sans échange. Un petit chiffre MemFree à lui seul est une faible preuve de pression.</p><pre tabindex="0"><code>grep -E &#39;^(MemTotal|MemFree|MemAvailable):&#39; /proc/meminfo</code></pre></section><section><h2>Vérifiez le système de fichiers qui compte</h2><p>Remplacez /var/log par le répertoire dans lequel l&#39;application défaillante écrit. La première commande signale l&#39;espace de stockage sur ce système de fichiers. Le second rapporte les inodes. Un système de fichiers avec un pool d&#39;inodes fixe peut manquer d&#39;entrées pour les nouveaux fichiers même s&#39;il reste de l&#39;espace de stockage.</p><pre tabindex="0"><code>df -h /var/log
+      <header class="ssh-title"><h1>Surveiller un serveur Linux sur SSH</h1><p>Avant d&#39;agir sur une lecture élevée, vérifiez son horodatage. Lesstk SSH enregistre le dernier instantané lorsqu&#39;un hôte se déconnecte. Reconnectez et actualisez l&#39;hôte pour voir si la lecture est toujours valable.</p></header>
+      <div><section><h2>Effectuez une deuxième mesure</h2><p>Sur le Mac, ouvrez l&#39;aperçu de la surveillance avec ⌘1 et actualisez avec ⌘R. Comparez l&#39;utilisation du processeur pendant une tâche chargée et à nouveau une fois celle-ci terminée. Un seul échantillon vous en dit peu sur la durée d’un pic. Pour les tendances du jour au lendemain, utilisez un collecteur qui continue de fonctionner pendant que votre Mac dort.</p></section><section><h2>Vérifier la mémoire disponible</h2><p>Linux utilise de la mémoire disponible pour les caches. Dans le terminal SSH de l&#39;hôte, comparez le MemFree au MemAvailable. Ce dernier estime la quantité de mémoire que les nouvelles applications pourraient utiliser sans échange. Un petit chiffre MemFree à lui seul est une faible preuve de pression.</p><pre tabindex="0"><code>grep -E &#39;^(MemTotal|MemFree|MemAvailable):&#39; /proc/meminfo</code></pre></section><section><h2>Vérifiez le système de fichiers qui compte</h2><p>Remplacez /var/log par le répertoire dans lequel l&#39;application défaillante écrit. La première commande signale l&#39;espace de stockage sur ce système de fichiers. Le second rapporte les inodes. Un système de fichiers avec un pool d&#39;inodes fixe peut manquer d&#39;entrées pour les nouveaux fichiers même s&#39;il reste de l&#39;espace de stockage.</p><pre tabindex="0"><code>df -h /var/log
 df -i /var/log</code></pre></section>
       <div class="ssh-faq"><h3>Que signifie une lecture manquante ?</h3><p>Traitez une valeur vide comme inconnue. Vérifiez la connexion et si le compte peut lire les compteurs Linux pertinents. Ne comptez pas une lecture manquante comme une utilisation nulle.</p><h3>Mon Mac me préviendra-t-il chaque fois qu&#39;un serveur se déconnecte ?</h3><p>L&#39;application Mac peut vous informer de l&#39;utilisation soutenue des ressources sur les hôtes connectés. Pour la détection des pannes, exécutez une vérification de disponibilité distincte à partir d&#39;une machine qui reste en ligne.</p></div></div>
       <aside class="ssh-rail"><h2 class="mono">Essayez dans votre navigateur</h2>
         <a class="ssh-tool-link" href="/fr/tools/cron/">Décodeur d’expressions cron ↗</a>
-        <h2 class="mono">Lectures complémentaires</h2><a href="https://docs.kernel.org/filesystems/proc.html" rel="noreferrer">Noyau Linux · Compteurs de mémoire dans /proc ↗</a><a href="https://man7.org/linux/man-pages/man1/df.1.html" rel="noreferrer">Manuel du Linux · Espace du système de fichiers et inodes ↗</a><a href="https://prometheus.io/docs/guides/node-exporter/" rel="noreferrer">Prometheus · Collecter les métriques de l&#39;hôte ↗</a>
+        <h2 class="mono">Lectures complémentaires</h2><a href="https://docs.kernel.org/filesystems/proc.html" rel="noreferrer">Noyau Linux · Compteurs de mémoire dans /proc ↗</a><a href="https://man7.org/linux/man-pages/man1/df.1.html" rel="noreferrer">Manuel de Linux · Espace du système de fichiers et inodes ↗</a><a href="https://prometheus.io/docs/guides/node-exporter/" rel="noreferrer">Prometheus · Collecter les métriques de l&#39;hôte ↗</a>
       </aside></article><aside class="ssh-promo"><img width="54" height="54" src="/assets/ai-server/icon.webp" alt=""><div><h2><a href="/fr/apps/ai-server/">Lesstk SSH ↗</a></h2><p>Deux hôtes gratuits sur Mac, iPhone et iPad. Répertorié comme AI Server.</p></div><div class="store-links" data-regions="US HK TW SG JP KR DE ES GB CA AU MX"><a class="btn" href="https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432" data-download="ai-server:store" target="_blank" rel="noopener">App Store <span class="arr">→</span></a><small lang="fr">Indisponible sur la App Store en Chine continentale et en France.</small></div></aside><h2>Continuez à lire</h2><ul class="ssh-index"><li><a href="/fr/homelab-monitoring/"><span class="mono">01</span>Surveillez un homelab pendant que votre Mac dort<span aria-hidden="true">↗</span></a></li><li><a href="/fr/docker-logs-mac/"><span class="mono">02</span>Lire les journaux Docker distants à partir d&#39;un Mac<span aria-hidden="true">↗</span></a></li></ul></main>
 
 <footer>
@@ -149,7 +150,7 @@ df -i /var/log</code></pre></section>
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>Conçu et construit sur un Mac</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Conçu et développé sur Mac</span></div>
   </div>
 </footer>
 

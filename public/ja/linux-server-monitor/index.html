@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SSH 経由で Linux サーバーを監視する — Lesstk SSH</title>
-<meta name="description" content="Linux のメモリとディスクの数値をコンテキスト内で読み取ります。収集時間を確認し、使用可能なメモリと空きメモリを比較して、データを保持しているマウントを検査します。">
+<meta name="description" content="Linux のメモリとディスクの使用状況を読み解きます。計測時刻を確認し、利用可能なメモリと空きメモリを比較してから、データの保存先のマウントポイントを調べます。">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/ja/linux-server-monitor/">
-<meta property="og:title" content="SSH 経由で Linux サーバーを監視する — Lesstk SSH">
-<meta property="og:description" content="Linux のメモリとディスクの数値をコンテキスト内で読み取ります。収集時間を確認し、使用可能なメモリと空きメモリを比較して、データを保持しているマウントを検査します。">
+<meta property="og:description" content="Linux のメモリとディスクの使用状況を読み解きます。計測時刻を確認し、利用可能なメモリと空きメモリを比較してから、データの保存先のマウントポイントを調べます。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/ja/linux-server-monitor/">
-<meta name="twitter:title" content="SSH 経由で Linux サーバーを監視する — Lesstk SSH">
-<meta name="twitter:description" content="Linux のメモリとディスクの数値をコンテキスト内で読み取ります。収集時間を確認し、使用可能なメモリと空きメモリを比較して、データを保持しているマウントを検査します。">
+<meta name="twitter:description" content="Linux のメモリとディスクの使用状況を読み解きます。計測時刻を確認し、利用可能なメモリと空きメモリを比較してから、データの保存先のマウントポイントを調べます。">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/ja/ai-server.jpg?v=18b15bab10e6">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="SSH で Linux サーバーを監視する — Lesstk SSH">
+<meta property="og:image" content="https://lesstk.app/assets/posters/ja/linux-server-monitor-og.jpg?v=05c5c191aed5">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Lesstk SSH · SSH クライアント &amp; Linux モニタリング">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SSH で Linux サーバーを監視する — Lesstk SSH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/ja/ai-server.jpg?v=18b15bab10e6">
-<meta name="twitter:image:alt" content="Lesstk SSH · SSH クライアント &amp; Linux モニタリング">
+<meta name="twitter:title" content="SSH で Linux サーバーを監視する — Lesstk SSH">
+<meta name="twitter:image" content="https://lesstk.app/assets/posters/ja/linux-server-monitor-x.jpg?v=0f7598904c5a">
+<meta name="twitter:image:alt" content="SSH で Linux サーバーを監視する — Lesstk SSH">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -105,7 +106,7 @@ function entrySource() {
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"SSH 経由で Linux サーバーを監視する","description":"Linux のメモリとディスクの数値をコンテキスト内で読み取ります。収集時間を確認し、使用可能なメモリと空きメモリを比較して、データを保持しているマウントを検査します。","mainEntityOfPage":"https://lesstk.app/ja/linux-server-monitor/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://docs.kernel.org/filesystems/proc.html","https://man7.org/linux/man-pages/man1/df.1.html","https://prometheus.io/docs/guides/node-exporter/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"読みが欠けているとはどういう意味ですか?","acceptedAnswer":{"@type":"Answer","text":"空白の値は不明なものとして扱います。接続を確認し、アカウントが関連する Linux カウンタを読み取ることができるかどうかを確認します。測定値の欠落を使用量ゼロとしてカウントしないでください。"}},{"@type":"Question","name":"サーバーがオフラインになるたびに、Mac は通知をくれますか?","acceptedAnswer":{"@type":"Answer","text":"Mac アプリは、接続されたホストでの継続的なリソース使用量について通知できます。停止を検出するには、オンラインのままのマシンから別の可用性チェックを実行します。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"SSH 経由で Linux サーバーを監視する","description":"Linux のメモリとディスクの使用状況を読み解きます。計測時刻を確認し、利用可能なメモリと空きメモリを比較してから、データの保存先のマウントポイントを調べます。","mainEntityOfPage":"https://lesstk.app/ja/linux-server-monitor/","author":{"@type":"Organization","name":"lesstk","url":"https://lesstk.app"},"citation":["https://docs.kernel.org/filesystems/proc.html","https://man7.org/linux/man-pages/man1/df.1.html","https://prometheus.io/docs/guides/node-exporter/"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"読みが欠けているとはどういう意味ですか?","acceptedAnswer":{"@type":"Answer","text":"空白の値は不明なものとして扱います。接続を確認し、アカウントが関連する Linux カウンタを読み取ることができるかどうかを確認します。測定値の欠落を使用量ゼロとしてカウントしないでください。"}},{"@type":"Question","name":"サーバーがオフラインになるたびに、Mac は通知をくれますか?","acceptedAnswer":{"@type":"Answer","text":"Mac アプリは、接続されたホストでの継続的なリソース使用量について通知できます。停止を検出するには、オンラインのままのマシンから別の可用性チェックを実行します。"}}]}</script>
 </head>
 <body>
 
@@ -125,7 +126,7 @@ function entrySource() {
 
 <main class="ssh container"><div class="ssh-crumb mono"><a href="/ja/apps/ai-server/">Lesstk SSH</a><span>/</span><a href="/ja/ssh/">ガイドとツール</a><span>/</span>ガイド 04</div><article class="ssh-reading">
       <header class="ssh-title"><h1>SSH 経由で Linux サーバーを監視する</h1><p>高い読み取り値に基づいて行動する前に、そのタイムスタンプを確認してください。 Lesstk SSH は、ホストが切断されたときに最後のスナップショットを保存します。ホストを再接続してリフレッシュし、読み取り値がまだ保持されているかどうかを確認します。</p></header>
-      <div><section><h2>もう一度読んでみる</h2><p>Mac では、⌘1 でモニタリングの概要を開き、⌘R で更新します。ビジータスク中の CPU 使用率とタスク終了後の CPU 使用率を再度比較します。単一のサンプルでは、スパイクがどれくらいの時間続いたかについてはほとんどわかりません。夜間の傾向を確認するには、Mac がスリープしている間も実行し続けるコレクターを使用します。</p></section><section><h2>利用可能なメモリを確認する</h2><p>Linux はキャッシュに予備メモリを使用します。ホストの SSH 端末で、MemFree と MemAvailable を比較します。後者は、新しいアプリケーションがスワップなしで使用できるメモリ量を推定します。 MemFree の小さな数字だけでは、圧力の弱い証拠となります。</p><pre tabindex="0"><code>grep -E &#39;^(MemTotal|MemFree|MemAvailable):&#39; /proc/meminfo</code></pre></section><section><h2>重要なファイルシステムを確認してください</h2><p>/var/log を、失敗したアプリケーションが書き込むディレクトリに置き換えます。最初のコマンドは、そのファイルシステム上の記憶域スペースを報告します。 2 番目は i ノードを報告します。固定 i ノード プールを備えたファイル システムでは、ストレージ領域が残っている場合でも、新しいファイルのエントリが不足する可能性があります。</p><pre tabindex="0"><code>df -h /var/log
+      <div><section><h2>再計測して比較する</h2><p>Mac では、⌘1 でモニタリングの概要を開き、⌘R で更新します。ビジータスク中の CPU 使用率とタスク終了後の CPU 使用率を再度比較します。単一のサンプルでは、スパイクがどれくらいの時間続いたかについてはほとんどわかりません。夜間の傾向を確認するには、Mac がスリープしている間も実行し続けるコレクターを使用します。</p></section><section><h2>利用可能なメモリを確認する</h2><p>Linux はキャッシュに予備メモリを使用します。ホストの SSH 端末で、MemFree と MemAvailable を比較します。後者は、新しいアプリケーションがスワップなしで使用できるメモリ量を推定します。 MemFree の小さな数字だけでは、圧力の弱い証拠となります。</p><pre tabindex="0"><code>grep -E &#39;^(MemTotal|MemFree|MemAvailable):&#39; /proc/meminfo</code></pre></section><section><h2>重要なファイルシステムを確認してください</h2><p>/var/log を、失敗したアプリケーションが書き込むディレクトリに置き換えます。最初のコマンドは、そのファイルシステム上の記憶域スペースを報告します。 2 番目は i ノードを報告します。固定 i ノード プールを備えたファイル システムでは、ストレージ領域が残っている場合でも、新しいファイルのエントリが不足する可能性があります。</p><pre tabindex="0"><code>df -h /var/log
 df -i /var/log</code></pre></section>
       <div class="ssh-faq"><h3>読みが欠けているとはどういう意味ですか?</h3><p>空白の値は不明なものとして扱います。接続を確認し、アカウントが関連する Linux カウンタを読み取ることができるかどうかを確認します。測定値の欠落を使用量ゼロとしてカウントしないでください。</p><h3>サーバーがオフラインになるたびに、Mac は通知をくれますか?</h3><p>Mac アプリは、接続されたホストでの継続的なリソース使用量について通知できます。停止を検出するには、オンラインのままのマシンから別の可用性チェックを実行します。</p></div></div>
       <aside class="ssh-rail"><h2 class="mono">ブラウザで試してください</h2>
@@ -149,7 +150,7 @@ df -i /var/log</code></pre></section>
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac をベースに設計および構築</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac でデザイン・開発</span></div>
   </div>
 </footer>
 

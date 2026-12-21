@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lesstk SSH (AI Server) 適用於 Mac、iPhone 和 iPad — lesstk</title>
-<meta name="description" content="適用於 Mac、iPhone 和 iPad 的 SSH 用戶端。檢查 Linux 指標和 Docker 日誌，在 Mac 上拆分終端並免費節省兩台主機。列為 AI Server。">
+<meta name="description" content="適用於 Mac、iPhone 和 iPad 的 SSH 用戶端。查看 Linux 指標和 Docker 日誌，在 Mac 上並排使用終端機。可免費儲存兩台主機。App Store 上架名稱為 AI Server。">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/zh-hant/apps/ai-server/">
-<meta property="og:title" content="Lesstk SSH (AI Server) 適用於 Mac、iPhone 和 iPad — lesstk">
-<meta property="og:description" content="適用於 Mac、iPhone 和 iPad 的 SSH 用戶端。檢查 Linux 指標和 Docker 日誌，在 Mac 上拆分終端並免費節省兩台主機。列為 AI Server。">
+<meta property="og:description" content="適用於 Mac、iPhone 和 iPad 的 SSH 用戶端。查看 Linux 指標和 Docker 日誌，在 Mac 上並排使用終端機。可免費儲存兩台主機。App Store 上架名稱為 AI Server。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/zh-hant/apps/ai-server/">
-<meta name="twitter:title" content="Lesstk SSH (AI Server) 適用於 Mac、iPhone 和 iPad — lesstk">
-<meta name="twitter:description" content="適用於 Mac、iPhone 和 iPad 的 SSH 用戶端。檢查 Linux 指標和 Docker 日誌，在 Mac 上拆分終端並免費節省兩台主機。列為 AI Server。">
+<meta name="twitter:description" content="適用於 Mac、iPhone 和 iPad 的 SSH 用戶端。查看 Linux 指標和 Docker 日誌，在 Mac 上並排使用終端機。可免費儲存兩台主機。App Store 上架名稱為 AI Server。">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/zh-hant/ai-server.jpg?v=16c5abaaa7c7">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Lesstk SSH — 在 Mac 上用兩個終端機查看同一台 Linux 伺服器">
+<meta property="og:image" content="https://lesstk.app/assets/posters/zh-hant/ai-server-og.jpg?v=af0bfd15e67a">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Lesstk SSH · SSH 客戶端&amp;Linux 監控">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lesstk SSH — 在 Mac 上用兩個終端機查看同一台 Linux 伺服器">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/zh-hant/ai-server.jpg?v=16c5abaaa7c7">
-<meta name="twitter:image:alt" content="Lesstk SSH · SSH 客戶端&amp;Linux 監控">
+<meta name="twitter:title" content="Lesstk SSH — 在 Mac 上用兩個終端機查看同一台 Linux 伺服器">
+<meta name="twitter:image" content="https://lesstk.app/assets/share/zh-hant/ai-server.jpg?v=86227fe9ce2f">
+<meta name="twitter:image:alt" content="Lesstk SSH · SSH 用戶端與 Linux 監控">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -105,7 +106,7 @@ function entrySource() {
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=96d34ffe9399">
 <meta name="ssh-resource" content="ai-server"><link rel="stylesheet" href="/ssh.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lesstk SSH","alternateName":"AI Server","url":"https://lesstk.app/zh-hant/apps/ai-server/","downloadUrl":"https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432","operatingSystem":"iOS 17+, iPadOS 17+, macOS 14+","description":"適用於 Mac、iPhone 和 iPad 的 SSH 用戶端。檢查 Linux 指標和 Docker 日誌，在 Mac 上拆分終端並免費節省兩台主機。列為 AI Server。","applicationCategory":"DeveloperApplication"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lesstk SSH","alternateName":"AI Server","url":"https://lesstk.app/zh-hant/apps/ai-server/","downloadUrl":"https://apps.apple.com/us/app/ai-server-ssh-monitoring/id6841816432","operatingSystem":"iOS 17+, iPadOS 17+, macOS 14+","description":"適用於 Mac、iPhone 和 iPad 的 SSH 用戶端。查看 Linux 指標和 Docker 日誌，在 Mac 上並排使用終端機。可免費儲存兩台主機。App Store 上架名稱為 AI Server。","applicationCategory":"DeveloperApplication"}</script>
 </head>
 <body>
 
@@ -170,12 +171,12 @@ function entrySource() {
                 <ul><li>在 Mac 上並排開啟 SSH 交互終端，或透過 SFTP 傳輸檔案。</li><li>首次使用時驗證主機指紋。如果已儲存的指紋變化，AI Server 會停止連接。</li><li>在 iPhone 和 iPad 上，指令在 SSH 上一次執行一個。遠端檔案操作也需要 SSH 指令存取。</li></ul>
               </div>
           <div class="cap-card">
-                <h3>Linux 指標</h3>
+                <h3>Linux 監控指標</h3>
                 <ul><li>AI Server 從 /proc 讀取 CPU 和記憶體計數器，並使用 df 檢查每個掛載上的可用空間。</li><li>當主機離線時，最後儲存的快照顯示其收集時間。缺失的讀數保持空白。</li><li>開啟 Docker 視圖以檢查容器狀態並檢查最近的日誌行。</li></ul>
               </div>
           <div class="cap-card">
                 <h3>可選的人工智慧診斷</h3>
-                <ul><li>此函式庫包含 12 種唯讀技能，適用於調查高 CPU 使用率、磁碟已滿或重新啟動容器等任務。</li><li>對於需要批准的更改，應用程式會在本機檢查主機、工具和確切參數。每個批准有效一次，15 分鐘後失效。</li></ul>
+                <ul><li>技能庫提供 12 項唯讀技能，可用來排查 CPU 使用率過高、磁碟空間不足、容器反覆重新啟動等問題。</li><li>對於需要批准的更改，應用程式會在本機檢查主機、工具和確切參數。每個批准有效一次，15 分鐘後失效。</li></ul>
               </div>
         </div>
       </div>
@@ -185,14 +186,14 @@ function entrySource() {
   <div class="container">
     <div class="info-grid">
       <div class="meta-card">
-        <div class="meta-row"><span>類別</span><b>SSH 客戶端&amp;Linux 監控</b></div>
+        <div class="meta-row"><span>類別</span><b>SSH 用戶端與 Linux 監控</b></div>
         <div class="meta-row"><span>平台</span><b>iOS 17+, iPadOS 17+, macOS 14+</b></div>
-        <div class="meta-row"><span>語言</span><b>English, 简体中文, 繁體中文, 日本語, Español</b></div>
-        <div class="meta-row"><span>價格</span><b>免費保存最多 2 個伺服器。 Pro 取消了限制並增加了 5 種診斷技能。</b></div>
-        <div class="meta-row"><span>亮點</span><b>按月或按年訂閱 · 終身購買一次</b></div>
+        <div class="meta-row"><span>語言</span><b>英文、簡體中文、繁體中文、日文、西班牙文</b></div>
+        <div class="meta-row"><span>價格</span><b>免費版最多可儲存 2 台伺服器。升級至 Pro 可解除數量限制，並新增 5 項診斷技能。</b></div>
+        <div class="meta-row"><span>亮點</span><b>可按月或按年訂閱，也可一次買斷</b></div>
       </div><div class="info-box">
         <h3>隱私和本地安全</h3>
-        <p>您的裝置直接連接到您輸入的 SSH 主機。每個設備在本機資料庫中保存自己的伺服器清單、指標快照、對話和報告。 Apple Keychain 儲存保存的密碼、SSH 金鑰、密碼和模型 API 金鑰。</p>
+        <p>裝置會直接連線至你指定的 SSH 主機。每部裝置分別在本機資料庫中儲存伺服器清單、指標快照、對話和報告。已儲存的登入密碼、SSH 金鑰、金鑰密碼和模型 API 金鑰由 Apple 鑰匙圈保管。</p>
         <ul><li>診斷共享預設為關閉狀態。如果啟用它並使用 AI，您選擇的模型端點可以接收提示、主機詳細資訊、指標、命令輸出以及日誌或檔案的摘錄。</li><li>該應用程式在本地過濾已知的秘密。其他敏感文字可能會保留。查看您共享的內容並檢查提供者的保留政策。</li><li>測試模型連線會聯絡選定的端點並可以傳送測試提示。當身份驗證需要時，端點會收到您的 API 金鑰。</li><li>本機網路存取可讓應用程式存取網路上的主機。在 Mac 上，沙箱還允許對您選擇的檔案進行讀寫存取。</li><li>Apple 處理購買。 AI Server 不包含廣告或第三方分析 SDK。</li></ul>
       </div>
     </div>
@@ -203,9 +204,9 @@ function entrySource() {
       <div class="container">
         <h2>常見問題 <span class="serif">與支援</span></h2>
         <div class="faq-list">
-          <div class="faq-item"><h4>為什麼 App Store 說 AI Server？</h4><p>Lesstk SSH 是 AI Server 的新名稱。 App Store 仍將 1.0 版本列為 AI Server。使用相同的清單和 Apple 帳戶來恢復符合條件的購買。</p></div>
+          <div class="faq-item"><h4>為什麼 App Store 顯示的是 AI Server？</h4><p>AI Server 已更名為 Lesstk SSH，App Store 上的 1.0 版仍以 AI Server 上架。請使用原本的商店頁面和 Apple 帳號回復符合資格的購買項目。</p></div>
           <div class="faq-item"><h4>我需要 AI API 金鑰來檢查伺服器嗎？</h4><p>不需要。透過 SSH 連接來運行命令並檢查 CPU、記憶體和磁碟使用情況。如果您只需要這些工具，請關閉診斷共用。</p></div>
-          <div class="faq-item"><h4>為什麼我看到的是舊讀物？</h4><p>當伺服器中斷連線時，應用程式會顯示上次儲存的讀數及其收集時間。重新連接並刷新以收集新的。</p></div>
+          <div class="faq-item"><h4>為什麼顯示的是先前的監控資料？</h4><p>當伺服器中斷連線時，應用程式會顯示上次儲存的讀數及其收集時間。重新連接並刷新以收集新的。</p></div>
           <div class="faq-item"><h4>我可以在 iPhone 或 iPad 上使用 SFTP 專用帳戶嗎？</h4><p>行動文件瀏覽器透過 SSH 運行命令。僅限 SFTP 子系統的帳戶無法執行這些命令。</p></div>
         </div>
         <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
@@ -232,7 +233,7 @@ function entrySource() {
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上設計和構建</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上設計與開發</span></div>
   </div>
 </footer>
 

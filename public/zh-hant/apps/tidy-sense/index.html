@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TidySense — lesstk</title>
-<meta name="description" content="預覽 Mac 檔案的新名稱和資料夾、檢查重複副本並在任何內容移動之前批准每個批次。">
+<meta name="description" content="在 Mac 上預覽檔案的新名稱與目標資料夾，檢查重複檔案。每批操作都由你確認後再執行。">
 <meta name="theme-color" content="#F3F0E9">
 <link rel="canonical" href="https://lesstk.app/zh-hant/apps/tidy-sense/">
-<meta property="og:title" content="TidySense — lesstk">
-<meta property="og:description" content="預覽 Mac 檔案的新名稱和資料夾、檢查重複副本並在任何內容移動之前批准每個批次。">
+<meta property="og:description" content="在 Mac 上預覽檔案的新名稱與目標資料夾，檢查重複檔案。每批操作都由你確認後再執行。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lesstk.app/zh-hant/apps/tidy-sense/">
-<meta name="twitter:title" content="TidySense — lesstk">
-<meta name="twitter:description" content="預覽 Mac 檔案的新名稱和資料夾、檢查重複副本並在任何內容移動之前批准每個批次。">
+<meta name="twitter:description" content="在 Mac 上預覽檔案的新名稱與目標資料夾，檢查重複檔案。每批操作都由你確認後再執行。">
 <meta property="og:site_name" content="lesstk">
-<meta property="og:image" content="https://lesstk.app/assets/share/zh-hant/tidy-sense.jpg?v=952aa8c79bf5">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="TidySense — 批次重新命名前，先看看新檔名">
+<meta property="og:image" content="https://lesstk.app/assets/posters/zh-hant/tidy-sense-og.jpg?v=8fe28ae8e4a1">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="TidySense · Mac 檔案管理器 · 開發中">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TidySense — 批次重新命名前，先看看新檔名 · 開發中">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/zh-hant/tidy-sense.jpg?v=952aa8c79bf5">
-<meta name="twitter:image:alt" content="TidySense · Mac 檔案管理器 · 開發中">
+<meta name="twitter:title" content="TidySense — 批次重新命名前，先看看新檔名">
+<meta name="twitter:image" content="https://lesstk.app/assets/share/zh-hant/tidy-sense.jpg?v=c36f954fe180">
+<meta name="twitter:image:alt" content="TidySense · Mac 檔案整理工具 · 開發中">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
   const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
@@ -135,17 +136,17 @@ function entrySource() {
           <div class="icon img-icon"><img src="/assets/tidy-sense/icon.webp" alt="TidySense 圖標"></div>
           <h1>TidySense</h1>
         </div>
-        <p class="sub-lede">scan_0092.pdf 是哪一張發票？重命名之前請先查看它。</p>
-        <p class="sub-summary">放入一個資料夾並將每個原件與其建議的名稱和目的地進行比較。根據預覽檢查收據，編輯名稱並僅批准您要移動的文件。</p>
+        <p class="sub-lede">scan_0092.pdf 是哪張發票？改名前先看一眼。</p>
+        <p class="sub-summary">拖入資料夾，逐一比對原始檔案、建議名稱與目標位置。預覽收據、修改檔名，只移動你確認過的檔案。</p>
         <div class="app-actions" style="margin-top:28px">
           <a class="btn big" href="https://tidysense.lesstk.app/">造訪 TidySense 網站 <span class="arr">→</span></a>
           <a class="link" href="/zh-hant/privacy/#tidy-sense">隱私和資料處理</a>
         </div>
       </div>
       <div class="meta-card">
-        <div class="meta-row"><span>類別</span><b>Mac 檔案管理器</b></div>
+        <div class="meta-row"><span>類別</span><b>Mac 檔案整理工具</b></div>
         <div class="meta-row"><span>平台</span><b>macOS 15+ · Apple silicon</b></div>
-        <div class="meta-row"><span>語言</span><b>简体中文</b></div>
+        <div class="meta-row"><span>語言</span><b>簡體中文</b></div>
         <div class="meta-row"><span>價格</span><b>計劃售價 19 美元，最多可購買兩台 Mac。銷售尚未開始。</b></div>
         <div class="meta-row"><span>亮點</span><b>一次付款 · 保留您購買的版本</b></div>
       </div>
@@ -175,7 +176,7 @@ function entrySource() {
               </div>
           <div class="cap-card">
                 <h3>檢查結果</h3>
-                <ul><li>歷史記錄了原來的位置和新的位置。撤銷以相反的順序進行批次處理。</li><li>如果文件已更改或另一個文件佔用了其先前的位置，TidySense 會報告衝突並跳過該項目。</li></ul>
+                <ul><li>歷程記錄會保留檔案移動前後的位置。復原時，系統依相反順序逐一還原這批檔案。</li><li>如果文件已更改或另一個文件佔用了其先前的位置，TidySense 會報告衝突並跳過該項目。</li></ul>
               </div>
         </div>
       </div>
@@ -225,7 +226,7 @@ function entrySource() {
         </ul>
       </div>
     </div>
-    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上設計和構建</span></div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上設計與開發</span></div>
   </div>
 </footer>
 
