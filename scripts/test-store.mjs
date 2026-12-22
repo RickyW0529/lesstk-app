@@ -25,8 +25,8 @@ const pair = (leadingText,trailingText)=>({$kind:'textPair',leadingText,trailing
 const listing = {url:'https://apps.apple.com/us/app/lesstk-video-compressor/id6847154504',currency:'USD',download:0};
 const track = {trackId:6847154504,trackViewUrl:listing.url+'?uo=4',artistId:1604690848,
   bundleId:bundles.squeeze,currency:'USD',price:0};
-function page(items,price=0) {
-  const data={data:[{data:{shelfMapping:{information:{items:[{items}]}}}}]};
+function page(items,price=0,product={},shelves={}) {
+  const data={data:[{data:{...product,shelfMapping:{information:{items:[{items}]},...shelves}}}]};
   const json={'@type':'SoftwareApplication',offers:{price,priceCurrency:'USD'}};
   return '<link href="'+listing.url+'" rel="canonical">'+
     '<script type="application/ld+json">'+JSON.stringify(json)+'</script>'+
@@ -61,6 +61,37 @@ test('validate publisher, app, region, currency, price and purchases together',(
   assert.deepEqual(purchases('ai-server',[
     pair('AI Server Pro 年訂閱','HK$228.00'),pair('AI Server Pro 月訂閱','HK$32.00'),
     pair('AI Server Pro 終身版','HK$688.00')],'HKD'),{monthly:32,yearly:228,lifetime:688});
+});
+
+test('only verified native Mac availability promotes Video Compressor, once, without changing prices',()=>{
+  const parse=(platforms,shots,canonicalURL=listing.url)=>{
+    const data={appPlatforms:platforms,canonicalURL,isIncomplete:false};
+    const html=page([pair('Lesstk Video Compressor Pro','$2.99')],0,data,{product_media_mac_:{items:shots}});
+    return parsePage(html,'US','squeeze',track.trackId,listing);
+  };
+  const shots=[{screenshot:{$kind:'Artwork'}}];
+  assert.equal(parse(['phone','pad'],shots).nativeMac,undefined);
+  assert.equal(parse(['phone','mac'],[]).nativeMac,undefined);
+  assert.equal(parse(['mac'],shots,listing.url+'0').nativeMac,undefined);
+  const path='apps/squeeze.json';
+  const pending=JSON.parse(source(path));
+  pending.platforms=['iOS 17+','iPadOS 17+'];
+  pending.pendingMac={platform:'macOS 14+',statusLabel:'Available on Mac'};
+  const fixture=JSON.stringify(pending,null,2).replace(/"(platforms|storeRegions)": \[[^\]]*\]/g,
+    (_,key)=>'"'+key+'": '+JSON.stringify(pending[key]));
+  const read=p=>p===path ? fixture : source(p);
+  const catalog=currentCatalog();
+  catalog.US.squeeze.nativeMac=parse(['mac','phone','pad'],shots).nativeMac;
+  const {files}=planSync(catalog,today,read);
+  assert.deepEqual([...files.keys()],[path]);
+  const live=JSON.parse(files.get(path));
+  assert.equal(live.statusLabel,'Available on Mac');
+  assert.equal(live.pendingMac,undefined);
+  assert.deepEqual(live.platforms,[...pending.platforms,'macOS 14+']);
+  const updated=p=>files.get(p)??source(p);
+  assert.equal(planSync(catalog,today,updated).files.size,0);
+  delete catalog.US.squeeze.nativeMac;
+  assert.equal(planSync(catalog,today,updated).files.size,0);
 });
 
 test('Quaver prices preserve distinct theme amounts, even when order changes',()=>{

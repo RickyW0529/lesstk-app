@@ -5,16 +5,22 @@
   "name": "Lesstk Video Compressor",
   "shortName": "Video Compressor",
   "discovery": {
-    "headline": "Video compression by file size for iPhone and iPad",
+    "headline": "Compress a video to fit your file size limit",
     "featureLabel": "5-second preview and H.264 MP4 export",
     "priceLabel": "Free basics, optional one-time Pro purchase",
     "privacyLabel": "On-device video compression",
     "applicationCategory": "MultimediaApplication"
   },
-  "category": "Video compression for iPhone & iPad",
+  "category": "Video compression by file size",
   "tagline": "Set a file size limit, compare a five-second preview and export a smaller video without a watermark.",
   "status": "released",
-  "statusLabel": "Available on the App Store",
+  "version": "1.1.0",
+  "statusLabel": "iOS 1.1.0 released",
+  "pendingMac": {
+    "notice": "Mac 1.1.0 is in review and will be released after approval.",
+    "platform": "macOS 14+",
+    "statusLabel": "iPhone, iPad and Mac · 1.1.0"
+  },
   "platforms": ["iOS 17+", "iPadOS 17+"],
   "languages": ["English", "简体中文"],
   "storeRegions": ["US", "HK", "TW", "SG", "JP", "KR", "DE", "FR", "ES", "GB", "CA", "AU", "MX"],
@@ -39,7 +45,7 @@
       "src": "/assets/squeeze/compare-mac.webp",
       "localizedSrc": { "zh-Hans": "/assets/squeeze/compare-mac-zh.webp", "zh-Hant": "/assets/squeeze/compare-mac-zh.webp" },
       "alt": "On Mac, a divider compares the original piano recording with the compressed preview.",
-      "caption": "Mac preview · 1.1.0"
+      "caption": "Mac · 1.1.0"
     }
   },
   "pitch": "25 MB limit?",
@@ -59,7 +65,7 @@
       ]
     },
     {
-      "title": "Mac preview · 1.1.0",
+      "title": "Mac keyboard shortcuts",
       "items": [
         "Drag a video from Finder. Press ⌘P to compare five seconds and ⌘2 to zoom in.",
         "Press ⌘E to export. Save a copy to Downloads or choose a folder."

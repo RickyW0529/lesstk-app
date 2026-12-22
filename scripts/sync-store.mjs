@@ -63,7 +63,7 @@ export function planSync(catalog, date, source=read) {
     const china = catalog.CN[slug]?.url;
     const next = {};
     for (const code of codes) {
-      const {url,...row} = catalog[code][slug];
+      const {url,nativeMac,...row} = catalog[code][slug];
       if (code!=='CN' && nameOf(url)!==nameOf(primary)) row.storeSlug=nameOf(url);
       next[code]=row;
     }
@@ -89,6 +89,24 @@ export function planSync(catalog, date, source=read) {
     const updated=serialize(snapshot,original);
     if (!same(snapshot,JSON.parse(updated))) throw Error('Store snapshot serialization failed');
     files.set('store-prices.json',updated);
+  }
+  // Only promote once. A missing media shelf on a later scrape must not undo a launch.
+  if (catalog.US.squeeze?.nativeMac) {
+    const path = 'apps/squeeze.json';
+    const original = files.get(path) ?? source(path);
+    const app = JSON.parse(original);
+    if (app.pendingMac) {
+      app.platforms = [...new Set([...app.platforms,app.pendingMac.platform])];
+      app.statusLabel = app.pendingMac.statusLabel;
+      delete app.pendingMac;
+      const updated = original
+        .replace(/,\n  "pendingMac": \{[\s\S]*?^  \}/m,'')
+        .replace(/^  "statusLabel": .*,$/m,()=> '  "statusLabel": '+JSON.stringify(app.statusLabel)+',')
+        .replace(/^  "platforms": .*,$/m,()=> '  "platforms": ['+app.platforms.map(p=>JSON.stringify(p)).join(', ')+'],');
+      if (!same(JSON.parse(updated),app)) throw Error('Unexpected Mac launch field layout');
+      files.set(path,updated);
+      changes.push('squeeze / Mac available');
+    }
   }
   return {files,changes};
 }

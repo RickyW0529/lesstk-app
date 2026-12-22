@@ -47,9 +47,10 @@
     {
       "slug": "squeeze",
       "name": "Lesstk Video Compressor",
-      "category": "Video compression for iPhone & iPad",
+      "category": "Video compression by file size",
       "status": "released",
-      "statusLabel": "Available on the App Store",
+      "statusLabel": "iOS 1.1.0 released",
+      "version": "1.1.0",
       "platforms": [
         "iOS 17+",
         "iPadOS 17+"

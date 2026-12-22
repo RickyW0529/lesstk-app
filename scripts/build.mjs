@@ -275,7 +275,9 @@ function renderProductAction(app, detail = false) {
     ? `<a class="link" data-download="${esc(app.slug)}:cn" href="${esc(app.appStoreUrlCN)}" target="_blank" rel="noopener"${url===app.appStoreUrlCN ? ' hidden' : ''}>Download in mainland China ↗</a>`
     : '';
   const regions = app.storeRegions ? ` data-regions="${esc(app.storeRegions.join(' '))}"` : '';
-  return `<div class="store-links"${regions}>${primary}${alternate}<!-- store-notice:${app.slug} --><!-- store-price:${app.slug} --></div>`;
+  const pending = app.pendingMac
+    ? `<small style="order:2;flex-basis:100%;max-width:100%">${esc(app.pendingMac.notice)}</small>` : '';
+  return `<div class="store-links"${regions}>${primary}${alternate}<!-- store-notice:${app.slug} --><!-- store-price:${app.slug} -->${pending}</div>`;
 }
 
 function appFacts(app) {
@@ -790,6 +792,7 @@ export function buildSite() {
       category: a.category,
       status: a.status,
       statusLabel: a.statusLabel,
+      ...(a.version ? {version:a.version} : {}),
       platforms: a.platforms,
       url: `${site.brand.domain}/apps/${a.slug}/`,
       appStoreUrl: a.appStoreUrl || null,

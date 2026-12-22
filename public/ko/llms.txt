@@ -11,8 +11,8 @@
   - App Store · 미국 · 무료 다운로드 · Pro 월간 USD 3.99 · Pro 연간 USD 29.99 · Pro 평생 이용권 USD 89.99
 - [Pick](https://lesstk.app/ko/apps/pick/): 개발 중 · macOS, iPadOS · 무료 체험 후 일회성 구매 예정 · 기기 내 사진 처리
   Mac과 iPad용 RAW 사진 고속 선별 도구 · 6천만 화소 사진 선별을 위해 RAW 미리보기 40장을 미리 디코딩하도록 설계합니다.
-- [Lesstk Video Compressor](https://lesstk.app/ko/apps/squeeze/): App Store에서 이용 가능 · iOS 17+, iPadOS 17+ · 기본 기능 무료, Pro 일회성 구매 · 기기에서 동영상 압축
-  iPhone과 iPad에서 파일 크기를 지정하는 동영상 압축 앱 · 5초 비교 미리보기 및 H.264 MP4 내보내기
+- [Lesstk Video Compressor](https://lesstk.app/ko/apps/squeeze/): iOS 1.1.0 출시 · iOS 17+, iPadOS 17+ · 기본 기능 무료, Pro 일회성 구매 · 기기에서 동영상 압축
+  지정한 파일 크기에 맞춰 동영상 압축 · 5초 비교 미리보기 및 H.264 MP4 내보내기
   - App Store · 미국 · 무료 다운로드 · Pro 평생 이용권 USD 2.99
 - [Paper](https://lesstk.app/ko/apps/paper/): 개발 중 · iOS, iPadOS, macOS · 무료 체험 후 일회성 구매 예정 · 기기 내 PDF 처리와 OCR
   Mac, iPhone, iPad용 오프라인 PDF 민감 정보 삭제·병합·서명 도구 · 민감한 텍스트 영구 삭제 및 OCR

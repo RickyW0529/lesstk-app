@@ -40,6 +40,7 @@ export function entityGraph(site, apps, route, base, lang, translate) {
     };
     // A planned purchase model is not an offer. Only expose published, verified prices.
     if (app.status==='released') {
+      if (app.version) software.softwareVersion = app.version;
       software.downloadUrl = app.appStoreUrl;
       if (prices.apps[app.slug]) {
         software.offers = app.storeRegions.map(region=>storeOffer(app,region,lang,translate));

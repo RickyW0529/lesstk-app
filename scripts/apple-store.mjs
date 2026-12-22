@@ -125,10 +125,20 @@ export function parsePage(html, code, slug, id, listing) {
     'Apple download prices disagree or are missing');
   const serialized = scripts.find(([,attrs])=>attrs.includes('serialized-server-data'))?.[2];
   requireValue(serialized,'Missing App Store page data');
-  const information = JSON.parse(serialized).data?.[0]?.data?.shelfMapping?.information?.items;
+  const product = JSON.parse(serialized).data?.[0]?.data;
+  const information = product?.shelfMapping?.information?.items;
   requireValue(Array.isArray(information) && information.length>0, 'Missing App Store information');
   const pairs = information.flatMap(section=>section.items || []).filter(item=>item.$kind==='textPair');
-  return {...listing,...purchases(slug,pairs,listing.currency)};
+  const result = {...listing,...purchases(slug,pairs,listing.currency)};
+  // iPad apps can run on Apple silicon. Require a separate Mac listing with Mac screenshots.
+  if (slug==='squeeze' && code==='US' && product.isIncomplete===false &&
+      Array.isArray(product.appPlatforms) && product.appPlatforms.includes('mac') &&
+      Array.isArray(product.shelfMapping.product_media_mac_?.items) &&
+      product.shelfMapping.product_media_mac_.items.some(item=>item?.screenshot?.$kind==='Artwork') &&
+      product.canonicalURL===canonical) {
+    result.nativeMac = true;
+  }
+  return result;
 }
 
 async function request(url) {

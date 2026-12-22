@@ -106,7 +106,7 @@ for (const id of languages) {
       assert.ok(text(region).includes('Lesstk SSH（App Store 名称：AI Server）'));
     }
     for (const term of ['6000 万像素','Mac 版 Quaver','alt="iPad 版 Lesstk Mood 界面：对比标记为“锻炼”的 4 天与其他 3 天的每周情绪图表"',
-      '使用底鼓、军鼓和踩镲编排鼓点循环，并配合演奏。','Mac RAW 选片软件','iPhone 与 iPad 视频压缩工具','离线 PDF 脱敏','SSH 客户端','Linux 监控',
+      '使用底鼓、军鼓和踩镲编排鼓点循环，并配合演奏。','Mac RAW 选片软件','按指定文件大小压缩视频','离线 PDF 脱敏','SSH 客户端','Linux 监控',
       '40 张 RAW','SHA-256','15 分钟','H.264','发票整理','情绪日记','离线节拍器和调音器','儿童互动绘本','美区 App Store 分级 4+']) {
       assert.ok(html.includes(term),term);
     }
@@ -159,6 +159,14 @@ for (const id of languages) {
       continue;
     }
     assert.equal(item.downloadUrl,app.appStoreUrl,detail);
+    assert.equal(item.softwareVersion,app.version,detail);
+    if (app.pendingMac) {
+      assert.ok(!app.platforms.includes(app.pendingMac.platform));
+      assert.ok(translate(app.pendingMac.statusLabel));
+      for (const page of [html,read(detail+'index.html')]) {
+        assert.ok(text(page).includes(translate(app.pendingMac.notice)),detail);
+      }
+    }
     const record = prices.apps[app.slug];
     assert.ok(record,detail);
     assert.deepEqual(item.offers.map(o=>o.eligibleRegion),app.storeRegions,detail);
