@@ -41,7 +41,11 @@
     "src": "/assets/tendea/icon.webp"
   },
   "preview": {
-    "type": "none"
+    "type": "image",
+    "src": "/assets/tendea/preview.webp",
+    "alt": "Tendea Today screen on iPhone showing a sleeping cat header, upcoming Methimazole Gel dose with right ear badge, resting breathing rate, Sub-Q fluids, and daily check-in card.",
+    "captionLeft": "Tendea for iPhone",
+    "captionRight": "Today view · Sample data"
   },
   "pitch": "Daily meds, calm breath counts, and zero double-dosing.",
   "pitchEmphasis": "Built for senior pets.",

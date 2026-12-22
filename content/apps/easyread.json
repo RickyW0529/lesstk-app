@@ -29,7 +29,11 @@
     "src": "/assets/easyread/icon.webp"
   },
   "preview": {
-    "type": "none"
+    "type": "image",
+    "src": "/assets/easyread/preview.webp",
+    "alt": "EasyRead macOS floating window showing inline English-to-Chinese translation and color-coded clause-by-clause grammar analysis.",
+    "captionLeft": "EasyRead for Mac",
+    "captionRight": "Option+D · Grammar analysis"
   },
   "pitch": "Select an English sentence.",
   "pitchEmphasis": "Understand its structure in place.",
