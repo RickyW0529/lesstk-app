@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="lesstk">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:title" content="Lesstk 影片壓縮 — 依目標檔案大小壓縮影片">
-<meta property="og:image" content="https://lesstk.app/assets/posters/zh-hant/squeeze-og.jpg?v=ff5849afa26b">
+<meta property="og:image" content="https://lesstk.app/assets/posters/zh-hant/squeeze-og.jpg?v=9fca69d076a9">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@xiaolianme">
 <meta name="twitter:title" content="Lesstk 影片壓縮 — 依目標檔案大小壓縮影片">
-<meta name="twitter:image" content="https://lesstk.app/assets/share/zh-hant/squeeze.jpg?v=9186028d5e70">
+<meta name="twitter:image" content="https://lesstk.app/assets/share/zh-hant/squeeze.jpg?v=10cf7bc54501">
 <meta name="twitter:image:alt" content="Lesstk 影片壓縮 · iPhone 與 iPad 影片壓縮工具">
 <script>// Only these coarse categories can leave the browser.
 function entrySource() {
@@ -154,11 +154,16 @@ function entrySource() {
     </div>
 
     <div class="stage" style="margin-top:56px;padding:0">
-      <div class="shot-frame"><img src="/assets/squeeze/limit-zh.webp" alt="iPhone 匯出設定顯示原片為 6.26 MB，上限為 2 MB，預計匯出 1.95 MB。" loading="eager"></div>
-      <div class="caption mono">
-        <span>iPhone</span>
-        <span>上限 2 MB · 預估 1.95 MB</span>
-      </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:clamp(20px,3vw,42px);flex-wrap:wrap">
+      <figure style="flex:1 1 150px;min-width:0;max-width:270px">
+        <div class="shot-frame" style="width:100%"><img src="/assets/squeeze/limit-zh.webp" alt="iPhone 匯出設定顯示原片為 6.26 MB，上限為 2 MB，預計匯出 1.95 MB。" style="width:100%;max-height:none"></div>
+        <figcaption class="mock-cap mono">iPhone · 上限 2 MB · 預估 1.95 MB</figcaption>
+      </figure>
+      <figure style="flex:3.5 1 510px;min-width:0;max-width:100%">
+        <div class="shot-frame" style="width:100%"><img src="/assets/squeeze/compare-mac-zh.webp" alt="Mac 的鋼琴演奏預覽，分隔線兩側分別是原始影片和壓縮後的畫面。" style="width:100%;max-height:none"></div>
+        <figcaption class="mock-cap mono">Mac 版預覽 · 1.1.0</figcaption>
+      </figure>
+    </div>
     </div>
   </div>
 </header>
@@ -170,6 +175,10 @@ function entrySource() {
           <div class="cap-card">
                 <h3>匯出前如何檢查效果</h3>
                 <ul><li>選擇 10、25、50 或 100 MB，或自行輸入上限。</li><li>拖曳分隔線，比較字幕或快速移動畫面在壓縮前後的差異。</li></ul>
+              </div>
+          <div class="cap-card">
+                <h3>Mac 版預覽 · 1.1.0</h3>
+                <ul><li>從 Finder 拖入影片。按 ⌘P 比較 5 秒片段，按 ⌘2 放大檢查。</li><li>按 ⌘E 輸出，存到「下載項目」或自選檔案夾。</li></ul>
               </div>
         </div>
       </div>
@@ -193,6 +202,7 @@ function entrySource() {
         <div class="faq-list">
     <div class="faq-item"><h3>免費版可以壓縮影片嗎？</h3><p>單支影片免費壓縮，無浮水印。一次買斷 Pro，即可批次壓縮、設定多支影片的總大小上限並儲存預設。</p></div>
     <div class="faq-item"><h3>會覆蓋原片嗎？</h3><p>影片在裝置上壓縮，原片保持不變。</p></div>
+    <div class="faq-item"><h3>在 iPhone 上買過 Pro，Mac 還要再買嗎？</h3><p>不用。在 1.1.0 版中，以購買時的 Apple 帳號登入 Mac 的 App Store，依序選擇「更多」「解鎖 Pro」「回復購買項目」。</p></div>
   </div>
         <div style="margin-top:28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
           <a class="btn" href="mailto:hello@lesstk.app?subject=Lesstk%20Video%20Compressor%20support">電子郵件支援 <span class="arr">→</span></a>

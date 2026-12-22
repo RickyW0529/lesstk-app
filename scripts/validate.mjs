@@ -166,6 +166,13 @@ export function validateAll() {
         assert(assetExists(src, app.slug), `${rel}: missing localized preview image: ${src}`, errors);
       }
       assert(isNonEmptyString(app.preview.alt), `${rel}: preview.alt is required for image previews`, errors);
+      const second = app.preview.companion;
+      if (second) {
+        for (const src of [second.src, ...Object.values(second.localizedSrc ?? {})]) {
+          assert(isNonEmptyString(src) && assetExists(src, app.slug), `${rel}: missing companion image: ${src}`, errors);
+        }
+        assert(isNonEmptyString(second.alt) && isNonEmptyString(second.caption), `${rel}: companion requires both alt and caption`, errors);
+      }
     } else if (app.preview?.type !== 'none') {
       errors.push(`${rel}: preview.type must be "builtin", "image", or "none"`);
     }

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 // Artwork is drawn on a 480-unit artboard. Coordinates are independent of the export format.
 const paper='#fffdf5', ink='#17191c', orange='#ff4a1c', gold='#ffbc3b', teal='#04645c';
 export const palette = {
@@ -35,8 +36,8 @@ function subject(key,a) {
       return tilt(-15,sheet(100,80,'#8198dd'))+tilt(10,sheet(126,78,paper)+rect(149,148,194,21,4,ink)+line('M155 339q87 -127 43 -45t37 19q16 -36 14 0l62 -14',a,6))+
       tilt(41,rect(346,110,30,211,5,orange)+path('M346 321h30l-15 49Z',ink)+rect(346,143,30,12,0,paper),361,215);
     case 'squeeze':
-      return tilt(-7,rect(48,129,384,222,19,ink)+rect(72,153,336,174,6,orange)+path('M209 185L209 295 301 240Z',paper)+repeat(12,i=>rect(65+i*31,137,10,8,2,paper)+rect(65+i*31,335,10,8,2,paper))+
-        line('M240 37V103M208 72L240 104 272 72M240 443V377M208 408L240 376 272 408',ink,15));
+      return readFileSync(new URL('../content/assets/squeeze/mark.svg', import.meta.url), 'utf8')
+        .replace('width="1000" height="1000"', 'width="480" height="480"');
     case 'tidy-sense':
       return tilt(-6,path('M52 131Q52 112 74 112H190L220 147H418V384H52Z',teal)+
         tilt(-8,sheet(109,61,paper))+tilt(9,sheet(135,94,'#f7e6bb'))+

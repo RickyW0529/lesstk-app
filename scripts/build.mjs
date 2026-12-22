@@ -468,6 +468,25 @@ function buildHome(site, apps) {
   });
 }
 
+function productPreview(app) {
+  const { companion, captionLeft, captionRight } = app.preview;
+  if (!companion) {
+    return `${renderAppVisual(app, { inHero: true })}
+      <div class="caption mono">
+        <span>${esc(captionLeft || `${app.name} preview`)}</span>
+        <span>${esc(captionRight || app.statusLabel)}</span>
+      </div>`;
+  }
+  const figure = (image, label, flex, maxWidth) => `<figure style="flex:${flex};min-width:0;max-width:${maxWidth}">
+        <div class="shot-frame" style="width:100%"><img src="${esc(image.src)}" alt="${esc(image.alt)}" style="width:100%;max-height:none"></div>
+        <figcaption class="mock-cap mono">${esc(label)}</figcaption>
+      </figure>`;
+  return `<div style="display:flex;align-items:center;justify-content:center;gap:clamp(20px,3vw,42px);flex-wrap:wrap">
+      ${figure(app.preview, [captionLeft, captionRight].filter(Boolean).join(' · '), '1 1 150px', '270px')}
+      ${figure(companion, companion.caption, '3.5 1 510px', '100%')}
+    </div>`;
+}
+
 function buildAppPage(site, app) {
   const ssh = app.slug === 'ai-server';
   const facts = `<div class="meta-card">
@@ -551,11 +570,7 @@ function buildAppPage(site, app) {
     </div>
 
     <div class="stage" style="margin-top:56px;padding:0">
-      ${renderAppVisual(app, { inHero: true })}
-      <div class="caption mono">
-        <span>${esc(app.preview.captionLeft || `${app.name} preview`)}</span>
-        <span>${esc(app.preview.captionRight || app.statusLabel)}</span>
-      </div>
+      ${productPreview(app)}
     </div>
   </div>
 </header>

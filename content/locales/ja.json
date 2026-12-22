@@ -847,5 +847,12 @@
   "Offline metronome and tuner for iPhone, iPad and Mac": "iPhone・iPad・Mac 用のオフラインメトロノームとチューナー",
   "Beat timing feedback and silent bars in Pro": "拍のずれを表示、Pro では無音小節も設定可能",
   "Interactive picture stories for children on iPhone and iPad": "iPhone・iPad で親子一緒に楽しむ参加型の絵本",
-  "Picture sequencing and branching stories · US App Store rating 4+": "絵の並べ替えと 2 つの結末 · 米国 App Store 年齢制限 4+"
+  "Picture sequencing and branching stories · US App Store rating 4+": "絵の並べ替えと 2 つの結末 · 米国 App Store 年齢制限 4+",
+  "On Mac, a divider compares the original piano recording with the compressed preview.": "Mac のプレビューでピアノ演奏の元動画と圧縮後の映像を境界線の左右で比較。",
+  "Mac preview · 1.1.0": "Mac 版プレビュー · 1.1.0",
+  "Drag a video from Finder. Press ⌘P to compare five seconds and ⌘2 to zoom in.": "Finder から動画をドラッグします。⌘P で 5 秒間の映像を比較し、⌘2 で拡大できます。",
+  "Press ⌘E to export. Save a copy to Downloads or choose a folder.": "⌘E で書き出して、ダウンロードまたは任意のフォルダに保存します。",
+  "Can I use the same Pro purchase on Mac?": "購入した Pro は Mac でも使えますか？",
+  "Yes. In version 1.1.0, sign in to the App Store with the Apple Account you used on iPhone or iPad, then choose More → Unlock Pro → Restore purchases.": "はい。iPhone または iPad で購入した Apple Account で Mac の App Store にサインインし、バージョン 1.1.0 で「More」→「Unlock Pro」→「Restore purchases」を選択してください。",
+  "— Yes. In version 1.1.0, sign in to the App Store with the Apple Account you used on iPhone or iPad, then choose More → Unlock Pro → Restore purchases.": "— はい。iPhone または iPad で購入した Apple Account で Mac の App Store にサインインし、バージョン 1.1.0 で「More」→「Unlock Pro」→「Restore purchases」を選択してください。"
 }

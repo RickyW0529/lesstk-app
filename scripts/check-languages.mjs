@@ -102,6 +102,9 @@ for(const id of langs.slice(1)) {
   assert.ok(video.includes('href="'+videoApp.appStoreUrl+'"'));
   const shot = id.startsWith('zh-') ? 'limit-zh.webp' : 'limit.webp';
   assert.ok(video.includes(`src="/assets/squeeze/${shot}"`));
+  const macShot = id.startsWith('zh-') ? 'compare-mac-zh.webp' : 'compare-mac.webp';
+  assert.ok(video.includes(`src="/assets/squeeze/${macShot}"`));
+  assert.ok(video.includes('⌘P') && video.includes('⌘E'));
   assert.doesNotMatch(video, /Squeeze|squeeze-iphone|iOS Share Extension prototype/);
 }
 

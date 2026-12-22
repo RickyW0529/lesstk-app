@@ -49,8 +49,10 @@ export function buildLanguages(root, site, apps, urls, socialCard) {
         .replaceAll(JSON.stringify(domain+route), JSON.stringify(localized))
         .replace(/<a ([^>]*?)href="\/(?!\/|assets\/)/g,(_,attrs)=>`<a ${attrs}href="${base}/`);
       for (const {preview} of apps) {
-        const src = preview.localizedSrc?.[id];
-        if (src) html = html.replaceAll(`src="${preview.src}"`, `src="${src}"`);
+        for (const image of [preview, preview.companion]) {
+          const src = image?.localizedSrc?.[id];
+          if (src) html = html.replaceAll(`src="${image.src}"`, `src="${src}"`);
+        }
       }
       html = html.replace('<!-- share-card -->', () => socialCard(url, id, translate))
         .replace('<!-- entities -->', () => entityGraph(site, apps, route, base, id, translate))

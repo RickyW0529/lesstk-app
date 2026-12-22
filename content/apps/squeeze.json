@@ -34,7 +34,13 @@
     "localizedSrc": { "zh-Hans": "/assets/squeeze/limit-zh.webp", "zh-Hant": "/assets/squeeze/limit-zh.webp" },
     "alt": "iPhone export settings showing a 2 MB limit and an estimated output of 1.95 MB for a 6.26 MB video.",
     "captionLeft": "iPhone",
-    "captionRight": "2 MB limit · 1.95 MB estimated"
+    "captionRight": "2 MB limit · 1.95 MB estimated",
+    "companion": {
+      "src": "/assets/squeeze/compare-mac.webp",
+      "localizedSrc": { "zh-Hans": "/assets/squeeze/compare-mac-zh.webp", "zh-Hant": "/assets/squeeze/compare-mac-zh.webp" },
+      "alt": "On Mac, a divider compares the original piano recording with the compressed preview.",
+      "caption": "Mac preview · 1.1.0"
+    }
   },
   "pitch": "25 MB limit?",
   "pitchEmphasis": "Check the quality first.",
@@ -50,6 +56,13 @@
       "items": [
         "Choose 10, 25, 50 or 100 MB, or enter a custom limit.",
         "Drag the divider across a subtitle or a fast-moving scene to see what changes."
+      ]
+    },
+    {
+      "title": "Mac preview · 1.1.0",
+      "items": [
+        "Drag a video from Finder. Press ⌘P to compare five seconds and ⌘2 to zoom in.",
+        "Press ⌘E to export. Save a copy to Downloads or choose a folder."
       ]
     }
   ],
@@ -70,6 +83,10 @@
       {
         "q": "Does the app replace my original?",
         "a": "Your device compresses the video locally. The app keeps your original intact."
+      },
+      {
+        "q": "Can I use the same Pro purchase on Mac?",
+        "a": "Yes. In version 1.1.0, sign in to the App Store with the Apple Account you used on iPhone or iPad, then choose More → Unlock Pro → Restore purchases."
       }
     ]
   }
