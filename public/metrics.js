@@ -43,6 +43,7 @@ function startMetrics() {
   const key = 'lesstk.visit.v1';
   const idle = 30 * 60 * 1000;
   let visit = {};
+  let arriving = true, viaProject;
   let timer, started, remaining = 5000;
   const visible = () => document.visibilityState === 'visible' && !document.prerendering;
 
@@ -54,7 +55,7 @@ function startMetrics() {
     }).catch(() => {});
   }
 
-  function record(engaged, deep = false, target) {
+  function record(engaged, deep = false, target, recommendedApp) {
     if (!visible()) return;
     const now = Date.now();
     if (engaged && !deep && !target && visit.engaged && now - visit.last < 1000) return;
@@ -63,6 +64,15 @@ function startMetrics() {
     const day = Math.floor((now + 8 * 3600000) / 86400000);
     if (!visit.last || now - visit.last >= idle || visit.day !== day) {
       visit = { source, day };
+      viaProject = undefined;
+    }
+    // Consume the handoff on the very next page. Keep the credit in this page only.
+    if (arriving) {
+      arriving = false;
+      const pending = visit.recommendation;
+      delete visit.recommendation;
+      if (product && pending?.product === product && now >= pending.at && now - pending.at < 15000 &&
+          typeof pending.project === 'string' && /^[a-z0-9-]{1,60}$/.test(pending.project)) viaProject = pending.project;
     }
     source = 'direct';
     visit.last = now;
@@ -80,16 +90,24 @@ function startMetrics() {
     }
     const clickKey = project ? page + ':' + target : target;
     if (target && (!visit.click || now - visit.click >= 1000 || visit.target !== clickKey)) {
+      delete visit.recommendation;
       visit.click = now;
       visit.target = clickKey;
       if (target.startsWith('social:')) {
         send('outbound', page, target.slice(7));
       } else if (project && target.startsWith('discover:')) {
         send('outbound', page, target.slice(9));
+        if (target === 'discover:app' && recommendedApp) {
+          visit.recommendation = { project, product: recommendedApp, at: now };
+        }
       } else {
         const [app, channel] = target.split(':');
         send('click', app, channel, !visit.converted);
         visit.converted = true;
+        if (viaProject && app === product) {
+          send('outbound', 'discover:' + viaProject, 'store:' + target);
+          viaProject = undefined;
+        }
       }
     }
     try { sessionStorage.setItem(key, JSON.stringify(visit)); } catch {}
@@ -113,7 +131,7 @@ function startMetrics() {
   }
   document.addEventListener('visibilitychange', () => visible() ? resume() : pause());
   document.addEventListener('prerenderingchange', resume);
-  window.addEventListener('pagehide', pause);
+  window.addEventListener('pagehide', () => { pause(); viaProject = undefined; });
   window.addEventListener('pageshow', e => { if (e.persisted) resume(); });
 
   let scrolledByUser = false;
@@ -121,11 +139,14 @@ function startMetrics() {
     document.addEventListener(type, e => {
       if (!visible() || !e.isTrusted || e.repeat || (type === 'auxclick' && e.button !== 1)) return;
       scrolledByUser = true;
-      const link = type.endsWith('click') && !e.defaultPrevented &&
-        e.target.closest?.('a[data-download],a[data-social],a[data-discover]')?.dataset;
+      const anchor = type.endsWith('click') && !e.defaultPrevented &&
+        e.target.closest?.('a[data-download],a[data-social],a[data-discover]');
+      const link = anchor?.dataset;
       const target = project && ['website', 'repository', 'app'].includes(link?.discover)
         ? 'discover:' + link.discover : link?.social ? 'social:' + link.social : link?.download;
-      record(true, false, target);
+      const sameTab = type === 'click' && !e.button && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey &&
+        (!anchor?.target || anchor.target === '_self');
+      record(true, false, target, sameTab && link?.product);
     }, { passive: true, capture: true });
   }
   window.addEventListener('scroll', () => {

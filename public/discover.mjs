@@ -13,9 +13,12 @@ function setupDirectory(panel) {
   const prices = panel.querySelector('select');
   const output = panel.querySelector('output span');
   const tabs = [...panel.querySelectorAll('[data-filter]')];
-  const entries = [...document.querySelectorAll('.dc-item')].map(link => ({
-    link, row: {...link.dataset, text: link.textContent+' '+link.dataset.terms}
-  }));
+  const entries = [...document.querySelectorAll('.dc-item')].map(link => {
+    // Exclude recurring UI labels such as "Keep in mind" from the search index.
+    const fields = link.querySelectorAll('.dc-name strong,.dc-name small,.dc-description [lang],.dc-type');
+    const text = [...fields].map(field => field.textContent).concat(link.dataset.terms).join(' ');
+    return {link, row: {...link.dataset, text}};
+  });
   const empty = document.querySelector('.dc-empty');
   const url = new URL(location.href);
   let category = tabs.find(b=>b.dataset.filter===url.searchParams.get('category'))?.dataset.filter || 'all';

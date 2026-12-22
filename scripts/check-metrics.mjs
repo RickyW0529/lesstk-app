@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequest } from '../functions/api/metrics.js';
-import projects from '../public/discover-channels.js';
+import projects, { recommendations } from '../public/discover-channels.js';
 
 const db = new DatabaseSync(':memory:');
 db.exec(readFileSync('scripts/metrics.sql','utf8'));
@@ -206,3 +206,58 @@ if (projects.size) {
   assert.deepEqual(report(),[1,1,1,0,0]);
 }
 console.log('Verified Discover attribution, allowed destinations and independent conversion counts.');
+
+// A contributor can remove or rename a project without changing the analytics checks.
+const [recommended] = Object.entries(recommendations);
+if (recommended) {
+  const [slug, product] = recommended;
+  const project = 'discover:' + slug;
+  const app = catalog.find(a => a.slug === product);
+  const region = app.appStoreUrl ? 'store' : 'cn';
+  const download = product + ':' + region;
+  const storeClick = {isTrusted:true,target:{closest:()=>({dataset:{download}})}};
+  const dest = '/fr/apps/' + product + '/';
+  const credit = {event:'outbound',app:project,channel:'store:'+download,source:'reddit',first:false};
+  function follow(type='click', modifiers={}, target='') {
+    storage.clear();
+    sent.length = 0;
+    const tab = load('/fr/discover/'+slug+'/',false,ua,'?utm_source=reddit&q=private');
+    tab.handlers[type]({isTrusted:true,target:{closest:()=>({target,dataset:{discover:'app',product}})},...modifiers});
+  }
+  follow();
+  const page = load(dest,false,ua,'?private=never-send');
+  page.handlers.click(storeClick);
+  page.handlers.click(storeClick);
+  assert.deepEqual(sent.map(e=>e.event),['engaged','outbound','click','outbound']);
+  assert.deepEqual(sent.at(-1),credit);
+  assert.ok(!JSON.stringify(sent).includes('private'));
+  for (const data of sent) assert.equal(await post(data),202);
+  const totals = db.prepare("SELECT download_clicks,converted_visits FROM daily_sources WHERE source='reddit'").get();
+  assert.deepEqual(Object.values(totals),[1,1]);
+  assert.equal(db.prepare('SELECT outbound FROM source_metrics WHERE app=? AND target=?').get(project,credit.channel).outbound,1);
+  now+=1500;
+  page.handlers.click(storeClick);
+  assert.equal(sent.filter(e=>e.channel===credit.channel).length,1);
+  assert.equal(sent.at(-1).event,'click');
+  for (const invalid of ['store:unknown:store','store:'+product+':invalid',credit.channel+'?private']) {
+    assert.equal(await post({...credit,channel:invalid}),400);
+  }
+  const other = catalog.find(a=>a.slug!==product && a.appStoreUrl);
+  if (other) assert.equal(await post({...credit,channel:'store:'+other.slug+':store'}),400);
+  if (!app.appStoreUrlCN) assert.equal(await post({...credit,channel:'store:'+product+':cn'}),400);
+  for (const setup of [
+    ()=>follow('click',{metaKey:true}), ()=>follow('auxclick',{button:1}), ()=>follow('click',{},'_blank'),
+    ()=>{follow(); now+=15001;}, ()=>{follow(); load('/');}, ()=>{follow(); load(dest);},
+    ()=>{follow(); storage.clear();},
+  ]) {
+    setup();
+    load(dest).handlers.click(storeClick);
+    assert.equal(sent.at(-1).event,'click');
+    assert.ok(!sent.some(e=>e.channel===credit.channel));
+  }
+  follow();
+  const idle = load(dest);
+  now += 1800001;
+  idle.handlers.click(storeClick);
+  assert.equal(sent.at(-1).event,'click');
+}

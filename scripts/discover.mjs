@@ -11,8 +11,26 @@ const repo = 'https://github.com/xlryan/lesstk-app';
 const hub = '/discover/';
 const submit = hub + 'submit/';
 const path = p => hub + p.slug + '/';
-const recommendations = ['localsend','jq','immich'];
-const related = {developer:'ai-server',server:'ai-server',ai:'ai-server',photo:'tidy-sense',media:'squeeze'};
+const homepagePicks = ['localsend','jq','immich'];
+
+// Editorial choices belong to the site, never to a contributor's JSON.
+// Reusing a removed slug for another project must not inherit its recommendation.
+const pairings = new Map([
+  ['musescore',   {repo:'musescore/MuseScore', product:'quaver', task:'rehearse'}],
+  ['obs-studio',  {repo:'obsproject/obs-studio', product:'squeeze', task:'recording'}],
+  ['handbrake',   {repo:'HandBrake/HandBrake', product:'squeeze', task:'sizeLimit'}],
+  ['uptime-kuma', {repo:'louislam/uptime-kuma', product:'ai-server', task:'alert'}],
+  ['prometheus',  {repo:'prometheus/prometheus', product:'ai-server', task:'alert'}],
+  ['dockge',      {repo:'louislam/dockge', product:'ai-server', task:'containers'}],
+  ['caddy',       {repo:'caddyserver/caddy', product:'ai-server', task:'proxy'}]
+]);
+
+export function recommendationFor(project, apps) {
+  const pair = pairings.get(project.slug);
+  if (!pair || project.repository !== 'https://github.com/'+pair.repo) return;
+  const app = apps.find(a => a.slug === pair.product && a.status === 'released' && (a.appStoreUrl || a.appStoreUrlCN));
+  if (app) return {app, task:pair.task};
+}
 const icons = {
   developer:'M10 9 3 16 10 23M22 9l7 7-7 7M19 4l-6 24',
   server:'M4 5h24v9H4zM4 18h24v9H4zM9 9.5h1m-1 13h1M18 9.5h5m-5 13h5',
@@ -32,11 +50,11 @@ function description(p,lang,key) {
   const translated = p.translations?.[lang]?.[key];
   return `<span lang="${translated ? lang : 'en'}">${e(translated || p[key])}</span>`;
 }
-function rows(items, lang, base, t) {
+function rows(items, lang, base, t, showLimit = false) {
   return items.map(p => `<a class="dc-item dc-${p.category}" href="${base+path(p)}" data-category="${p.category}" data-pricing="${p.pricing}" data-open="${p.openSource}" data-terms="${e([p.slug,p.summary,p.useCase,p.translations?.[lang]?.useCase||''].join(' '))}">
     <span class="dc-mark">${icon(p.category)}</span>
     <span class="dc-name"><strong>${e(p.name)}</strong><small>${e(t[p.category])}</small></span>
-    <span class="dc-description">${description(p,lang,'summary')}</span>
+    <span class="dc-description">${description(p,lang,'summary')}${showLimit?`<span class="dc-limit"><b>${e(t.limit)}</b> ${description(p,lang,'limitation')}</span>`:''}</span>
     <span class="dc-type">${p.openSource?`<span>${e(t.open)}</span>`:''}${e(t[p.pricing])}</span>
     <span class="dc-go" aria-hidden="true">→</span>
   </a>`).join('\n');
@@ -54,14 +72,23 @@ function directory(items,lang,base,t) {
         <output aria-live="polite"><span>${items.length}</span> ${e(t.projects)}</output>
       </div>
     </div>
-    <div class="dc-list">${rows(items,lang,base,t)}</div>
+    <div class="dc-list">${rows(items,lang,base,t,true)}</div>
     <div class="dc-empty" hidden><p>${e(t.empty)}</p><button type="button" class="btn" data-clear>${e(t.clear)}</button></div>
     <div class="dc-end"><p>${e(t.how)}</p><a href="${base+submit}" class="btn big">${e(t.submit)} →</a></div>
   </main>`;
 }
 
-function detail(p,items,lang,base,t,domain,apps) {
-  const app = apps.find(a => a.slug === related[p.category]);
+function companion(match,base,t) {
+  if (!match) return '';
+  const {app,task} = match;
+  return `    <a class="dc-related" data-discover="app" data-product="${e(app.slug)}" href="${base}/apps/${e(app.slug)}/">
+      ${app.icon?.src?`<img width="48" height="48" alt="" src="${e(app.icon.src)}">`:''}
+      <span><small>${e(t.related)} · ${e(app.name)}</small><strong>${e(t[task])}</strong></span>
+      <span aria-hidden="true">→</span>
+    </a>`;
+}
+
+function detail(p,items,lang,base,t,domain,match) {
   const siblings = items.filter(a => a.slug !== p.slug && a.category === p.category).slice(0,3);
   const markdown = `[![Featured on lesstk](${domain}/assets/discover/badge.svg)](${domain+path(p)})`;
   const external = (url,label,key) => `<a href="${e(url)}" class="btn big${key==='website'?'':' ghost'}" rel="noopener noreferrer ugc" target="_blank" data-discover="${key}">${e(label)} ↗</a>`;
@@ -83,8 +110,8 @@ function detail(p,items,lang,base,t,domain,apps) {
         <textarea aria-label="Markdown" rows="3" readonly>${e(markdown)}</textarea>
       </details>
     </div>
+${companion(match,base,t)}
 ${siblings.length?`    <h2 class="dc-heading">${e(t.more)}</h2><div class="dc-list">${rows(siblings,lang,base,t)}</div>`:''}
-${app?`    <a class="dc-related" data-discover="app" href="${base}/apps/${app.slug}/"><span>${e(t.related)}</span> ${e(app.name)} →</a>`:''}
   </main>`;
 }
 
@@ -106,7 +133,10 @@ export function prepareDiscover({site,apps,projects,renderLayout,writeOut}) {
       : content);
   }
   writeOut('discover/projects.json',JSON.stringify(projects.map(({slug,name,website,repository})=>({slug,name,website,repository})))+'\n');
-  writeOut('discover-channels.js','export default new Set('+ JSON.stringify(projects.map(p=>p.slug)) +');\n');
+  const matches = new Map(projects.map(p=>[p.slug,recommendationFor(p,apps)]).filter(([,match])=>match));
+  const recommendations = Object.fromEntries(Array.from(matches,([slug,{app}])=>[slug,app.slug]));
+  writeOut('discover-channels.js','export default new Set('+ JSON.stringify(projects.map(p=>p.slug)) +');\n'+
+    'export const recommendations = '+JSON.stringify(recommendations)+';\n');
   for (const p of projects) writeOut('discover/data/'+p.slug+'.json',JSON.stringify(p,null,2)+'\n');
   const routes = new Map([[hub,null],[submit,null],...projects.map(p=>[path(p),p])]);
   const css = `<link rel="stylesheet" href="${assets['discover.css']}">`;
@@ -147,14 +177,14 @@ export function prepareDiscover({site,apps,projects,renderLayout,writeOut}) {
 <meta name="twitter:image" content="${image('x',600)}">
 <meta name="twitter:image:alt" content="${e(title)}">`;
     const body = route===submit ? submitBody(lang,repo).replace('src="/discover-submit.mjs"',`src="${assets['discover-submit.mjs']}"`) :
-      (p ? detail(p,projects,lang,base,t,domain,apps) : directory(projects,lang,base,t))+
+      (p ? detail(p,projects,lang,base,t,domain,matches.get(p.slug)) : directory(projects,lang,base,t))+
       `<script type="module" src="${assets['discover.mjs']}"></script>`;
     return {title,description,meta,body,schema:`<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`};
   }
 
   function featured(lang,base) {
     const t = language(lang);
-    const picked = recommendations.map(key=>projects.find(p=>p.slug===key)).filter(Boolean);
+    const picked = homepagePicks.map(key=>projects.find(p=>p.slug===key)).filter(Boolean);
     const items = [...new Set([...picked,...projects])].slice(0,3);
     if (!items.length) return '';
     return `<aside class="container dc dc-featured" aria-label="${e(t.picks)}">

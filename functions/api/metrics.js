@@ -1,6 +1,18 @@
 import { automated } from '../../src/traffic.js';
 import apps from '../../public/store-channels.js';
-import projects from '../../public/discover-channels.js';
+import projects, { recommendations } from '../../public/discover-channels.js';
+
+function available(product, channel) {
+  return product?.status === 'released' &&
+    (channel === 'store' && product.appStoreUrl || channel === 'cn' && product.appStoreUrlCN);
+}
+
+function discoveryTarget(slug, channel) {
+  if (['website','repository','app'].includes(channel)) return true;
+  if (!Object.hasOwn(recommendations, slug)) return false;
+  const app = recommendations[slug];
+  return ['store','cn'].some(region => channel === `store:${app}:${region}` && available(apps.get(app), region));
+}
 
 const increment = `INSERT INTO daily_metrics(day,app,channel,engaged,deep,clicks)
   VALUES(date('now','+8 hours'),?,?,?,?,?)
@@ -34,13 +46,12 @@ export async function onRequest({ request, env }) {
       (source !== undefined && !['direct','x','bluesky','reddit','github','search','other'].includes(source))) return reply(400);
   const product = apps.get(app);
   if (event === 'click') {
-    if (product?.status !== 'released' || !(channel === 'store' && product.appStoreUrl ||
-        channel === 'cn' && product.appStoreUrlCN)) return reply(400);
+    if (!available(product, channel)) return reply(400);
   } else {
     const project = typeof app === 'string' && app.startsWith('discover:') && projects.has(app.slice(9));
     if (!product && !project && !['home','support','privacy','discover','discover:submit'].includes(app)) return reply(400);
     if (event === 'outbound') {
-      const discovery = project && ['website','repository','app'].includes(channel);
+      const discovery = project && discoveryTarget(app.slice(9), channel);
       if (!source || (!discovery && !['x','bluesky'].includes(channel))) return reply(400);
     } else if (!['engaged','deep'].includes(event) || channel !== '') return reply(400);
   }

@@ -43,6 +43,8 @@
 .dc-name strong{display:block;font-size:20px;line-height:1.2;letter-spacing:-.025em}
 .dc-name small{display:block;color:var(--ink-2);font-size:13px;margin-top:5px}
 .dc-description{font-size:16px;line-height:1.5}
+.dc-limit{display:block;color:var(--ink-2);font-size:14px;margin-top:5px}
+.dc-limit b{color:var(--tone);font-weight:600;margin-inline-end:5px}
 .dc-go{font-size:21px;transition:transform .25s}
 .dc-item:hover .dc-go{transform:translateX(5px)}
 .dc-type{text-align:right;color:var(--ink-2);font-size:14px;line-height:1.7}
@@ -72,8 +74,12 @@
 .dc-badge div{padding:18px 0;flex-wrap:wrap}
 .dc-badge textarea{display:block;width:100%;max-width:550px;padding:12px;font:13px/1.5 var(--mono);background:var(--card);border:var(--rule)}
 .dc-heading{margin:0 0 28px}
-.dc-related{display:inline-flex;gap:14px;align-items:center;margin-top:38px;font-weight:650;flex-wrap:wrap}
-.dc-related span{font-size:14px;font-weight:450;color:var(--ink-2)}
+.dc-related{display:flex;gap:18px;align-items:center;border-block:var(--rule);padding:22px 10px;margin:-20px 0 58px}
+.dc-related img{border-radius:22.5%;flex:none}
+.dc-related small{display:block;font-size:14px;color:var(--ink-2);margin-bottom:5px}
+.dc-related strong{font-size:18px;font-weight:600;line-height:1.45;text-wrap:pretty}
+.dc-related span[aria-hidden]{margin-inline-start:auto;font-size:24px}
+.dc-related:hover{background:var(--card)}
 @media(max-width:980px){
  .dc-swatch>span{width:75px;padding:8px}
  .dc-swatch>span+span{margin-left:-35px}
@@ -106,6 +112,9 @@
  .dc-end,.dc-featured .dc-end{flex-wrap:wrap;align-items:start;gap:16px}
  .dc-notes{grid-template-columns:1fr;gap:24px;padding:24px 0}
  .dc-manage{gap:18px}
+ .dc-related{align-items:start;gap:12px;padding:20px 0;margin:-28px 0 38px}
+ .dc-related strong{font-size:16px}
+ .dc-related img{width:38px;height:38px}
  .dc-actions .btn.big{padding-inline:20px}
  .dc-detail h1{font-size:clamp(42px,10vw,74px)}
 }

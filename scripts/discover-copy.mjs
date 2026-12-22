@@ -34,6 +34,54 @@ const copy = {
   limit: ['Keep in mind','使用限制','使用限制','注意点','주의 사항','Ten en cuenta','À savoir','Zu beachten'],
   more: ['More in this category','同类工具','同類工具','同じカテゴリのツール','같은 분류의 도구','En la misma categoría','Dans la même catégorie','Ähnliche Tools'],
   related: ['From lesstk','lesstk 自研应用','lesstk 自家應用程式','lesstk のアプリ','lesstk 앱','De lesstk','Par lesstk','Von lesstk'],
+  rehearse: [
+    'Got the parts ready? Tune up and set a tempo for rehearsal.',
+    '分谱备好后，给乐器调音，定好排练速度。','分譜備妥後，為樂器調音，設定排練速度。',
+    'パート譜が揃ったら、楽器をチューニングして練習のテンポを決めましょう。','파트 악보를 준비한 뒤 악기를 조율하고 합주 템포를 정하세요.',
+    'Con las partituras listas, afina y marca el tempo del ensayo.',
+    'Une fois les partitions prêtes, accordez votre instrument et fixez le tempo de la répétition.',
+    'Die Stimmen sind fertig? Stimme dein Instrument und lege das Probentempo fest.'
+  ],
+  recording: [
+    'Before sharing a recording, preview five seconds of compressed video on iPhone or iPad.',
+    '分享录屏前，在 iPhone 或 iPad 上预览 5 秒压缩效果。','分享螢幕錄影前，在 iPhone 或 iPad 上預覽 5 秒壓縮效果。',
+    '録画を共有する前に、iPhone や iPad で圧縮後の映像を5秒間プレビュー。','녹화 영상을 공유하기 전에 iPhone이나 iPad에서 압축 결과를 5초간 미리 보세요.',
+    'Antes de compartir la grabación, previsualiza cinco segundos del vídeo comprimido en el iPhone o iPad.',
+    'Avant le partage, prévisualisez cinq secondes de la vidéo compressée sur iPhone ou iPad.',
+    'Prüfe vor dem Teilen fünf Sekunden der komprimierten Aufnahme auf dem iPhone oder iPad.'
+  ],
+  sizeLimit: [
+    'Need to fit an upload limit? Set a target file size on iPhone or iPad.',
+    '上传有大小限制？在 iPhone 或 iPad 上指定目标文件大小。','上傳有大小限制？在 iPhone 或 iPad 上指定目標檔案大小。',
+    'アップロードの上限に合わせて、iPhone や iPad で目標サイズを指定。','업로드 용량에 맞춰 iPhone이나 iPad에서 목표 파일 크기를 지정하세요.',
+    '¿Hay un límite de subida? Fija el tamaño deseado del archivo en el iPhone o iPad.',
+    'La taille du fichier est limitée ? Choisissez une taille cible sur iPhone ou iPad.',
+    'Upload zu groß? Lege die gewünschte Dateigröße auf dem iPhone oder iPad fest.'
+  ],
+  alert: [
+    'After an alert, check CPU, memory and free disk space on the Linux host over SSH.',
+    '收到告警后，通过 SSH 查看 Linux 主机的 CPU、内存和剩余磁盘空间。','收到警示後，透過 SSH 查看 Linux 主機的 CPU、記憶體與剩餘磁碟空間。',
+    'アラートを受けたら、SSH で Linux ホストの CPU、メモリ、ディスクの空き容量を確認。','알림을 받으면 SSH로 Linux 호스트의 CPU, 메모리, 디스크 여유 공간을 확인하세요.',
+    'Tras una alerta, comprueba por SSH la CPU, la memoria y el espacio libre del servidor Linux.',
+    'Après une alerte, vérifiez par SSH le processeur, la mémoire et l’espace disque libre du serveur Linux.',
+    'Prüfe nach einem Alarm CPU, Speicher und freien Plattenplatz des Linux-Hosts per SSH.'
+  ],
+  containers: [
+    'Container keeps restarting? Read its latest Docker logs over SSH.',
+    '容器反复重启？通过 SSH 查看最近的 Docker 日志。','容器不斷重新啟動？透過 SSH 查看最新的 Docker 日誌。',
+    'コンテナの再起動が続くときは、SSH で最新の Docker ログを確認。','컨테이너가 계속 재시작되나요? SSH로 최근 Docker 로그를 확인하세요.',
+    '¿El contenedor se reinicia sin parar? Revisa los últimos registros de Docker por SSH.',
+    'Le conteneur redémarre en boucle ? Consultez les derniers journaux Docker via SSH.',
+    'Der Container startet ständig neu? Lies die aktuellen Docker-Logs per SSH.'
+  ],
+  proxy: [
+    'If the proxy returns a 502, connect over SSH to check the upstream service.',
+    '代理返回 502 时，通过 SSH 登录主机，检查上游服务。','代理伺服器回傳 502 時，透過 SSH 登入主機，檢查上游服務。',
+    'プロキシが 502 を返したら、SSH で接続して上流のサービスを確認。','프록시가 502를 반환하면 SSH로 연결해 업스트림 서비스를 확인하세요.',
+    'Si el proxy devuelve un error 502, conéctate por SSH y revisa el servicio de origen.',
+    'Si le proxy renvoie une erreur 502, connectez-vous en SSH pour vérifier le service en amont.',
+    'Bei einem 502-Fehler des Proxys kannst du den dahinterliegenden Dienst per SSH prüfen.'
+  ],
   external: ['Third-party project','第三方项目','第三方專案','外部プロジェクト','외부 프로젝트','Proyecto externo','Projet tiers','Externes Projekt'],
   edit: ['Suggest an edit','建议修改','建議修改','修正を提案','수정 제안','Proponer cambios','Proposer une correction','Änderung vorschlagen'],
   badge: ['Embed this badge','嵌入收录徽章','嵌入收錄徽章','バッジを埋め込む','배지 삽입','Insertar insignia','Intégrer ce badge','Badge einbetten'],

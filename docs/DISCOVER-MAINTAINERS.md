@@ -20,16 +20,21 @@
 
 `content/discover/` 只存第三方项目。每个条目会生成八种语言的独立页面、每个语种两张分享图、条目 JSON 和编辑入口。缺失的文案逐字段回退到英文。列表、同类推荐、搜索词、站点地图和统计白名单均由源数据构建。首页优先展示 LocalSend、jq 和 Immich，项目撤下时自动补位。自研产品目录、购买入口、商店报价、隐私与客服页独立维护。
 
+详情页只在有明确后续任务时推荐自研产品。由维护者在 `scripts/discover.mjs` 的 `pairings` 中核对项目标识、官方仓库、产品和任务，并在 `scripts/discover-copy.mjs` 提供八种语言的任务说明。仓库地址变化、产品未上线或缺少商店地址时，构建会自动隐藏推荐。新投稿默认没有自研产品推荐，无需作者填写额外字段。
+
 安装 AI 投稿指引时只需将仓库 `skills/lesstk-discover` 文件夹复制到个人的 `~/.codex/skills/lesstk-discover`，也可直接使用网页提供的提示词。项目作者不需要安装任何代理或授权本站访问 GitHub 账号。
 
 ## 数据观察
 
 沿用 `source_metrics` 表，不需要迁移。`discover` 和 `discover:submit` 分别代表列表和投稿页，`discover:<slug>` 代表详情页。`engaged` 和 `deep` 沿用全站会话去重口径，无法据此统计页面浏览总数。详情页的官网、仓库、自研产品跳转分别计入 `website`、`repository` 和 `app`，不计为商店下载。没有外部脚本读取表单或搜索词。
 
+访客在同一标签页点击自研产品推荐，15 秒内直接打开对应产品页，并在当次访问内首次点击该页的 App Store 入口时，会为原项目记一条 `store:<产品 slug>:store` 或 `store:<产品 slug>:cn`。这项计数写入 `outbound`，不会重复增加全站商店点击或转化会话。新标签页、刷新或中途访问其他页面可能使归因缺失。只能据此观察商店点击，无法确定安装或付款。
+
 ```sql
-SELECT day, app, target, SUM(outbound) AS clicks
+SELECT day, source, app, target, SUM(outbound) AS clicks
 FROM source_metrics
-WHERE app LIKE 'discover:%' AND target IN ('website', 'repository', 'app')
-GROUP BY day, app, target
+WHERE app LIKE 'discover:%'
+  AND (target IN ('website', 'repository', 'app') OR target LIKE 'store:%')
+GROUP BY day, source, app, target
 ORDER BY day DESC, clicks DESC
 ```
