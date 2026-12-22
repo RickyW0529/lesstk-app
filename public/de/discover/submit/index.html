@@ -106,7 +106,7 @@ function entrySource() {
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=5729545a091d">
 
-<link rel="stylesheet" href="/discover.css?v=140d6346733e"><link rel="stylesheet" href="/discover-submit.css?v=d7911aa7a836">
+<link rel="stylesheet" href="/discover.css?v=140d6346733e"><link rel="stylesheet" href="/discover-submit.css?v=99a7d3fe968f">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Projekt einreichen — lesstk","url":"https://lesstk.app/de/discover/submit/","description":"Eintrag über einen Pull Request auf GitHub vorschlagen oder ändern.","inLanguage":"de"}</script>
 </head>
 <body>
@@ -177,12 +177,17 @@ function entrySource() {
       </div>
       <p role="status" data-result></p>
       <details data-json><summary>JSON</summary><textarea aria-label="JSON" readonly rows="9" spellcheck="false"></textarea></details>
-      <p>Kopiere das JSON in den GitHub-Editor. Prüfe den Pfad, committe auf einem neuen Branch und öffne einen Pull Request.</p><a class="ds-next" href="https://github.com/xlryan/lesstk-app/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" data-next aria-disabled="true">Weiter auf GitHub ↗</a>
+      <div data-pending>
+        <p>Fülle die Pflichtfelder aus, um die Datei im GitHub-Editor zu öffnen.</p>
+        <button type="button" data-check>Eingaben prüfen</button>
+      </div>
+      <p data-steps hidden>Kopiere das JSON in den GitHub-Editor. Prüfe den Pfad, committe auf einem neuen Branch und öffne einen Pull Request.</p>
+      <a class="ds-next" href="https://github.com/xlryan/lesstk-app/tree/main/content/discover" target="_blank" rel="noopener noreferrer" data-next data-editor="GitHub-Editor öffnen ↗">Projekte auf GitHub ansehen ↗</a>
       <p>Für Änderungen öffne den Eintrag in Discover. Zur Entfernung lösche nur diese Datei und erkläre im Pull Request deine Rolle im Projekt.</p>
     </div>
   </form>
 </main>
-<script type="module" src="/discover-submit.mjs?v=7f56e4beee1f"></script>
+<script type="module" src="/discover-submit.mjs?v=74f92de54d92"></script>
 
 <footer>
   <div class="container">

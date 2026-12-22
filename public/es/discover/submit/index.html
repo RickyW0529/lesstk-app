@@ -106,7 +106,7 @@ function entrySource() {
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=5729545a091d">
 
-<link rel="stylesheet" href="/discover.css?v=140d6346733e"><link rel="stylesheet" href="/discover-submit.css?v=d7911aa7a836">
+<link rel="stylesheet" href="/discover.css?v=140d6346733e"><link rel="stylesheet" href="/discover-submit.css?v=99a7d3fe968f">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Proponer un proyecto — lesstk","url":"https://lesstk.app/es/discover/submit/","description":"Envía o actualiza una ficha con una pull request en GitHub.","inLanguage":"es"}</script>
 </head>
 <body>
@@ -177,12 +177,17 @@ function entrySource() {
       </div>
       <p role="status" data-result></p>
       <details data-json><summary>JSON</summary><textarea aria-label="JSON" readonly rows="9" spellcheck="false"></textarea></details>
-      <p>Pega el JSON en el editor de GitHub. Verifica la ruta, confirma los cambios en una rama nueva y abre una solicitud de cambios.</p><a class="ds-next" href="https://github.com/xlryan/lesstk-app/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" data-next aria-disabled="true">Continuar en GitHub ↗</a>
+      <div data-pending>
+        <p>Completa los campos obligatorios para abrir el archivo en el editor de GitHub.</p>
+        <button type="button" data-check>Revisar los campos</button>
+      </div>
+      <p data-steps hidden>Pega el JSON en el editor de GitHub. Verifica la ruta, confirma los cambios en una rama nueva y abre una solicitud de cambios.</p>
+      <a class="ds-next" href="https://github.com/xlryan/lesstk-app/tree/main/content/discover" target="_blank" rel="noopener noreferrer" data-next data-editor="Abrir el editor de GitHub ↗">Ver los proyectos en GitHub ↗</a>
       <p>Edita el proyecto desde su ficha de Discover. Para retirarlo, propón eliminar solo ese archivo y explica tu relación con el proyecto en la solicitud.</p>
     </div>
   </form>
 </main>
-<script type="module" src="/discover-submit.mjs?v=7f56e4beee1f"></script>
+<script type="module" src="/discover-submit.mjs?v=74f92de54d92"></script>
 
 <footer>
   <div class="container">

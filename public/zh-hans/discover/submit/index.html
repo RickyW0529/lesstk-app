@@ -106,7 +106,7 @@ function entrySource() {
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=5729545a091d">
 
-<link rel="stylesheet" href="/discover.css?v=140d6346733e"><link rel="stylesheet" href="/discover-submit.css?v=d7911aa7a836">
+<link rel="stylesheet" href="/discover.css?v=140d6346733e"><link rel="stylesheet" href="/discover-submit.css?v=99a7d3fe968f">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"提交项目 — lesstk","url":"https://lesstk.app/zh-hans/discover/submit/","description":"通过 GitHub 合并请求提交或更新一个项目。","inLanguage":"zh-Hans"}</script>
 </head>
 <body>
@@ -177,12 +177,17 @@ function entrySource() {
       </div>
       <p role="status" data-result></p>
       <details data-json><summary>JSON</summary><textarea aria-label="JSON" readonly rows="9" spellcheck="false"></textarea></details>
-      <p>复制 JSON，在 GitHub 编辑器中粘贴完整内容。核对路径，提交到新分支，再创建 Pull Request。</p><a class="ds-next" href="https://github.com/xlryan/lesstk-app/blob/main/docs/DISCOVER.zh-Hans.md" target="_blank" rel="noopener noreferrer" data-next aria-disabled="true">前往 GitHub ↗</a>
+      <div data-pending>
+        <p>补全必填项并通过检查后，就能直接打开对应文件的 GitHub 编辑器。</p>
+        <button type="button" data-check>检查并定位待填项</button>
+      </div>
+      <p data-steps hidden>复制 JSON，在 GitHub 编辑器中粘贴完整内容。核对路径，提交到新分支，再创建 Pull Request。</p>
+      <a class="ds-next" href="https://github.com/xlryan/lesstk-app/tree/main/content/discover" target="_blank" rel="noopener noreferrer" data-next data-editor="前往 GitHub 编辑器 ↗">前往 GitHub 项目目录 ↗</a>
       <p>更新时请从 Discover 的项目详情进入编辑页。申请撤下时，只删除该项目文件，并在合并请求中说明你与项目的关系。</p>
     </div>
   </form>
 </main>
-<script type="module" src="/discover-submit.mjs?v=7f56e4beee1f"></script>
+<script type="module" src="/discover-submit.mjs?v=74f92de54d92"></script>
 
 <footer>
   <div class="container">

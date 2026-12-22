@@ -38,6 +38,21 @@ export function editorUrl(repo, slug, editing) {
   return repo + '/new/main/content/discover?filename=' + slug + '.json';
 }
 
+// Keep a real, keyboard-accessible link in every state. Use the browser's native
+// navigation so opening GitHub never depends on clipboard access or a popup.
+export function githubStep(link, pending, steps) {
+  const directory = link.href;
+  const browse = link.textContent;
+  return (url, duplicate) => {
+    const href = url || directory;
+    if (link.href !== href) link.href = href;
+    const title = url ? link.dataset.editor : browse;
+    if (link.textContent !== title) link.textContent = title;
+    pending.hidden = Boolean(url || duplicate);
+    steps.hidden = !url;
+  };
+}
+
 async function readData(path) {
   const response = await fetch(path, { credentials:'omit', cache:'no-cache' });
   if (!response.ok) throw Error('Missing project file');
@@ -65,6 +80,7 @@ async function setup(page) {
   const field = key => form.elements.namedItem(key);
   const json = get('[data-json] textarea');
   const next = get('[data-next]');
+  const updateStep = next && githubStep(next, get('[data-pending]'), get('[data-steps]'));
   const duplicate = get('[data-duplicate]');
   const error = get('[data-error]');
   const result = get('[data-result]');
@@ -94,7 +110,7 @@ async function setup(page) {
       return;
     }
   }
-  function refresh(showErrors = false) {
+  function refresh(showErrors = false, catalogLoaded = false) {
     field('repository').required = field('openSource').checked;
     get('[data-optional]').hidden = field('repository').required;
     const project = draftProject(new FormData(form));
@@ -121,15 +137,22 @@ async function setup(page) {
     const match = findDuplicate(project, catalog, edit);
     duplicate.hidden = !match;
     if (match) duplicate.href = '?edit=' + encodeURIComponent(match.slug);
-    const valid = !problem && !match;
+    const invalid = form.querySelector('input:invalid, select:invalid, textarea:invalid');
+    const valid = !invalid && !problem && !match;
     get('[data-valid]').hidden = !valid;
-    if (next) {
-      if (valid) next.href = editorUrl(label.repo, slug, edit !== null);
-      else next.removeAttribute('href');
-      next.setAttribute('aria-disabled', String(!valid));
+    updateStep?.(valid ? editorUrl(label.repo, slug, edit !== null) : '', match);
+    if (!catalogLoaded || match) {
+      result.textContent = '';
+      error.textContent = '';
     }
-    result.textContent = '';
-    error.textContent = '';
+    if (match) {
+      if (showErrors) duplicate.focus();
+      return null;
+    }
+    if (showErrors && invalid) {
+      invalid.reportValidity();
+      return null;
+    }
     if (problem) {
       const key = problem.split(':')[0];
       const input = field(key);
@@ -154,6 +177,7 @@ async function setup(page) {
     refresh();
   };
   form.onchange = () => refresh();
+  if (next) get('[data-check]').onclick = () => refresh(true);
   form.onsubmit = event => {
     event.preventDefault();
     if (refresh(true)) copyToClipboard(json.value, json, result, label);
@@ -173,7 +197,7 @@ async function setup(page) {
   // PR validation remains authoritative when the directory snapshot is unavailable.
   readData('/discover/projects.json').then(entries => {
     catalog.push(...entries);
-    refresh();
+    refresh(false, true);
   }).catch(() => {});
 }
 

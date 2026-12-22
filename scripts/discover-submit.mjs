@@ -51,7 +51,19 @@ const labels = {
   copy: ['Copy JSON','复制 JSON','複製 JSON','JSON をコピー','JSON 복사','JSON kopieren','Copier le JSON','Copiar JSON'],
   save: ['Download','下载','下載','ダウンロード','다운로드','Herunterladen','Télécharger','Descargar'],
   manual: ['Select and copy the text below.','请手动复制下方文本。','請手動複製下方文字。','以下のテキストを手動でコピーしてください。','아래 텍스트를 직접 복사하세요.','Kopiere den Text unten manuell.','Copiez le texte ci-dessous.','Copia el texto de abajo.'],
-  github: ['Continue on GitHub','前往 GitHub','前往 GitHub','GitHub に進む','GitHub로 이동','Weiter auf GitHub','Continuer sur GitHub','Continuar en GitHub'],
+  github: ['Open GitHub editor','前往 GitHub 编辑器','前往 GitHub 編輯器','GitHub エディターを開く','GitHub 편집기 열기','GitHub-Editor öffnen','Ouvrir l’éditeur GitHub','Abrir el editor de GitHub'],
+  directory: ['Browse projects on GitHub','前往 GitHub 项目目录','前往 GitHub 專案目錄','GitHub で掲載ファイルを見る','GitHub 프로젝트 목록 보기','Projekte auf GitHub ansehen','Voir les projets sur GitHub','Ver los proyectos en GitHub'],
+  check: ['Check required fields','检查并定位待填项','檢查並定位待填欄位','入力内容を確認','입력 항목 확인','Eingaben prüfen','Vérifier les champs','Revisar los campos'],
+  pending: [
+    'Complete the required fields to open your file in the GitHub editor.',
+    '补全必填项并通过检查后，就能直接打开对应文件的 GitHub 编辑器。',
+    '填妥必填欄位並通過檢查後，即可在 GitHub 編輯器開啟對應檔案。',
+    '必須項目を入力してチェックを通過すると、GitHub で対象ファイルを編集できます。',
+    '필수 항목을 작성하고 검사를 통과하면 GitHub 편집기에서 해당 파일을 열 수 있습니다.',
+    'Fülle die Pflichtfelder aus, um die Datei im GitHub-Editor zu öffnen.',
+    'Remplissez les champs obligatoires pour ouvrir le fichier dans l’éditeur GitHub.',
+    'Completa los campos obligatorios para abrir el archivo en el editor de GitHub.'
+  ],
   steps: [
     'Copy the JSON. Paste it in the GitHub editor, check the file path, commit on a new branch and open a pull request.',
     '复制 JSON，在 GitHub 编辑器中粘贴完整内容。核对路径，提交到新分支，再创建 Pull Request。',
@@ -147,7 +159,12 @@ export function submitBody(lang, repo, publicRepo = true) {
       </div>
       <p role="status" data-result></p>
       <details data-json><summary>JSON</summary><textarea aria-label="JSON" readonly rows="9" spellcheck="false"></textarea></details>
-      ${publicRepo ? `<p>${t('steps')}</p><a class="ds-next" href="${guide}" target="_blank" rel="noopener noreferrer" data-next aria-disabled="true">${t('github')} ↗</a>` : ''}
+      ${publicRepo ? `<div data-pending>
+        <p>${t('pending')}</p>
+        <button type="button" data-check>${t('check')}</button>
+      </div>
+      <p data-steps hidden>${t('steps')}</p>
+      <a class="ds-next" href="${repo}/tree/main/content/discover" target="_blank" rel="noopener noreferrer" data-next data-editor="${t('github')} ↗">${t('directory')} ↗</a>` : ''}
       <p>${t('maintain')}</p>
     </div>
   </form>

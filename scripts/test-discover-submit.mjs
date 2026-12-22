@@ -4,7 +4,7 @@ import { submitBody } from './discover-submit.mjs';
 import { locales } from './messages.mjs';
 import { parseProject } from './discover-data.mjs';
 import { translationLocales, validateProject } from '../src/discover-validate.mjs';
-import { draftProject, editorUrl, findDuplicate, projectSlug } from '../src/discover-submit.mjs';
+import { draftProject, editorUrl, findDuplicate, githubStep, projectSlug } from '../src/discover-submit.mjs';
 
 const repo = 'https://github.com/xlryan/lesstk-app';
 const project = {
@@ -37,7 +37,12 @@ test('Discover form renders without a CLI in every language and supports a close
     assert.ok(html.includes(repo + '/blob/main/skills/lesstk-discover/SKILL.md'));
     assert.ok(html.includes(repo + (lang === 'zh-Hans' ? '/blob/main/docs/DISCOVER.zh-Hans.md' : '/blob/main/CONTRIBUTING.md')));
     assert.ok(html.includes(repo + '/tree/main/content/discover'));
-    assert.ok(html.includes('data-next aria-disabled="true"'));
+    const next = html.match(/<a [^>]*data-next[^>]*>[^<]+<\/a>/)?.[0];
+    assert.ok(next?.includes('href="' + repo + '/tree/main/content/discover"'),lang);
+    assert.ok(next.includes('target="_blank" rel="noopener noreferrer"'));
+    assert.doesNotMatch(next,/aria-disabled/);
+    assert.match(html,/<button type="button" data-check>[^<]+<\/button>/);
+    assert.ok(html.includes('data-steps hidden'));
     const names = [...html.matchAll(/\bname="([^"]+)"/g)].map(match => match[1]);
     assert.equal(names.length,new Set(names).size);
     for (const key of values(project).keys()) assert.ok(names.includes(key), key);
@@ -45,11 +50,31 @@ test('Discover form renders without a CLI in every language and supports a close
       for (const field of ['summary','useCase','limitation']) assert.ok(names.includes('translations.' + lang + '.' + field));
     }
     const closed = submitBody(lang,repo,false);
-    assert.ok(!closed.includes('data-next') && !closed.includes(repo));
+    assert.ok(!closed.includes('data-next') && !closed.includes('data-check') && !closed.includes(repo));
     assert.ok(closed.includes('/discover/SKILL.md') && closed.includes('/discover/CONTRIBUTING.md'));
     assert.ok(closed.includes('data-save'));
   }
   assert.equal(headings.size,8);
+});
+
+test('GitHub always has a real destination and drops a stale filename on invalid or duplicate input', () => {
+  const directory = repo + '/tree/main/content/discover';
+  const link = {href:directory, textContent:'Browse', dataset:{editor:'Edit'}};
+  const pending = {}, steps = {};
+  const update = githubStep(link,pending,steps);
+  const state = () => [link.href,link.textContent,pending.hidden,steps.hidden];
+  update('');
+  assert.deepEqual(state(),[directory,'Browse',false,true]);
+  const create = editorUrl(repo,project.slug,false);
+  update(create);
+  assert.deepEqual(state(),[create,'Edit',true,false]);
+  update('',project);
+  assert.deepEqual(state(),[directory,'Browse',true,true]);
+  const edit = editorUrl(repo,project.slug,true);
+  update(edit);
+  assert.deepEqual(state(),[edit,'Edit',true,false]);
+  update('');
+  assert.deepEqual(state(),[directory,'Browse',false,true]);
 });
 
 test('Discover form round-trips existing translations and validates with the same parser as a PR', () => {

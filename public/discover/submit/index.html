@@ -106,7 +106,7 @@ function entrySource() {
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=5729545a091d">
 
-<link rel="stylesheet" href="/discover.css?v=140d6346733e"><link rel="stylesheet" href="/discover-submit.css?v=d7911aa7a836">
+<link rel="stylesheet" href="/discover.css?v=140d6346733e"><link rel="stylesheet" href="/discover-submit.css?v=99a7d3fe968f">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Submit a project — lesstk","url":"https://lesstk.app/discover/submit/","description":"Submit or update one listing through a GitHub pull request.","inLanguage":"en"}</script>
 </head>
 <body>
@@ -177,12 +177,17 @@ function entrySource() {
       </div>
       <p role="status" data-result></p>
       <details data-json><summary>JSON</summary><textarea aria-label="JSON" readonly rows="9" spellcheck="false"></textarea></details>
-      <p>Copy the JSON. Paste it in the GitHub editor, check the file path, commit on a new branch and open a pull request.</p><a class="ds-next" href="https://github.com/xlryan/lesstk-app/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" data-next aria-disabled="true">Continue on GitHub ↗</a>
+      <div data-pending>
+        <p>Complete the required fields to open your file in the GitHub editor.</p>
+        <button type="button" data-check>Check required fields</button>
+      </div>
+      <p data-steps hidden>Copy the JSON. Paste it in the GitHub editor, check the file path, commit on a new branch and open a pull request.</p>
+      <a class="ds-next" href="https://github.com/xlryan/lesstk-app/tree/main/content/discover" target="_blank" rel="noopener noreferrer" data-next data-editor="Open GitHub editor ↗">Browse projects on GitHub ↗</a>
       <p>For updates, open the project in Discover and edit its file. To request removal, propose deleting only that file and explain your role in the pull request.</p>
     </div>
   </form>
 </main>
-<script type="module" src="/discover-submit.mjs?v=7f56e4beee1f"></script>
+<script type="module" src="/discover-submit.mjs?v=74f92de54d92"></script>
 
 <footer>
   <div class="container">
