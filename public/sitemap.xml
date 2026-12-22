@@ -58,6 +58,8 @@
   <url><loc>https://lesstk.app/apps/tidy-sense/</loc></url>
   <url><loc>https://lesstk.app/apps/quaver/</loc></url>
   <url><loc>https://lesstk.app/apps/storycards/</loc></url>
+  <url><loc>https://lesstk.app/apps/tendea/</loc></url>
+  <url><loc>https://lesstk.app/apps/easyread/</loc></url>
   <url><loc>https://lesstk.app/zh-hans/discover/</loc></url>
   <url><loc>https://lesstk.app/zh-hant/discover/</loc></url>
   <url><loc>https://lesstk.app/ja/discover/</loc></url>
@@ -464,4 +466,18 @@
   <url><loc>https://lesstk.app/es/apps/storycards/</loc></url>
   <url><loc>https://lesstk.app/fr/apps/storycards/</loc></url>
   <url><loc>https://lesstk.app/de/apps/storycards/</loc></url>
+  <url><loc>https://lesstk.app/zh-hans/apps/tendea/</loc></url>
+  <url><loc>https://lesstk.app/zh-hant/apps/tendea/</loc></url>
+  <url><loc>https://lesstk.app/ja/apps/tendea/</loc></url>
+  <url><loc>https://lesstk.app/ko/apps/tendea/</loc></url>
+  <url><loc>https://lesstk.app/es/apps/tendea/</loc></url>
+  <url><loc>https://lesstk.app/fr/apps/tendea/</loc></url>
+  <url><loc>https://lesstk.app/de/apps/tendea/</loc></url>
+  <url><loc>https://lesstk.app/zh-hans/apps/easyread/</loc></url>
+  <url><loc>https://lesstk.app/zh-hant/apps/easyread/</loc></url>
+  <url><loc>https://lesstk.app/ja/apps/easyread/</loc></url>
+  <url><loc>https://lesstk.app/ko/apps/easyread/</loc></url>
+  <url><loc>https://lesstk.app/es/apps/easyread/</loc></url>
+  <url><loc>https://lesstk.app/fr/apps/easyread/</loc></url>
+  <url><loc>https://lesstk.app/de/apps/easyread/</loc></url>
 </urlset>
