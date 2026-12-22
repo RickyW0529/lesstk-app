@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { regions } from '../src/storefront.mjs';
-import { amount, bundles, parseLookup, parsePage, purchases, readStore, themes } from './apple-store.mjs';
+import { amount, bundles, parseLookup, parsePage, purchases, readStore, request, themes } from './apple-store.mjs';
 import { prices, storeOffer, storeNotice } from './prices.mjs';
 import { planSync } from './sync-store.mjs';
 
@@ -61,6 +61,24 @@ test('validate publisher, app, region, currency, price and purchases together',(
   assert.deepEqual(purchases('ai-server',[
     pair('AI Server Pro 年訂閱','HK$228.00'),pair('AI Server Pro 月訂閱','HK$32.00'),
     pair('AI Server Pro 終身版','HK$688.00')],'HKD'),{monthly:32,yearly:228,lifetime:688});
+});
+
+test('a permanent product rename must stay on the same Apple storefront and app ID',async()=>{
+  const target=listing.url.replace('lesstk-video-compressor','new-name');
+  const identity={code:'US',id:track.trackId};
+  const read=(location,status=301,app=identity)=>request(listing.url,app,async(url,options)=>{
+    assert.equal(options.redirect,'manual');
+    if (url===listing.url) return Response.redirect(location,status);
+    assert.equal(url,target);
+    return new Response('renamed');
+  });
+  assert.equal(await read(target),'renamed');
+  await assert.rejects(read(target,302),/HTTP 302/);
+  await assert.rejects(read(target,301,null),/HTTP 301/);
+  for (const bad of [target.replace('/us/','/hk/'),target+'1',target.replace('apple.com','example.org')]) {
+    await assert.rejects(read(bad),/Wrong storefront or app ID/);
+  }
+  await assert.rejects(request(listing.url,identity,async()=>Response.redirect(target,301)),/HTTP 301/);
 });
 
 test('only verified native Mac availability promotes Video Compressor, once, without changing prices',()=>{

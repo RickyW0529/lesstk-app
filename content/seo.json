@@ -21,7 +21,7 @@
     },
     {
       "q": "Which Apple devices and OS versions are supported?",
-      "a": "All released apps support iPhone with iOS 17 or later and iPad with iPadOS 17 or later. Lesstk SSH and Quaver also run on macOS 14 or later. Quaver supports remote control from Apple Watch with watchOS 10 or later. TidySense targets Macs with Apple silicon and macOS 15 or later. Minimum versions for Pick and Paper are not yet confirmed."
+      "a": "All released apps support iPhone with iOS 17 or later and iPad with iPadOS 17 or later. Lesstk SSH and Quaver also run on macOS 14 or later. Lesstk Video Compressor for Mac requires macOS 14 or later. Check its product page for availability. Quaver supports remote control from Apple Watch with watchOS 10 or later. TidySense targets Macs with Apple silicon and macOS 15 or later. Minimum versions for Pick and Paper are not yet confirmed."
     }
   ]
 }

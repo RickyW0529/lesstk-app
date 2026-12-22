@@ -141,9 +141,18 @@ export function parsePage(html, code, slug, id, listing) {
   return result;
 }
 
-async function request(url) {
-  const res = await fetch(url,{redirect:'error',signal:AbortSignal.timeout(25000),
-    headers:{'User-Agent':'lesstk.app/1.0 (App Store price check; hello@lesstk.app)'}});
+export async function request(url, listing, fetchPage=fetch) {
+  const options = {redirect:'manual',signal:AbortSignal.timeout(25000),
+    headers:{'User-Agent':'lesstk.app/1.0 (App Store price check; hello@lesstk.app)'}};
+  let res = await fetchPage(url,options);
+  // A renamed product can get a new slug before Lookup caches expire.
+  // Accept one permanent rename only within the same Apple storefront and app.
+  if (listing && (res.status===301 || res.status===308)) {
+    await res.body?.cancel();
+    const target = listingUrl(res.headers.get('location'),listing.code,listing.id);
+    requireValue(target!==url,'Unchanged App Store redirect');
+    res = await fetchPage(target,options);
+  }
   if (!res.ok) throw Error('Apple HTTP '+res.status);
   return res.text();
 }
@@ -194,7 +203,7 @@ export async function readStore(snapshot, get=request, wait=pause) {
       const {code,slug,id}=queue.shift();
       const listing=catalog[code][slug];
       try {
-        catalog[code][slug]=await retry(async()=>parsePage(await get(listing.url),code,slug,id,listing));
+        catalog[code][slug]=await retry(async()=>parsePage(await get(listing.url,{code,id}),code,slug,id,listing));
       } catch(err) {
         failures.push(code+' '+slug+': '+err.message);
       }

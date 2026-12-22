@@ -16,7 +16,8 @@ function offers(html,count) {
     .flatMap(([,data])=>JSON.parse(data)['@graph'] || [])
     .filter(app=>app['@type']==='SoftwareApplication' && Array.isArray(app.offers));
   if (software.length!==count) throw Error('Incomplete software data');
-  return software.map(({downloadUrl,offers})=>({downloadUrl,offers}));
+  return software.map(({downloadUrl,offers,softwareVersion,operatingSystem,creativeWorkStatus})=>
+    ({downloadUrl,offers,softwareVersion,operatingSystem,creativeWorkStatus}));
 }
 
 async function compare(path,count) {

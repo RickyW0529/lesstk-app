@@ -14,7 +14,8 @@
 - `download` 表示下载价。`monthly`、`yearly`、`lifetime`、`trial` 和 `themes` 分别记录月付、年付、买断、试用和每款主题价格。主题同价时网页合并显示。商店链接优先使用美区，其次选择其他可用地区。路径名不同时使用 `storeSlug`，中国大陆链接使用 `appStoreUrlCN`。
 - 币种、可用性和价格取决于商店地区，语言决定标签和数字格式。无地区偏好时显示标明地区的默认报价。静态 HTML 与 llms.txt 含默认报价，JSON-LD 为每个有售地区生成独立的 Offer。price 仅描述下载价，内购金额列入 description。
 - `checkedAt` 是发布快照的核验日期。日常无变化时仅记录 Actions 摘要。若发现变化，任务更新清单和快照，执行 `npm run check`，通过后提交并直接调用 Cloudflare 发布流程。发布后核验 8 个首页和 40 个产品页。上轮若提交成功但未上线，下次检查到首页报价不匹配会重新发布。
-- 请求出错、商店跳转、数据矛盾、内购缺项、出现未知内购或某款应用在全部地区消失时，同步停止并在 Actions 报错。先查看运行记录，再决定重跑或更新 `scripts/apple-store.mjs` 的识别规则和测试。更换收费模式时，还需复核产品权益与 FAQ 文案。
+- 视频压缩的 Mac 版在审核期间由清单中的 `pendingMac` 提供提示。美区完整商品页的应用 ID、规范网址、Mac 平台和 Mac 截图均核实后，同步任务才会将 macOS 加入可下载平台，切换状态并移除提示。后续检查缺少截图不会撤销发布。此操作只更新官网。线上校验也会比对版本号、平台和发布状态。
+- Apple 更改商品名称时，只接受一次指向同一商店地区、同一应用 ID 的 Apple 商品页永久跳转。请求出错、其他跳转、数据矛盾、内购缺项、出现未知内购或某款应用在全部地区消失时，同步停止并在 Actions 报错。先查看运行记录，再决定重跑或更新 `scripts/apple-store.mjs` 的识别规则和测试。更换收费模式时，还需复核产品权益与 FAQ 文案。
 - 本地只读检查使用 `npm run store:check`。需要落盘时运行 `npm run store:sync`，再执行 `npm run check`。可用 `node scripts/verify-store.mjs` 比对当前构建与线上报价。误发布时先暂停同步，回退对应同步提交并推送 main，核对官网后修复规则再启用。公开仓库连续 60 天无活动时，[GitHub 可能停用计划任务](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)，可在 Actions 里重新启用。
 
 ### 2026 年 12 月 21 日的初始核对记录
