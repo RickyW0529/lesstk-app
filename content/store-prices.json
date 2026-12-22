@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-21",
+  "checkedAt": "2026-12-22",
   "apps": {
     "ai-server": {
       "id": 6841816432,
@@ -59,18 +59,18 @@
       "regions": {
         "US": {"currency": "USD", "download": 0, "lifetime": 3.99, "trial": 0, "themes": {"Cream Ragdoll": 1, "Ginger Cat": 1, "Tuxedo Jazz": 1, "British Shorthair": 1, "Moonlit Pines": 1, "Christmas Carol": 1}},
         "CN": {"currency": "CNY", "download": 0, "lifetime": 28, "trial": 0, "themes": {"Cream Ragdoll": 8, "Ginger Cat": 8, "Tuxedo Jazz": 8, "British Shorthair": 8, "Moonlit Pines": 8, "Christmas Carol": 8}},
-        "HK": {"currency": "HKD", "download": 0, "lifetime": 32, "trial": 0, "themes": {"Cream Ragdoll": 8, "Ginger Cat": 8, "Tuxedo Jazz": 8, "British Shorthair": 8, "Moonlit Pines": 8, "Christmas Carol": 8}, "storeSlug": "quaver-節拍器與調音器"},
-        "TW": {"currency": "TWD", "download": 0, "lifetime": 120, "trial": 0, "themes": {"Cream Ragdoll": 30, "Ginger Cat": 30, "Tuxedo Jazz": 30, "British Shorthair": 30, "Moonlit Pines": 30, "Christmas Carol": 30}, "storeSlug": "quaver-節拍器與調音器"},
+        "HK": {"currency": "HKD", "download": 0, "lifetime": 32, "trial": 0, "themes": {"Cream Ragdoll": 8, "Ginger Cat": 8, "Tuxedo Jazz": 8, "British Shorthair": 8, "Moonlit Pines": 8, "Christmas Carol": 8}, "storeSlug": "quaver-節拍器-調音器"},
+        "TW": {"currency": "TWD", "download": 0, "lifetime": 120, "trial": 0, "themes": {"Cream Ragdoll": 30, "Ginger Cat": 30, "Tuxedo Jazz": 30, "British Shorthair": 30, "Moonlit Pines": 30, "Christmas Carol": 30}, "storeSlug": "quaver-節拍器-調音器"},
         "SG": {"currency": "SGD", "download": 0, "lifetime": 5.98, "trial": 0, "themes": {"Cream Ragdoll": 0.98, "Ginger Cat": 0.98, "Tuxedo Jazz": 0.98, "British Shorthair": 0.98, "Moonlit Pines": 0.98, "Christmas Carol": 0.98}},
-        "JP": {"currency": "JPY", "download": 0, "lifetime": 600, "trial": 0, "themes": {"Cream Ragdoll": 150, "Ginger Cat": 150, "Tuxedo Jazz": 150, "British Shorthair": 150, "Moonlit Pines": 150, "Christmas Carol": 150}, "storeSlug": "quaver-节拍器与调音器"},
-        "KR": {"currency": "KRW", "download": 0, "lifetime": 6600, "trial": 0, "themes": {"Cream Ragdoll": 1100, "Ginger Cat": 1100, "Tuxedo Jazz": 1100, "British Shorthair": 1100, "Moonlit Pines": 1100, "Christmas Carol": 1100}, "storeSlug": "quaver-节拍器与调音器"},
-        "DE": {"currency": "EUR", "download": 0, "lifetime": 3.99, "trial": 0, "themes": {"Cream Ragdoll": 1, "Ginger Cat": 1, "Tuxedo Jazz": 1, "British Shorthair": 1, "Moonlit Pines": 1, "Christmas Carol": 1}, "storeSlug": "quaver-节拍器与调音器"},
-        "FR": {"currency": "EUR", "download": 0, "lifetime": 3.99, "trial": 0, "themes": {"Cream Ragdoll": 1, "Ginger Cat": 1, "Tuxedo Jazz": 1, "British Shorthair": 1, "Moonlit Pines": 1, "Christmas Carol": 1}, "storeSlug": "quaver-节拍器与调音器"},
-        "ES": {"currency": "EUR", "download": 0, "lifetime": 3.99, "trial": 0, "themes": {"Cream Ragdoll": 1, "Ginger Cat": 1, "Tuxedo Jazz": 1, "British Shorthair": 1, "Moonlit Pines": 1, "Christmas Carol": 1}, "storeSlug": "quaver-节拍器与调音器"},
+        "JP": {"currency": "JPY", "download": 0, "lifetime": 600, "trial": 0, "themes": {"Cream Ragdoll": 150, "Ginger Cat": 150, "Tuxedo Jazz": 150, "British Shorthair": 150, "Moonlit Pines": 150, "Christmas Carol": 150}, "storeSlug": "quaver-节拍器-调音器"},
+        "KR": {"currency": "KRW", "download": 0, "lifetime": 6600, "trial": 0, "themes": {"Cream Ragdoll": 1100, "Ginger Cat": 1100, "Tuxedo Jazz": 1100, "British Shorthair": 1100, "Moonlit Pines": 1100, "Christmas Carol": 1100}, "storeSlug": "quaver-节拍器-调音器"},
+        "DE": {"currency": "EUR", "download": 0, "lifetime": 3.99, "trial": 0, "themes": {"Cream Ragdoll": 1, "Ginger Cat": 1, "Tuxedo Jazz": 1, "British Shorthair": 1, "Moonlit Pines": 1, "Christmas Carol": 1}, "storeSlug": "quaver-节拍器-调音器"},
+        "FR": {"currency": "EUR", "download": 0, "lifetime": 3.99, "trial": 0, "themes": {"Cream Ragdoll": 1, "Ginger Cat": 1, "Tuxedo Jazz": 1, "British Shorthair": 1, "Moonlit Pines": 1, "Christmas Carol": 1}, "storeSlug": "quaver-节拍器-调音器"},
+        "ES": {"currency": "EUR", "download": 0, "lifetime": 3.99, "trial": 0, "themes": {"Cream Ragdoll": 1, "Ginger Cat": 1, "Tuxedo Jazz": 1, "British Shorthair": 1, "Moonlit Pines": 1, "Christmas Carol": 1}, "storeSlug": "quaver-节拍器-调音器"},
         "GB": {"currency": "GBP", "download": 0, "lifetime": 3.99, "trial": 0, "themes": {"Cream Ragdoll": 1, "Ginger Cat": 1, "Tuxedo Jazz": 1, "British Shorthair": 1, "Moonlit Pines": 1, "Christmas Carol": 1}},
         "CA": {"currency": "CAD", "download": 0, "lifetime": 4.99, "trial": 0, "themes": {"Cream Ragdoll": 1, "Ginger Cat": 1, "Tuxedo Jazz": 1, "British Shorthair": 1, "Moonlit Pines": 1, "Christmas Carol": 1}},
         "AU": {"currency": "AUD", "download": 0, "lifetime": 5.99, "trial": 0, "themes": {"Cream Ragdoll": 2, "Ginger Cat": 2, "Tuxedo Jazz": 2, "British Shorthair": 2, "Moonlit Pines": 2, "Christmas Carol": 2}},
-        "MX": {"currency": "MXN", "download": 0, "lifetime": 89, "trial": 0, "themes": {"Cream Ragdoll": 19, "Ginger Cat": 19, "Tuxedo Jazz": 19, "British Shorthair": 19, "Moonlit Pines": 19, "Christmas Carol": 19}, "storeSlug": "quaver-节拍器与调音器"}
+        "MX": {"currency": "MXN", "download": 0, "lifetime": 89, "trial": 0, "themes": {"Cream Ragdoll": 19, "Ginger Cat": 19, "Tuxedo Jazz": 19, "British Shorthair": 19, "Moonlit Pines": 19, "Christmas Carol": 19}, "storeSlug": "quaver-节拍器-调音器"}
       }
     },
     "storycards": {
