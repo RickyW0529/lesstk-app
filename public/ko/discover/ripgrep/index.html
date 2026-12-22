@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ripgrep — lesstk Discover</title>
+<meta name="description" content="Git 무시 규칙에 따라 소스 코드를 검색합니다.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/ko/discover/ripgrep/">
+<meta property="og:description" content="Git 무시 규칙에 따라 소스 코드를 검색합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/ko/discover/ripgrep/">
+<meta name="twitter:description" content="Git 무시 규칙에 따라 소스 코드를 검색합니다.">
+<meta property="og:site_name" content="lesstk">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="ripgrep — lesstk Discover">
+<meta property="og:image" content="https://lesstk.app/assets/discover/ko/ripgrep-og.png?v=d95d3f0c5e72">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ripgrep — lesstk Discover">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@xiaolianme">
+<meta name="twitter:title" content="ripgrep — lesstk Discover">
+<meta name="twitter:image" content="https://lesstk.app/assets/discover/ko/ripgrep-x.png?v=189c31973771">
+<meta name="twitter:image:alt" content="ripgrep — lesstk Discover">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/discover/ripgrep/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/discover/ripgrep/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/discover/ripgrep/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/discover/ripgrep/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/discover/ripgrep/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/discover/ripgrep/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/discover/ripgrep/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/discover/ripgrep/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/discover/ripgrep/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=5729545a091d">
+
+<link rel="stylesheet" href="/discover.css?v=1e1bad8a66ef">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"ripgrep — lesstk Discover","url":"https://lesstk.app/ko/discover/ripgrep/","description":"Git 무시 규칙에 따라 소스 코드를 검색합니다.","inLanguage":"ko","about":{"@type":"Thing","name":"ripgrep","url":"https://github.com/BurntSushi/ripgrep"}}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/ko/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="언어"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko" selected>한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/ko/#apps">앱</a>
+      <a class="l" href="/ko/discover/" aria-current="page">둘러보기</a>
+      <a class="l" href="/ko/ssh/#tools">도구</a>
+      <a class="l" href="/ko/ssh/#guides">가이드</a>
+      <a class="l" href="/ko/#letter">소개</a>
+      <a class="btn" href="/ko/discover/submit/">프로젝트 등록 <span class="arr">→</span></a>
+      <details class="mobile-nav"><summary aria-label="메뉴"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/ko/#apps">앱</a>
+      <a class="l" href="/ko/discover/" aria-current="page">둘러보기</a>
+      <a class="l" href="/ko/ssh/#tools">도구</a>
+      <a class="l" href="/ko/ssh/#guides">가이드</a>
+      <a class="l" href="/ko/#letter">소개</a><a href="/ko/support/">지원</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<main class="container dc">
+    <div class="dc-crumb"><a href="/ko/discover/">← 도구 둘러보기</a> / <a href="/ko/discover/?category=developer">개발</a></div>
+    <header class="dc-detail dc-developer">
+      <div><span class="dc-meta mono">외부 프로젝트 · 개발 · 무료 · 오픈 소스</span>
+        <h1>ripgrep</h1><p><span lang="ko">Git 무시 규칙에 따라 소스 코드를 검색합니다.</span></p>
+        <div class="dc-actions"><a href="https://github.com/BurntSushi/ripgrep" class="btn big" rel="noopener noreferrer ugc" target="_blank" data-discover="website">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="dc-print" aria-hidden="true"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9 3 16 10 23M22 9l7 7-7 7M19 4l-6 24"/></svg></div>
+    </header>
+    <div class="dc-notes"><div><h2>활용 사례</h2><p><span lang="ko">이름을 바꾼 함수의 참조 위치를 찾습니다.</span></p></div>
+      <div><h2>주의 사항</h2><p><span lang="ko">기본적으로 숨김 파일을 건너뜁니다.</span></p></div></div>
+    <div class="dc-actions dc-manage"><a class="link" href="/ko/discover/submit/?edit=ripgrep">수정 제안 ↗</a>
+      <details class="dc-badge"><summary>배지 삽입</summary>
+        <div><img src="/assets/discover/badge.svg" alt="Featured on lesstk" width="188" height="40"><button type="button" class="btn ghost" data-badge data-copied="복사됨">Markdown 복사</button></div>
+        <textarea aria-label="Markdown" rows="3" readonly>[![Featured on lesstk](https://lesstk.app/assets/discover/badge.svg)](https://lesstk.app/discover/ripgrep/)</textarea>
+      </details>
+    </div>
+    <h2 class="dc-heading">같은 분류의 도구</h2><div class="dc-list"><a class="dc-item dc-developer" href="/ko/discover/homebrew/" data-category="developer" data-pricing="free" data-open="true" data-terms="homebrew Install and update software from the terminal on macOS or Linux. Set up a new Mac with a list of development tools. 새 Mac에 개발 도구를 설치합니다.">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9 3 16 10 23M22 9l7 7-7 7M19 4l-6 24"/></svg></span>
+    <span class="dc-name"><strong>Homebrew</strong><small>개발</small></span>
+    <span class="dc-description"><span lang="ko">macOS와 Linux 터미널에서 소프트웨어를 설치하고 업데이트합니다.</span></span>
+    <span class="dc-type"><span>오픈 소스</span>무료</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-developer" href="/ko/discover/hyperfine/" data-category="developer" data-pricing="free" data-open="true" data-terms="hyperfine Compare the runtime of shell commands over repeated runs. Time two versions of a build script. 빌드 스크립트 두 버전의 시간을 잽니다.">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9 3 16 10 23M22 9l7 7-7 7M19 4l-6 24"/></svg></span>
+    <span class="dc-name"><strong>hyperfine</strong><small>개발</small></span>
+    <span class="dc-description"><span lang="ko">명령을 반복 실행해 소요 시간을 비교합니다.</span></span>
+    <span class="dc-type"><span>오픈 소스</span>무료</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-developer" href="/ko/discover/jq/" data-category="developer" data-pricing="free" data-open="true" data-terms="jq Filter and reshape JSON in the terminal. Extract the names of failed jobs from an API response. API 응답에서 실패한 작업 이름을 추출합니다.">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9 3 16 10 23M22 9l7 7-7 7M19 4l-6 24"/></svg></span>
+    <span class="dc-name"><strong>jq</strong><small>개발</small></span>
+    <span class="dc-description"><span lang="ko">터미널에서 JSON을 필터링하고 변환합니다.</span></span>
+    <span class="dc-type"><span>오픈 소스</span>무료</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a></div>
+    <a class="dc-related" data-discover="app" href="/ko/apps/ai-server/"><span>lesstk 앱</span> Lesstk SSH →</a>
+  </main><script type="module" src="/discover.mjs?v=e8b25b143117"></script>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="언어"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko" selected>한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/ko/#apps">앱</a></li>
+        <li><a href="/ko/discover/">둘러보기</a></li>
+        <li><a href="/ko/discover/submit/">프로젝트 등록</a></li>
+        <li><a href="/ko/#details">세부 정보</a></li>
+        <li><a href="/ko/#promise">가격</a></li>
+        <li><a href="/ko/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/ko/ssh/">SSH 가이드 및 도구</a></li>
+        <li><a href="/ko/privacy/">개인정보 보호</a></li>
+        <li><a href="/ko/support/">지원</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac에서 디자인하고 개발했습니다</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=9d0c1d01bf7c"></script>
+<script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
+<script type="module" src="/metrics.js?v=f61ea3dfe760"></script>
+</body>
+</html>

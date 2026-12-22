@@ -1,0 +1,49 @@
+{
+  "slug": "syncthing",
+  "name": "Syncthing",
+  "website": "https://syncthing.net/",
+  "repository": "https://github.com/syncthing/syncthing",
+  "category": "productivity",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Keep folders in sync directly between computers.",
+  "useCase": "Share a working folder between a laptop and a desktop.",
+  "limitation": "Deletions can propagate to other devices.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "在多台电脑之间直接同步文件夹。",
+      "useCase": "在笔记本和台式机间同步工作目录。",
+      "limitation": "删除操作可能同步到其他设备。"
+    },
+    "zh-Hant": {
+      "summary": "在多台電腦之間直接同步資料夾。",
+      "useCase": "在筆電與桌上型電腦之間同步工作目錄。",
+      "limitation": "刪除操作可能同步到其他裝置。"
+    },
+    "ja": {
+      "summary": "複数のパソコン間でフォルダーを直接同期。",
+      "useCase": "ノート PC とデスクトップで作業フォルダーを共有。",
+      "limitation": "削除も他の端末に反映されます。"
+    },
+    "ko": {
+      "summary": "컴퓨터 간에 폴더를 직접 동기화합니다.",
+      "useCase": "노트북과 데스크톱에서 작업 폴더를 공유합니다.",
+      "limitation": "삭제도 다른 기기에 반영될 수 있습니다."
+    },
+    "de": {
+      "summary": "Ordner direkt zwischen Computern synchronisieren.",
+      "useCase": "Einen Arbeitsordner auf Laptop und Desktop teilen.",
+      "limitation": "Löschungen können auf andere Geräte übertragen werden."
+    },
+    "fr": {
+      "summary": "Synchroniser des dossiers directement entre ordinateurs.",
+      "useCase": "Partager un dossier entre un portable et un ordinateur fixe.",
+      "limitation": "Les suppressions peuvent se propager aux autres appareils."
+    },
+    "es": {
+      "summary": "Sincroniza carpetas directamente entre equipos.",
+      "useCase": "Comparte una carpeta entre el portátil y el equipo de escritorio.",
+      "limitation": "Los archivos borrados pueden desaparecer en otros equipos."
+    }
+  }
+}

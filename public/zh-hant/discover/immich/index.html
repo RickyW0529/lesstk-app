@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-Hant" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immich — lesstk Discover</title>
+<meta name="description" content="在自己的伺服器上整理照片和影片。">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/zh-hant/discover/immich/">
+<meta property="og:description" content="在自己的伺服器上整理照片和影片。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/zh-hant/discover/immich/">
+<meta name="twitter:description" content="在自己的伺服器上整理照片和影片。">
+<meta property="og:site_name" content="lesstk">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Immich — lesstk Discover">
+<meta property="og:image" content="https://lesstk.app/assets/discover/zh-hant/immich-og.png?v=bf5e34604c8d">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Immich — lesstk Discover">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@xiaolianme">
+<meta name="twitter:title" content="Immich — lesstk Discover">
+<meta name="twitter:image" content="https://lesstk.app/assets/discover/zh-hant/immich-x.png?v=e9e32cabda22">
+<meta name="twitter:image:alt" content="Immich — lesstk Discover">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/discover/immich/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/discover/immich/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/discover/immich/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/discover/immich/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/discover/immich/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/discover/immich/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/discover/immich/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/discover/immich/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/discover/immich/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=5729545a091d">
+
+<link rel="stylesheet" href="/discover.css?v=1e1bad8a66ef">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Immich — lesstk Discover","url":"https://lesstk.app/zh-hant/discover/immich/","description":"在自己的伺服器上整理照片和影片。","inLanguage":"zh-Hant","about":{"@type":"Thing","name":"Immich","url":"https://immich.app/"}}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/zh-hant/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/zh-hant/#apps">應用程式</a>
+      <a class="l" href="/zh-hant/discover/" aria-current="page">探索</a>
+      <a class="l" href="/zh-hant/ssh/#tools">工具</a>
+      <a class="l" href="/zh-hant/ssh/#guides">指南</a>
+      <a class="l" href="/zh-hant/#letter">關於</a>
+      <a class="btn" href="/zh-hant/discover/submit/">提交專案 <span class="arr">→</span></a>
+      <details class="mobile-nav"><summary aria-label="選單"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/zh-hant/#apps">應用程式</a>
+      <a class="l" href="/zh-hant/discover/" aria-current="page">探索</a>
+      <a class="l" href="/zh-hant/ssh/#tools">工具</a>
+      <a class="l" href="/zh-hant/ssh/#guides">指南</a>
+      <a class="l" href="/zh-hant/#letter">關於</a><a href="/zh-hant/support/">支援</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<main class="container dc">
+    <div class="dc-crumb"><a href="/zh-hant/discover/">← 工具精選</a> / <a href="/zh-hant/discover/?category=photo">攝影</a></div>
+    <header class="dc-detail dc-photo">
+      <div><span class="dc-meta mono">第三方專案 · 攝影 · 免費 · 開源</span>
+        <h1>Immich</h1><p><span lang="zh-Hant">在自己的伺服器上整理照片和影片。</span></p>
+        <div class="dc-actions"><a href="https://immich.app/" class="btn big" rel="noopener noreferrer ugc" target="_blank" data-discover="website">前往官網 ↗</a>
+        <a href="https://github.com/immich-app/immich" class="btn big ghost" rel="noopener noreferrer ugc" target="_blank" data-discover="repository">GitHub ↗</a></div>
+      </div>
+      <div class="dc-print" aria-hidden="true"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a12 12 0 1 0 .01 0M10 26l5-10-4-10m15 17H13M6 11h17m-6 0 5 11m-7-1 7-14"/></svg></div>
+    </header>
+    <div class="dc-notes"><div><h2>適用情境</h2><p><span lang="zh-Hant">在同一個圖庫瀏覽多支手機拍攝的家庭照片。</span></p></div>
+      <div><h2>使用限制</h2><p><span lang="zh-Hant">須自行管理儲存空間、更新與備份。</span></p></div></div>
+    <div class="dc-actions dc-manage"><a class="link" href="/zh-hant/discover/submit/?edit=immich">建議修改 ↗</a>
+      <details class="dc-badge"><summary>嵌入收錄徽章</summary>
+        <div><img src="/assets/discover/badge.svg" alt="Featured on lesstk" width="188" height="40"><button type="button" class="btn ghost" data-badge data-copied="已複製">複製 Markdown</button></div>
+        <textarea aria-label="Markdown" rows="3" readonly>[![Featured on lesstk](https://lesstk.app/assets/discover/badge.svg)](https://lesstk.app/discover/immich/)</textarea>
+      </details>
+    </div>
+    <h2 class="dc-heading">同類工具</h2><div class="dc-list"><a class="dc-item dc-photo" href="/zh-hant/discover/darktable/" data-category="photo" data-pricing="free" data-open="true" data-terms="darktable Catalog RAW photos and edit them without changing the originals. Organize a shoot and export selected edits. 整理一次拍攝的照片，匯出選定的修圖版本。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a12 12 0 1 0 .01 0M10 26l5-10-4-10m15 17H13M6 11h17m-6 0 5 11m-7-1 7-14"/></svg></span>
+    <span class="dc-name"><strong>darktable</strong><small>攝影</small></span>
+    <span class="dc-description"><span lang="zh-Hant">管理 RAW 圖庫並保留原檔進行編輯。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-photo" href="/zh-hant/discover/imageoptim/" data-category="photo" data-pricing="free" data-open="true" data-terms="imageoptim Compress web images on a Mac and strip metadata. Reduce the size of screenshots for a product page. 縮小產品頁截圖的檔案大小。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a12 12 0 1 0 .01 0M10 26l5-10-4-10m15 17H13M6 11h17m-6 0 5 11m-7-1 7-14"/></svg></span>
+    <span class="dc-name"><strong>ImageOptim</strong><small>攝影</small></span>
+    <span class="dc-description"><span lang="zh-Hant">在 Mac 上壓縮網頁圖片，移除中繼資料。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-photo" href="/zh-hant/discover/nomacs/" data-category="photo" data-pricing="free" data-open="true" data-terms="nomacs Compare images in sync across multiple viewer windows. Zoom into matching details in two exports. 同時放大兩份匯出圖片的相同細節。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a12 12 0 1 0 .01 0M10 26l5-10-4-10m15 17H13M6 11h17m-6 0 5 11m-7-1 7-14"/></svg></span>
+    <span class="dc-name"><strong>nomacs</strong><small>攝影</small></span>
+    <span class="dc-description"><span lang="zh-Hant">同步操作多個檢視視窗，比較照片。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a></div>
+    <a class="dc-related" data-discover="app" href="/zh-hant/apps/tidy-sense/"><span>lesstk 自家應用程式</span> TidySense →</a>
+  </main><script type="module" src="/discover.mjs?v=e8b25b143117"></script>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/zh-hant/#apps">應用程式</a></li>
+        <li><a href="/zh-hant/discover/">探索</a></li>
+        <li><a href="/zh-hant/discover/submit/">提交專案</a></li>
+        <li><a href="/zh-hant/#details">設計細節</a></li>
+        <li><a href="/zh-hant/#promise">價格</a></li>
+        <li><a href="/zh-hant/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/zh-hant/ssh/">SSH 指南與工具</a></li>
+        <li><a href="/zh-hant/privacy/">隱私權</a></li>
+        <li><a href="/zh-hant/support/">支援</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上設計與開發</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=9d0c1d01bf7c"></script>
+<script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
+<script type="module" src="/metrics.js?v=f61ea3dfe760"></script>
+</body>
+</html>

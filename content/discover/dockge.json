@@ -1,0 +1,49 @@
+{
+  "slug": "dockge",
+  "name": "Dockge",
+  "website": "https://github.com/louislam/dockge",
+  "repository": "https://github.com/louislam/dockge",
+  "category": "server",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Manage Docker Compose stacks in a browser.",
+  "useCase": "Edit a Compose file and restart a home server service.",
+  "limitation": "Existing stacks must follow the expected folder layout.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "在浏览器中管理 Docker Compose 应用栈。",
+      "useCase": "编辑 Compose 文件并重启家庭服务器上的服务。",
+      "limitation": "已有项目需按指定目录结构存放。"
+    },
+    "zh-Hant": {
+      "summary": "在瀏覽器管理 Docker Compose 應用程式堆疊。",
+      "useCase": "編輯 Compose 檔並重新啟動家用伺服器的服務。",
+      "limitation": "現有專案須採用指定的目錄結構。"
+    },
+    "ja": {
+      "summary": "ブラウザーで Docker Compose スタックを管理。",
+      "useCase": "Compose ファイルを編集し自宅のサービスを再起動。",
+      "limitation": "既存の構成は所定のフォルダー配置に合わせます。"
+    },
+    "ko": {
+      "summary": "브라우저에서 Docker Compose 스택을 관리합니다.",
+      "useCase": "Compose 파일 수정 후 홈 서버 서비스를 재시작합니다.",
+      "limitation": "기존 스택도 지정 폴더 구조를 따라야 합니다."
+    },
+    "de": {
+      "summary": "Docker-Compose-Stacks im Browser verwalten.",
+      "useCase": "Die Compose-Datei ändern und einen Heimdienst neu starten.",
+      "limitation": "Vorhandene Stacks brauchen die passende Ordnerstruktur."
+    },
+    "fr": {
+      "summary": "Gérer les piles Docker Compose dans le navigateur.",
+      "useCase": "Modifier un fichier Compose et relancer un service à la maison.",
+      "limitation": "Les piles existantes doivent suivre une arborescence précise."
+    },
+    "es": {
+      "summary": "Gestiona pilas de Docker Compose en el navegador.",
+      "useCase": "Edita un archivo Compose y reinicia un servicio doméstico.",
+      "limitation": "Las pilas existentes requieren una estructura de carpetas concreta."
+    }
+  }
+}

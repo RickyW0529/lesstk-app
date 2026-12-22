@@ -1,0 +1,48 @@
+name: Discover submissions
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discover-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  listing:
+    name: Discover PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+    steps:
+      - name: Check out trusted validation code only
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          # The next step fetches one GitHub merge commit in this repository.
+          persist-credentials: false
+      - name: Fetch the merge result without checking it out
+        shell: bash
+        run: |
+          git fetch --no-tags --no-recurse-submodules --depth=2 origin "refs/pull/$PR_NUMBER/merge"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse FETCH_HEAD^1)" = "$BASE_SHA"
+          test "$(git rev-parse FETCH_HEAD^2)" = "$HEAD_SHA"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Validate a single listing against the merged catalog
+        id: catalog
+        run: node scripts/discover-pr.mjs "$BASE_SHA" "$GITHUB_SHA" "$PR_AUTHOR" --if-relevant --stage-reviewed
+      - name: Build and test with base code and the reviewed data file
+        if: steps.catalog.outputs.listing == 'true'
+        run: npm run check

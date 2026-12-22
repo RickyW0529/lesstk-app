@@ -1,0 +1,49 @@
+{
+  "slug": "netron",
+  "name": "Netron",
+  "website": "https://netron.app/",
+  "repository": "https://github.com/lutzroeder/netron",
+  "category": "ai",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Explore the graph and layers of a neural network.",
+  "useCase": "Check input dimensions before integrating a model.",
+  "limitation": "A graph view cannot measure inference speed.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "查看神经网络的计算图和各层结构。",
+      "useCase": "集成模型前检查输入维度。",
+      "limitation": "图形视图无法测量推理速度。"
+    },
+    "zh-Hant": {
+      "summary": "查看神經網路的計算圖和各層結構。",
+      "useCase": "整合模型前檢查輸入維度。",
+      "limitation": "圖形檢視無法測量推論速度。"
+    },
+    "ja": {
+      "summary": "ニューラルネットのグラフと層を表示。",
+      "useCase": "組み込み前に入力の次元を確認。",
+      "limitation": "グラフでは推論速度を計測できません。"
+    },
+    "ko": {
+      "summary": "신경망의 그래프와 계층을 살펴봅니다.",
+      "useCase": "통합 전에 입력 차원을 확인합니다.",
+      "limitation": "그래프로 추론 속도를 측정할 수 없습니다."
+    },
+    "de": {
+      "summary": "Graph und Schichten eines neuronalen Netzes erkunden.",
+      "useCase": "Vor dem Einbau die Eingabedimensionen prüfen.",
+      "limitation": "Der Graph misst keine Inferenzgeschwindigkeit."
+    },
+    "fr": {
+      "summary": "Explorer le graphe et les couches d’un réseau de neurones.",
+      "useCase": "Vérifier les dimensions d’entrée avant intégration.",
+      "limitation": "Le graphe ne mesure pas la vitesse d’inférence."
+    },
+    "es": {
+      "summary": "Explora el grafo y las capas de una red neuronal.",
+      "useCase": "Comprueba las dimensiones de entrada antes de integrar el modelo.",
+      "limitation": "El grafo no mide la velocidad de inferencia."
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "llama-cpp",
+  "name": "llama.cpp",
+  "website": "https://github.com/ggml-org/llama.cpp",
+  "repository": "https://github.com/ggml-org/llama.cpp",
+  "category": "ai",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Run GGUF language models with a C++ inference engine.",
+  "useCase": "Test how a quantized model runs on a laptop.",
+  "limitation": "Model architecture and format must be supported.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "用 C++ 推理引擎运行 GGUF 语言模型。",
+      "useCase": "在笔记本上测试量化模型的性能。",
+      "limitation": "需确认模型架构和格式受支持。"
+    },
+    "zh-Hant": {
+      "summary": "用 C++ 推論引擎執行 GGUF 語言模型。",
+      "useCase": "在筆電上測試量化模型的效能。",
+      "limitation": "須確認支援模型架構和格式。"
+    },
+    "ja": {
+      "summary": "C++ 推論エンジンで GGUF 言語モデルを実行。",
+      "useCase": "ノート PC で量子化モデルを試す。",
+      "limitation": "対応する構造と形式が必要です。"
+    },
+    "ko": {
+      "summary": "C++ 엔진으로 GGUF 언어 모델을 실행합니다.",
+      "useCase": "노트북에서 양자화 모델을 시험합니다.",
+      "limitation": "지원되는 모델 구조와 형식이 필요합니다."
+    },
+    "de": {
+      "summary": "GGUF-Sprachmodelle mit einer C++-Engine ausführen.",
+      "useCase": "Ein quantisiertes Modell auf dem Laptop testen.",
+      "limitation": "Architektur und Format müssen unterstützt werden."
+    },
+    "fr": {
+      "summary": "Exécuter des modèles GGUF avec un moteur C++.",
+      "useCase": "Tester un modèle quantifié sur un portable.",
+      "limitation": "Le format et l’architecture doivent être pris en charge."
+    },
+    "es": {
+      "summary": "Ejecuta modelos GGUF con un motor de C++.",
+      "useCase": "Prueba un modelo cuantizado en un portátil.",
+      "limitation": "El formato y la arquitectura deben ser compatibles."
+    }
+  }
+}

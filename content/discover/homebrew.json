@@ -1,0 +1,49 @@
+{
+  "slug": "homebrew",
+  "name": "Homebrew",
+  "website": "https://brew.sh/",
+  "repository": "https://github.com/Homebrew/brew",
+  "category": "developer",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Install and update software from the terminal on macOS or Linux.",
+  "useCase": "Set up a new Mac with a list of development tools.",
+  "limitation": "Software availability varies by platform.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "在 macOS 或 Linux 终端安装和更新软件。",
+      "useCase": "按清单为新 Mac 安装开发工具。",
+      "limitation": "各平台可安装的软件有所不同。"
+    },
+    "zh-Hant": {
+      "summary": "在 macOS 或 Linux 終端機安裝及更新軟體。",
+      "useCase": "按清單為新 Mac 安裝開發工具。",
+      "limitation": "各平台提供的軟體有所不同。"
+    },
+    "ja": {
+      "summary": "macOS や Linux の端末からソフトを導入・更新。",
+      "useCase": "新しい Mac に開発ツールをまとめて導入。",
+      "limitation": "対応ソフトは環境によって異なります。"
+    },
+    "ko": {
+      "summary": "macOS와 Linux 터미널에서 소프트웨어를 설치하고 업데이트합니다.",
+      "useCase": "새 Mac에 개발 도구를 설치합니다.",
+      "limitation": "플랫폼에 따라 제공되는 패키지가 다릅니다."
+    },
+    "de": {
+      "summary": "Software auf macOS oder Linux im Terminal installieren und aktualisieren.",
+      "useCase": "Einen neuen Mac mit Entwicklungstools einrichten.",
+      "limitation": "Das Angebot hängt von der Plattform ab."
+    },
+    "fr": {
+      "summary": "Installer et mettre à jour des logiciels sur macOS ou Linux via le terminal.",
+      "useCase": "Équiper un nouveau Mac d’outils de développement.",
+      "limitation": "Les logiciels disponibles varient selon la plateforme."
+    },
+    "es": {
+      "summary": "Instala y actualiza programas desde la terminal en macOS o Linux.",
+      "useCase": "Configura las herramientas de desarrollo de un Mac nuevo.",
+      "limitation": "El catálogo depende de la plataforma."
+    }
+  }
+}

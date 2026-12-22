@@ -30,6 +30,8 @@
 
 ## 가이드 및 도구
 
+- [둘러보기](https://lesstk.app/ko/discover/)
+- [프로젝트 등록](https://lesstk.app/ko/discover/submit/)
 - [SSH 가이드 및 도구](https://lesstk.app/ko/ssh/)
   - [Docker 로그 포매터](https://lesstk.app/ko/tools/docker/)
   - [Cron 표현식 해석기](https://lesstk.app/ko/tools/cron/)

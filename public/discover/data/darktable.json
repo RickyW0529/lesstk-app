@@ -1,0 +1,49 @@
+{
+  "slug": "darktable",
+  "name": "darktable",
+  "website": "https://www.darktable.org/",
+  "repository": "https://github.com/darktable-org/darktable",
+  "category": "photo",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Catalog RAW photos and edit them without changing the originals.",
+  "useCase": "Organize a shoot and export selected edits.",
+  "limitation": "The modular editing workflow takes time to learn.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "管理 RAW 图库，在保留原片的同时编辑照片。",
+      "useCase": "整理一次拍摄的照片，导出选中的修图版本。",
+      "limitation": "需要时间熟悉模块化的编辑流程。"
+    },
+    "zh-Hant": {
+      "summary": "管理 RAW 圖庫並保留原檔進行編輯。",
+      "useCase": "整理一次拍攝的照片，匯出選定的修圖版本。",
+      "limitation": "熟悉模組化編輯流程需要時間。"
+    },
+    "ja": {
+      "summary": "RAW 写真を整理し、原本を残して編集。",
+      "useCase": "撮影分を整理し選んだ写真を書き出す。",
+      "limitation": "モジュール式の編集に慣れが必要です。"
+    },
+    "ko": {
+      "summary": "RAW 사진을 정리하고 원본을 보존하며 편집합니다.",
+      "useCase": "촬영 사진을 정리하고 선택한 편집본을 내보냅니다.",
+      "limitation": "모듈식 편집에 익숙해질 시간이 필요합니다."
+    },
+    "de": {
+      "summary": "RAW-Fotos katalogisieren und verlustfrei bearbeiten.",
+      "useCase": "Eine Aufnahmeserie ordnen und ausgewählte Bilder exportieren.",
+      "limitation": "Der modulare Ablauf braucht Einarbeitung."
+    },
+    "fr": {
+      "summary": "Classer et retoucher les RAW sans modifier les originaux.",
+      "useCase": "Trier une séance et exporter les retouches choisies.",
+      "limitation": "Le montage par modules demande un apprentissage."
+    },
+    "es": {
+      "summary": "Organiza y edita archivos RAW sin modificar los originales.",
+      "useCase": "Ordena una sesión y exporta las fotos elegidas.",
+      "limitation": "El flujo modular requiere práctica."
+    }
+  }
+}

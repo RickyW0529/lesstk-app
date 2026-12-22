@@ -31,27 +31,38 @@ function checkShare(html, route, id) {
   assert.ok(!titles.has(title),title);
   titles.add(title);
   assert.ok(meta('og:locale').startsWith(id.split('-')[0]+'_'));
-  assert.equal(meta('og:image:type'), 'image/jpeg');
+  const discover = route.startsWith('/discover/');
+  assert.equal(meta('og:image:type'), discover ? 'image/png' : 'image/jpeg');
   assert.equal(meta('og:image:width'), '1200');
   assert.equal(meta('og:image:height'), '630');
   const slug = route.split('/').filter(Boolean).at(-1) || 'lesstk';
   for (const network of ['og','twitter']) {
     const icon = network==='twitter' && (route==='/' || route.startsWith('/apps/'));
     const suffix = network==='twitter' ? '-x' : '-og';
-    const file = '/assets/'+(icon?'share':'posters')+'/'+id.toLowerCase()+'/'+slug+(icon?'':suffix)+'.jpg';
+    const file = discover
+      ? '/assets/discover/'+id.toLowerCase()+'/'+(route==='/discover/'?'index':slug)+suffix+'.png'
+      : '/assets/'+(icon?'share':'posters')+'/'+id.toLowerCase()+'/'+slug+(icon?'':suffix)+'.jpg';
     const image = new URL(meta(network+':image'));
     assert.ok(meta(network+':image:alt').trim());
     assert.equal(image.origin + image.pathname, origin + file, path);
     assert.ok(!checkedImages.has(image.href),image.href);
-    checkJpeg(file, image, network==='twitter'?600:630);
+    checkImage(file, image, network==='twitter'?600:630);
   }
 }
-function checkJpeg(file, image, height) {
+function checkImage(file, image, height) {
   const path = file;
   const bytes = readFileSync('public' + file);
   const version = createHash('sha256').update(bytes).digest('hex').slice(0,12);
   assert.equal(image.search, '?v=' + version, path);
-  assert.ok(bytes.length < 5_000_000 && bytes.readUInt16BE(0) === 0xffd8, file);
+  assert.ok(bytes.length < 5_000_000, file);
+  if (path.endsWith('.png')) {
+    assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a',path);
+    assert.equal(bytes.readUInt32BE(16),1200,path);
+    assert.equal(bytes.readUInt32BE(20),height,path);
+    checkedImages.add(image.href);
+    return;
+  }
+  assert.equal(bytes.readUInt16BE(0),0xffd8,file);
   // Chrome exports baseline JPEG. Check dimensions in the start-of-frame segment.
   const frame = bytes.indexOf(Buffer.from([0xff, 0xc0]));
   assert.ok(frame > 0 && bytes.readUInt16BE(frame + 5) === height && bytes.readUInt16BE(frame + 7) === 1200, file);

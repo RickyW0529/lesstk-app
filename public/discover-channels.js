@@ -1,0 +1,1 @@
+export default new Set(["audacity","caddy","calibre","darktable","dockge","handbrake","homebrew","hyperfine","imageoptim","immich","joplin","jq","keepassxc","llama-cpp","localsend","mpv","musescore","netron","nomacs","obs-studio","ollama","onnx-runtime","prometheus","rawtherapee","restic","ripgrep","shellcheck","syncthing","uptime-kuma","whisper-cpp"]);

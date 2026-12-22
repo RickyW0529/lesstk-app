@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="de" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekt einreichen — lesstk</title>
+<meta name="description" content="Eintrag über einen Pull Request auf GitHub vorschlagen oder ändern.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/de/discover/submit/">
+<meta property="og:description" content="Eintrag über einen Pull Request auf GitHub vorschlagen oder ändern.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/de/discover/submit/">
+<meta name="twitter:description" content="Eintrag über einen Pull Request auf GitHub vorschlagen oder ändern.">
+<meta property="og:site_name" content="lesstk">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Projekt einreichen — lesstk">
+<meta property="og:image" content="https://lesstk.app/assets/discover/de/submit-og.png?v=3cbb3d6565fe">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Projekt einreichen — lesstk">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@xiaolianme">
+<meta name="twitter:title" content="Projekt einreichen — lesstk">
+<meta name="twitter:image" content="https://lesstk.app/assets/discover/de/submit-x.png?v=fe407d9b2f62">
+<meta name="twitter:image:alt" content="Projekt einreichen — lesstk">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/discover/submit/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/discover/submit/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/discover/submit/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/discover/submit/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/discover/submit/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/discover/submit/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/discover/submit/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/discover/submit/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/discover/submit/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=5729545a091d">
+
+<link rel="stylesheet" href="/discover.css?v=1e1bad8a66ef"><link rel="stylesheet" href="/discover-submit.css?v=d7911aa7a836">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Projekt einreichen — lesstk","url":"https://lesstk.app/de/discover/submit/","description":"Eintrag über einen Pull Request auf GitHub vorschlagen oder ändern.","inLanguage":"de"}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/de/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Sprache"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de" selected>Deutsch</option></select></label>
+      <a class="l" href="/de/#apps">Apps</a>
+      <a class="l" href="/de/discover/">Entdecken</a>
+      <a class="l" href="/de/ssh/#tools">Tools</a>
+      <a class="l" href="/de/ssh/#guides">Anleitungen</a>
+      <a class="l" href="/de/#letter">Über uns</a>
+      <a class="btn" href="/de/discover/">Entdecken <span class="arr">→</span></a>
+      <details class="mobile-nav"><summary aria-label="Menü"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/de/#apps">Apps</a>
+      <a class="l" href="/de/discover/">Entdecken</a>
+      <a class="l" href="/de/ssh/#tools">Tools</a>
+      <a class="l" href="/de/ssh/#guides">Anleitungen</a>
+      <a class="l" href="/de/#letter">Über uns</a><a href="/de/support/">Support</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<main class="container ds-submit">
+  <header>
+    <a href="/de/discover/" class="ds-back">← Entdecken</a>
+    <h1>Projekt einreichen</h1>
+    <p>Erstelle eine Datei im Browser und reiche sie auf GitHub als öffentlichen Pull Request zur Prüfung ein.</p>
+    <div class="ds-links"><a href="https://github.com/xlryan/lesstk-app/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Anleitung ↗</a>
+    <a href="https://github.com/xlryan/lesstk-app/blob/main/skills/lesstk-discover/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md ↗</a>
+    <button type="button" data-ai hidden>KI-Prompt kopieren</button></div>
+    <p role="status" data-ai-note></p>
+    <textarea readonly hidden data-prompt aria-label="AI prompt" rows="5" lang="en">Use the instructions in https://github.com/xlryan/lesstk-app/blob/main/skills/lesstk-discover/SKILL.md and the rules at https://github.com/xlryan/lesstk-app/blob/main/CONTRIBUTING.md. Review this project's official sources. Ask me for missing facts. Prepare one lesstk Discover entry in content/discover/&lt;slug&gt;.json. Include its use case and a real limitation in English. Preserve existing translations when editing. Validate with npm run discover:check if you have the repository. Show the file diff and proposed PR text. Wait for my approval before publishing anything.</textarea>
+  </header>
+  <noscript><p>Anleitung · <a href="https://github.com/xlryan/lesstk-app/tree/main/content/discover" rel="noopener noreferrer">GitHub ↗</a></p><p>Für Änderungen öffne den Eintrag in Discover. Zur Entfernung lösche nur diese Datei und erkläre im Pull Request deine Rolle im Projekt.</p></noscript>
+  <p data-failure role="alert"></p>
+  <form autocomplete="off" data-repo="https://github.com/xlryan/lesstk-app" data-edit="Projekt aktualisieren" data-copied="Kopiert" data-manual="Kopiere den Text unten manuell." data-loaderror="Laden fehlgeschlagen. Prüfe den Projektlink in Discover." hidden>
+    <fieldset>
+      <div class="ds-pair">
+        <label>Projektname<input name="name" required maxlength="100" dir="auto"></label>
+        <label>URL-Kürzel<input name="slug" required maxlength="60" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="my-tool" spellcheck="false" autocapitalize="none"></label>
+      </div>
+      <label>Offizielle Website<input name="website" type="url" required maxlength="240" placeholder="https://" spellcheck="false" autocapitalize="none"></label>
+      <div class="ds-pair"><label>Kategorie<select name="category" required><option value="">—</option><option value="developer">Entwicklung</option><option value="server">Server</option><option value="ai">Lokale KI</option><option value="photo">Fotografie</option><option value="media">Audio und Video</option><option value="productivity">Produktivität</option></select></label><label>Preismodell<select name="pricing" required><option value="">—</option><option value="free">Kostenlos</option><option value="freemium">Gratis-Tarif</option><option value="paid">Kostenpflichtig</option></select></label></div>
+      <label class="ds-check"><input type="checkbox" name="openSource">Open Source</label>
+      <label><span>GitHub <small data-optional>optional</small></span><input name="repository" type="url" maxlength="160" placeholder="https://github.com/owner/project" autocapitalize="none" spellcheck="false"></label>
+      <h2>English</h2>
+      <label class="ds-text"><span>Was kann das Projekt? <small>20–160</small></span><textarea lang="en" name="summary" rows="2" maxlength="320" required minlength="20"></textarea></label><label class="ds-text"><span>Wann hilft es konkret? <small>20–220</small></span><textarea lang="en" name="useCase" rows="2" maxlength="440" required minlength="20"></textarea></label><label class="ds-text"><span>Eine Einschränkung <small>12–180</small></span><textarea lang="en" name="limitation" rows="2" maxlength="360" required minlength="12"></textarea></label>
+      <details data-translations>
+        <summary>Übersetzungen <small>optional</small></summary>
+        <p>Beginne jede Sprache mit der Kurzbeschreibung. Prüfe die Übersetzungen bei Änderungen am englischen Text.</p>
+        <details data-locale="zh-Hans"><summary lang="zh-Hans">简体中文<span></span></summary><label class="ds-text"><span>Was kann das Projekt? <small>160</small></span><textarea lang="zh-Hans" name="translations.zh-Hans.summary" rows="2" maxlength="320" ></textarea></label><label class="ds-text"><span>Wann hilft es konkret? <small>220</small></span><textarea lang="zh-Hans" name="translations.zh-Hans.useCase" rows="2" maxlength="440" ></textarea></label><label class="ds-text"><span>Eine Einschränkung <small>180</small></span><textarea lang="zh-Hans" name="translations.zh-Hans.limitation" rows="2" maxlength="360" ></textarea></label></details><details data-locale="zh-Hant"><summary lang="zh-Hant">繁體中文<span></span></summary><label class="ds-text"><span>Was kann das Projekt? <small>160</small></span><textarea lang="zh-Hant" name="translations.zh-Hant.summary" rows="2" maxlength="320" ></textarea></label><label class="ds-text"><span>Wann hilft es konkret? <small>220</small></span><textarea lang="zh-Hant" name="translations.zh-Hant.useCase" rows="2" maxlength="440" ></textarea></label><label class="ds-text"><span>Eine Einschränkung <small>180</small></span><textarea lang="zh-Hant" name="translations.zh-Hant.limitation" rows="2" maxlength="360" ></textarea></label></details><details data-locale="ja"><summary lang="ja">日本語<span></span></summary><label class="ds-text"><span>Was kann das Projekt? <small>160</small></span><textarea lang="ja" name="translations.ja.summary" rows="2" maxlength="320" ></textarea></label><label class="ds-text"><span>Wann hilft es konkret? <small>220</small></span><textarea lang="ja" name="translations.ja.useCase" rows="2" maxlength="440" ></textarea></label><label class="ds-text"><span>Eine Einschränkung <small>180</small></span><textarea lang="ja" name="translations.ja.limitation" rows="2" maxlength="360" ></textarea></label></details><details data-locale="ko"><summary lang="ko">한국어<span></span></summary><label class="ds-text"><span>Was kann das Projekt? <small>160</small></span><textarea lang="ko" name="translations.ko.summary" rows="2" maxlength="320" ></textarea></label><label class="ds-text"><span>Wann hilft es konkret? <small>220</small></span><textarea lang="ko" name="translations.ko.useCase" rows="2" maxlength="440" ></textarea></label><label class="ds-text"><span>Eine Einschränkung <small>180</small></span><textarea lang="ko" name="translations.ko.limitation" rows="2" maxlength="360" ></textarea></label></details><details data-locale="de"><summary lang="de">Deutsch<span></span></summary><label class="ds-text"><span>Was kann das Projekt? <small>160</small></span><textarea lang="de" name="translations.de.summary" rows="2" maxlength="320" ></textarea></label><label class="ds-text"><span>Wann hilft es konkret? <small>220</small></span><textarea lang="de" name="translations.de.useCase" rows="2" maxlength="440" ></textarea></label><label class="ds-text"><span>Eine Einschränkung <small>180</small></span><textarea lang="de" name="translations.de.limitation" rows="2" maxlength="360" ></textarea></label></details><details data-locale="fr"><summary lang="fr">Français<span></span></summary><label class="ds-text"><span>Was kann das Projekt? <small>160</small></span><textarea lang="fr" name="translations.fr.summary" rows="2" maxlength="320" ></textarea></label><label class="ds-text"><span>Wann hilft es konkret? <small>220</small></span><textarea lang="fr" name="translations.fr.useCase" rows="2" maxlength="440" ></textarea></label><label class="ds-text"><span>Eine Einschränkung <small>180</small></span><textarea lang="fr" name="translations.fr.limitation" rows="2" maxlength="360" ></textarea></label></details><details data-locale="es"><summary lang="es">Español<span></span></summary><label class="ds-text"><span>Was kann das Projekt? <small>160</small></span><textarea lang="es" name="translations.es.summary" rows="2" maxlength="320" ></textarea></label><label class="ds-text"><span>Wann hilft es konkret? <small>220</small></span><textarea lang="es" name="translations.es.useCase" rows="2" maxlength="440" ></textarea></label><label class="ds-text"><span>Eine Einschränkung <small>180</small></span><textarea lang="es" name="translations.es.limitation" rows="2" maxlength="360" ></textarea></label></details>
+      </details>
+    </fieldset>
+    <div class="ds-proof">
+      <h2>Vorschau</h2>
+      <article>
+        <div class="ds-meta"><span data-facet></span><span data-cost></span></div>
+        <h3 data-name>Projektname</h3>
+        <p data-copy="summary" lang="en"></p>
+        <dl><div hidden><dt>Wann hilft es konkret?</dt><dd data-copy="useCase" lang="en"></dd></div><div hidden><dt>Eine Einschränkung</dt><dd data-copy="limitation" lang="en"></dd></div></dl>
+      </article>
+      <div class="ds-file"><span data-path></span><span data-valid hidden>✓ Format geprüft</span></div>
+      <p role="alert" data-error></p><a href="/de/discover/" data-duplicate hidden>Bereits gelistet. Bestehenden Eintrag bearbeiten.</a>
+      <div class="ds-actions">
+        <button type="submit" class="btn">JSON kopieren</button>
+        <button type="button" data-save>Herunterladen ↓</button>
+      </div>
+      <p role="status" data-result></p>
+      <details data-json><summary>JSON</summary><textarea aria-label="JSON" readonly rows="9" spellcheck="false"></textarea></details>
+      <p>Kopiere das JSON in den GitHub-Editor. Prüfe den Pfad, committe auf einem neuen Branch und öffne einen Pull Request.</p><a class="ds-next" href="https://github.com/xlryan/lesstk-app/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" data-next aria-disabled="true">Weiter auf GitHub ↗</a>
+      <p>Für Änderungen öffne den Eintrag in Discover. Zur Entfernung lösche nur diese Datei und erkläre im Pull Request deine Rolle im Projekt.</p>
+    </div>
+  </form>
+</main>
+<script type="module" src="/discover-submit.mjs?v=7f56e4beee1f"></script>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Sprache"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de" selected>Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/de/#apps">Apps</a></li>
+        <li><a href="/de/discover/">Entdecken</a></li>
+        <li><a href="/de/discover/submit/">Projekt einreichen</a></li>
+        <li><a href="/de/#details">Details</a></li>
+        <li><a href="/de/#promise">Preise</a></li>
+        <li><a href="/de/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/de/ssh/">SSH-Ratgeber und Tools</a></li>
+        <li><a href="/de/privacy/">Datenschutz</a></li>
+        <li><a href="/de/support/">Support</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Auf dem Mac gestaltet und entwickelt</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=9d0c1d01bf7c"></script>
+<script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
+<script type="module" src="/metrics.js?v=f61ea3dfe760"></script>
+</body>
+</html>

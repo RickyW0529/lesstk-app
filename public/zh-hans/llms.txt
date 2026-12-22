@@ -30,6 +30,8 @@
 
 ## 指南和工具
 
+- [发现](https://lesstk.app/zh-hans/discover/)
+- [提交项目](https://lesstk.app/zh-hans/discover/submit/)
 - [SSH 指南与工具](https://lesstk.app/zh-hans/ssh/)
   - [Docker 日志格式化工具](https://lesstk.app/zh-hans/tools/docker/)
   - [Cron 表达式解析器](https://lesstk.app/zh-hans/tools/cron/)

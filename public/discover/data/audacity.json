@@ -1,0 +1,49 @@
+{
+  "slug": "audacity",
+  "name": "Audacity",
+  "website": "https://www.audacityteam.org/",
+  "repository": "https://github.com/audacity/audacity",
+  "category": "media",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Record and edit audio across multiple tracks.",
+  "useCase": "Trim a podcast interview and balance the voices.",
+  "limitation": "Keep the project file to edit tracks after mixing.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "录制和编辑多轨音频。",
+      "useCase": "剪辑播客访谈，平衡不同说话人的音量。",
+      "limitation": "混音后若要分轨修改，需保留工程文件。"
+    },
+    "zh-Hant": {
+      "summary": "錄製和編輯多軌音訊。",
+      "useCase": "剪輯 Podcast 訪談，平衡人聲音量。",
+      "limitation": "混音後若要分軌修改，須保留專案檔。"
+    },
+    "ja": {
+      "summary": "音声を複数トラックで録音・編集。",
+      "useCase": "インタビューを切り分けて声の音量を調整。",
+      "limitation": "後から個別編集するにはプロジェクトの保存が必要です。"
+    },
+    "ko": {
+      "summary": "오디오를 여러 트랙에 녹음하고 편집합니다.",
+      "useCase": "팟캐스트 인터뷰를 다듬고 음량을 맞춥니다.",
+      "limitation": "믹싱 후 트랙 편집에는 프로젝트 파일이 필요합니다."
+    },
+    "de": {
+      "summary": "Ton auf mehreren Spuren aufnehmen und bearbeiten.",
+      "useCase": "Ein Podcast-Interview schneiden und Stimmen ausgleichen.",
+      "limitation": "Für spätere Einzelspuränderungen die Projektdatei behalten."
+    },
+    "fr": {
+      "summary": "Enregistrer et monter du son sur plusieurs pistes.",
+      "useCase": "Couper un entretien et équilibrer les voix.",
+      "limitation": "Conserver le projet pour modifier les pistes après mixage."
+    },
+    "es": {
+      "summary": "Graba y edita audio en varias pistas.",
+      "useCase": "Recorta una entrevista y equilibra las voces.",
+      "limitation": "Conserva el proyecto para editar las pistas tras la mezcla."
+    }
+  }
+}

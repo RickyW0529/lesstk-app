@@ -1,0 +1,49 @@
+{
+  "slug": "musescore",
+  "name": "MuseScore Studio",
+  "website": "https://musescore.org/",
+  "repository": "https://github.com/musescore/MuseScore",
+  "category": "media",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Write, play back and print musical scores.",
+  "useCase": "Prepare sheet music for a quartet rehearsal.",
+  "limitation": "Playback only approximates a live performance.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "编写、回放和打印乐谱。",
+      "useCase": "为四重奏排练准备分谱。",
+      "limitation": "软件回放只能模拟现场演奏。"
+    },
+    "zh-Hant": {
+      "summary": "編寫、播放和列印樂譜。",
+      "useCase": "為四重奏排練準備分譜。",
+      "limitation": "軟體播放只能模擬現場演奏。"
+    },
+    "ja": {
+      "summary": "楽譜を作成・再生・印刷。",
+      "useCase": "四重奏の練習用にパート譜を用意。",
+      "limitation": "再生音は生演奏の近似です。"
+    },
+    "ko": {
+      "summary": "악보를 작성하고 재생하고 인쇄합니다.",
+      "useCase": "사중주 리허설에 필요한 악보를 만듭니다.",
+      "limitation": "재생음은 실제 연주와 차이가 있습니다."
+    },
+    "de": {
+      "summary": "Noten schreiben, abspielen und drucken.",
+      "useCase": "Stimmen für eine Quartettprobe erstellen.",
+      "limitation": "Die Wiedergabe bildet eine Live-Aufführung nur annähernd ab."
+    },
+    "fr": {
+      "summary": "Écrire, écouter et imprimer des partitions.",
+      "useCase": "Préparer les parties pour une répétition de quatuor.",
+      "limitation": "La lecture reste une approximation du jeu réel."
+    },
+    "es": {
+      "summary": "Escribe, reproduce e imprime partituras.",
+      "useCase": "Prepara las partes para un ensayo de cuarteto.",
+      "limitation": "La reproducción solo aproxima una interpretación real."
+    }
+  }
+}

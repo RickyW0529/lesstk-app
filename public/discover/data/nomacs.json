@@ -1,0 +1,49 @@
+{
+  "slug": "nomacs",
+  "name": "nomacs",
+  "website": "https://nomacs.org/",
+  "repository": "https://github.com/nomacs/nomacs",
+  "category": "photo",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Compare images in sync across multiple viewer windows.",
+  "useCase": "Zoom into matching details in two exports.",
+  "limitation": "Different crops make direct comparisons harder.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "同步操作多个看图窗口，对比照片。",
+      "useCase": "同时放大两份导出图片的相同细节。",
+      "limitation": "不同的裁切范围会增加对比难度。"
+    },
+    "zh-Hant": {
+      "summary": "同步操作多個檢視視窗，比較照片。",
+      "useCase": "同時放大兩份匯出圖片的相同細節。",
+      "limitation": "不同的裁切範圍會增加比較難度。"
+    },
+    "ja": {
+      "summary": "複数のウィンドウを同期して画像を比較。",
+      "useCase": "書き出した二枚の同じ部分を拡大。",
+      "limitation": "切り抜き範囲が違うと比較しにくくなります。"
+    },
+    "ko": {
+      "summary": "여러 창을 동기화해 이미지를 비교합니다.",
+      "useCase": "두 이미지에서 같은 부분을 확대합니다.",
+      "limitation": "잘라낸 범위가 다르면 비교하기 어렵습니다."
+    },
+    "de": {
+      "summary": "Bilder in synchronisierten Fenstern vergleichen.",
+      "useCase": "Dasselbe Detail in zwei Exporten vergrößern.",
+      "limitation": "Verschiedene Ausschnitte erschweren den Vergleich."
+    },
+    "fr": {
+      "summary": "Comparer des images dans des fenêtres synchronisées.",
+      "useCase": "Agrandir le même détail sur deux exports.",
+      "limitation": "Des cadrages différents compliquent la comparaison."
+    },
+    "es": {
+      "summary": "Compara imágenes en ventanas sincronizadas.",
+      "useCase": "Amplía el mismo detalle en dos versiones.",
+      "limitation": "Los recortes distintos dificultan la comparación."
+    }
+  }
+}

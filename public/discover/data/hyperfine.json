@@ -1,0 +1,49 @@
+{
+  "slug": "hyperfine",
+  "name": "hyperfine",
+  "website": "https://github.com/sharkdp/hyperfine",
+  "repository": "https://github.com/sharkdp/hyperfine",
+  "category": "developer",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Compare the runtime of shell commands over repeated runs.",
+  "useCase": "Time two versions of a build script.",
+  "limitation": "Disk caches can skew the comparison.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "重复运行命令，比较执行耗时。",
+      "useCase": "对比两个版本的构建脚本所需的时间。",
+      "limitation": "磁盘缓存可能影响比较结果。"
+    },
+    "zh-Hant": {
+      "summary": "重複執行指令，比較執行時間。",
+      "useCase": "比較兩版建置腳本的耗時。",
+      "limitation": "磁碟快取可能影響結果。"
+    },
+    "ja": {
+      "summary": "コマンドを繰り返し実行して所要時間を比較。",
+      "useCase": "ビルドスクリプトの新旧版を計測。",
+      "limitation": "ディスクキャッシュが結果に影響します。"
+    },
+    "ko": {
+      "summary": "명령을 반복 실행해 소요 시간을 비교합니다.",
+      "useCase": "빌드 스크립트 두 버전의 시간을 잽니다.",
+      "limitation": "디스크 캐시가 결과에 영향을 줍니다."
+    },
+    "de": {
+      "summary": "Die Laufzeit von Befehlen über mehrere Durchläufe vergleichen.",
+      "useCase": "Zwei Versionen eines Build-Skripts messen.",
+      "limitation": "Der Festplattencache kann den Vergleich verzerren."
+    },
+    "fr": {
+      "summary": "Comparer la durée de commandes sur plusieurs exécutions.",
+      "useCase": "Chronométrer deux versions d’un script de compilation.",
+      "limitation": "Le cache disque peut fausser le résultat."
+    },
+    "es": {
+      "summary": "Compara el tiempo de varios comandos en ejecuciones repetidas.",
+      "useCase": "Cronometra dos versiones de un script de compilación.",
+      "limitation": "La caché de disco puede sesgar el resultado."
+    }
+  }
+}

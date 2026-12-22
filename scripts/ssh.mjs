@@ -42,8 +42,8 @@ export function buildResources({site, app, esc, renderLayout, writeOut, renderPr
   page('/ssh/', 'SSH guides and free developer tools', summary, `
     <header class="ssh-title"><h1>Check your server.<br><em>One question at a time.</em></h1>
     <p>Start with a command, an error or a log. All six tools process your input in this tab.</p></header>
-    <div class="ssh-pair"><section><h2>Browser tools <small>06</small></h2>${list(toolLinks)}</section>
-    <section><h2>Field guides <small>08</small></h2>${list(guideLinks)}</section></div>${download}`,
+    <div class="ssh-pair"><section id="tools"><h2>Browser tools <small>06</small></h2>${list(toolLinks)}</section>
+    <section id="guides"><h2>Field guides <small>08</small></h2>${list(guideLinks)}</section></div>${download}`,
     structured('CollectionPage',{name:'SSH guides and free developer tools',description:summary,url:origin+'/ssh/'}));
   for (const [idx,guide] of guides.entries()) {
     const {slug,title,description,intro,sections,sources,faq,related,tool} = guide;

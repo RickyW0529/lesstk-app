@@ -1,0 +1,49 @@
+{
+  "slug": "onnx-runtime",
+  "name": "ONNX Runtime",
+  "website": "https://onnxruntime.ai/",
+  "repository": "https://github.com/microsoft/onnxruntime",
+  "category": "ai",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Run ONNX models across different platforms.",
+  "useCase": "Add an exported image classifier to a desktop app.",
+  "limitation": "Operator support varies by execution provider.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "跨平台运行 ONNX 模型。",
+      "useCase": "在桌面应用中集成导出的图像分类模型。",
+      "limitation": "不同执行后端支持的算子有差异。"
+    },
+    "zh-Hant": {
+      "summary": "跨平台執行 ONNX 模型。",
+      "useCase": "在桌面應用程式整合匯出的影像分類模型。",
+      "limitation": "各執行後端支援的運算子不同。"
+    },
+    "ja": {
+      "summary": "複数の環境で ONNX モデルを実行。",
+      "useCase": "画像分類器をデスクトップアプリに組み込む。",
+      "limitation": "バックエンドによって対応演算子が異なります。"
+    },
+    "ko": {
+      "summary": "여러 플랫폼에서 ONNX 모델을 실행합니다.",
+      "useCase": "데스크톱 앱에 이미지 분류기를 추가합니다.",
+      "limitation": "백엔드마다 지원 연산자가 다릅니다."
+    },
+    "de": {
+      "summary": "ONNX-Modelle plattformübergreifend ausführen.",
+      "useCase": "Einen Bildklassifikator in eine Desktop-App einbauen.",
+      "limitation": "Die unterstützten Operatoren hängen vom Backend ab."
+    },
+    "fr": {
+      "summary": "Exécuter des modèles ONNX sur plusieurs plateformes.",
+      "useCase": "Intégrer un classificateur d’images dans une application de bureau.",
+      "limitation": "Les opérateurs disponibles varient selon le moteur."
+    },
+    "es": {
+      "summary": "Ejecuta modelos ONNX en varias plataformas.",
+      "useCase": "Integra un clasificador de imágenes en una aplicación de escritorio.",
+      "limitation": "Los operadores disponibles dependen del motor."
+    }
+  }
+}

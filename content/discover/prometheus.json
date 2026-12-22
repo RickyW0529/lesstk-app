@@ -1,0 +1,49 @@
+{
+  "slug": "prometheus",
+  "name": "Prometheus",
+  "website": "https://prometheus.io/",
+  "repository": "https://github.com/prometheus/prometheus",
+  "category": "server",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Collect and query service metrics over time.",
+  "useCase": "Compare request rates before and after a release.",
+  "limitation": "Services need to expose metrics or use an exporter.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "采集服务指标并按时间查询。",
+      "useCase": "对比版本发布前后的请求速率。",
+      "limitation": "服务需提供指标接口或接入导出器。"
+    },
+    "zh-Hant": {
+      "summary": "蒐集服務指標並依時間查詢。",
+      "useCase": "比較版本發布前後的請求速率。",
+      "limitation": "服務須提供指標介面或使用匯出工具。"
+    },
+    "ja": {
+      "summary": "サービスの指標を時系列で収集・検索。",
+      "useCase": "リリース前後のリクエスト数を比較。",
+      "limitation": "指標の公開かエクスポーターが必要です。"
+    },
+    "ko": {
+      "summary": "서비스 지표를 시계열로 수집하고 조회합니다.",
+      "useCase": "배포 전후의 요청률을 비교합니다.",
+      "limitation": "지표를 노출하거나 내보내기 도구를 써야 합니다."
+    },
+    "de": {
+      "summary": "Messwerte von Diensten über die Zeit erfassen und abfragen.",
+      "useCase": "Anfrageraten vor und nach einer Veröffentlichung vergleichen.",
+      "limitation": "Dienste müssen Metriken anbieten oder einen Exporter nutzen."
+    },
+    "fr": {
+      "summary": "Recueillir et interroger les métriques de services au fil du temps.",
+      "useCase": "Comparer le débit des requêtes avant et après une mise à jour.",
+      "limitation": "Les services doivent fournir des métriques ou utiliser un exportateur."
+    },
+    "es": {
+      "summary": "Recopila y consulta métricas de servicios a lo largo del tiempo.",
+      "useCase": "Compara la tasa de solicitudes antes y después de publicar.",
+      "limitation": "Los servicios deben exponer métricas o usar un exportador."
+    }
+  }
+}

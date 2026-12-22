@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discover — lesstk</title>
+<meta name="description" content="Independent tools and open source projects. See where each one helps and what to watch for.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/discover/">
+<meta property="og:description" content="Independent tools and open source projects. See where each one helps and what to watch for.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/discover/">
+<meta name="twitter:description" content="Independent tools and open source projects. See where each one helps and what to watch for.">
+<meta property="og:site_name" content="lesstk">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Discover — lesstk">
+<meta property="og:image" content="https://lesstk.app/assets/discover/en/index-og.png?v=5a229bb831de">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Discover — lesstk">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@xiaolianme">
+<meta name="twitter:title" content="Discover — lesstk">
+<meta name="twitter:image" content="https://lesstk.app/assets/discover/en/index-x.png?v=45540f479cbf">
+<meta name="twitter:image:alt" content="Discover — lesstk">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/discover/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/discover/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/discover/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/discover/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/discover/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/discover/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/discover/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/discover/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/discover/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=5729545a091d">
+
+<link rel="stylesheet" href="/discover.css?v=1e1bad8a66ef">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Discover — lesstk","url":"https://lesstk.app/discover/","description":"Independent tools and open source projects. See where each one helps and what to watch for.","inLanguage":"en","mainEntity":{"@type":"ItemList","numberOfItems":30,"itemListElement":[{"@type":"ListItem","position":1,"name":"Audacity","url":"https://lesstk.app/discover/audacity/"},{"@type":"ListItem","position":2,"name":"Caddy","url":"https://lesstk.app/discover/caddy/"},{"@type":"ListItem","position":3,"name":"calibre","url":"https://lesstk.app/discover/calibre/"},{"@type":"ListItem","position":4,"name":"darktable","url":"https://lesstk.app/discover/darktable/"},{"@type":"ListItem","position":5,"name":"Dockge","url":"https://lesstk.app/discover/dockge/"},{"@type":"ListItem","position":6,"name":"HandBrake","url":"https://lesstk.app/discover/handbrake/"},{"@type":"ListItem","position":7,"name":"Homebrew","url":"https://lesstk.app/discover/homebrew/"},{"@type":"ListItem","position":8,"name":"hyperfine","url":"https://lesstk.app/discover/hyperfine/"},{"@type":"ListItem","position":9,"name":"ImageOptim","url":"https://lesstk.app/discover/imageoptim/"},{"@type":"ListItem","position":10,"name":"Immich","url":"https://lesstk.app/discover/immich/"},{"@type":"ListItem","position":11,"name":"Joplin","url":"https://lesstk.app/discover/joplin/"},{"@type":"ListItem","position":12,"name":"jq","url":"https://lesstk.app/discover/jq/"},{"@type":"ListItem","position":13,"name":"KeePassXC","url":"https://lesstk.app/discover/keepassxc/"},{"@type":"ListItem","position":14,"name":"llama.cpp","url":"https://lesstk.app/discover/llama-cpp/"},{"@type":"ListItem","position":15,"name":"LocalSend","url":"https://lesstk.app/discover/localsend/"},{"@type":"ListItem","position":16,"name":"mpv","url":"https://lesstk.app/discover/mpv/"},{"@type":"ListItem","position":17,"name":"MuseScore Studio","url":"https://lesstk.app/discover/musescore/"},{"@type":"ListItem","position":18,"name":"Netron","url":"https://lesstk.app/discover/netron/"},{"@type":"ListItem","position":19,"name":"nomacs","url":"https://lesstk.app/discover/nomacs/"},{"@type":"ListItem","position":20,"name":"OBS Studio","url":"https://lesstk.app/discover/obs-studio/"},{"@type":"ListItem","position":21,"name":"Ollama","url":"https://lesstk.app/discover/ollama/"},{"@type":"ListItem","position":22,"name":"ONNX Runtime","url":"https://lesstk.app/discover/onnx-runtime/"},{"@type":"ListItem","position":23,"name":"Prometheus","url":"https://lesstk.app/discover/prometheus/"},{"@type":"ListItem","position":24,"name":"RawTherapee","url":"https://lesstk.app/discover/rawtherapee/"},{"@type":"ListItem","position":25,"name":"restic","url":"https://lesstk.app/discover/restic/"},{"@type":"ListItem","position":26,"name":"ripgrep","url":"https://lesstk.app/discover/ripgrep/"},{"@type":"ListItem","position":27,"name":"ShellCheck","url":"https://lesstk.app/discover/shellcheck/"},{"@type":"ListItem","position":28,"name":"Syncthing","url":"https://lesstk.app/discover/syncthing/"},{"@type":"ListItem","position":29,"name":"Uptime Kuma","url":"https://lesstk.app/discover/uptime-kuma/"},{"@type":"ListItem","position":30,"name":"whisper.cpp","url":"https://lesstk.app/discover/whisper-cpp/"}]}}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Language"><option lang="en" value="en" selected>English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/#apps">Apps</a>
+      <a class="l" href="/discover/" aria-current="page">Discover</a>
+      <a class="l" href="/ssh/#tools">Tools</a>
+      <a class="l" href="/ssh/#guides">Guides</a>
+      <a class="l" href="/#letter">About</a>
+      <a class="btn" href="/discover/submit/">Submit a project <span class="arr">→</span></a>
+      <details class="mobile-nav"><summary aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/#apps">Apps</a>
+      <a class="l" href="/discover/" aria-current="page">Discover</a>
+      <a class="l" href="/ssh/#tools">Tools</a>
+      <a class="l" href="/ssh/#guides">Guides</a>
+      <a class="l" href="/#letter">About</a><a href="/support/">Support</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<main class="container dc">
+    <header class="dc-hero"><div><h1>Discover<i aria-hidden="true">.</i></h1><p>Independent tools and open source projects. See where each one helps and what to watch for.</p></div><div class="dc-swatch" aria-hidden="true"><span class="dc-developer" style="--i:0"><b>01</b><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9 3 16 10 23M22 9l7 7-7 7M19 4l-6 24"/></svg></span><span class="dc-server" style="--i:1"><b>02</b><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h24v9H4zM4 18h24v9H4zM9 9.5h1m-1 13h1M18 9.5h5m-5 13h5"/></svg></span><span class="dc-ai" style="--i:2"><b>03</b><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v26M3 16h26M7 7l18 18M7 25 25 7M16 3l2 7m11 6-7 2m-6 11-2-7M3 16l7-2"/></svg></span><span class="dc-photo" style="--i:3"><b>04</b><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a12 12 0 1 0 .01 0M10 26l5-10-4-10m15 17H13M6 11h17m-6 0 5 11m-7-1 7-14"/></svg></span><span class="dc-media" style="--i:4"><b>05</b><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v4m4-10v16m4-20v24m4-18v12m4-15v18m4-14v10m4-7v4"/></svg></span><span class="dc-productivity" style="--i:5"><b>06</b><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l13-6 13 6-13 6zM3 16l13 6 13-6M3 22l13 6 13-6"/></svg></span></div></header>
+    <div class="dc-controls" data-controls hidden>
+      <div class="dc-tabs" role="group" aria-label="Discover"><button type="button" data-filter="all" aria-pressed="true">All tools <small>30</small></button><button type="button" data-filter="developer" aria-pressed="false">Development <small>5</small></button><button type="button" data-filter="server" aria-pressed="false">Servers <small>5</small></button><button type="button" data-filter="ai" aria-pressed="false">Local AI <small>5</small></button><button type="button" data-filter="photo" aria-pressed="false">Photography <small>5</small></button><button type="button" data-filter="media" aria-pressed="false">Audio &amp; video <small>5</small></button><button type="button" data-filter="productivity" aria-pressed="false">Productivity <small>5</small></button></div>
+      <div class="dc-filters">
+        <label class="dc-search"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Search by name or task" placeholder="Search by name or task" maxlength="120" autocomplete="off"><kbd>/</kbd></label>
+        <label><input type="checkbox" data-open-only>Open source</label>
+        <select aria-label="All prices"><option value="">All prices</option><option value="free">Free</option><option value="freemium">Free plan</option><option value="paid">Paid</option></select>
+        <output aria-live="polite"><span>30</span> Projects</output>
+      </div>
+    </div>
+    <div class="dc-list"><a class="dc-item dc-media" href="/discover/audacity/" data-category="media" data-pricing="free" data-open="true" data-terms="audacity Record and edit audio across multiple tracks. Trim a podcast interview and balance the voices. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v4m4-10v16m4-20v24m4-18v12m4-15v18m4-14v10m4-7v4"/></svg></span>
+    <span class="dc-name"><strong>Audacity</strong><small>Audio &amp; video</small></span>
+    <span class="dc-description"><span lang="en">Record and edit audio across multiple tracks.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-server" href="/discover/caddy/" data-category="server" data-pricing="free" data-open="true" data-terms="caddy Serve websites and proxy requests with automatic HTTPS. Put a domain in front of a local web app. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h24v9H4zM4 18h24v9H4zM9 9.5h1m-1 13h1M18 9.5h5m-5 13h5"/></svg></span>
+    <span class="dc-name"><strong>Caddy</strong><small>Servers</small></span>
+    <span class="dc-description"><span lang="en">Serve websites and proxy requests with automatic HTTPS.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-productivity" href="/discover/calibre/" data-category="productivity" data-pricing="free" data-open="true" data-terms="calibre Catalog e-books and convert between reading formats. Prepare an EPUB collection for a new e-reader. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l13-6 13 6-13 6zM3 16l13 6 13-6M3 22l13 6 13-6"/></svg></span>
+    <span class="dc-name"><strong>calibre</strong><small>Productivity</small></span>
+    <span class="dc-description"><span lang="en">Catalog e-books and convert between reading formats.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-photo" href="/discover/darktable/" data-category="photo" data-pricing="free" data-open="true" data-terms="darktable Catalog RAW photos and edit them without changing the originals. Organize a shoot and export selected edits. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a12 12 0 1 0 .01 0M10 26l5-10-4-10m15 17H13M6 11h17m-6 0 5 11m-7-1 7-14"/></svg></span>
+    <span class="dc-name"><strong>darktable</strong><small>Photography</small></span>
+    <span class="dc-description"><span lang="en">Catalog RAW photos and edit them without changing the originals.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-server" href="/discover/dockge/" data-category="server" data-pricing="free" data-open="true" data-terms="dockge Manage Docker Compose stacks in a browser. Edit a Compose file and restart a home server service. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h24v9H4zM4 18h24v9H4zM9 9.5h1m-1 13h1M18 9.5h5m-5 13h5"/></svg></span>
+    <span class="dc-name"><strong>Dockge</strong><small>Servers</small></span>
+    <span class="dc-description"><span lang="en">Manage Docker Compose stacks in a browser.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-media" href="/discover/handbrake/" data-category="media" data-pricing="free" data-open="true" data-terms="handbrake Transcode videos using presets for different devices. Convert a large recording to an MP4 for a tablet. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v4m4-10v16m4-20v24m4-18v12m4-15v18m4-14v10m4-7v4"/></svg></span>
+    <span class="dc-name"><strong>HandBrake</strong><small>Audio &amp; video</small></span>
+    <span class="dc-description"><span lang="en">Transcode videos using presets for different devices.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-developer" href="/discover/homebrew/" data-category="developer" data-pricing="free" data-open="true" data-terms="homebrew Install and update software from the terminal on macOS or Linux. Set up a new Mac with a list of development tools. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9 3 16 10 23M22 9l7 7-7 7M19 4l-6 24"/></svg></span>
+    <span class="dc-name"><strong>Homebrew</strong><small>Development</small></span>
+    <span class="dc-description"><span lang="en">Install and update software from the terminal on macOS or Linux.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-developer" href="/discover/hyperfine/" data-category="developer" data-pricing="free" data-open="true" data-terms="hyperfine Compare the runtime of shell commands over repeated runs. Time two versions of a build script. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9 3 16 10 23M22 9l7 7-7 7M19 4l-6 24"/></svg></span>
+    <span class="dc-name"><strong>hyperfine</strong><small>Development</small></span>
+    <span class="dc-description"><span lang="en">Compare the runtime of shell commands over repeated runs.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-photo" href="/discover/imageoptim/" data-category="photo" data-pricing="free" data-open="true" data-terms="imageoptim Compress web images on a Mac and strip metadata. Reduce the size of screenshots for a product page. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a12 12 0 1 0 .01 0M10 26l5-10-4-10m15 17H13M6 11h17m-6 0 5 11m-7-1 7-14"/></svg></span>
+    <span class="dc-name"><strong>ImageOptim</strong><small>Photography</small></span>
+    <span class="dc-description"><span lang="en">Compress web images on a Mac and strip metadata.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-photo" href="/discover/immich/" data-category="photo" data-pricing="free" data-open="true" data-terms="immich Organize photos and videos on your own server. Browse family photos from multiple phones in one library. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a12 12 0 1 0 .01 0M10 26l5-10-4-10m15 17H13M6 11h17m-6 0 5 11m-7-1 7-14"/></svg></span>
+    <span class="dc-name"><strong>Immich</strong><small>Photography</small></span>
+    <span class="dc-description"><span lang="en">Organize photos and videos on your own server.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-productivity" href="/discover/joplin/" data-category="productivity" data-pricing="freemium" data-open="true" data-terms="joplin Organize notes and attachments in notebooks across devices. Keep research notes and PDFs together. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l13-6 13 6-13 6zM3 16l13 6 13-6M3 22l13 6 13-6"/></svg></span>
+    <span class="dc-name"><strong>Joplin</strong><small>Productivity</small></span>
+    <span class="dc-description"><span lang="en">Organize notes and attachments in notebooks across devices.</span></span>
+    <span class="dc-type"><span>Open source</span>Free plan</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-developer" href="/discover/jq/" data-category="developer" data-pricing="free" data-open="true" data-terms="jq Filter and reshape JSON in the terminal. Extract the names of failed jobs from an API response. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9 3 16 10 23M22 9l7 7-7 7M19 4l-6 24"/></svg></span>
+    <span class="dc-name"><strong>jq</strong><small>Development</small></span>
+    <span class="dc-description"><span lang="en">Filter and reshape JSON in the terminal.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-productivity" href="/discover/keepassxc/" data-category="productivity" data-pricing="free" data-open="true" data-terms="keepassxc Manage passwords in an encrypted local database. Organize logins for different projects into groups. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l13-6 13 6-13 6zM3 16l13 6 13-6M3 22l13 6 13-6"/></svg></span>
+    <span class="dc-name"><strong>KeePassXC</strong><small>Productivity</small></span>
+    <span class="dc-description"><span lang="en">Manage passwords in an encrypted local database.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-ai" href="/discover/llama-cpp/" data-category="ai" data-pricing="free" data-open="true" data-terms="llama-cpp Run GGUF language models with a C++ inference engine. Test how a quantized model runs on a laptop. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v26M3 16h26M7 7l18 18M7 25 25 7M16 3l2 7m11 6-7 2m-6 11-2-7M3 16l7-2"/></svg></span>
+    <span class="dc-name"><strong>llama.cpp</strong><small>Local AI</small></span>
+    <span class="dc-description"><span lang="en">Run GGUF language models with a C++ inference engine.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-productivity" href="/discover/localsend/" data-category="productivity" data-pricing="free" data-open="true" data-terms="localsend Send files to nearby devices over a local network. Move a video from an Android phone to a Mac. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l13-6 13 6-13 6zM3 16l13 6 13-6M3 22l13 6 13-6"/></svg></span>
+    <span class="dc-name"><strong>LocalSend</strong><small>Productivity</small></span>
+    <span class="dc-description"><span lang="en">Send files to nearby devices over a local network.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-media" href="/discover/mpv/" data-category="media" data-pricing="free" data-open="true" data-terms="mpv Play audio and video with keyboard shortcuts and scripts. Review a short clip one frame at a time. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v4m4-10v16m4-20v24m4-18v12m4-15v18m4-14v10m4-7v4"/></svg></span>
+    <span class="dc-name"><strong>mpv</strong><small>Audio &amp; video</small></span>
+    <span class="dc-description"><span lang="en">Play audio and video with keyboard shortcuts and scripts.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-media" href="/discover/musescore/" data-category="media" data-pricing="free" data-open="true" data-terms="musescore Write, play back and print musical scores. Prepare sheet music for a quartet rehearsal. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v4m4-10v16m4-20v24m4-18v12m4-15v18m4-14v10m4-7v4"/></svg></span>
+    <span class="dc-name"><strong>MuseScore Studio</strong><small>Audio &amp; video</small></span>
+    <span class="dc-description"><span lang="en">Write, play back and print musical scores.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-ai" href="/discover/netron/" data-category="ai" data-pricing="free" data-open="true" data-terms="netron Explore the graph and layers of a neural network. Check input dimensions before integrating a model. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v26M3 16h26M7 7l18 18M7 25 25 7M16 3l2 7m11 6-7 2m-6 11-2-7M3 16l7-2"/></svg></span>
+    <span class="dc-name"><strong>Netron</strong><small>Local AI</small></span>
+    <span class="dc-description"><span lang="en">Explore the graph and layers of a neural network.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-photo" href="/discover/nomacs/" data-category="photo" data-pricing="free" data-open="true" data-terms="nomacs Compare images in sync across multiple viewer windows. Zoom into matching details in two exports. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a12 12 0 1 0 .01 0M10 26l5-10-4-10m15 17H13M6 11h17m-6 0 5 11m-7-1 7-14"/></svg></span>
+    <span class="dc-name"><strong>nomacs</strong><small>Photography</small></span>
+    <span class="dc-description"><span lang="en">Compare images in sync across multiple viewer windows.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-media" href="/discover/obs-studio/" data-category="media" data-pricing="free" data-open="true" data-terms="obs-studio Combine video and audio sources for recordings and live streams. Record a tutorial with screen, camera and microphone. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v4m4-10v16m4-20v24m4-18v12m4-15v18m4-14v10m4-7v4"/></svg></span>
+    <span class="dc-name"><strong>OBS Studio</strong><small>Audio &amp; video</small></span>
+    <span class="dc-description"><span lang="en">Combine video and audio sources for recordings and live streams.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-ai" href="/discover/ollama/" data-category="ai" data-pricing="freemium" data-open="true" data-terms="ollama Run language models locally and test them through an API. Compare two models on the same writing prompt. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v26M3 16h26M7 7l18 18M7 25 25 7M16 3l2 7m11 6-7 2m-6 11-2-7M3 16l7-2"/></svg></span>
+    <span class="dc-name"><strong>Ollama</strong><small>Local AI</small></span>
+    <span class="dc-description"><span lang="en">Run language models locally and test them through an API.</span></span>
+    <span class="dc-type"><span>Open source</span>Free plan</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-ai" href="/discover/onnx-runtime/" data-category="ai" data-pricing="free" data-open="true" data-terms="onnx-runtime Run ONNX models across different platforms. Add an exported image classifier to a desktop app. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v26M3 16h26M7 7l18 18M7 25 25 7M16 3l2 7m11 6-7 2m-6 11-2-7M3 16l7-2"/></svg></span>
+    <span class="dc-name"><strong>ONNX Runtime</strong><small>Local AI</small></span>
+    <span class="dc-description"><span lang="en">Run ONNX models across different platforms.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-server" href="/discover/prometheus/" data-category="server" data-pricing="free" data-open="true" data-terms="prometheus Collect and query service metrics over time. Compare request rates before and after a release. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h24v9H4zM4 18h24v9H4zM9 9.5h1m-1 13h1M18 9.5h5m-5 13h5"/></svg></span>
+    <span class="dc-name"><strong>Prometheus</strong><small>Servers</small></span>
+    <span class="dc-description"><span lang="en">Collect and query service metrics over time.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-photo" href="/discover/rawtherapee/" data-category="photo" data-pricing="free" data-open="true" data-terms="rawtherapee Develop RAW photos with detailed color and exposure controls. Correct white balance before exporting a JPEG. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a12 12 0 1 0 .01 0M10 26l5-10-4-10m15 17H13M6 11h17m-6 0 5 11m-7-1 7-14"/></svg></span>
+    <span class="dc-name"><strong>RawTherapee</strong><small>Photography</small></span>
+    <span class="dc-description"><span lang="en">Develop RAW photos with detailed color and exposure controls.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-server" href="/discover/restic/" data-category="server" data-pricing="free" data-open="true" data-terms="restic Back up files in deduplicated snapshots from the command line. Recover an earlier version of a project folder. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h24v9H4zM4 18h24v9H4zM9 9.5h1m-1 13h1M18 9.5h5m-5 13h5"/></svg></span>
+    <span class="dc-name"><strong>restic</strong><small>Servers</small></span>
+    <span class="dc-description"><span lang="en">Back up files in deduplicated snapshots from the command line.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-developer" href="/discover/ripgrep/" data-category="developer" data-pricing="free" data-open="true" data-terms="ripgrep Search text across a source tree while respecting Git ignore rules. Find every reference to a renamed function. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9 3 16 10 23M22 9l7 7-7 7M19 4l-6 24"/></svg></span>
+    <span class="dc-name"><strong>ripgrep</strong><small>Development</small></span>
+    <span class="dc-description"><span lang="en">Search text across a source tree while respecting Git ignore rules.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-developer" href="/discover/shellcheck/" data-category="developer" data-pricing="free" data-open="true" data-terms="shellcheck Spot common mistakes in shell scripts before running them. Check a deployment script for missing quotes. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9 3 16 10 23M22 9l7 7-7 7M19 4l-6 24"/></svg></span>
+    <span class="dc-name"><strong>ShellCheck</strong><small>Development</small></span>
+    <span class="dc-description"><span lang="en">Spot common mistakes in shell scripts before running them.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-productivity" href="/discover/syncthing/" data-category="productivity" data-pricing="free" data-open="true" data-terms="syncthing Keep folders in sync directly between computers. Share a working folder between a laptop and a desktop. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l13-6 13 6-13 6zM3 16l13 6 13-6M3 22l13 6 13-6"/></svg></span>
+    <span class="dc-name"><strong>Syncthing</strong><small>Productivity</small></span>
+    <span class="dc-description"><span lang="en">Keep folders in sync directly between computers.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-server" href="/discover/uptime-kuma/" data-category="server" data-pricing="free" data-open="true" data-terms="uptime-kuma Check service availability from a server you run. Get notified when a website stops responding. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h24v9H4zM4 18h24v9H4zM9 9.5h1m-1 13h1M18 9.5h5m-5 13h5"/></svg></span>
+    <span class="dc-name"><strong>Uptime Kuma</strong><small>Servers</small></span>
+    <span class="dc-description"><span lang="en">Check service availability from a server you run.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-ai" href="/discover/whisper-cpp/" data-category="ai" data-pricing="free" data-open="true" data-terms="whisper-cpp Transcribe speech locally with Whisper models. Turn an interview recording into a text draft. ">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v26M3 16h26M7 7l18 18M7 25 25 7M16 3l2 7m11 6-7 2m-6 11-2-7M3 16l7-2"/></svg></span>
+    <span class="dc-name"><strong>whisper.cpp</strong><small>Local AI</small></span>
+    <span class="dc-description"><span lang="en">Transcribe speech locally with Whisper models.</span></span>
+    <span class="dc-type"><span>Open source</span>Free</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a></div>
+    <div class="dc-empty" hidden><p>No matching tools</p><button type="button" class="btn" data-clear>Clear filters</button></div>
+    <div class="dc-end"><p>Submit or update one listing through a GitHub pull request.</p><a href="/discover/submit/" class="btn big">Submit a project →</a></div>
+  </main><script type="module" src="/discover.mjs?v=e8b25b143117"></script>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="Language"><option lang="en" value="en" selected>English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/#apps">Apps</a></li>
+        <li><a href="/discover/">Discover</a></li>
+        <li><a href="/discover/submit/">Submit a project</a></li>
+        <li><a href="/#details">Details</a></li>
+        <li><a href="/#promise">Pricing</a></li>
+        <li><a href="/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/ssh/">SSH guides &amp; tools</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/support/">Support</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Designed and built on a Mac</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=9d0c1d01bf7c"></script>
+<script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
+<script type="module" src="/metrics.js?v=f61ea3dfe760"></script>
+</body>
+</html>

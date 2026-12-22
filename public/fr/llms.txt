@@ -30,6 +30,8 @@ Prix relevés le 21 déc. 2026. Consultez l’App Store pour connaître le tarif
 
 ## Guides et outils
 
+- [Découvrir](https://lesstk.app/fr/discover/)
+- [Proposer un projet](https://lesstk.app/fr/discover/submit/)
 - [Guides et outils SSH](https://lesstk.app/fr/ssh/)
   - [Formatage des journaux Docker](https://lesstk.app/fr/tools/docker/)
   - [Décodeur d’expressions cron](https://lesstk.app/fr/tools/cron/)

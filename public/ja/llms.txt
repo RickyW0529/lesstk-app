@@ -30,6 +30,8 @@
 
 ## ガイドとツール
 
+- [見つける](https://lesstk.app/ja/discover/)
+- [プロジェクトを投稿](https://lesstk.app/ja/discover/submit/)
 - [SSH ガイドとツール](https://lesstk.app/ja/ssh/)
   - [Docker ログ整形ツール](https://lesstk.app/ja/tools/docker/)
   - [Cron 式の解説](https://lesstk.app/ja/tools/cron/)

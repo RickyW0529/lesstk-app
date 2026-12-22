@@ -5,7 +5,10 @@
   "type": "module",
   "description": "Data-driven static brand website for lesstk (https://lesstk.app)",
   "scripts": {
-    "validate": "node scripts/validate.mjs",
+    "validate": "node scripts/validate.mjs && node scripts/discover-data.mjs",
+    "discover:check": "node scripts/discover-data.mjs",
+    "discover:pr": "node scripts/discover-pr.mjs",
+    "discover:new": "node scripts/discover-new.mjs",
     "build": "node scripts/build.mjs",
     "check": "node scripts/validate.mjs && node scripts/build.mjs && node scripts/check-pages.mjs && node scripts/check-languages.mjs && node scripts/check-seo.mjs && node scripts/check-storefront.mjs && node scripts/check-metrics.mjs && node --test scripts/test-*.mjs",
     "store:check": "node scripts/sync-store.mjs --check",

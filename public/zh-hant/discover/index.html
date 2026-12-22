@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh-Hant" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工具精選 — lesstk</title>
+<meta name="description" content="來自獨立開發者與開源社群的工具。每款都說明適用情境與使用限制。">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/zh-hant/discover/">
+<meta property="og:description" content="來自獨立開發者與開源社群的工具。每款都說明適用情境與使用限制。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/zh-hant/discover/">
+<meta name="twitter:description" content="來自獨立開發者與開源社群的工具。每款都說明適用情境與使用限制。">
+<meta property="og:site_name" content="lesstk">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="工具精選 — lesstk">
+<meta property="og:image" content="https://lesstk.app/assets/discover/zh-hant/index-og.png?v=9ef4431a2cf0">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="工具精選 — lesstk">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@xiaolianme">
+<meta name="twitter:title" content="工具精選 — lesstk">
+<meta name="twitter:image" content="https://lesstk.app/assets/discover/zh-hant/index-x.png?v=0f58cb9b1ca2">
+<meta name="twitter:image:alt" content="工具精選 — lesstk">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/discover/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/discover/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/discover/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/discover/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/discover/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/discover/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/discover/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/discover/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/discover/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=5729545a091d">
+
+<link rel="stylesheet" href="/discover.css?v=1e1bad8a66ef">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"工具精選 — lesstk","url":"https://lesstk.app/zh-hant/discover/","description":"來自獨立開發者與開源社群的工具。每款都說明適用情境與使用限制。","inLanguage":"zh-Hant","mainEntity":{"@type":"ItemList","numberOfItems":30,"itemListElement":[{"@type":"ListItem","position":1,"name":"Audacity","url":"https://lesstk.app/zh-hant/discover/audacity/"},{"@type":"ListItem","position":2,"name":"Caddy","url":"https://lesstk.app/zh-hant/discover/caddy/"},{"@type":"ListItem","position":3,"name":"calibre","url":"https://lesstk.app/zh-hant/discover/calibre/"},{"@type":"ListItem","position":4,"name":"darktable","url":"https://lesstk.app/zh-hant/discover/darktable/"},{"@type":"ListItem","position":5,"name":"Dockge","url":"https://lesstk.app/zh-hant/discover/dockge/"},{"@type":"ListItem","position":6,"name":"HandBrake","url":"https://lesstk.app/zh-hant/discover/handbrake/"},{"@type":"ListItem","position":7,"name":"Homebrew","url":"https://lesstk.app/zh-hant/discover/homebrew/"},{"@type":"ListItem","position":8,"name":"hyperfine","url":"https://lesstk.app/zh-hant/discover/hyperfine/"},{"@type":"ListItem","position":9,"name":"ImageOptim","url":"https://lesstk.app/zh-hant/discover/imageoptim/"},{"@type":"ListItem","position":10,"name":"Immich","url":"https://lesstk.app/zh-hant/discover/immich/"},{"@type":"ListItem","position":11,"name":"Joplin","url":"https://lesstk.app/zh-hant/discover/joplin/"},{"@type":"ListItem","position":12,"name":"jq","url":"https://lesstk.app/zh-hant/discover/jq/"},{"@type":"ListItem","position":13,"name":"KeePassXC","url":"https://lesstk.app/zh-hant/discover/keepassxc/"},{"@type":"ListItem","position":14,"name":"llama.cpp","url":"https://lesstk.app/zh-hant/discover/llama-cpp/"},{"@type":"ListItem","position":15,"name":"LocalSend","url":"https://lesstk.app/zh-hant/discover/localsend/"},{"@type":"ListItem","position":16,"name":"mpv","url":"https://lesstk.app/zh-hant/discover/mpv/"},{"@type":"ListItem","position":17,"name":"MuseScore Studio","url":"https://lesstk.app/zh-hant/discover/musescore/"},{"@type":"ListItem","position":18,"name":"Netron","url":"https://lesstk.app/zh-hant/discover/netron/"},{"@type":"ListItem","position":19,"name":"nomacs","url":"https://lesstk.app/zh-hant/discover/nomacs/"},{"@type":"ListItem","position":20,"name":"OBS Studio","url":"https://lesstk.app/zh-hant/discover/obs-studio/"},{"@type":"ListItem","position":21,"name":"Ollama","url":"https://lesstk.app/zh-hant/discover/ollama/"},{"@type":"ListItem","position":22,"name":"ONNX Runtime","url":"https://lesstk.app/zh-hant/discover/onnx-runtime/"},{"@type":"ListItem","position":23,"name":"Prometheus","url":"https://lesstk.app/zh-hant/discover/prometheus/"},{"@type":"ListItem","position":24,"name":"RawTherapee","url":"https://lesstk.app/zh-hant/discover/rawtherapee/"},{"@type":"ListItem","position":25,"name":"restic","url":"https://lesstk.app/zh-hant/discover/restic/"},{"@type":"ListItem","position":26,"name":"ripgrep","url":"https://lesstk.app/zh-hant/discover/ripgrep/"},{"@type":"ListItem","position":27,"name":"ShellCheck","url":"https://lesstk.app/zh-hant/discover/shellcheck/"},{"@type":"ListItem","position":28,"name":"Syncthing","url":"https://lesstk.app/zh-hant/discover/syncthing/"},{"@type":"ListItem","position":29,"name":"Uptime Kuma","url":"https://lesstk.app/zh-hant/discover/uptime-kuma/"},{"@type":"ListItem","position":30,"name":"whisper.cpp","url":"https://lesstk.app/zh-hant/discover/whisper-cpp/"}]}}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/zh-hant/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/zh-hant/#apps">應用程式</a>
+      <a class="l" href="/zh-hant/discover/" aria-current="page">探索</a>
+      <a class="l" href="/zh-hant/ssh/#tools">工具</a>
+      <a class="l" href="/zh-hant/ssh/#guides">指南</a>
+      <a class="l" href="/zh-hant/#letter">關於</a>
+      <a class="btn" href="/zh-hant/discover/submit/">提交專案 <span class="arr">→</span></a>
+      <details class="mobile-nav"><summary aria-label="選單"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/zh-hant/#apps">應用程式</a>
+      <a class="l" href="/zh-hant/discover/" aria-current="page">探索</a>
+      <a class="l" href="/zh-hant/ssh/#tools">工具</a>
+      <a class="l" href="/zh-hant/ssh/#guides">指南</a>
+      <a class="l" href="/zh-hant/#letter">關於</a><a href="/zh-hant/support/">支援</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<main class="container dc">
+    <header class="dc-hero"><div><h1>工具精選<i aria-hidden="true">.</i></h1><p>來自獨立開發者與開源社群的工具。每款都說明適用情境與使用限制。</p></div><div class="dc-swatch" aria-hidden="true"><span class="dc-developer" style="--i:0"><b>01</b><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9 3 16 10 23M22 9l7 7-7 7M19 4l-6 24"/></svg></span><span class="dc-server" style="--i:1"><b>02</b><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h24v9H4zM4 18h24v9H4zM9 9.5h1m-1 13h1M18 9.5h5m-5 13h5"/></svg></span><span class="dc-ai" style="--i:2"><b>03</b><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v26M3 16h26M7 7l18 18M7 25 25 7M16 3l2 7m11 6-7 2m-6 11-2-7M3 16l7-2"/></svg></span><span class="dc-photo" style="--i:3"><b>04</b><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a12 12 0 1 0 .01 0M10 26l5-10-4-10m15 17H13M6 11h17m-6 0 5 11m-7-1 7-14"/></svg></span><span class="dc-media" style="--i:4"><b>05</b><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v4m4-10v16m4-20v24m4-18v12m4-15v18m4-14v10m4-7v4"/></svg></span><span class="dc-productivity" style="--i:5"><b>06</b><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l13-6 13 6-13 6zM3 16l13 6 13-6M3 22l13 6 13-6"/></svg></span></div></header>
+    <div class="dc-controls" data-controls hidden>
+      <div class="dc-tabs" role="group" aria-label="工具精選"><button type="button" data-filter="all" aria-pressed="true">全部工具 <small>30</small></button><button type="button" data-filter="developer" aria-pressed="false">開發 <small>5</small></button><button type="button" data-filter="server" aria-pressed="false">伺服器 <small>5</small></button><button type="button" data-filter="ai" aria-pressed="false">本機 AI <small>5</small></button><button type="button" data-filter="photo" aria-pressed="false">攝影 <small>5</small></button><button type="button" data-filter="media" aria-pressed="false">影音 <small>5</small></button><button type="button" data-filter="productivity" aria-pressed="false">生產力 <small>5</small></button></div>
+      <div class="dc-filters">
+        <label class="dc-search"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="搜尋名稱或用途" placeholder="搜尋名稱或用途" maxlength="120" autocomplete="off"><kbd>/</kbd></label>
+        <label><input type="checkbox" data-open-only>開源</label>
+        <select aria-label="所有價格"><option value="">所有價格</option><option value="free">免費</option><option value="freemium">提供免費版</option><option value="paid">付費</option></select>
+        <output aria-live="polite"><span>30</span> 個專案</output>
+      </div>
+    </div>
+    <div class="dc-list"><a class="dc-item dc-media" href="/zh-hant/discover/audacity/" data-category="media" data-pricing="free" data-open="true" data-terms="audacity Record and edit audio across multiple tracks. Trim a podcast interview and balance the voices. 剪輯 Podcast 訪談，平衡人聲音量。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v4m4-10v16m4-20v24m4-18v12m4-15v18m4-14v10m4-7v4"/></svg></span>
+    <span class="dc-name"><strong>Audacity</strong><small>影音</small></span>
+    <span class="dc-description"><span lang="zh-Hant">錄製和編輯多軌音訊。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-server" href="/zh-hant/discover/caddy/" data-category="server" data-pricing="free" data-open="true" data-terms="caddy Serve websites and proxy requests with automatic HTTPS. Put a domain in front of a local web app. 用網域名稱存取本機網頁應用程式。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h24v9H4zM4 18h24v9H4zM9 9.5h1m-1 13h1M18 9.5h5m-5 13h5"/></svg></span>
+    <span class="dc-name"><strong>Caddy</strong><small>伺服器</small></span>
+    <span class="dc-description"><span lang="zh-Hant">提供網站託管、反向代理和自動 HTTPS。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-productivity" href="/zh-hant/discover/calibre/" data-category="productivity" data-pricing="free" data-open="true" data-terms="calibre Catalog e-books and convert between reading formats. Prepare an EPUB collection for a new e-reader. 為新閱讀器準備一批 EPUB 書籍。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l13-6 13 6-13 6zM3 16l13 6 13-6M3 22l13 6 13-6"/></svg></span>
+    <span class="dc-name"><strong>calibre</strong><small>生產力</small></span>
+    <span class="dc-description"><span lang="zh-Hant">整理電子書並轉換閱讀格式。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-photo" href="/zh-hant/discover/darktable/" data-category="photo" data-pricing="free" data-open="true" data-terms="darktable Catalog RAW photos and edit them without changing the originals. Organize a shoot and export selected edits. 整理一次拍攝的照片，匯出選定的修圖版本。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a12 12 0 1 0 .01 0M10 26l5-10-4-10m15 17H13M6 11h17m-6 0 5 11m-7-1 7-14"/></svg></span>
+    <span class="dc-name"><strong>darktable</strong><small>攝影</small></span>
+    <span class="dc-description"><span lang="zh-Hant">管理 RAW 圖庫並保留原檔進行編輯。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-server" href="/zh-hant/discover/dockge/" data-category="server" data-pricing="free" data-open="true" data-terms="dockge Manage Docker Compose stacks in a browser. Edit a Compose file and restart a home server service. 編輯 Compose 檔並重新啟動家用伺服器的服務。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h24v9H4zM4 18h24v9H4zM9 9.5h1m-1 13h1M18 9.5h5m-5 13h5"/></svg></span>
+    <span class="dc-name"><strong>Dockge</strong><small>伺服器</small></span>
+    <span class="dc-description"><span lang="zh-Hant">在瀏覽器管理 Docker Compose 應用程式堆疊。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-media" href="/zh-hant/discover/handbrake/" data-category="media" data-pricing="free" data-open="true" data-terms="handbrake Transcode videos using presets for different devices. Convert a large recording to an MP4 for a tablet. 將大型錄影檔轉成適合平板播放的 MP4。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v4m4-10v16m4-20v24m4-18v12m4-15v18m4-14v10m4-7v4"/></svg></span>
+    <span class="dc-name"><strong>HandBrake</strong><small>影音</small></span>
+    <span class="dc-description"><span lang="zh-Hant">透過裝置預設轉換影片格式。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-developer" href="/zh-hant/discover/homebrew/" data-category="developer" data-pricing="free" data-open="true" data-terms="homebrew Install and update software from the terminal on macOS or Linux. Set up a new Mac with a list of development tools. 按清單為新 Mac 安裝開發工具。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9 3 16 10 23M22 9l7 7-7 7M19 4l-6 24"/></svg></span>
+    <span class="dc-name"><strong>Homebrew</strong><small>開發</small></span>
+    <span class="dc-description"><span lang="zh-Hant">在 macOS 或 Linux 終端機安裝及更新軟體。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-developer" href="/zh-hant/discover/hyperfine/" data-category="developer" data-pricing="free" data-open="true" data-terms="hyperfine Compare the runtime of shell commands over repeated runs. Time two versions of a build script. 比較兩版建置腳本的耗時。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9 3 16 10 23M22 9l7 7-7 7M19 4l-6 24"/></svg></span>
+    <span class="dc-name"><strong>hyperfine</strong><small>開發</small></span>
+    <span class="dc-description"><span lang="zh-Hant">重複執行指令，比較執行時間。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-photo" href="/zh-hant/discover/imageoptim/" data-category="photo" data-pricing="free" data-open="true" data-terms="imageoptim Compress web images on a Mac and strip metadata. Reduce the size of screenshots for a product page. 縮小產品頁截圖的檔案大小。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a12 12 0 1 0 .01 0M10 26l5-10-4-10m15 17H13M6 11h17m-6 0 5 11m-7-1 7-14"/></svg></span>
+    <span class="dc-name"><strong>ImageOptim</strong><small>攝影</small></span>
+    <span class="dc-description"><span lang="zh-Hant">在 Mac 上壓縮網頁圖片，移除中繼資料。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-photo" href="/zh-hant/discover/immich/" data-category="photo" data-pricing="free" data-open="true" data-terms="immich Organize photos and videos on your own server. Browse family photos from multiple phones in one library. 在同一個圖庫瀏覽多支手機拍攝的家庭照片。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a12 12 0 1 0 .01 0M10 26l5-10-4-10m15 17H13M6 11h17m-6 0 5 11m-7-1 7-14"/></svg></span>
+    <span class="dc-name"><strong>Immich</strong><small>攝影</small></span>
+    <span class="dc-description"><span lang="zh-Hant">在自己的伺服器上整理照片和影片。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-productivity" href="/zh-hant/discover/joplin/" data-category="productivity" data-pricing="freemium" data-open="true" data-terms="joplin Organize notes and attachments in notebooks across devices. Keep research notes and PDFs together. 集中存放研究筆記及相關 PDF。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l13-6 13 6-13 6zM3 16l13 6 13-6M3 22l13 6 13-6"/></svg></span>
+    <span class="dc-name"><strong>Joplin</strong><small>生產力</small></span>
+    <span class="dc-description"><span lang="zh-Hant">用筆記本跨裝置整理筆記和附件。</span></span>
+    <span class="dc-type"><span>開源</span>提供免費版</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-developer" href="/zh-hant/discover/jq/" data-category="developer" data-pricing="free" data-open="true" data-terms="jq Filter and reshape JSON in the terminal. Extract the names of failed jobs from an API response. 從 API 回應中擷取失敗工作的名稱。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9 3 16 10 23M22 9l7 7-7 7M19 4l-6 24"/></svg></span>
+    <span class="dc-name"><strong>jq</strong><small>開發</small></span>
+    <span class="dc-description"><span lang="zh-Hant">用命令列篩選和重組 JSON 資料。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-productivity" href="/zh-hant/discover/keepassxc/" data-category="productivity" data-pricing="free" data-open="true" data-terms="keepassxc Manage passwords in an encrypted local database. Organize logins for different projects into groups. 依專案將登入資料分組。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l13-6 13 6-13 6zM3 16l13 6 13-6M3 22l13 6 13-6"/></svg></span>
+    <span class="dc-name"><strong>KeePassXC</strong><small>生產力</small></span>
+    <span class="dc-description"><span lang="zh-Hant">以本機加密資料庫管理密碼。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-ai" href="/zh-hant/discover/llama-cpp/" data-category="ai" data-pricing="free" data-open="true" data-terms="llama-cpp Run GGUF language models with a C++ inference engine. Test how a quantized model runs on a laptop. 在筆電上測試量化模型的效能。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v26M3 16h26M7 7l18 18M7 25 25 7M16 3l2 7m11 6-7 2m-6 11-2-7M3 16l7-2"/></svg></span>
+    <span class="dc-name"><strong>llama.cpp</strong><small>本機 AI</small></span>
+    <span class="dc-description"><span lang="zh-Hant">用 C++ 推論引擎執行 GGUF 語言模型。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-productivity" href="/zh-hant/discover/localsend/" data-category="productivity" data-pricing="free" data-open="true" data-terms="localsend Send files to nearby devices over a local network. Move a video from an Android phone to a Mac. 把 Android 手機中的影片傳到 Mac。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l13-6 13 6-13 6zM3 16l13 6 13-6M3 22l13 6 13-6"/></svg></span>
+    <span class="dc-name"><strong>LocalSend</strong><small>生產力</small></span>
+    <span class="dc-description"><span lang="zh-Hant">透過區域網路傳檔給附近裝置。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-media" href="/zh-hant/discover/mpv/" data-category="media" data-pricing="free" data-open="true" data-terms="mpv Play audio and video with keyboard shortcuts and scripts. Review a short clip one frame at a time. 逐格檢查一段影片。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v4m4-10v16m4-20v24m4-18v12m4-15v18m4-14v10m4-7v4"/></svg></span>
+    <span class="dc-name"><strong>mpv</strong><small>影音</small></span>
+    <span class="dc-description"><span lang="zh-Hant">用快捷鍵及指令碼控制影音播放。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-media" href="/zh-hant/discover/musescore/" data-category="media" data-pricing="free" data-open="true" data-terms="musescore Write, play back and print musical scores. Prepare sheet music for a quartet rehearsal. 為四重奏排練準備分譜。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v4m4-10v16m4-20v24m4-18v12m4-15v18m4-14v10m4-7v4"/></svg></span>
+    <span class="dc-name"><strong>MuseScore Studio</strong><small>影音</small></span>
+    <span class="dc-description"><span lang="zh-Hant">編寫、播放和列印樂譜。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-ai" href="/zh-hant/discover/netron/" data-category="ai" data-pricing="free" data-open="true" data-terms="netron Explore the graph and layers of a neural network. Check input dimensions before integrating a model. 整合模型前檢查輸入維度。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v26M3 16h26M7 7l18 18M7 25 25 7M16 3l2 7m11 6-7 2m-6 11-2-7M3 16l7-2"/></svg></span>
+    <span class="dc-name"><strong>Netron</strong><small>本機 AI</small></span>
+    <span class="dc-description"><span lang="zh-Hant">查看神經網路的計算圖和各層結構。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-photo" href="/zh-hant/discover/nomacs/" data-category="photo" data-pricing="free" data-open="true" data-terms="nomacs Compare images in sync across multiple viewer windows. Zoom into matching details in two exports. 同時放大兩份匯出圖片的相同細節。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a12 12 0 1 0 .01 0M10 26l5-10-4-10m15 17H13M6 11h17m-6 0 5 11m-7-1 7-14"/></svg></span>
+    <span class="dc-name"><strong>nomacs</strong><small>攝影</small></span>
+    <span class="dc-description"><span lang="zh-Hant">同步操作多個檢視視窗，比較照片。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-media" href="/zh-hant/discover/obs-studio/" data-category="media" data-pricing="free" data-open="true" data-terms="obs-studio Combine video and audio sources for recordings and live streams. Record a tutorial with screen, camera and microphone. 同時錄製螢幕、攝影機及麥克風來製作教學影片。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v4m4-10v16m4-20v24m4-18v12m4-15v18m4-14v10m4-7v4"/></svg></span>
+    <span class="dc-name"><strong>OBS Studio</strong><small>影音</small></span>
+    <span class="dc-description"><span lang="zh-Hant">組合影音來源以錄製或直播。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-ai" href="/zh-hant/discover/ollama/" data-category="ai" data-pricing="freemium" data-open="true" data-terms="ollama Run language models locally and test them through an API. Compare two models on the same writing prompt. 以相同寫作提示比較兩個模型。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v26M3 16h26M7 7l18 18M7 25 25 7M16 3l2 7m11 6-7 2m-6 11-2-7M3 16l7-2"/></svg></span>
+    <span class="dc-name"><strong>Ollama</strong><small>本機 AI</small></span>
+    <span class="dc-description"><span lang="zh-Hant">在本機執行語言模型，透過 API 測試。</span></span>
+    <span class="dc-type"><span>開源</span>提供免費版</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-ai" href="/zh-hant/discover/onnx-runtime/" data-category="ai" data-pricing="free" data-open="true" data-terms="onnx-runtime Run ONNX models across different platforms. Add an exported image classifier to a desktop app. 在桌面應用程式整合匯出的影像分類模型。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v26M3 16h26M7 7l18 18M7 25 25 7M16 3l2 7m11 6-7 2m-6 11-2-7M3 16l7-2"/></svg></span>
+    <span class="dc-name"><strong>ONNX Runtime</strong><small>本機 AI</small></span>
+    <span class="dc-description"><span lang="zh-Hant">跨平台執行 ONNX 模型。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-server" href="/zh-hant/discover/prometheus/" data-category="server" data-pricing="free" data-open="true" data-terms="prometheus Collect and query service metrics over time. Compare request rates before and after a release. 比較版本發布前後的請求速率。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h24v9H4zM4 18h24v9H4zM9 9.5h1m-1 13h1M18 9.5h5m-5 13h5"/></svg></span>
+    <span class="dc-name"><strong>Prometheus</strong><small>伺服器</small></span>
+    <span class="dc-description"><span lang="zh-Hant">蒐集服務指標並依時間查詢。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-photo" href="/zh-hant/discover/rawtherapee/" data-category="photo" data-pricing="free" data-open="true" data-terms="rawtherapee Develop RAW photos with detailed color and exposure controls. Correct white balance before exporting a JPEG. 匯出 JPEG 前校正白平衡。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a12 12 0 1 0 .01 0M10 26l5-10-4-10m15 17H13M6 11h17m-6 0 5 11m-7-1 7-14"/></svg></span>
+    <span class="dc-name"><strong>RawTherapee</strong><small>攝影</small></span>
+    <span class="dc-description"><span lang="zh-Hant">調整 RAW 相片的色彩與曝光。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-server" href="/zh-hant/discover/restic/" data-category="server" data-pricing="free" data-open="true" data-terms="restic Back up files in deduplicated snapshots from the command line. Recover an earlier version of a project folder. 還原專案資料夾的舊版本。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h24v9H4zM4 18h24v9H4zM9 9.5h1m-1 13h1M18 9.5h5m-5 13h5"/></svg></span>
+    <span class="dc-name"><strong>restic</strong><small>伺服器</small></span>
+    <span class="dc-description"><span lang="zh-Hant">用命令列建立去除重複資料的備份快照。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-developer" href="/zh-hant/discover/ripgrep/" data-category="developer" data-pricing="free" data-open="true" data-terms="ripgrep Search text across a source tree while respecting Git ignore rules. Find every reference to a renamed function. 找出所有引用已更名函式的位置。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9 3 16 10 23M22 9l7 7-7 7M19 4l-6 24"/></svg></span>
+    <span class="dc-name"><strong>ripgrep</strong><small>開發</small></span>
+    <span class="dc-description"><span lang="zh-Hant">在原始碼目錄中搜尋文字，遵循 Git 忽略規則。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-developer" href="/zh-hant/discover/shellcheck/" data-category="developer" data-pricing="free" data-open="true" data-terms="shellcheck Spot common mistakes in shell scripts before running them. Check a deployment script for missing quotes. 檢查部署腳本中遺漏的引號。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9 3 16 10 23M22 9l7 7-7 7M19 4l-6 24"/></svg></span>
+    <span class="dc-name"><strong>ShellCheck</strong><small>開發</small></span>
+    <span class="dc-description"><span lang="zh-Hant">在執行前檢查 Shell 腳本中的常見錯誤。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-productivity" href="/zh-hant/discover/syncthing/" data-category="productivity" data-pricing="free" data-open="true" data-terms="syncthing Keep folders in sync directly between computers. Share a working folder between a laptop and a desktop. 在筆電與桌上型電腦之間同步工作目錄。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l13-6 13 6-13 6zM3 16l13 6 13-6M3 22l13 6 13-6"/></svg></span>
+    <span class="dc-name"><strong>Syncthing</strong><small>生產力</small></span>
+    <span class="dc-description"><span lang="zh-Hant">在多台電腦之間直接同步資料夾。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-server" href="/zh-hant/discover/uptime-kuma/" data-category="server" data-pricing="free" data-open="true" data-terms="uptime-kuma Check service availability from a server you run. Get notified when a website stops responding. 網站停止回應時接收通知。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h24v9H4zM4 18h24v9H4zM9 9.5h1m-1 13h1M18 9.5h5m-5 13h5"/></svg></span>
+    <span class="dc-name"><strong>Uptime Kuma</strong><small>伺服器</small></span>
+    <span class="dc-description"><span lang="zh-Hant">在自己的伺服器上監測服務可用性。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-ai" href="/zh-hant/discover/whisper-cpp/" data-category="ai" data-pricing="free" data-open="true" data-terms="whisper-cpp Transcribe speech locally with Whisper models. Turn an interview recording into a text draft. 把訪談錄音轉成文字初稿。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v26M3 16h26M7 7l18 18M7 25 25 7M16 3l2 7m11 6-7 2m-6 11-2-7M3 16l7-2"/></svg></span>
+    <span class="dc-name"><strong>whisper.cpp</strong><small>本機 AI</small></span>
+    <span class="dc-description"><span lang="zh-Hant">用 Whisper 模型在本機轉錄語音。</span></span>
+    <span class="dc-type"><span>開源</span>免費</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a></div>
+    <div class="dc-empty" hidden><p>沒有符合的工具</p><button type="button" class="btn" data-clear>清除篩選</button></div>
+    <div class="dc-end"><p>透過 GitHub 合併請求提交或更新一個專案。</p><a href="/zh-hant/discover/submit/" class="btn big">提交專案 →</a></div>
+  </main><script type="module" src="/discover.mjs?v=e8b25b143117"></script>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="語言"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant" selected>繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/zh-hant/#apps">應用程式</a></li>
+        <li><a href="/zh-hant/discover/">探索</a></li>
+        <li><a href="/zh-hant/discover/submit/">提交專案</a></li>
+        <li><a href="/zh-hant/#details">設計細節</a></li>
+        <li><a href="/zh-hant/#promise">價格</a></li>
+        <li><a href="/zh-hant/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/zh-hant/ssh/">SSH 指南與工具</a></li>
+        <li><a href="/zh-hant/privacy/">隱私權</a></li>
+        <li><a href="/zh-hant/support/">支援</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>在 Mac 上設計與開發</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=9d0c1d01bf7c"></script>
+<script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
+<script type="module" src="/metrics.js?v=f61ea3dfe760"></script>
+</body>
+</html>

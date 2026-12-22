@@ -1,0 +1,49 @@
+{
+  "slug": "uptime-kuma",
+  "name": "Uptime Kuma",
+  "website": "https://github.com/louislam/uptime-kuma",
+  "repository": "https://github.com/louislam/uptime-kuma",
+  "category": "server",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Check service availability from a server you run.",
+  "useCase": "Get notified when a website stops responding.",
+  "limitation": "An outage on the monitoring host may silence alerts.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "在自己的服务器上监测服务可用性。",
+      "useCase": "网站停止响应时接收通知。",
+      "limitation": "监控主机故障时可能收不到告警。"
+    },
+    "zh-Hant": {
+      "summary": "在自己的伺服器上監測服務可用性。",
+      "useCase": "網站停止回應時接收通知。",
+      "limitation": "監控主機故障時可能收不到警示。"
+    },
+    "ja": {
+      "summary": "自分のサーバーからサービスの稼働状況を監視。",
+      "useCase": "サイトの応答が止まると通知を受信。",
+      "limitation": "監視側が停止すると通知が届かない場合があります。"
+    },
+    "ko": {
+      "summary": "자체 서버에서 서비스 가동 상태를 확인합니다.",
+      "useCase": "웹사이트가 응답하지 않을 때 알림을 받습니다.",
+      "limitation": "모니터링 서버가 멈추면 알림을 놓칠 수 있습니다."
+    },
+    "de": {
+      "summary": "Dienste vom eigenen Server aus überwachen.",
+      "useCase": "Eine Meldung erhalten, wenn eine Website nicht reagiert.",
+      "limitation": "Ein Ausfall des Prüfservers kann Meldungen verhindern."
+    },
+    "fr": {
+      "summary": "Surveiller ses services depuis son propre serveur.",
+      "useCase": "Recevoir une alerte quand un site ne répond plus.",
+      "limitation": "Une panne du serveur de suivi peut empêcher les alertes."
+    },
+    "es": {
+      "summary": "Supervisa servicios desde tu servidor.",
+      "useCase": "Recibe un aviso si una web deja de responder.",
+      "limitation": "Un fallo del servidor de supervisión puede impedir los avisos."
+    }
+  }
+}

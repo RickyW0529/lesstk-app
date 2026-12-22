@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>darktable — lesstk Discover</title>
+<meta name="description" content="RAW 사진을 정리하고 원본을 보존하며 편집합니다.">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/ko/discover/darktable/">
+<meta property="og:description" content="RAW 사진을 정리하고 원본을 보존하며 편집합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/ko/discover/darktable/">
+<meta name="twitter:description" content="RAW 사진을 정리하고 원본을 보존하며 편집합니다.">
+<meta property="og:site_name" content="lesstk">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="darktable — lesstk Discover">
+<meta property="og:image" content="https://lesstk.app/assets/discover/ko/darktable-og.png?v=fb0a2dd1eda7">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="darktable — lesstk Discover">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@xiaolianme">
+<meta name="twitter:title" content="darktable — lesstk Discover">
+<meta name="twitter:image" content="https://lesstk.app/assets/discover/ko/darktable-x.png?v=2982bdd15ce6">
+<meta name="twitter:image:alt" content="darktable — lesstk Discover">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/discover/darktable/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/discover/darktable/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/discover/darktable/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/discover/darktable/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/discover/darktable/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/discover/darktable/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/discover/darktable/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/discover/darktable/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/discover/darktable/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=5729545a091d">
+
+<link rel="stylesheet" href="/discover.css?v=1e1bad8a66ef">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"darktable — lesstk Discover","url":"https://lesstk.app/ko/discover/darktable/","description":"RAW 사진을 정리하고 원본을 보존하며 편집합니다.","inLanguage":"ko","about":{"@type":"Thing","name":"darktable","url":"https://www.darktable.org/"}}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/ko/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="언어"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko" selected>한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/ko/#apps">앱</a>
+      <a class="l" href="/ko/discover/" aria-current="page">둘러보기</a>
+      <a class="l" href="/ko/ssh/#tools">도구</a>
+      <a class="l" href="/ko/ssh/#guides">가이드</a>
+      <a class="l" href="/ko/#letter">소개</a>
+      <a class="btn" href="/ko/discover/submit/">프로젝트 등록 <span class="arr">→</span></a>
+      <details class="mobile-nav"><summary aria-label="메뉴"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/ko/#apps">앱</a>
+      <a class="l" href="/ko/discover/" aria-current="page">둘러보기</a>
+      <a class="l" href="/ko/ssh/#tools">도구</a>
+      <a class="l" href="/ko/ssh/#guides">가이드</a>
+      <a class="l" href="/ko/#letter">소개</a><a href="/ko/support/">지원</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<main class="container dc">
+    <div class="dc-crumb"><a href="/ko/discover/">← 도구 둘러보기</a> / <a href="/ko/discover/?category=photo">사진</a></div>
+    <header class="dc-detail dc-photo">
+      <div><span class="dc-meta mono">외부 프로젝트 · 사진 · 무료 · 오픈 소스</span>
+        <h1>darktable</h1><p><span lang="ko">RAW 사진을 정리하고 원본을 보존하며 편집합니다.</span></p>
+        <div class="dc-actions"><a href="https://www.darktable.org/" class="btn big" rel="noopener noreferrer ugc" target="_blank" data-discover="website">공식 웹사이트 ↗</a>
+        <a href="https://github.com/darktable-org/darktable" class="btn big ghost" rel="noopener noreferrer ugc" target="_blank" data-discover="repository">GitHub ↗</a></div>
+      </div>
+      <div class="dc-print" aria-hidden="true"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a12 12 0 1 0 .01 0M10 26l5-10-4-10m15 17H13M6 11h17m-6 0 5 11m-7-1 7-14"/></svg></div>
+    </header>
+    <div class="dc-notes"><div><h2>활용 사례</h2><p><span lang="ko">촬영 사진을 정리하고 선택한 편집본을 내보냅니다.</span></p></div>
+      <div><h2>주의 사항</h2><p><span lang="ko">모듈식 편집에 익숙해질 시간이 필요합니다.</span></p></div></div>
+    <div class="dc-actions dc-manage"><a class="link" href="/ko/discover/submit/?edit=darktable">수정 제안 ↗</a>
+      <details class="dc-badge"><summary>배지 삽입</summary>
+        <div><img src="/assets/discover/badge.svg" alt="Featured on lesstk" width="188" height="40"><button type="button" class="btn ghost" data-badge data-copied="복사됨">Markdown 복사</button></div>
+        <textarea aria-label="Markdown" rows="3" readonly>[![Featured on lesstk](https://lesstk.app/assets/discover/badge.svg)](https://lesstk.app/discover/darktable/)</textarea>
+      </details>
+    </div>
+    <h2 class="dc-heading">같은 분류의 도구</h2><div class="dc-list"><a class="dc-item dc-photo" href="/ko/discover/imageoptim/" data-category="photo" data-pricing="free" data-open="true" data-terms="imageoptim Compress web images on a Mac and strip metadata. Reduce the size of screenshots for a product page. 제품 페이지의 스크린샷 용량을 줄입니다.">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a12 12 0 1 0 .01 0M10 26l5-10-4-10m15 17H13M6 11h17m-6 0 5 11m-7-1 7-14"/></svg></span>
+    <span class="dc-name"><strong>ImageOptim</strong><small>사진</small></span>
+    <span class="dc-description"><span lang="ko">Mac에서 웹 이미지를 압축하고 메타데이터를 제거합니다.</span></span>
+    <span class="dc-type"><span>오픈 소스</span>무료</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-photo" href="/ko/discover/immich/" data-category="photo" data-pricing="free" data-open="true" data-terms="immich Organize photos and videos on your own server. Browse family photos from multiple phones in one library. 여러 휴대폰의 가족사진을 한곳에서 봅니다.">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a12 12 0 1 0 .01 0M10 26l5-10-4-10m15 17H13M6 11h17m-6 0 5 11m-7-1 7-14"/></svg></span>
+    <span class="dc-name"><strong>Immich</strong><small>사진</small></span>
+    <span class="dc-description"><span lang="ko">자체 서버에서 사진과 동영상을 관리합니다.</span></span>
+    <span class="dc-type"><span>오픈 소스</span>무료</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-photo" href="/ko/discover/nomacs/" data-category="photo" data-pricing="free" data-open="true" data-terms="nomacs Compare images in sync across multiple viewer windows. Zoom into matching details in two exports. 두 이미지에서 같은 부분을 확대합니다.">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4a12 12 0 1 0 .01 0M10 26l5-10-4-10m15 17H13M6 11h17m-6 0 5 11m-7-1 7-14"/></svg></span>
+    <span class="dc-name"><strong>nomacs</strong><small>사진</small></span>
+    <span class="dc-description"><span lang="ko">여러 창을 동기화해 이미지를 비교합니다.</span></span>
+    <span class="dc-type"><span>오픈 소스</span>무료</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a></div>
+    <a class="dc-related" data-discover="app" href="/ko/apps/tidy-sense/"><span>lesstk 앱</span> TidySense →</a>
+  </main><script type="module" src="/discover.mjs?v=e8b25b143117"></script>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="언어"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko" selected>한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/ko/#apps">앱</a></li>
+        <li><a href="/ko/discover/">둘러보기</a></li>
+        <li><a href="/ko/discover/submit/">프로젝트 등록</a></li>
+        <li><a href="/ko/#details">세부 정보</a></li>
+        <li><a href="/ko/#promise">가격</a></li>
+        <li><a href="/ko/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/ko/ssh/">SSH 가이드 및 도구</a></li>
+        <li><a href="/ko/privacy/">개인정보 보호</a></li>
+        <li><a href="/ko/support/">지원</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac에서 디자인하고 개발했습니다</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=9d0c1d01bf7c"></script>
+<script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
+<script type="module" src="/metrics.js?v=f61ea3dfe760"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "slug": "mpv",
+  "name": "mpv",
+  "website": "https://mpv.io/",
+  "repository": "https://github.com/mpv-player/mpv",
+  "category": "media",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Play audio and video with keyboard shortcuts and scripts.",
+  "useCase": "Review a short clip one frame at a time.",
+  "limitation": "Many options require commands or a config file.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "用快捷键和脚本控制音视频播放。",
+      "useCase": "逐帧检查一段视频。",
+      "limitation": "许多选项需通过命令或配置文件调整。"
+    },
+    "zh-Hant": {
+      "summary": "用快捷鍵及指令碼控制影音播放。",
+      "useCase": "逐格檢查一段影片。",
+      "limitation": "許多選項須用指令或設定檔調整。"
+    },
+    "ja": {
+      "summary": "ショートカットやスクリプトで動画・音声を再生。",
+      "useCase": "短い映像をコマ送りで確認。",
+      "limitation": "多くの設定にコマンドや設定ファイルが必要です。"
+    },
+    "ko": {
+      "summary": "단축키와 스크립트로 영상과 음악을 재생합니다.",
+      "useCase": "짧은 영상을 프레임별로 확인합니다.",
+      "limitation": "많은 옵션에 명령이나 설정 파일이 필요합니다."
+    },
+    "de": {
+      "summary": "Medien mit Tastenkürzeln und Skripten abspielen.",
+      "useCase": "Einen Clip Bild für Bild prüfen.",
+      "limitation": "Viele Optionen erfordern Befehle oder eine Konfigurationsdatei."
+    },
+    "fr": {
+      "summary": "Lire des médias avec des raccourcis et des scripts.",
+      "useCase": "Examiner un extrait image par image.",
+      "limitation": "De nombreux réglages passent par des commandes ou un fichier."
+    },
+    "es": {
+      "summary": "Reproduce audio y vídeo con atajos y scripts.",
+      "useCase": "Revisa un clip fotograma a fotograma.",
+      "limitation": "Muchas opciones requieren comandos o un archivo de configuración."
+    }
+  }
+}

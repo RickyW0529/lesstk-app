@@ -1,0 +1,49 @@
+{
+  "slug": "shellcheck",
+  "name": "ShellCheck",
+  "website": "https://www.shellcheck.net/",
+  "repository": "https://github.com/koalaman/shellcheck",
+  "category": "developer",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Spot common mistakes in shell scripts before running them.",
+  "useCase": "Check a deployment script for missing quotes.",
+  "limitation": "Static checks cannot reproduce the target environment.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "在运行前检查 Shell 脚本中的常见错误。",
+      "useCase": "检查部署脚本中遗漏的引号。",
+      "limitation": "静态检查无法复现目标环境。"
+    },
+    "zh-Hant": {
+      "summary": "在執行前檢查 Shell 腳本中的常見錯誤。",
+      "useCase": "檢查部署腳本中遺漏的引號。",
+      "limitation": "靜態檢查無法重現目標環境。"
+    },
+    "ja": {
+      "summary": "実行前にシェルスクリプトのミスを検出。",
+      "useCase": "デプロイ用スクリプトの引用符漏れを確認。",
+      "limitation": "静的検査では実行環境を再現できません。"
+    },
+    "ko": {
+      "summary": "실행 전에 셸 스크립트의 오류를 찾습니다.",
+      "useCase": "배포 스크립트에서 빠진 따옴표를 확인합니다.",
+      "limitation": "정적 분석으로는 실행 환경을 재현할 수 없습니다."
+    },
+    "de": {
+      "summary": "Typische Fehler in Shell-Skripten vor dem Start finden.",
+      "useCase": "Fehlende Anführungszeichen im Deployment-Skript prüfen.",
+      "limitation": "Statische Tests bilden die Zielumgebung nicht nach."
+    },
+    "fr": {
+      "summary": "Repérer les erreurs courantes des scripts shell avant exécution.",
+      "useCase": "Vérifier les guillemets d’un script de déploiement.",
+      "limitation": "L’analyse statique ne reproduit pas l’environnement cible."
+    },
+    "es": {
+      "summary": "Detecta errores comunes en scripts de shell antes de ejecutarlos.",
+      "useCase": "Revisa las comillas en un script de despliegue.",
+      "limitation": "El análisis estático no reproduce el entorno de destino."
+    }
+  }
+}

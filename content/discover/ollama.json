@@ -1,0 +1,49 @@
+{
+  "slug": "ollama",
+  "name": "Ollama",
+  "website": "https://ollama.com/",
+  "repository": "https://github.com/ollama/ollama",
+  "category": "ai",
+  "pricing": "freemium",
+  "openSource": true,
+  "summary": "Run language models locally and test them through an API.",
+  "useCase": "Compare two models on the same writing prompt.",
+  "limitation": "Large local models need more memory. Cloud plans are optional.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "在本地运行语言模型，通过 API 测试。",
+      "useCase": "用同一条写作提示词对比两个模型。",
+      "limitation": "大模型占用更多内存，云服务可选购。"
+    },
+    "zh-Hant": {
+      "summary": "在本機執行語言模型，透過 API 測試。",
+      "useCase": "以相同寫作提示比較兩個模型。",
+      "limitation": "大型模型需要更多記憶體，雲端方案可另購。"
+    },
+    "ja": {
+      "summary": "手元で言語モデルを動かし API でテスト。",
+      "useCase": "同じ題材で二つのモデルの文章を比較。",
+      "limitation": "大きなモデルほどメモリが必要です。クラウドは任意です。"
+    },
+    "ko": {
+      "summary": "로컬 언어 모델을 API로 테스트합니다.",
+      "useCase": "같은 작문 요청으로 두 모델을 비교합니다.",
+      "limitation": "큰 모델은 메모리가 더 필요하며 클라우드 요금제는 선택 사항입니다."
+    },
+    "de": {
+      "summary": "Sprachmodelle lokal per API testen.",
+      "useCase": "Zwei Modelle mit derselben Schreibaufgabe vergleichen.",
+      "limitation": "Große Modelle brauchen mehr Speicher. Cloud-Tarife sind optional."
+    },
+    "fr": {
+      "summary": "Tester des modèles de langage en local via une API.",
+      "useCase": "Comparer deux modèles avec la même consigne de rédaction.",
+      "limitation": "Les grands modèles demandent plus de mémoire. Le cloud est facultatif."
+    },
+    "es": {
+      "summary": "Prueba modelos de lenguaje locales mediante una API.",
+      "useCase": "Compara dos modelos con la misma tarea de escritura.",
+      "limitation": "Los modelos grandes requieren más memoria. La nube es opcional."
+    }
+  }
+}

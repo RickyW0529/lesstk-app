@@ -1,0 +1,49 @@
+{
+  "slug": "restic",
+  "name": "restic",
+  "website": "https://restic.net/",
+  "repository": "https://github.com/restic/restic",
+  "category": "server",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Back up files in deduplicated snapshots from the command line.",
+  "useCase": "Recover an earlier version of a project folder.",
+  "limitation": "Keep the repository password available for restores.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "用命令行创建去重的文件备份快照。",
+      "useCase": "还原项目目录的旧版本。",
+      "limitation": "恢复数据时需要备份仓库密码。"
+    },
+    "zh-Hant": {
+      "summary": "用命令列建立去除重複資料的備份快照。",
+      "useCase": "還原專案資料夾的舊版本。",
+      "limitation": "還原時需要備份儲存庫密碼。"
+    },
+    "ja": {
+      "summary": "コマンドラインから重複を省いてバックアップ。",
+      "useCase": "プロジェクトを以前の状態に復元。",
+      "limitation": "復元にはリポジトリのパスワードが必要です。"
+    },
+    "ko": {
+      "summary": "명령줄에서 중복을 제거한 스냅샷을 만듭니다.",
+      "useCase": "프로젝트 폴더를 이전 버전으로 복구합니다.",
+      "limitation": "복구 시 저장소 비밀번호가 필요합니다."
+    },
+    "de": {
+      "summary": "Datensicherungen mit Deduplizierung per Kommandozeile erstellen.",
+      "useCase": "Einen früheren Stand des Projektordners wiederherstellen.",
+      "limitation": "Zur Wiederherstellung das Repository-Passwort aufbewahren."
+    },
+    "fr": {
+      "summary": "Créer des sauvegardes dédupliquées en ligne de commande.",
+      "useCase": "Retrouver une ancienne version du dossier de projet.",
+      "limitation": "La restauration nécessite le mot de passe du dépôt."
+    },
+    "es": {
+      "summary": "Crea copias deduplicadas desde la línea de comandos.",
+      "useCase": "Recupera una versión anterior del proyecto.",
+      "limitation": "Guarda la contraseña del repositorio para restaurar."
+    }
+  }
+}

@@ -97,3 +97,16 @@ if (rvEls.length) {
     io.observe(el);
   });
 }
+
+const mobileNav = document.querySelector('.mobile-nav');
+if (mobileNav) {
+  document.addEventListener('click', e => {
+    if (!mobileNav.contains(e.target) || e.target.closest('a')) mobileNav.open = false;
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && mobileNav.open) {
+      mobileNav.open=false;
+      mobileNav.querySelector('summary').focus();
+    }
+  });
+}

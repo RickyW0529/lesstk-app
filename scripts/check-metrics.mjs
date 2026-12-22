@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequest } from '../functions/api/metrics.js';
+import projects from '../public/discover-channels.js';
 
 const db = new DatabaseSync(':memory:');
 db.exec(readFileSync('scripts/metrics.sql','utf8'));
@@ -35,12 +36,12 @@ assert.equal(db.prepare('SELECT count(*) AS n FROM daily_metrics').get().n, 0);
 let now = 10000000;
 const storage = new Map();
 const sent = [];
-function load(pathname='/', webdriver=false, userAgent=ua, search='', referrer='') {
+function load(pathname='/', webdriver=false, userAgent=ua, search='', referrer='', canonical=origin+pathname) {
   const handlers = {};
   const listen = (key, fn) => { handlers[key] = fn; };
   const window = { addEventListener: listen };
   window.top = window;
-  const document = { querySelector: selector => selector === 'meta[name="ssh-resource"]' &&
+  const document = { querySelector: selector => selector === 'link[rel="canonical"]' ? {href:canonical} : selector === 'meta[name="ssh-resource"]' &&
       pathname.startsWith('/tools/'), referrer, visibilityState:'visible', addEventListener:listen, documentElement:{scrollHeight:2000} };
   let timer;
   const context = { window, document, URL, URLSearchParams, location:{hostname:'lesstk.app',pathname,search},
@@ -161,3 +162,47 @@ storage.set('lesstk.arrival',JSON.stringify({source:'x',at:now}));
 load('/zh-hans/apps/quaver/').timer().fn();
 assert.equal(storage.has('lesstk.arrival'),false);
 assert.deepEqual(sent,[{event:'engaged',app:'quaver',channel:'',source:'x',first:false}]);
+
+const projectClick = discover => ({isTrusted:true,target:{closest:()=>({dataset:{discover}})}});
+for (const [page,app] of [['/discover/','discover'],['/zh-hant/discover/submit/','discover:submit']]) {
+  storage.clear();
+  sent.length=0;
+  const tab=load(page,false,ua,'?q=private&name=private');
+  tab.timer().fn();
+  tab.handlers.click(projectClick('website'));
+  assert.deepEqual(sent,[{event:'engaged',app,channel:'',source:'direct',first:false}]);
+  assert.equal(await post(sent[0]),202);
+}
+assert.deepEqual(load('/discover/hidden/',false,ua,'','','https://lesstk.app/404.html').handlers,{});
+const outbound = {event:'outbound',app:'discover:submit',channel:'app',source:'github'};
+for (const app of ['discover', 'discover:submit', 'discover:unlisted/project', 'home', 'quaver']) {
+  assert.equal(await post({...outbound,app}),400);
+}
+assert.equal(await post({...event,app:'discover:unknown?query'}),400);
+if (projects.size) {
+  storage.clear();
+  sent.length=0;
+  const slug=projects.values().next().value;
+  const app='discover:'+slug;
+  const project=load('/de/discover/'+slug+'/',false,ua,'?q=private&extra=ignored','https://github.com/');
+  project.timer().fn();
+  for (const channel of ['website','repository','app','private']) {
+    project.handlers.click(projectClick(channel));
+    project.handlers.click(projectClick(channel));
+  }
+  assert.deepEqual(sent,[{event:'engaged',app,channel:'',source:'github',first:false},
+    ...['website','repository','app'].map(channel=>({...outbound,app,channel,first:false}))]);
+  for (const data of sent) assert.equal(await post(data),202);
+  for (const data of [{...outbound,app,channel:'private'}, {...outbound,app,first:true},
+    {...outbound,app,event:'click',channel:'store'}, {...outbound,app,source:undefined}]) {
+    assert.equal(await post(data),400);
+  }
+  const report=()=>Object.values(db.prepare("SELECT engaged_visits,download_clicks,converted_visits,x_clicks,bluesky_clicks FROM daily_sources WHERE source='github'").get());
+  assert.deepEqual(report(),[1,0,0,0,0]);
+  assert.equal(db.prepare("SELECT sum(outbound) AS n FROM source_metrics WHERE app=? AND target IN ('website','repository','app')").get(app).n,3);
+  load('/apps/quaver/').handlers.click(click);
+  assert.deepEqual(sent.at(-1),{event:'click',app:'quaver',channel,source:'github',first:true});
+  assert.equal(await post(sent.at(-1)),202);
+  assert.deepEqual(report(),[1,1,1,0,0]);
+}
+console.log('Verified Discover attribution, allowed destinations and independent conversion counts.');

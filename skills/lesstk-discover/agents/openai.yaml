@@ -1,0 +1,4 @@
+interface:
+  display_name: "lesstk Discover"
+  short_description: "Prepare one tool listing for a GitHub pull request"
+  default_prompt: "Use $lesstk-discover to prepare my project for lesstk Discover. Check for an existing entry, validate the file and show me the proposed PR."

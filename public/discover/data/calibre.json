@@ -1,0 +1,49 @@
+{
+  "slug": "calibre",
+  "name": "calibre",
+  "website": "https://calibre-ebook.com/",
+  "repository": "https://github.com/kovidgoyal/calibre",
+  "category": "productivity",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Catalog e-books and convert between reading formats.",
+  "useCase": "Prepare an EPUB collection for a new e-reader.",
+  "limitation": "DRM-protected books cannot be converted.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "整理电子书并转换阅读格式。",
+      "useCase": "为新阅读器准备一批 EPUB 图书。",
+      "limitation": "无法转换受 DRM 保护的图书。"
+    },
+    "zh-Hant": {
+      "summary": "整理電子書並轉換閱讀格式。",
+      "useCase": "為新閱讀器準備一批 EPUB 書籍。",
+      "limitation": "無法轉換受 DRM 保護的書籍。"
+    },
+    "ja": {
+      "summary": "電子書籍を整理し形式を変換。",
+      "useCase": "新しいリーダー用に EPUB を準備。",
+      "limitation": "DRM 保護付き書籍は変換できません。"
+    },
+    "ko": {
+      "summary": "전자책을 정리하고 형식을 변환합니다.",
+      "useCase": "새 리더기에서 읽을 EPUB 도서를 준비합니다.",
+      "limitation": "DRM 보호 도서는 변환할 수 없습니다."
+    },
+    "de": {
+      "summary": "E-Books verwalten und Formate umwandeln.",
+      "useCase": "Eine EPUB-Sammlung für einen neuen Reader vorbereiten.",
+      "limitation": "DRM-geschützte Bücher lassen sich nicht konvertieren."
+    },
+    "fr": {
+      "summary": "Classer des livres numériques et convertir leurs formats.",
+      "useCase": "Préparer des EPUB pour une nouvelle liseuse.",
+      "limitation": "Les livres protégés par DRM ne peuvent pas être convertis."
+    },
+    "es": {
+      "summary": "Organiza libros electrónicos y convierte formatos.",
+      "useCase": "Prepara una colección EPUB para un lector nuevo.",
+      "limitation": "No convierte libros protegidos con DRM."
+    }
+  }
+}

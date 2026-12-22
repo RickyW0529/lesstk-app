@@ -13,10 +13,10 @@
   },
   "navigation": [
     { "label": "Apps", "href": "/#apps" },
-    { "label": "Details", "href": "/#details" },
-    { "label": "Pricing", "href": "/#promise" },
-    { "label": "About", "href": "/#letter" },
-    { "label": "Support", "href": "/support/" }
+    { "label": "Discover", "href": "/discover/" },
+    { "label": "Tools", "href": "/ssh/#tools" },
+    { "label": "Guides", "href": "/ssh/#guides" },
+    { "label": "About", "href": "/#letter" }
   ],
   "craft": {
     "eyebrow": "02 — The details",
@@ -108,6 +108,10 @@
   ],
   "footerLinks": [
     { "label": "Apps", "href": "/#apps" },
+    { "label": "Discover", "href": "/discover/" },
+    { "label": "Submit a project", "href": "/discover/submit/" },
+    { "label": "Details", "href": "/#details" },
+    { "label": "Pricing", "href": "/#promise" },
     { "label": "Lesstk SSH", "href": "/apps/ai-server/" },
     { "label": "SSH guides & tools", "href": "/ssh/" },
     { "label": "Privacy", "href": "/privacy/" },

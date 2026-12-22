@@ -1,0 +1,49 @@
+{
+  "slug": "handbrake",
+  "name": "HandBrake",
+  "website": "https://handbrake.fr/",
+  "repository": "https://github.com/HandBrake/HandBrake",
+  "category": "media",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Transcode videos using presets for different devices.",
+  "useCase": "Convert a large recording to an MP4 for a tablet.",
+  "limitation": "Lossy encoding can reduce picture quality.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "通过设备预设转换视频格式。",
+      "useCase": "将大段录像转为适合平板播放的 MP4。",
+      "limitation": "有损编码可能降低画质。"
+    },
+    "zh-Hant": {
+      "summary": "透過裝置預設轉換影片格式。",
+      "useCase": "將大型錄影檔轉成適合平板播放的 MP4。",
+      "limitation": "有損編碼可能降低畫質。"
+    },
+    "ja": {
+      "summary": "端末別プリセットで動画を変換。",
+      "useCase": "長い録画をタブレット用の MP4 に変換。",
+      "limitation": "非可逆圧縮では画質が下がることがあります。"
+    },
+    "ko": {
+      "summary": "기기별 설정으로 동영상을 변환합니다.",
+      "useCase": "긴 녹화물을 태블릿용 MP4로 변환합니다.",
+      "limitation": "손실 압축은 화질을 떨어뜨릴 수 있습니다."
+    },
+    "de": {
+      "summary": "Videos mit Geräteprofilen umwandeln.",
+      "useCase": "Eine große Aufnahme als MP4 fürs Tablet speichern.",
+      "limitation": "Verlustbehaftete Kodierung kann die Bildqualität mindern."
+    },
+    "fr": {
+      "summary": "Convertir des vidéos avec des profils par appareil.",
+      "useCase": "Créer un MP4 pour tablette à partir d’un long enregistrement.",
+      "limitation": "Un encodage avec perte peut dégrader l’image."
+    },
+    "es": {
+      "summary": "Convierte vídeos con perfiles para distintos dispositivos.",
+      "useCase": "Pasa una grabación grande a MP4 para una tableta.",
+      "limitation": "La compresión con pérdida puede reducir la calidad."
+    }
+  }
+}

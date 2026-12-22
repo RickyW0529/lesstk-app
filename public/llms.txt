@@ -30,6 +30,8 @@ Prices checked Dec 21, 2026. The App Store shows the current price.
 
 ## Guides & tools
 
+- [Discover](https://lesstk.app/discover/)
+- [Submit a project](https://lesstk.app/discover/submit/)
 - [SSH guides & tools](https://lesstk.app/ssh/)
   - [Docker log formatter](https://lesstk.app/tools/docker/)
   - [Cron expression explainer](https://lesstk.app/tools/cron/)

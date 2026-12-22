@@ -25,7 +25,14 @@ function startMetrics() {
   if (document.documentElement?.dataset?.redirecting) return;
   const route = location.pathname.replace(/^\/(?:zh-hans|zh-hant|ja|ko|fr|de|es)(?=\/)/, '');
   const product = route.match(/^\/apps\/([\w-]+)\/$/)?.[1];
-  const page = product || (document.querySelector?.('meta[name="ssh-resource"]') ? 'ai-server' : null) || ({ '/': 'home', '/privacy/': 'privacy', '/support/': 'support' })[route];
+  // The build supplies canonical project slugs. Never submit search terms, form fields or arbitrary paths.
+  const canonical = route.startsWith('/discover/') && document.querySelector?.('link[rel="canonical"]')?.href;
+  const project = canonical === 'https://lesstk.app' + location.pathname && route !== '/discover/submit/'
+    ? route.match(/^\/discover\/([a-z0-9-]{1,60})\/$/)?.[1] : null;
+  const page = product || (project && 'discover:' + project) ||
+    (document.querySelector?.('meta[name="ssh-resource"]') ? 'ai-server' : null) ||
+    ({ '/': 'home', '/privacy/': 'privacy', '/support/': 'support',
+       '/discover/': 'discover', '/discover/submit/': 'discover:submit' })[route];
   if (!page) return;
   let source = entrySource();
   try {
@@ -71,11 +78,14 @@ function startMetrics() {
       visit.deep = true;
       send('deep');
     }
-    if (target && (!visit.click || now - visit.click >= 1000 || visit.target !== target)) {
+    const clickKey = project ? page + ':' + target : target;
+    if (target && (!visit.click || now - visit.click >= 1000 || visit.target !== clickKey)) {
       visit.click = now;
-      visit.target = target;
+      visit.target = clickKey;
       if (target.startsWith('social:')) {
         send('outbound', page, target.slice(7));
+      } else if (project && target.startsWith('discover:')) {
+        send('outbound', page, target.slice(9));
       } else {
         const [app, channel] = target.split(':');
         send('click', app, channel, !visit.converted);
@@ -112,8 +122,9 @@ function startMetrics() {
       if (!visible() || !e.isTrusted || e.repeat || (type === 'auxclick' && e.button !== 1)) return;
       scrolledByUser = true;
       const link = type.endsWith('click') && !e.defaultPrevented &&
-        e.target.closest?.('a[data-download],a[data-social]')?.dataset;
-      const target = link?.social ? 'social:' + link.social : link?.download;
+        e.target.closest?.('a[data-download],a[data-social],a[data-discover]')?.dataset;
+      const target = project && ['website', 'repository', 'app'].includes(link?.discover)
+        ? 'discover:' + link.discover : link?.social ? 'social:' + link.social : link?.download;
       record(true, false, target);
     }, { passive: true, capture: true });
   }

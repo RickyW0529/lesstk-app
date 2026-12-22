@@ -1,0 +1,49 @@
+{
+  "slug": "caddy",
+  "name": "Caddy",
+  "website": "https://caddyserver.com/",
+  "repository": "https://github.com/caddyserver/caddy",
+  "category": "server",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Serve websites and proxy requests with automatic HTTPS.",
+  "useCase": "Put a domain in front of a local web app.",
+  "limitation": "Public certificates require domain validation.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "提供网站托管、反向代理和自动 HTTPS。",
+      "useCase": "用域名访问本地运行的 Web 应用。",
+      "limitation": "申请公开证书需完成域名验证。"
+    },
+    "zh-Hant": {
+      "summary": "提供網站託管、反向代理和自動 HTTPS。",
+      "useCase": "用網域名稱存取本機網頁應用程式。",
+      "limitation": "公開憑證須通過網域驗證。"
+    },
+    "ja": {
+      "summary": "自動 HTTPS 対応のウェブサーバーとリバースプロキシ。",
+      "useCase": "ローカルのアプリをドメイン名で公開。",
+      "limitation": "公開証明書にはドメインの認証が必要です。"
+    },
+    "ko": {
+      "summary": "자동 HTTPS로 웹사이트를 제공하고 요청을 중계합니다.",
+      "useCase": "로컬 웹 앱에 도메인을 연결합니다.",
+      "limitation": "공개 인증서에는 도메인 검증이 필요합니다."
+    },
+    "de": {
+      "summary": "Webserver und Reverse-Proxy mit automatischem HTTPS.",
+      "useCase": "Eine lokale Web-App per Domain erreichbar machen.",
+      "limitation": "Öffentliche Zertifikate erfordern eine Domainprüfung."
+    },
+    "fr": {
+      "summary": "Héberger des sites et relayer les requêtes avec HTTPS automatique.",
+      "useCase": "Associer un domaine à une application locale.",
+      "limitation": "Un certificat public exige la validation du domaine."
+    },
+    "es": {
+      "summary": "Sirve sitios y redirige peticiones con HTTPS automático.",
+      "useCase": "Asigna un dominio a una aplicación web local.",
+      "limitation": "Los certificados públicos requieren validar el dominio."
+    }
+  }
+}

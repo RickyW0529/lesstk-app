@@ -1,0 +1,49 @@
+{
+  "slug": "localsend",
+  "name": "LocalSend",
+  "website": "https://localsend.org/",
+  "repository": "https://github.com/localsend/localsend",
+  "category": "productivity",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Send files to nearby devices over a local network.",
+  "useCase": "Move a video from an Android phone to a Mac.",
+  "limitation": "Both devices need the app and local network access.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "通过局域网向附近设备发送文件。",
+      "useCase": "将安卓手机中的视频传到 Mac。",
+      "limitation": "双方都要安装应用并能访问局域网。"
+    },
+    "zh-Hant": {
+      "summary": "透過區域網路傳檔給附近裝置。",
+      "useCase": "把 Android 手機中的影片傳到 Mac。",
+      "limitation": "雙方都須安裝應用程式並能存取區域網路。"
+    },
+    "ja": {
+      "summary": "ローカルネットワークで近くの端末にファイルを送信。",
+      "useCase": "Android から Mac に動画を転送。",
+      "limitation": "両方にアプリとネットワーク接続が必要です。"
+    },
+    "ko": {
+      "summary": "로컬 네트워크로 주변 기기에 파일을 보냅니다.",
+      "useCase": "안드로이드 휴대폰에서 Mac으로 동영상을 보냅니다.",
+      "limitation": "양쪽에 앱과 로컬 네트워크 연결이 필요합니다."
+    },
+    "de": {
+      "summary": "Dateien im lokalen Netz an Geräte in der Nähe senden.",
+      "useCase": "Ein Video vom Android-Handy auf den Mac übertragen.",
+      "limitation": "Beide Geräte benötigen die App und Zugang zum lokalen Netz."
+    },
+    "fr": {
+      "summary": "Transférer des fichiers à proximité sur le réseau local.",
+      "useCase": "Envoyer une vidéo d’un téléphone Android vers un Mac.",
+      "limitation": "Les deux appareils doivent avoir l’application et accès au réseau local."
+    },
+    "es": {
+      "summary": "Envía archivos a dispositivos cercanos por la red local.",
+      "useCase": "Pasa un vídeo de Android al Mac.",
+      "limitation": "Ambos dispositivos necesitan la aplicación y acceso a la red local."
+    }
+  }
+}

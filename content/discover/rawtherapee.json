@@ -1,0 +1,49 @@
+{
+  "slug": "rawtherapee",
+  "name": "RawTherapee",
+  "website": "https://www.rawtherapee.com/",
+  "repository": "https://github.com/RawTherapee/RawTherapee",
+  "category": "photo",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Develop RAW photos with detailed color and exposure controls.",
+  "useCase": "Correct white balance before exporting a JPEG.",
+  "limitation": "Check support for your camera’s RAW format.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "冲洗 RAW 照片，精细控制色彩和曝光。",
+      "useCase": "导出 JPEG 前校正白平衡。",
+      "limitation": "使用前需确认支持相机的 RAW 格式。"
+    },
+    "zh-Hant": {
+      "summary": "調整 RAW 相片的色彩與曝光。",
+      "useCase": "匯出 JPEG 前校正白平衡。",
+      "limitation": "須先確認支援相機的 RAW 格式。"
+    },
+    "ja": {
+      "summary": "色や露出を細かく調整して RAW 現像。",
+      "useCase": "JPEG 書き出し前にホワイトバランスを補正。",
+      "limitation": "カメラの RAW 形式への対応を確認してください。"
+    },
+    "ko": {
+      "summary": "색상과 노출을 조정해 RAW 사진을 현상합니다.",
+      "useCase": "JPEG로 내보내기 전에 화이트 밸런스를 조정합니다.",
+      "limitation": "카메라 RAW 형식 지원을 확인해야 합니다."
+    },
+    "de": {
+      "summary": "RAW-Fotos mit feiner Farb- und Belichtungssteuerung entwickeln.",
+      "useCase": "Vor dem JPEG-Export den Weißabgleich korrigieren.",
+      "limitation": "Die Unterstützung des RAW-Formats der Kamera prüfen."
+    },
+    "fr": {
+      "summary": "Développer des fichiers RAW en ajustant couleurs et exposition.",
+      "useCase": "Corriger la balance des blancs avant l’export JPEG.",
+      "limitation": "Vérifier la compatibilité du format RAW du boîtier."
+    },
+    "es": {
+      "summary": "Revela fotos RAW con controles de color y exposición.",
+      "useCase": "Corrige el balance de blancos antes de exportar a JPEG.",
+      "limitation": "Comprueba que admita el formato RAW de tu cámara."
+    }
+  }
+}

@@ -58,8 +58,11 @@ function checkPage(path) {
   assert.equal(head.match(/rel="canonical"/g)?.length,1,path);
   assert.equal(head.match(/rel="alternate" hreflang=/g)?.length,languages.length+1,path);
   assert.equal(head.includes('content="noindex"'),path.endsWith('/404.html'),path);
-  assert.doesNotMatch(html,/<!-- entities -->|<!-- store-(?:notice|price):|待填|TODO/,path);
-  if (path.startsWith('/zh-')) assert.doesNotMatch(html,/您|60\s*兆像素|Quaver 适用于 Mac/i,path);
+  assert.doesNotMatch(html,/<!-- (?:entities|share-card|discover-body|discover-featured) -->|<!-- store-(?:notice|price):/,path);
+  // The studio's copy rules do not apply to attributed third-party text.
+  const studio = path.includes('/discover/') ? '' : html.replace(/<aside class="container dc dc-featured"[\s\S]*?<\/aside>/g,'');
+  assert.doesNotMatch(studio,/待填|TODO/,path);
+  if (path.startsWith('/zh-')) assert.doesNotMatch(studio,/您|60\s*兆像素|Quaver 适用于 Mac/i,path);
 
   const levels = [...body.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/g)].map(([,level,label])=>{
     assert.ok(text(label).trim(),path+' empty heading');
@@ -94,13 +97,14 @@ for (const id of languages) {
   assert.ok(text(html.match(/<h1[^>]*>(.*?)<\/h1>/)[1]).includes(translate(seo.scope)),path);
   assert.equal(text(html.match(/<p class="lede">(.*?)<\/p>/)[1]),translate(site.brand.lede),path);
   const chapters = [...html.matchAll(/<h2\b(?! class="app-name")[^>]*>(.*?)<\/h2>/g)].map(m=>text(m[1]));
-  assert.deepEqual(chapters.map(s=>s.match(/^0\d/)?.[0]),['01','02','03',undefined,'04','05'],path);
+  const hasPicks = html.includes('class="container dc dc-featured"');
+  assert.deepEqual(chapters.map(s=>s.match(/^0\d/)?.[0]),['01','02','03',undefined,'04','05',...(hasPicks?[undefined]:[])],path);
   const cards = [...html.matchAll(/<div class="chapter[^"]*" id="app-([^"]+)">([\s\S]*?)<div class="app-actions">/g)];
   assert.deepEqual(cards.map(m=>m[1]),apps.map(app=>app.slug),path);
   assert.equal(html.match(/<h2 class="app-name">/g)?.length,apps.length,path);
   assert.equal(html.match(/<span class="store-alias">[^<]*AI Server[^<]*<\/span>/g)?.length,2,path);
   if (id === 'zh-Hans') {
-    assert.deepEqual(chapters,['01 — 应用一览','02 — 细节','03 — 购买方式','常见问题','04 — 开发者的话','05 — 抢先体验']);
+    assert.deepEqual(chapters,['01 — 应用一览','02 — 细节','03 — 购买方式','常见问题','04 — 开发者的话','05 — 抢先体验',...(hasPicks?['也值得一试']:[])]);
     assert.equal(text(html.match(/<h1[^>]*>(.*?)<\/h1>/)[1]),'少说一点，工具做好一点。 适用于 Apple 生态的独立效率工具集');
     for (const region of [html.match(/<header class="hero"[\s\S]*?<\/header>/)[0],cards[0][2]]) {
       assert.ok(text(region).includes('Lesstk SSH（App Store 名称：AI Server）'));
@@ -211,7 +215,7 @@ for (const id of languages) {
 
   const guide = read(path+'llms.txt');
   assert.doesNotMatch(guide,/TODO|待填|undefined/);
-  for (const href of [...apps.map(a=>'apps/'+a.slug+'/'),'ssh/','privacy/','support/']) {
+  for (const href of [...apps.map(a=>'apps/'+a.slug+'/'),'ssh/','discover/','discover/submit/','privacy/','support/']) {
     assert.ok(guide.includes(']('+domain+path+href+')'),path+href);
   }
   for (const [,href] of guide.matchAll(/\]\((https:[^)]+)\)/g)) {

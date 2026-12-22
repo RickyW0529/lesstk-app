@@ -4,11 +4,20 @@ Official brand website and product hub for **lesstk** — small, deliberate nati
 
 Live site: https://lesstk.app
 
+## Contribute a tool to Discover
+
+[Submit a project](https://lesstk.app/discover/submit/) · [Contribution guide](CONTRIBUTING.md) · [中文投稿指南](docs/DISCOVER.zh-Hans.md) · [AI submission guide](skills/lesstk-discover/SKILL.md)
+
+Open a PR with **one** file under `content/discover/`. The browser editor, optional CLI, and CI use a shared validator. Update your existing entry through **Suggest an edit**. The contributor does not need to rebuild the site, edit translations in seven files, send screenshots or maintain any generated HTML.
+
+For reviewers, see the [review and rollout guide](docs/DISCOVER-MAINTAINERS.md). Studio app integrations continue to use [INTEGRATION.md](docs/INTEGRATION.md).
+
 ## Architecture
 
 This repository uses a **zero-dependency, data-driven static generator**:
 
 - `content/site.json` — brand metadata, navigation, craft details, pricing philosophy, and maker note
+- `content/discover/*.json` — third-party records, separate from studio app listings, prices, support and download links
 - `content/apps/*.json` — one JSON manifest per app (`ai-server`, `pick`, `squeeze`, `paper`, etc.)
 - `content/assets/<slug>/` — optional real app icons and screenshots copied into `public/assets/<slug>/`
 - `src/` — shared stylesheet (`styles.css`) and client script (`app.js`)
@@ -18,6 +27,8 @@ This repository uses a **zero-dependency, data-driven static generator**:
 - `docs/ADD_APP_PROMPT.md` — copy-paste AI prompts for integrating other project repositories
 
 ## Local Commands
+
+Use Node.js 22. Build before starting the local server.
 
 ```bash
 # Print a task for the existing app agent, or run a new local Codex task
@@ -33,7 +44,9 @@ npm run dev
 
 ## Link previews
 
-Every indexable route has a localized 1200 × 630 Open Graph illustration and
+Discover generates PNG cards during the build in each language, using the project name or its ASCII slug, a topic mark and a locale identifier. No uploaded images are required.
+
+Every other indexable route has a localized 1200 × 630 Open Graph illustration and
 a separate 1200 × 600 X card. On X, the homepage and app pages use the brand
 and app icons from `content/assets/share/`. Other images live in
 `content/assets/posters/`. A content hash versions each image URL.

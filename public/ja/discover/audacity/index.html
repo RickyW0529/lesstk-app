@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ja" data-locales="en zh-Hans zh-Hant ja ko es fr de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audacity — lesstk Discover</title>
+<meta name="description" content="音声を複数トラックで録音・編集。">
+<meta name="theme-color" content="#F3F0E9">
+<link rel="canonical" href="https://lesstk.app/ja/discover/audacity/">
+<meta property="og:description" content="音声を複数トラックで録音・編集。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lesstk.app/ja/discover/audacity/">
+<meta name="twitter:description" content="音声を複数トラックで録音・編集。">
+<meta property="og:site_name" content="lesstk">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="Audacity — lesstk Discover">
+<meta property="og:image" content="https://lesstk.app/assets/discover/ja/audacity-og.png?v=9dca6de93f44">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Audacity — lesstk Discover">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@xiaolianme">
+<meta name="twitter:title" content="Audacity — lesstk Discover">
+<meta name="twitter:image" content="https://lesstk.app/assets/discover/ja/audacity-x.png?v=23d13813c1b6">
+<meta name="twitter:image:alt" content="Audacity — lesstk Discover">
+<script>// Only these coarse categories can leave the browser.
+function entrySource() {
+  const tag = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const name = tag || host;
+  const matches = (...domains) => domains.some(d => name === d || name.endsWith('.' + d));
+  if (matches('x', 'twitter', 'twitter.com', 'x.com', 't.co')) return 'x';
+  if (matches('bluesky', 'bsky', 'bsky.app', 'bsky.social')) return 'bluesky';
+  if (matches('reddit', 'reddit.com', 'redd.it')) return 'reddit';
+  if (matches('github', 'github.com')) return 'github';
+  if (matches('google', 'google.com', 'bing', 'bing.com', 'duckduckgo.com', 'baidu.com')) return 'search';
+  if (!tag && (!host || matches('lesstk.app'))) return 'direct';
+  return 'other';
+}
+// Runs in the head before analytics. Explicit translated paths are shareable.
+(() => {
+  const html = document.documentElement;
+  const current = html.lang;
+  const supported = html.dataset.locales.split(' ');
+  const key = 'lesstk.language';
+  const url = new URL(location.href);
+  const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase();
+  const path = url.pathname.slice(prefix(current).length) || '/';
+  const browserLanguage = () => {
+    for (const tag of navigator.languages || [navigator.language]) {
+      try {
+        const locale = new Intl.Locale(tag);
+        const id = locale.language === 'zh' ? 'zh-' + locale.maximize().script : locale.language;
+        if (supported.includes(id)) return id;
+      } catch {}
+    }
+    return 'en';
+  };
+  function change(lang, manual) {
+    if (manual) {
+      url.searchParams.delete('lang');
+      try { localStorage.setItem(key, lang); }
+      catch { if (lang === 'en') url.searchParams.set('lang','en'); }
+    }
+    if (lang === current) return;
+    url.pathname = prefix(lang) + path;
+    // Preserve only the coarse referral category through the language redirect.
+    try {
+      sessionStorage.setItem('lesstk.arrival', JSON.stringify({ source: entrySource(), at: Date.now() }));
+    } catch {}
+    if (manual) return location.assign(url.href);
+    html.dataset.redirecting = 'true';
+    location.replace(url.href);
+  }
+  if (current === 'en' && url.searchParams.get('lang') === 'en') {
+    try { localStorage.setItem(key, 'en'); } catch {}
+  } else if (current === 'en' &&
+      !supported.some(l => l !== 'en' && path.startsWith(prefix(l) + '/'))) {
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    change(supported.includes(saved) ? saved : browserLanguage(), false);
+  }
+  document.addEventListener('change', event => {
+    if (event.target.matches('select[data-language]') && supported.includes(event.target.value)) {
+      change(event.target.value, true);
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    for (const select of document.querySelectorAll('select[data-language]')) select.value = current;
+  });
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://lesstk.app/discover/audacity/">
+<link rel="alternate" hreflang="zh-Hans" href="https://lesstk.app/zh-hans/discover/audacity/">
+<link rel="alternate" hreflang="zh-Hant" href="https://lesstk.app/zh-hant/discover/audacity/">
+<link rel="alternate" hreflang="ja" href="https://lesstk.app/ja/discover/audacity/">
+<link rel="alternate" hreflang="ko" href="https://lesstk.app/ko/discover/audacity/">
+<link rel="alternate" hreflang="es" href="https://lesstk.app/es/discover/audacity/">
+<link rel="alternate" hreflang="fr" href="https://lesstk.app/fr/discover/audacity/">
+<link rel="alternate" hreflang="de" href="https://lesstk.app/de/discover/audacity/">
+<link rel="alternate" hreflang="x-default" href="https://lesstk.app/discover/audacity/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=5729545a091d">
+
+<link rel="stylesheet" href="/discover.css?v=1e1bad8a66ef">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Audacity — lesstk Discover","url":"https://lesstk.app/ja/discover/audacity/","description":"音声を複数トラックで録音・編集。","inLanguage":"ja","about":{"@type":"Thing","name":"Audacity","url":"https://www.audacityteam.org/"}}</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <a class="logo" href="/ja/" aria-label="lesstk"><span class="logo-mark"></span>lesstk<i>.</i></a>
+    <div class="nav-r"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="言語"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja" selected>日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+      <a class="l" href="/ja/#apps">アプリ</a>
+      <a class="l" href="/ja/discover/" aria-current="page">見つける</a>
+      <a class="l" href="/ja/ssh/#tools">ツール</a>
+      <a class="l" href="/ja/ssh/#guides">ガイド</a>
+      <a class="l" href="/ja/#letter">私たちについて</a>
+      <a class="btn" href="/ja/discover/submit/">プロジェクトを投稿 <span class="arr">→</span></a>
+      <details class="mobile-nav"><summary aria-label="メニュー"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div><a class="l" href="/ja/#apps">アプリ</a>
+      <a class="l" href="/ja/discover/" aria-current="page">見つける</a>
+      <a class="l" href="/ja/ssh/#tools">ツール</a>
+      <a class="l" href="/ja/ssh/#guides">ガイド</a>
+      <a class="l" href="/ja/#letter">私たちについて</a><a href="/ja/support/">サポート</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<main class="container dc">
+    <div class="dc-crumb"><a href="/ja/discover/">← ツールを探す</a> / <a href="/ja/discover/?category=media">音声・動画</a></div>
+    <header class="dc-detail dc-media">
+      <div><span class="dc-meta mono">外部プロジェクト · 音声・動画 · 無料 · オープンソース</span>
+        <h1>Audacity</h1><p><span lang="ja">音声を複数トラックで録音・編集。</span></p>
+        <div class="dc-actions"><a href="https://www.audacityteam.org/" class="btn big" rel="noopener noreferrer ugc" target="_blank" data-discover="website">公式サイト ↗</a>
+        <a href="https://github.com/audacity/audacity" class="btn big ghost" rel="noopener noreferrer ugc" target="_blank" data-discover="repository">GitHub ↗</a></div>
+      </div>
+      <div class="dc-print" aria-hidden="true"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v4m4-10v16m4-20v24m4-18v12m4-15v18m4-14v10m4-7v4"/></svg></div>
+    </header>
+    <div class="dc-notes"><div><h2>活用例</h2><p><span lang="ja">インタビューを切り分けて声の音量を調整。</span></p></div>
+      <div><h2>注意点</h2><p><span lang="ja">後から個別編集するにはプロジェクトの保存が必要です。</span></p></div></div>
+    <div class="dc-actions dc-manage"><a class="link" href="/ja/discover/submit/?edit=audacity">修正を提案 ↗</a>
+      <details class="dc-badge"><summary>バッジを埋め込む</summary>
+        <div><img src="/assets/discover/badge.svg" alt="Featured on lesstk" width="188" height="40"><button type="button" class="btn ghost" data-badge data-copied="コピーしました">Markdown をコピー</button></div>
+        <textarea aria-label="Markdown" rows="3" readonly>[![Featured on lesstk](https://lesstk.app/assets/discover/badge.svg)](https://lesstk.app/discover/audacity/)</textarea>
+      </details>
+    </div>
+    <h2 class="dc-heading">同じカテゴリのツール</h2><div class="dc-list"><a class="dc-item dc-media" href="/ja/discover/handbrake/" data-category="media" data-pricing="free" data-open="true" data-terms="handbrake Transcode videos using presets for different devices. Convert a large recording to an MP4 for a tablet. 長い録画をタブレット用の MP4 に変換。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v4m4-10v16m4-20v24m4-18v12m4-15v18m4-14v10m4-7v4"/></svg></span>
+    <span class="dc-name"><strong>HandBrake</strong><small>音声・動画</small></span>
+    <span class="dc-description"><span lang="ja">端末別プリセットで動画を変換。</span></span>
+    <span class="dc-type"><span>オープンソース</span>無料</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-media" href="/ja/discover/mpv/" data-category="media" data-pricing="free" data-open="true" data-terms="mpv Play audio and video with keyboard shortcuts and scripts. Review a short clip one frame at a time. 短い映像をコマ送りで確認。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v4m4-10v16m4-20v24m4-18v12m4-15v18m4-14v10m4-7v4"/></svg></span>
+    <span class="dc-name"><strong>mpv</strong><small>音声・動画</small></span>
+    <span class="dc-description"><span lang="ja">ショートカットやスクリプトで動画・音声を再生。</span></span>
+    <span class="dc-type"><span>オープンソース</span>無料</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a>
+<a class="dc-item dc-media" href="/ja/discover/musescore/" data-category="media" data-pricing="free" data-open="true" data-terms="musescore Write, play back and print musical scores. Prepare sheet music for a quartet rehearsal. 四重奏の練習用にパート譜を用意。">
+    <span class="dc-mark"><svg class="dc-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v4m4-10v16m4-20v24m4-18v12m4-15v18m4-14v10m4-7v4"/></svg></span>
+    <span class="dc-name"><strong>MuseScore Studio</strong><small>音声・動画</small></span>
+    <span class="dc-description"><span lang="ja">楽譜を作成・再生・印刷。</span></span>
+    <span class="dc-type"><span>オープンソース</span>無料</span>
+    <span class="dc-go" aria-hidden="true">→</span>
+  </a></div>
+    <a class="dc-related" data-discover="app" href="/ja/apps/squeeze/"><span>lesstk のアプリ</span> Lesstk Video Compressor →</a>
+  </main><script type="module" src="/discover.mjs?v=e8b25b143117"></script>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="sig2" aria-hidden="true">lesstk<i>.</i></div>
+      <div class="foot-links"><label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="言語"><option lang="en" value="en">English</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="zh-Hant" value="zh-Hant">繁體中文</option><option lang="ja" value="ja" selected>日本語</option><option lang="ko" value="ko">한국어</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option></select></label>
+        <div class="social"><a href="https://x.com/xiaolianme" data-social="x" target="_blank" rel="noopener noreferrer">X <span aria-hidden="true">↗</span></a> <a href="https://bsky.app/profile/lesstk.bsky.social" data-social="bluesky" target="_blank" rel="noopener noreferrer">Bluesky <span aria-hidden="true">↗</span></a></div>
+        <ul>
+          <li><a href="/ja/#apps">アプリ</a></li>
+        <li><a href="/ja/discover/">見つける</a></li>
+        <li><a href="/ja/discover/submit/">プロジェクトを投稿</a></li>
+        <li><a href="/ja/#details">こだわり</a></li>
+        <li><a href="/ja/#promise">料金</a></li>
+        <li><a href="/ja/apps/ai-server/">Lesstk SSH</a></li>
+        <li><a href="/ja/ssh/">SSH ガイドとツール</a></li>
+        <li><a href="/ja/privacy/">プライバシー</a></li>
+        <li><a href="/ja/support/">サポート</a></li>
+        <li><a href="mailto:hello@lesstk.app">hello@lesstk.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyline mono"><span>© 2026 lesstk</span><span>Mac でデザイン・開発</span></div>
+  </div>
+</footer>
+
+<script src="/app.js?v=9d0c1d01bf7c"></script>
+<script type="module" src="/storefront.mjs?v=081399fa56a7"></script>
+<script type="module" src="/metrics.js?v=f61ea3dfe760"></script>
+</body>
+</html>

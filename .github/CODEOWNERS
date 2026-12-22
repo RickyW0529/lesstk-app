@@ -1,0 +1,7 @@
+# Keep listings, the review gate and its ownership rules under review.
+/content/discover/                   @xlryan
+/.github/CODEOWNERS                  @xlryan
+/.github/workflows/                  @xlryan
+/scripts/discover-*.mjs              @xlryan
+/src/discover-validate.mjs           @xlryan
+/docs/discover.schema.json           @xlryan

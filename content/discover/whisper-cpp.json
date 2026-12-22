@@ -1,0 +1,49 @@
+{
+  "slug": "whisper-cpp",
+  "name": "whisper.cpp",
+  "website": "https://github.com/ggml-org/whisper.cpp",
+  "repository": "https://github.com/ggml-org/whisper.cpp",
+  "category": "ai",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Transcribe speech locally with Whisper models.",
+  "useCase": "Turn an interview recording into a text draft.",
+  "limitation": "Noise and overlapping voices can reduce accuracy.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "用 Whisper 模型在本地转录语音。",
+      "useCase": "把采访录音转成文字初稿。",
+      "limitation": "噪声和多人同时说话会影响准确度。"
+    },
+    "zh-Hant": {
+      "summary": "用 Whisper 模型在本機轉錄語音。",
+      "useCase": "把訪談錄音轉成文字初稿。",
+      "limitation": "雜音和多人同時說話會影響準確度。"
+    },
+    "ja": {
+      "summary": "Whisper で音声をローカル文字起こし。",
+      "useCase": "取材の録音を下書きに変換。",
+      "limitation": "雑音や声の重なりで精度が低下します。"
+    },
+    "ko": {
+      "summary": "Whisper로 음성을 로컬에서 전사합니다.",
+      "useCase": "인터뷰 녹음으로 초안을 만듭니다.",
+      "limitation": "잡음이나 겹치는 목소리가 정확도를 낮춥니다."
+    },
+    "de": {
+      "summary": "Sprache lokal mit Whisper transkribieren.",
+      "useCase": "Eine Interviewaufnahme in einen Textentwurf umwandeln.",
+      "limitation": "Rauschen und überlappende Stimmen mindern die Genauigkeit."
+    },
+    "fr": {
+      "summary": "Transcrire la parole en local avec Whisper.",
+      "useCase": "Obtenir une première transcription d’un entretien.",
+      "limitation": "Le bruit et les voix superposées réduisent la précision."
+    },
+    "es": {
+      "summary": "Transcribe audio localmente con Whisper.",
+      "useCase": "Crea un borrador de una entrevista grabada.",
+      "limitation": "El ruido y las voces superpuestas reducen la precisión."
+    }
+  }
+}

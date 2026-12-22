@@ -422,3 +422,15 @@ html:is(:lang(zh),:lang(ja),:lang(ko)) .mono{letter-spacing:.025em}
   .meta-row{flex-wrap:wrap;gap:5px}
   .meta-row b{text-align:start}
 }
+
+/* Keep discovery and guides accessible alongside the compact language picker. */
+.mobile-nav{display:none;position:relative;order:2}
+.mobile-nav summary{cursor:pointer;display:grid;place-items:center;list-style:none;width:38px;height:44px}
+.mobile-nav summary::-webkit-details-marker{display:none}
+.mobile-nav>div{position:absolute;top:48px;right:0;background:var(--card);padding:8px 20px;min-width:200px;border-radius:16px;border:1px solid var(--line);box-shadow:0 16px 42px #1413121a}
+.mobile-nav>div a.l,.mobile-nav>div a{display:block;padding:14px 0;color:var(--ink)}
+.mobile-nav>div a+a{border-top:1px solid var(--line)}
+@media(max-width:1150px){.mobile-nav{display:block}}
+@media(max-width:520px){.nav-r{gap:3px}.nav-r .btn{max-width:38vw;padding-inline:9px;font-size:12px}.nav-r .btn .arr{display:none}.logo{gap:4px}}
+@media(max-width:365px){.nav-r .btn{max-width:32vw}.logo-mark{display:none}}
+#guides,#tools{scroll-margin-top:75px}

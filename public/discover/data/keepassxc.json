@@ -1,0 +1,49 @@
+{
+  "slug": "keepassxc",
+  "name": "KeePassXC",
+  "website": "https://keepassxc.org/",
+  "repository": "https://github.com/keepassxreboot/keepassxc",
+  "category": "productivity",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Manage passwords in an encrypted local database.",
+  "useCase": "Organize logins for different projects into groups.",
+  "limitation": "You are responsible for database backups.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "用本地加密数据库管理密码。",
+      "useCase": "按项目对登录信息进行分组。",
+      "limitation": "数据库需要自行备份。"
+    },
+    "zh-Hant": {
+      "summary": "以本機加密資料庫管理密碼。",
+      "useCase": "依專案將登入資料分組。",
+      "limitation": "須自行備份資料庫。"
+    },
+    "ja": {
+      "summary": "暗号化されたローカルデータベースでパスワードを管理。",
+      "useCase": "案件ごとにログイン情報を分類。",
+      "limitation": "バックアップは自分で行います。"
+    },
+    "ko": {
+      "summary": "암호화된 로컬 데이터베이스로 비밀번호를 관리합니다.",
+      "useCase": "프로젝트별로 로그인 정보를 분류합니다.",
+      "limitation": "데이터베이스 백업은 직접 해야 합니다."
+    },
+    "de": {
+      "summary": "Passwörter in einer verschlüsselten lokalen Datenbank verwalten.",
+      "useCase": "Zugänge nach Projekten gruppieren.",
+      "limitation": "Die Datenbank muss selbst gesichert werden."
+    },
+    "fr": {
+      "summary": "Gérer ses mots de passe dans une base locale chiffrée.",
+      "useCase": "Grouper les identifiants par projet.",
+      "limitation": "Il faut sauvegarder la base soi-même."
+    },
+    "es": {
+      "summary": "Gestiona contraseñas en una base de datos local cifrada.",
+      "useCase": "Agrupa los accesos por proyecto.",
+      "limitation": "Las copias de la base de datos corren por tu cuenta."
+    }
+  }
+}

@@ -1,3 +1,5 @@
+import { prepareDiscover } from './discover.mjs';
+import { loadProjects } from './discover-data.mjs';
 import { buildLanguages } from './languages.mjs';
 import { headline, languageTags, pageKey, pathForCard } from './social-copy.mjs';
 import { cardCopy, cardPath } from './share-cards.mjs';
@@ -46,6 +48,7 @@ function copyDirRecursive(src, dest) {
 }
 
 function renderNav(site, currentPath = '/', ssh = false) {
+  const submitting = currentPath === '/discover/submit/';
   const links = site.navigation
     .map((item) => {
       const active = currentPath === item.href ? ' aria-current="page"' : '';
@@ -57,7 +60,8 @@ function renderNav(site, currentPath = '/', ssh = false) {
     <a class="logo" href="/" aria-label="${esc(site.brand.name)}"><span class="logo-mark"></span>${esc(site.brand.name)}<i>.</i></a>
     <div class="nav-r">
       ${links}
-      <a class="btn" href="${ssh ? (currentPath === '/ssh/' ? '/apps/ai-server/' : '/ssh/') : '/#beta'}">${ssh ? (currentPath === '/ssh/' ? 'Lesstk SSH' : 'Guides &amp; tools') : 'Join the beta'} <span class="arr">→</span></a>
+      <a class="btn" href="${submitting ? '/discover/' : '/discover/submit/'}">${submitting ? 'Discover' : 'Submit a project'} <span class="arr">→</span></a>
+      <details class="mobile-nav"><summary aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8h18M3 16h18" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div>${links}<a href="/support/">Support</a></div></details>
     </div>
   </div>
 </nav>`;
@@ -458,7 +462,8 @@ function buildHome(site, apps) {
       <div class="small" id="formnote">${esc(site.beta.footnote)}</div>
     </div>
   </div>
-</section>`;
+</section>
+<!-- discover-featured -->`;
 
   return renderLayout({
     site,
@@ -764,6 +769,7 @@ export function buildSite() {
       app.support.faq = app.support.faq.filter(faq => !faq.storeRegion || app.storeRegions?.includes(faq.storeRegion));
     }
   }
+  const projects = loadProjects();
   fs.rmSync(PUBLIC_DIR, { recursive: true, force: true });
   fs.mkdirSync(PUBLIC_DIR, { recursive: true });
 
@@ -816,14 +822,16 @@ export function buildSite() {
   for (const f of ['ssh.css','ssh-tools.mjs','ssh-ops.mjs','ssh-data.mjs','ssh-yaml.mjs']) {
     fs.copyFileSync(path.join(SRC_DIR,f),path.join(PUBLIC_DIR,f));
   }
+  const discovery = prepareDiscover({ site, apps, projects, renderLayout, writeOut });
   const urls = [
+    ...discovery.urls,
     ...resources,
     `${site.brand.domain}/`,
     `${site.brand.domain}/privacy/`,
     `${site.brand.domain}/support/`,
     ...apps.map((a) => `${site.brand.domain}/apps/${a.slug}/`),
   ];
-  urls.push(...buildLanguages(PUBLIC_DIR, site, apps, urls, socialCards(site, apps)));
+  urls.push(...buildLanguages(PUBLIC_DIR, site, apps, urls, socialCards(site, apps), discovery));
   writeOut(
     'sitemap.xml',
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
@@ -832,7 +840,7 @@ export function buildSite() {
   );
   writeOut('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.brand.domain}/sitemap.xml\n`);
 
-  console.log(`Built lesstk.app into public/: ${apps.length} app pages + home + privacy + support + 404 + sitemap`);
+  console.log(`Built lesstk.app into public/: ${apps.length} app pages + home + privacy + support + 404 + sitemap + ${projects.length} third-party listings`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

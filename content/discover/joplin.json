@@ -1,0 +1,49 @@
+{
+  "slug": "joplin",
+  "name": "Joplin",
+  "website": "https://joplinapp.org/",
+  "repository": "https://github.com/laurent22/joplin",
+  "category": "productivity",
+  "pricing": "freemium",
+  "openSource": true,
+  "summary": "Organize notes and attachments in notebooks across devices.",
+  "useCase": "Keep research notes and PDFs together.",
+  "limitation": "Sync needs a configured service. Joplin Cloud costs extra.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "用笔记本跨设备整理笔记和附件。",
+      "useCase": "将研究笔记和相关 PDF 整理到一起。",
+      "limitation": "同步需配置服务，Joplin Cloud 另行收费。"
+    },
+    "zh-Hant": {
+      "summary": "用筆記本跨裝置整理筆記和附件。",
+      "useCase": "集中存放研究筆記及相關 PDF。",
+      "limitation": "同步須設定服務，Joplin Cloud 另行收費。"
+    },
+    "ja": {
+      "summary": "端末をまたいでノートや添付資料を整理。",
+      "useCase": "調査メモと PDF をまとめて保管。",
+      "limitation": "同期には設定が必要です。Joplin Cloud は有料です。"
+    },
+    "ko": {
+      "summary": "여러 기기의 노트와 첨부 파일을 정리합니다.",
+      "useCase": "연구 노트와 PDF를 함께 보관합니다.",
+      "limitation": "동기화 설정이 필요하며 Joplin Cloud는 유료입니다."
+    },
+    "de": {
+      "summary": "Notizen und Anhänge geräteübergreifend ordnen.",
+      "useCase": "Recherche und PDFs zusammen ablegen.",
+      "limitation": "Die Synchronisierung braucht Einrichtung. Joplin Cloud kostet extra."
+    },
+    "fr": {
+      "summary": "Classer notes et pièces jointes sur plusieurs appareils.",
+      "useCase": "Réunir notes de recherche et PDF.",
+      "limitation": "Il faut configurer la synchronisation. Joplin Cloud est payant."
+    },
+    "es": {
+      "summary": "Organiza notas y adjuntos en varios dispositivos.",
+      "useCase": "Guarda apuntes de investigación junto con PDF.",
+      "limitation": "La sincronización requiere configuración. Joplin Cloud es de pago."
+    }
+  }
+}

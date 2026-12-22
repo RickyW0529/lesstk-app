@@ -79,7 +79,7 @@ export function llmsText(site, apps, base, lang, translate) {
     if (offer) lines.push('  - App Store · '+offer.description);
   }
   lines.push('', '## '+translate('Guides & tools'), '');
-  for (const item of site.footerLinks.filter(link=>['/ssh/','/privacy/','/support/'].includes(link.href))) {
+  for (const item of site.footerLinks.filter(link=>['/discover/','/discover/submit/','/ssh/','/privacy/','/support/'].includes(link.href))) {
     lines.push('- ['+translate(item.label)+']('+root+item.href+')');
     if (item.href === '/ssh/') {
       for (const [path, title] of toolLinks) lines.push('  - ['+translate(title)+']('+root+path+')');

@@ -1,0 +1,49 @@
+{
+  "slug": "immich",
+  "name": "Immich",
+  "website": "https://immich.app/",
+  "repository": "https://github.com/immich-app/immich",
+  "category": "photo",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Organize photos and videos on your own server.",
+  "useCase": "Browse family photos from multiple phones in one library.",
+  "limitation": "You manage storage, updates and backups.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "在自己的服务器上整理照片和视频。",
+      "useCase": "在同一个图库中浏览多部手机拍摄的家庭照片。",
+      "limitation": "需要自行管理存储、更新和备份。"
+    },
+    "zh-Hant": {
+      "summary": "在自己的伺服器上整理照片和影片。",
+      "useCase": "在同一個圖庫瀏覽多支手機拍攝的家庭照片。",
+      "limitation": "須自行管理儲存空間、更新與備份。"
+    },
+    "ja": {
+      "summary": "自宅のサーバーで写真と動画を整理。",
+      "useCase": "家族のスマホ写真を一つのライブラリで閲覧。",
+      "limitation": "容量管理、更新、バックアップは自分で行います。"
+    },
+    "ko": {
+      "summary": "자체 서버에서 사진과 동영상을 관리합니다.",
+      "useCase": "여러 휴대폰의 가족사진을 한곳에서 봅니다.",
+      "limitation": "저장 공간과 업데이트, 백업은 직접 관리합니다."
+    },
+    "de": {
+      "summary": "Fotos und Videos auf dem eigenen Server verwalten.",
+      "useCase": "Familienfotos mehrerer Handys gemeinsam durchsehen.",
+      "limitation": "Speicher, Updates und Sicherungen liegen in eigener Hand."
+    },
+    "fr": {
+      "summary": "Gérer photos et vidéos sur son serveur.",
+      "useCase": "Réunir les photos de plusieurs téléphones dans une photothèque familiale.",
+      "limitation": "Stockage, mises à jour et sauvegardes restent à votre charge."
+    },
+    "es": {
+      "summary": "Organiza fotos y vídeos en tu servidor.",
+      "useCase": "Reúne fotos familiares de varios móviles en una biblioteca.",
+      "limitation": "Gestionas el almacenamiento, las actualizaciones y las copias."
+    }
+  }
+}

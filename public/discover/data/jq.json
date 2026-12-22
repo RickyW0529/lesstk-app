@@ -1,0 +1,49 @@
+{
+  "slug": "jq",
+  "name": "jq",
+  "website": "https://jqlang.org/",
+  "repository": "https://github.com/jqlang/jq",
+  "category": "developer",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Filter and reshape JSON in the terminal.",
+  "useCase": "Extract the names of failed jobs from an API response.",
+  "limitation": "Nested data takes practice with the filter syntax.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "用命令行筛选和重组 JSON 数据。",
+      "useCase": "从接口响应中提取失败任务的名称。",
+      "limitation": "处理嵌套数据需要熟悉过滤语法。"
+    },
+    "zh-Hant": {
+      "summary": "用命令列篩選和重組 JSON 資料。",
+      "useCase": "從 API 回應中擷取失敗工作的名稱。",
+      "limitation": "處理巢狀資料需要熟悉篩選語法。"
+    },
+    "ja": {
+      "summary": "端末で JSON を絞り込み、整形。",
+      "useCase": "API の応答から失敗したジョブ名を抽出。",
+      "limitation": "入れ子の処理には構文の習得が必要です。"
+    },
+    "ko": {
+      "summary": "터미널에서 JSON을 필터링하고 변환합니다.",
+      "useCase": "API 응답에서 실패한 작업 이름을 추출합니다.",
+      "limitation": "중첩 데이터에는 필터 문법을 익혀야 합니다."
+    },
+    "de": {
+      "summary": "JSON im Terminal filtern und umformen.",
+      "useCase": "Namen fehlgeschlagener Jobs aus einer API-Antwort lesen.",
+      "limitation": "Verschachtelte Daten erfordern Übung mit der Syntax."
+    },
+    "fr": {
+      "summary": "Filtrer et restructurer du JSON dans le terminal.",
+      "useCase": "Extraire les noms des tâches en échec dans une réponse API.",
+      "limitation": "Les filtres imbriqués demandent de la pratique."
+    },
+    "es": {
+      "summary": "Filtra y transforma JSON en la terminal.",
+      "useCase": "Extrae los nombres de tareas fallidas de una respuesta de API.",
+      "limitation": "Los filtros anidados requieren práctica."
+    }
+  }
+}

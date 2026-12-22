@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "lesstk Discover project",
+  "description": "One UTF-8 JSON object per content/discover/<slug>.json, up to 16 KiB. Use the CLI for filename, canonical URL, duplicate and repository checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["slug", "name", "website", "category", "pricing", "openSource", "summary", "useCase", "limitation"],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "maxLength": 60,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "not": {"enum": ["submit", "new", "edit", "index", "data"]},
+      "description": "Stable URL identifier matching the file stem."
+    },
+    "name": {"$ref": "#/$defs/plain", "maxLength": 50},
+    "website": {
+      "type": "string",
+      "format": "uri",
+      "minLength": 10,
+      "maxLength": 240,
+      "pattern": "^https://(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,63}(?:/[a-zA-Z0-9._~/-]*)?$",
+      "description": "Official HTTPS homepage, or the repository URL if the project only uses GitHub. No tracking parameters."
+    },
+    "repository": {
+      "type": "string",
+      "maxLength": 160,
+      "pattern": "^https://github\\.com/[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?/[A-Za-z0-9_.-]{1,100}$",
+      "not": {"pattern": "(?:/\\.{1,2}|\\.[gG][iI][tT])$"},
+      "description": "Public source repository, required for open source projects."
+    },
+    "category": {"enum": ["developer", "server", "ai", "photo", "media", "productivity"]},
+    "pricing": {"enum": ["free", "freemium", "paid"]},
+    "openSource": {"type": "boolean"},
+    "summary": {"$ref": "#/$defs/english", "minLength": 20, "maxLength": 160, "description": "What the tool does."},
+    "useCase": {"$ref": "#/$defs/english", "minLength": 20, "maxLength": 220, "description": "One specific task people can complete."},
+    "limitation": {"$ref": "#/$defs/english", "minLength": 12, "maxLength": 180, "description": "A real constraint to consider before choosing this tool."},
+    "translations": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"enum": ["zh-Hans", "zh-Hant", "ja", "ko", "de", "fr", "es"]},
+      "additionalProperties": {"$ref": "#/$defs/translation"}
+    }
+  },
+  "if": {"properties": {"openSource": {"const": true}}},
+  "then": {"required": ["repository"]},
+  "$defs": {
+    "plain": {
+      "type": "string",
+      "minLength": 1,
+      "not": {"pattern": "^\\s|\\s$|[<>\\u0000-\\u001f\\u007f-\\u009f\\u00ad\\u0600-\\u0605\\u061c\\u06dd\\u070f\\u0890-\\u0891\\u08e2\\u180e\\u200b-\\u200f\\u2028-\\u202e\\u2060-\\u206f\\ufeff\\ufff9-\\ufffb]"}
+    },
+    "english": {"$ref": "#/$defs/plain", "pattern": "[a-zA-Z]{2}"},
+    "translation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary"],
+      "properties": {
+        "summary": {"$ref": "#/$defs/plain", "maxLength": 160},
+        "useCase": {"$ref": "#/$defs/plain", "maxLength": 220},
+        "limitation": {"$ref": "#/$defs/plain", "maxLength": 180}
+      }
+    }
+  }
+}

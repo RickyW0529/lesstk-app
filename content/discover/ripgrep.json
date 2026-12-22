@@ -1,0 +1,49 @@
+{
+  "slug": "ripgrep",
+  "name": "ripgrep",
+  "website": "https://github.com/BurntSushi/ripgrep",
+  "repository": "https://github.com/BurntSushi/ripgrep",
+  "category": "developer",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Search text across a source tree while respecting Git ignore rules.",
+  "useCase": "Find every reference to a renamed function.",
+  "limitation": "Hidden files are skipped by default.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "在源码目录中搜索文本，遵循 Git 忽略规则。",
+      "useCase": "查找所有引用已改名函数的位置。",
+      "limitation": "默认跳过隐藏文件。"
+    },
+    "zh-Hant": {
+      "summary": "在原始碼目錄中搜尋文字，遵循 Git 忽略規則。",
+      "useCase": "找出所有引用已更名函式的位置。",
+      "limitation": "預設略過隱藏檔案。"
+    },
+    "ja": {
+      "summary": "Git の除外設定に従ってソースを検索。",
+      "useCase": "改名した関数の参照箇所を探す。",
+      "limitation": "既定では隠しファイルを除外します。"
+    },
+    "ko": {
+      "summary": "Git 무시 규칙에 따라 소스 코드를 검색합니다.",
+      "useCase": "이름을 바꾼 함수의 참조 위치를 찾습니다.",
+      "limitation": "기본적으로 숨김 파일을 건너뜁니다."
+    },
+    "de": {
+      "summary": "Quelltext mit den Git-Ausschlussregeln durchsuchen.",
+      "useCase": "Verweise auf eine umbenannte Funktion finden.",
+      "limitation": "Versteckte Dateien bleiben standardmäßig außen vor."
+    },
+    "fr": {
+      "summary": "Rechercher du texte dans le code en respectant les exclusions Git.",
+      "useCase": "Retrouver les appels à une fonction renommée.",
+      "limitation": "Les fichiers cachés sont ignorés par défaut."
+    },
+    "es": {
+      "summary": "Busca texto en el código respetando las exclusiones de Git.",
+      "useCase": "Localiza referencias a una función renombrada.",
+      "limitation": "Omite los archivos ocultos por defecto."
+    }
+  }
+}

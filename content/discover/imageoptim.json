@@ -1,0 +1,49 @@
+{
+  "slug": "imageoptim",
+  "name": "ImageOptim",
+  "website": "https://imageoptim.com/mac",
+  "repository": "https://github.com/ImageOptim/ImageOptim",
+  "category": "photo",
+  "pricing": "free",
+  "openSource": true,
+  "summary": "Compress web images on a Mac and strip metadata.",
+  "useCase": "Reduce the size of screenshots for a product page.",
+  "limitation": "Check metadata settings before processing originals.",
+  "translations": {
+    "zh-Hans": {
+      "summary": "在 Mac 上压缩网页图片，移除元数据。",
+      "useCase": "减小产品页截图的文件体积。",
+      "limitation": "处理原图前需检查元数据设置。"
+    },
+    "zh-Hant": {
+      "summary": "在 Mac 上壓縮網頁圖片，移除中繼資料。",
+      "useCase": "縮小產品頁截圖的檔案大小。",
+      "limitation": "處理原圖前須檢查中繼資料設定。"
+    },
+    "ja": {
+      "summary": "Mac でウェブ画像を圧縮しメタデータを削除。",
+      "useCase": "製品ページのスクリーンショットを軽量化。",
+      "limitation": "原本を処理する前に設定の確認が必要です。"
+    },
+    "ko": {
+      "summary": "Mac에서 웹 이미지를 압축하고 메타데이터를 제거합니다.",
+      "useCase": "제품 페이지의 스크린샷 용량을 줄입니다.",
+      "limitation": "원본 처리 전에 메타데이터 설정을 확인하세요."
+    },
+    "de": {
+      "summary": "Webbilder auf dem Mac komprimieren und Metadaten entfernen.",
+      "useCase": "Screenshots für eine Produktseite verkleinern.",
+      "limitation": "Vor dem Bearbeiten von Originalen Metadatenoptionen prüfen."
+    },
+    "fr": {
+      "summary": "Compresser des images web sur Mac et retirer leurs métadonnées.",
+      "useCase": "Alléger les captures d’une page produit.",
+      "limitation": "Vérifier les réglages de métadonnées avant de traiter les originaux."
+    },
+    "es": {
+      "summary": "Comprime imágenes web en Mac y elimina metadatos.",
+      "useCase": "Reduce el peso de capturas para una página de producto.",
+      "limitation": "Revisa los ajustes de metadatos antes de procesar originales."
+    }
+  }
+}

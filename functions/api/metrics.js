@@ -1,5 +1,6 @@
 import { automated } from '../../src/traffic.js';
 import apps from '../../public/store-channels.js';
+import projects from '../../public/discover-channels.js';
 
 const increment = `INSERT INTO daily_metrics(day,app,channel,engaged,deep,clicks)
   VALUES(date('now','+8 hours'),?,?,?,?,?)
@@ -36,9 +37,11 @@ export async function onRequest({ request, env }) {
     if (product?.status !== 'released' || !(channel === 'store' && product.appStoreUrl ||
         channel === 'cn' && product.appStoreUrlCN)) return reply(400);
   } else {
-    if (!product && !['home','support','privacy'].includes(app)) return reply(400);
+    const project = typeof app === 'string' && app.startsWith('discover:') && projects.has(app.slice(9));
+    if (!product && !project && !['home','support','privacy','discover','discover:submit'].includes(app)) return reply(400);
     if (event === 'outbound') {
-      if (!source || !['x','bluesky'].includes(channel)) return reply(400);
+      const discovery = project && ['website','repository','app'].includes(channel);
+      if (!source || (!discovery && !['x','bluesky'].includes(channel))) return reply(400);
     } else if (!['engaged','deep'].includes(event) || channel !== '') return reply(400);
   }
 

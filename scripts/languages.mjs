@@ -13,7 +13,7 @@ function picker(lang) {
   return `<label class="language"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select data-language aria-label="${labels[langs.indexOf(lang)]}">${options}</select></label>`;
 }
 
-export function buildLanguages(root, site, apps, urls, socialCard) {
+export function buildLanguages(root, site, apps, urls, socialCard, discovery) {
   const {domain} = site.brand;
   const read = file => fs.readFileSync(path.join(root,file),'utf8');
   const src = file => fs.readFileSync(new URL('../src/'+file,import.meta.url),'utf8');
@@ -54,9 +54,10 @@ export function buildLanguages(root, site, apps, urls, socialCard) {
           if (src) html = html.replaceAll(`src="${image.src}"`, `src="${src}"`);
         }
       }
-      html = html.replace('<!-- share-card -->', () => socialCard(url, id, translate))
-        .replace('<!-- entities -->', () => entityGraph(site, apps, route, base, id, translate))
-        .replace(/<!-- store-notice:([a-z0-9-]+) -->/g, (_,slug) => {
+      const entry = discovery.page(route, id, base);
+      if (!entry) html = html.replace('<!-- share-card -->', () => socialCard(url, id, translate))
+        .replace('<!-- entities -->', () => (route==='/' ? discovery.css : '') + entityGraph(site, apps, route, base, id, translate));
+      html = html.replace(/<!-- store-notice:([a-z0-9-]+) -->/g, (_,slug) => {
           const notice = storeNotice(apps.find(app=>app.slug===slug),id,translate);
           return notice ? '<small lang="'+id+'">'+escape(notice)+'</small>' : '';
         })
@@ -73,6 +74,9 @@ export function buildLanguages(root, site, apps, urls, socialCard) {
         .replace('<div class="nav-r">','<div class="nav-r">'+picker(id))
         .replace('<div class="foot-links">','<div class="foot-links">'+picker(id))
         .replace('<script src="/app.js">',()=>data+`<script src="/app.js?v=${appVersion}">`);
+      // Insert user-contributed copy only after all token and translation passes.
+      if (entry) html = fillDiscover(html,entry);
+      if (route === '/') html = html.replace('<!-- discover-featured -->', () => discovery.featured(id,base));
       const target = path.join(root,base,file);
       fs.mkdirSync(path.dirname(target),{recursive:true});
       if (route === '/') {
@@ -86,4 +90,13 @@ export function buildLanguages(root, site, apps, urls, socialCard) {
     }
   }
   return extra;
+}
+
+// Replace template markers exactly once. A listing can contain %, $&, or backslashes.
+export function fillDiscover(html,entry) {
+  const parts = {
+    '%%1%%': escape(entry.title), '%%2%%': escape(entry.description),
+    '<!-- discover-body -->':entry.body, '<!-- share-card -->':entry.meta, '<!-- entities -->':entry.schema,
+  };
+  return html.replace(/%%[12]%%|<!-- (?:discover-body|share-card|entities) -->/g,tag=>parts[tag]);
 }
